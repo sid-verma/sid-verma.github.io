@@ -9,7 +9,7 @@
       <a href="{{ post.url | relative_url }}">{{ post.title | default: post.slug }}</a>
     </h2>
     <div class="lw-post-row__meta">
-      {{ site.author.name | default: site.name }} · <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+      {{ site.author.name | default: site.name }} · <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time><span class="lw-post-row__inline-time"> · {{ reading_minutes }} min read</span>
     </div>
     {% if post.excerpt %}
       <p class="lw-post-row__excerpt">{{ post.excerpt | markdownify | strip_html | normalize_whitespace | truncate: 150 }}</p>
