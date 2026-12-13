@@ -25,14 +25,19 @@ body :focus-visible {
 
 .lw-shell {
   display: grid;
-  grid-template-columns: 180px minmax(0, 820px) minmax(200px, 240px);
+  grid-template-areas: "nav content posts";
+  grid-template-columns: 180px minmax(0, 1fr) minmax(200px, 240px);
   gap: 1.5rem;
-  width: min(100% - 2rem, 1360px);
+  width: min(100% - 2rem, 1294px);
   margin: 0 auto;
   padding: 1.25rem 0 3rem;
 }
 
+.lw-left-nav { grid-area: nav; }
+.lw-right-rail { grid-area: posts; }
+
 .lw-main {
+  grid-area: content;
   min-width: 0;
   overflow-wrap: anywhere;
 }
@@ -53,6 +58,8 @@ body :focus-visible {
 .lw-right-rail,
 .lw-left-nav {
   min-width: 0;
+  max-height: calc(100vh - var(--lw-header-height) - 2rem);
+  overflow-y: auto;
   align-self: start;
   position: sticky;
   top: calc(var(--lw-header-height, 3.5rem) + 1.25rem);
@@ -64,10 +71,14 @@ body :focus-visible {
 
 @media (max-width: 1199px) {
   .lw-shell {
-    grid-template-columns: minmax(0, 1fr) minmax(200px, 240px);
+    grid-template-areas: "content posts";
+    grid-template-columns: minmax(0, 1fr) 220px;
+    max-width: 1060px;
   }
 
   .lw-left-nav {
+    grid-area: auto;
+    max-height: none;
     position: fixed;
     inset: var(--lw-header-height, 3.5rem) auto 0 0;
     z-index: 1100;
@@ -91,15 +102,18 @@ body :focus-visible {
   }
 }
 
-@media (max-width: 899px) {
+@media (max-width: 1023px) {
   .lw-shell {
-    grid-template-columns: 1fr;
+    grid-template-areas: "posts" "content";
+    grid-template-columns: minmax(0, 1fr);
     width: min(100% - 2rem, 820px);
-    gap: 1.5rem;
+    gap: 1rem;
   }
 
   .lw-right-rail {
     position: static;
+    max-height: none;
+    overflow: visible;
   }
 }
 

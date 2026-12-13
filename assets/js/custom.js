@@ -132,6 +132,21 @@
 })();
 
 // ============================================================
+// Keep recent posts reachable above the article when the rail collapses.
+(function () {
+  var links = document.querySelector('.lw-post-links');
+  if (!links) return;
+  var compact = window.matchMedia('(max-width: 1023px)');
+  function syncRail() {
+    var restoreFocus = compact.matches && links.contains(document.activeElement);
+    links.open = !compact.matches;
+    if (restoreFocus) links.querySelector('summary').focus();
+  }
+  compact.addEventListener('change', syncRail);
+  syncRail();
+})();
+
+// ============================================================
 // 4. LessWrong-style search overlay
 // ============================================================
 (function () {
