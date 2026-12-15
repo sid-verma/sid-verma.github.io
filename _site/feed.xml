@@ -1,4 +1,21 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="http://localhost:4000/feed.xml" rel="self" type="application/atom+xml" /><link href="http://localhost:4000/" rel="alternate" type="text/html" /><updated>2026-11-24T01:35:46-08:00</updated><id>http://localhost:4000/feed.xml</id><title type="html">AI &amp;amp; ML Engineering Blog</title><subtitle>Deep dives into machine learning, causal inference, ad tech, and AI systems.</subtitle><author><name>Sid Verma</name></author><entry><title type="html">The Next Decade of AI: Trends, Challenges, and Opportunities</title><link href="http://localhost:4000/posts/future-of-ai/" rel="alternate" type="text/html" title="The Next Decade of AI: Trends, Challenges, and Opportunities" /><published>2026-11-01T00:00:00-07:00</published><updated>2026-11-01T00:00:00-07:00</updated><id>http://localhost:4000/posts/future-of-ai</id><content type="html" xml:base="http://localhost:4000/posts/future-of-ai/"><![CDATA[<p>A decade of deep learning has transformed what’s possible. LLMs write code, diffusion models create art, and AI systems increasingly assist in scientific discovery. What comes next? This post explores emerging trends, fundamental challenges, and opportunities for the next era of AI.</p>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="http://localhost:4000/feed.xml" rel="self" type="application/atom+xml" /><link href="http://localhost:4000/" rel="alternate" type="text/html" /><updated>2026-12-04T09:26:27-08:00</updated><id>http://localhost:4000/feed.xml</id><title type="html">AI &amp;amp; ML Engineering Blog</title><subtitle>Deep dives into machine learning, causal inference, ad tech, and AI systems.</subtitle><author><name>Sid Verma</name></author><entry><title type="html">Random Deviations</title><link href="http://localhost:4000/random-deviations/" rel="alternate" type="text/html" title="Random Deviations" /><published>2026-11-25T00:00:00-08:00</published><updated>2026-11-25T00:00:00-08:00</updated><id>http://localhost:4000/random-deviations</id><content type="html" xml:base="http://localhost:4000/random-deviations/"><![CDATA[<p>A place for curiosity to wander beyond the usual technical essays.</p>
+
+<h2 id="trivia">Trivia</h2>
+
+<p>Gather a few friends and explore ten categories, from history and mythology to
+music, literature, brands, sport, and the origins of words. Choose a category,
+then a question worth 10 to 50 points. A safety screen separates each question
+from its answer so the host controls the reveal.</p>
+
+<p><a href="/random-deviations/trivia/" class="btn btn--primary">Play the trivia game</a></p>
+
+<p>The game includes editable teams, ranked scores, completed-question tracking,
+and a host desk. Progress is saved in this browser; export a backup from the
+host desk if you want to move a game to another device. The game works without
+an account, and its questions and artwork load with the page.</p>
+
+<p>Use your browser’s Back button to return here. All trivia screens live under
+this page, with their own Home and Back controls for moving through the game.</p>]]></content><author><name>Sid Verma</name></author><category term="Random Deviations" /><category term="trivia" /><category term="games" /><summary type="html"><![CDATA[A detour into curiosity: a playable quiz spanning history, culture, science, and the unexpected connections between them.]]></summary></entry><entry><title type="html">The Next Decade of AI: Trends, Challenges, and Opportunities</title><link href="http://localhost:4000/posts/future-of-ai/" rel="alternate" type="text/html" title="The Next Decade of AI: Trends, Challenges, and Opportunities" /><published>2026-11-01T00:00:00-07:00</published><updated>2026-11-01T00:00:00-07:00</updated><id>http://localhost:4000/posts/future-of-ai</id><content type="html" xml:base="http://localhost:4000/posts/future-of-ai/"><![CDATA[<p>A decade of deep learning has transformed what’s possible. LLMs write code, diffusion models create art, and AI systems increasingly assist in scientific discovery. What comes next? This post explores emerging trends, fundamental challenges, and opportunities for the next era of AI.</p>
 
 <h2 id="where-we-are">Where We Are</h2>
 
@@ -1238,167 +1255,7 @@ But the <strong>Physics of Intelligence</strong>—Memory, Planning, Tool Use—
 
 <blockquote>
   <p><em>“Code is how we tell machines what to do. Agents are how we tell machines what we want.”</em></p>
-</blockquote>]]></content><author><name>Sid Verma</name></author><category term="Artificial Intelligence" /><category term="Machine Learning" /><category term="agentic-ai" /><category term="llm" /><category term="resources" /><category term="agents" /><summary type="html"><![CDATA[“The best way to predict the future is to invent it. The second best way is to read the papers of those who are inventing it.”]]></summary></entry><entry><title type="html">Deep Research Agents: Automating Literature Review and Synthesis</title><link href="http://localhost:4000/posts/deep-research-agents/" rel="alternate" type="text/html" title="Deep Research Agents: Automating Literature Review and Synthesis" /><published>2025-12-01T00:00:00-08:00</published><updated>2025-12-01T00:00:00-08:00</updated><id>http://localhost:4000/posts/deep-research-agents</id><content type="html" xml:base="http://localhost:4000/posts/deep-research-agents/"><![CDATA[<blockquote>
-  <p><em>“An LLM knows what it was trained on. A Research Agent knows what was published 5 minutes ago.”</em></p>
-</blockquote>
-
-<p>Standard RAG (Retrieval-Augmented Generation) is brittle. It fetches the top-3 snippets and prays the answer is there.
-<strong>Deep Research Agents</strong> (like OpenAI’s Deep Research or Perplexity Pro) go further. They act like a human analyst:</p>
-<ol>
-  <li>They plan a search strategy.</li>
-  <li>They read multiple sources.</li>
-  <li>They follow links recursively.</li>
-  <li>They synthesize a report with citations.</li>
-</ol>
-
-<p>This post explores the architecture of autonomous information gathering.</p>
-
-<blockquote>
-  <p><strong>Related reading</strong>: Builds on <a href="/posts/the-era-of-ai-agents/">The Era of AI Agents</a> by applying it to the specific domain of knowledge discovery.</p>
-</blockquote>
-
-<hr />
-
-<h2 id="chapter-i-the-breadth-vs-depth-trade-off">Chapter I: The Breadth vs Depth Trade-off</h2>
-
-<p>A research agent must balance:</p>
-<ul>
-  <li><strong>Breadth</strong>: How many disparate queries to run? (“competitors to Nike”, “Nike financial reports”, “Nike recent scandals”)</li>
-  <li><strong>Depth</strong>: How deep to click? (Search Result -&gt; Landing Page -&gt; PDF Report -&gt; Footnote).</li>
-</ul>
-
-<h3 id="the-recursive-algorithm">The Recursive Algorithm</h3>
-<p>Most research agents use a <strong>DFS (Depth-First Search)</strong> approach with a “satisfaction” stopping condition.</p>
-
-<pre><code class="language-mermaid">graph TD
-    Goal[User Goal: Analyze Competitors] --&gt; Plan[Generate 3 Sub-Questions]
-    Plan --&gt; Q1[Q1: Who are they?]
-    Plan --&gt; Q2[Q2: Revenue?]
-    Plan --&gt; Q3[Q3: Strategy?]
-
-    Q1 --&gt; Search1[Search: 'Nike competitors']
-    Search1 --&gt; Read1[Read: Article 1]
-    Read1 --&gt; Follow[Follow Link: 'Adidas Annual Report']
-
-    Q2 --&gt; Search2[...]
-</code></pre>
-
-<hr />
-
-<h2 id="chapter-ii-the-architecture-of-synthesis">Chapter II: The Architecture of Synthesis</h2>
-
-<p>Reading is easy. Writing is hard.
-How do you combine 10,000 words of scraped text into a 500-word cohesive summary?</p>
-
-<p><strong>Map-Reduce Summarization</strong>:</p>
-<ol>
-  <li><strong>Map</strong>: Summarize each individual document into key facts relevant to the query.</li>
-  <li><strong>Cluster</strong>: Group facts by theme (e.g., “Financials”, “Product”, “Legal”).</li>
-  <li><strong>Reduce</strong>: Write a paragraph for each theme.</li>
-</ol>
-
-<p>This avoids the “Lost in the Middle” phenomenon where LLMs forget the middle of a long context window.</p>
-
-<hr />
-
-<h2 id="chapter-iii-citation-and-verification">Chapter III: Citation and Verification</h2>
-
-<p>The cardinal sin of research is hallucination.
-Research Agents must enforce <strong>Citation Tracking</strong>.</p>
-
-<p>Every sentence in the final output must be back-traceable to a Source ID.</p>
-<ul>
-  <li><strong>Bad</strong>: “Revenue grew 20%.”</li>
-  <li><strong>Good</strong>: “Revenue grew 20% [Source: 10-K Report, Page 45].”</li>
-</ul>
-
-<p><strong>Implementation Tip</strong>: Force the model to generate XML tags <code class="language-plaintext highlighter-rouge">&lt;cite id="1"&gt;</code> immediately after facts.</p>
-
-<hr />
-
-<h2 id="chapter-iv-building-a-toy-research-agent">Chapter IV: Building a Toy Research Agent</h2>
-
-<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">import</span> <span class="n">time</span>
-
-<span class="k">class</span> <span class="nc">ResearchAgent</span><span class="p">:</span>
-    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">topic</span><span class="p">):</span>
-        <span class="n">self</span><span class="p">.</span><span class="n">topic</span> <span class="o">=</span> <span class="n">topic</span>
-        <span class="n">self</span><span class="p">.</span><span class="n">knowledge_base</span> <span class="o">=</span> <span class="p">[]</span>
-
-    <span class="k">def</span> <span class="nf">step_1_plan</span><span class="p">(</span><span class="n">self</span><span class="p">):</span>
-        <span class="nf">print</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">Planning research for: </span><span class="si">{</span><span class="n">self</span><span class="p">.</span><span class="n">topic</span><span class="si">}</span><span class="sh">"</span><span class="p">)</span>
-        <span class="c1"># Mock LLM call to generating queries
-</span>        <span class="k">return</span> <span class="p">[</span><span class="sa">f</span><span class="sh">"</span><span class="si">{</span><span class="n">self</span><span class="p">.</span><span class="n">topic</span><span class="si">}</span><span class="s"> history</span><span class="sh">"</span><span class="p">,</span> <span class="sa">f</span><span class="sh">"</span><span class="si">{</span><span class="n">self</span><span class="p">.</span><span class="n">topic</span><span class="si">}</span><span class="s"> recent news</span><span class="sh">"</span><span class="p">]</span>
-
-    <span class="k">def</span> <span class="nf">step_2_execute</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">queries</span><span class="p">):</span>
-        <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">queries</span><span class="p">:</span>
-            <span class="nf">print</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">Searching: </span><span class="si">{</span><span class="n">q</span><span class="si">}</span><span class="s">...</span><span class="sh">"</span><span class="p">)</span>
-            <span class="c1"># Mock Search API
-</span>            <span class="n">results</span> <span class="o">=</span> <span class="p">[{</span><span class="sh">"</span><span class="s">title</span><span class="sh">"</span><span class="p">:</span> <span class="sa">f</span><span class="sh">"</span><span class="s">Article about </span><span class="si">{</span><span class="n">q</span><span class="si">}</span><span class="sh">"</span><span class="p">,</span> <span class="sh">"</span><span class="s">url</span><span class="sh">"</span><span class="p">:</span> <span class="sh">"</span><span class="s">http://example.com</span><span class="sh">"</span><span class="p">}]</span>
-
-            <span class="k">for</span> <span class="n">res</span> <span class="ow">in</span> <span class="n">results</span><span class="p">:</span>
-                <span class="nf">print</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">  Reading: </span><span class="si">{</span><span class="n">res</span><span class="p">[</span><span class="sh">'</span><span class="s">title</span><span class="sh">'</span><span class="p">]</span><span class="si">}</span><span class="sh">"</span><span class="p">)</span>
-                <span class="c1"># Mock Scraper
-</span>                <span class="n">content</span> <span class="o">=</span> <span class="sa">f</span><span class="sh">"</span><span class="s">Important fact about </span><span class="si">{</span><span class="n">q</span><span class="si">}</span><span class="s"> found in </span><span class="si">{</span><span class="n">res</span><span class="p">[</span><span class="sh">'</span><span class="s">url</span><span class="sh">'</span><span class="p">]</span><span class="si">}</span><span class="sh">"</span>
-                <span class="n">self</span><span class="p">.</span><span class="n">knowledge_base</span><span class="p">.</span><span class="nf">append</span><span class="p">(</span><span class="n">content</span><span class="p">)</span>
-
-    <span class="k">def</span> <span class="nf">step_3_synthesize</span><span class="p">(</span><span class="n">self</span><span class="p">):</span>
-        <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="se">\n</span><span class="s">Synthesizing Report...</span><span class="sh">"</span><span class="p">)</span>
-        <span class="n">full_context</span> <span class="o">=</span> <span class="sh">"</span><span class="se">\n</span><span class="sh">"</span><span class="p">.</span><span class="nf">join</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">knowledge_base</span><span class="p">)</span>
-        <span class="c1"># Mock LLM Summarization
-</span>        <span class="n">report</span> <span class="o">=</span> <span class="sa">f</span><span class="sh">"</span><span class="s">## Report on </span><span class="si">{</span><span class="n">self</span><span class="p">.</span><span class="n">topic</span><span class="si">}</span><span class="se">\n</span><span class="s">Based on </span><span class="si">{</span><span class="nf">len</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">knowledge_base</span><span class="p">)</span><span class="si">}</span><span class="s"> sources:</span><span class="se">\n</span><span class="sh">"</span>
-        <span class="k">for</span> <span class="n">fact</span> <span class="ow">in</span> <span class="n">self</span><span class="p">.</span><span class="n">knowledge_base</span><span class="p">:</span>
-            <span class="n">report</span> <span class="o">+=</span> <span class="sa">f</span><span class="sh">"</span><span class="s">- </span><span class="si">{</span><span class="n">fact</span><span class="si">}</span><span class="se">\n</span><span class="sh">"</span>
-        <span class="k">return</span> <span class="n">report</span>
-
-<span class="n">agent</span> <span class="o">=</span> <span class="nc">ResearchAgent</span><span class="p">(</span><span class="sh">"</span><span class="s">Quantum Computing</span><span class="sh">"</span><span class="p">)</span>
-<span class="n">queries</span> <span class="o">=</span> <span class="n">agent</span><span class="p">.</span><span class="nf">step_1_plan</span><span class="p">()</span>
-<span class="n">agent</span><span class="p">.</span><span class="nf">step_2_execute</span><span class="p">(</span><span class="n">queries</span><span class="p">)</span>
-<span class="nf">print</span><span class="p">(</span><span class="n">agent</span><span class="p">.</span><span class="nf">step_3_synthesize</span><span class="p">())</span>
-</code></pre></div></div>
-
-<hr />
-
-<h2 id="chapter-v-use-cases-in-advertising">Chapter V: Use Cases in Advertising</h2>
-
-<p>Why does an Ad Tech engineer care?
-<strong>Creative Strategy</strong>.</p>
-
-<p>Instead of guessing what ads to write, a Research Agent can:</p>
-<ol>
-  <li>“Scan all competitor ads for ‘Running Shoes’ in the last month.”</li>
-  <li>“Identify the top 3 value propositions used (e.g., ‘Comfort’ vs ‘Speed’).”</li>
-  <li>“Find 1-star reviews on Amazon to identify user pain points.”</li>
-  <li>“Propose 5 new ad angles based on gaps.”</li>
-</ol>
-
-<p>This turns “Deep Research” into “High-Converting Copy”.</p>
-
-<hr />
-
-<h2 id="summary">Summary</h2>
-
-<p>Deep Research Agents automate the top of the funnel (Strategy).
-They don’t just find links; they <strong>synthesize knowledge</strong>.
-The next generation of CEOs will have a fleet of these agents reading the entire internet every morning.</p>
-
-<blockquote>
-  <h2 id="knowledge-is-power-synthesis-is-leverage"><em>“Knowledge is power. Synthesis is leverage.”</em></h2>
-  <p>title: “Deep Research Agents: Automating Literature Review and Synthesis”
-date: 2025-12-01
-categories:</p>
-  <ul>
-    <li>Artificial Intelligence</li>
-    <li>Machine Learning
-tags:</li>
-    <li>agentic-ai</li>
-    <li>llm</li>
-    <li>research-agents</li>
-    <li>
-      <h2 id="rag">rag</h2>
-    </li>
-  </ul>
-</blockquote>]]></content><author><name>Sid Verma</name></author><category term="Artificial Intelligence" /><category term="Machine Learning" /><category term="agentic-ai" /><category term="llm" /><category term="research-agents" /><category term="rag" /><summary type="html"><![CDATA[“An LLM knows what it was trained on. A Research Agent knows what was published 5 minutes ago.”]]></summary></entry><entry><title type="html">Funnel Tradeoffs in Advertising: Optimizing Awareness, Conversion, and Retention</title><link href="http://localhost:4000/posts/funnel-tradeoffs-in-advertising/" rel="alternate" type="text/html" title="Funnel Tradeoffs in Advertising: Optimizing Awareness, Conversion, and Retention" /><published>2025-12-01T00:00:00-08:00</published><updated>2025-12-01T00:00:00-08:00</updated><id>http://localhost:4000/posts/funnel-tradeoffs-in-advertising</id><content type="html" xml:base="http://localhost:4000/posts/funnel-tradeoffs-in-advertising/"><![CDATA[<blockquote>
+</blockquote>]]></content><author><name>Sid Verma</name></author><category term="Artificial Intelligence" /><category term="Machine Learning" /><category term="agentic-ai" /><category term="llm" /><category term="resources" /><category term="agents" /><summary type="html"><![CDATA[“The best way to predict the future is to invent it. The second best way is to read the papers of those who are inventing it.”]]></summary></entry><entry><title type="html">Funnel Tradeoffs in Advertising: Optimizing Awareness, Conversion, and Retention</title><link href="http://localhost:4000/posts/funnel-tradeoffs-in-advertising/" rel="alternate" type="text/html" title="Funnel Tradeoffs in Advertising: Optimizing Awareness, Conversion, and Retention" /><published>2025-12-01T00:00:00-08:00</published><updated>2025-12-01T00:00:00-08:00</updated><id>http://localhost:4000/posts/funnel-tradeoffs-in-advertising</id><content type="html" xml:base="http://localhost:4000/posts/funnel-tradeoffs-in-advertising/"><![CDATA[<blockquote>
   <p><em>“Performance marketing harvests existing demand. Brand marketing creates future demand. If you only harvest, you will starve.”</em></p>
 </blockquote>
 
@@ -1565,7 +1422,167 @@ tags:</li>
       <h2 id="incrementality">incrementality</h2>
     </li>
   </ul>
-</blockquote>]]></content><author><name>Sid Verma</name></author><category term="Artificial Intelligence" /><category term="Machine Learning" /><category term="ad-tech" /><category term="funnel-optimization" /><category term="measurement" /><category term="incrementality" /><summary type="html"><![CDATA[“Performance marketing harvests existing demand. Brand marketing creates future demand. If you only harvest, you will starve.”]]></summary></entry><entry><title type="html">RAG: Retrieval-Augmented Generation for Grounded LLM Responses</title><link href="http://localhost:4000/posts/rag-retrieval-augmented-generation/" rel="alternate" type="text/html" title="RAG: Retrieval-Augmented Generation for Grounded LLM Responses" /><published>2025-11-01T00:00:00-07:00</published><updated>2025-11-01T00:00:00-07:00</updated><id>http://localhost:4000/posts/rag-retrieval-augmented-generation</id><content type="html" xml:base="http://localhost:4000/posts/rag-retrieval-augmented-generation/"><![CDATA[<blockquote>
+</blockquote>]]></content><author><name>Sid Verma</name></author><category term="Artificial Intelligence" /><category term="Machine Learning" /><category term="ad-tech" /><category term="funnel-optimization" /><category term="measurement" /><category term="incrementality" /><summary type="html"><![CDATA[“Performance marketing harvests existing demand. Brand marketing creates future demand. If you only harvest, you will starve.”]]></summary></entry><entry><title type="html">Deep Research Agents: Automating Literature Review and Synthesis</title><link href="http://localhost:4000/posts/deep-research-agents/" rel="alternate" type="text/html" title="Deep Research Agents: Automating Literature Review and Synthesis" /><published>2025-12-01T00:00:00-08:00</published><updated>2025-12-01T00:00:00-08:00</updated><id>http://localhost:4000/posts/deep-research-agents</id><content type="html" xml:base="http://localhost:4000/posts/deep-research-agents/"><![CDATA[<blockquote>
+  <p><em>“An LLM knows what it was trained on. A Research Agent knows what was published 5 minutes ago.”</em></p>
+</blockquote>
+
+<p>Standard RAG (Retrieval-Augmented Generation) is brittle. It fetches the top-3 snippets and prays the answer is there.
+<strong>Deep Research Agents</strong> (like OpenAI’s Deep Research or Perplexity Pro) go further. They act like a human analyst:</p>
+<ol>
+  <li>They plan a search strategy.</li>
+  <li>They read multiple sources.</li>
+  <li>They follow links recursively.</li>
+  <li>They synthesize a report with citations.</li>
+</ol>
+
+<p>This post explores the architecture of autonomous information gathering.</p>
+
+<blockquote>
+  <p><strong>Related reading</strong>: Builds on <a href="/posts/the-era-of-ai-agents/">The Era of AI Agents</a> by applying it to the specific domain of knowledge discovery.</p>
+</blockquote>
+
+<hr />
+
+<h2 id="chapter-i-the-breadth-vs-depth-trade-off">Chapter I: The Breadth vs Depth Trade-off</h2>
+
+<p>A research agent must balance:</p>
+<ul>
+  <li><strong>Breadth</strong>: How many disparate queries to run? (“competitors to Nike”, “Nike financial reports”, “Nike recent scandals”)</li>
+  <li><strong>Depth</strong>: How deep to click? (Search Result -&gt; Landing Page -&gt; PDF Report -&gt; Footnote).</li>
+</ul>
+
+<h3 id="the-recursive-algorithm">The Recursive Algorithm</h3>
+<p>Most research agents use a <strong>DFS (Depth-First Search)</strong> approach with a “satisfaction” stopping condition.</p>
+
+<pre><code class="language-mermaid">graph TD
+    Goal[User Goal: Analyze Competitors] --&gt; Plan[Generate 3 Sub-Questions]
+    Plan --&gt; Q1[Q1: Who are they?]
+    Plan --&gt; Q2[Q2: Revenue?]
+    Plan --&gt; Q3[Q3: Strategy?]
+
+    Q1 --&gt; Search1[Search: 'Nike competitors']
+    Search1 --&gt; Read1[Read: Article 1]
+    Read1 --&gt; Follow[Follow Link: 'Adidas Annual Report']
+
+    Q2 --&gt; Search2[...]
+</code></pre>
+
+<hr />
+
+<h2 id="chapter-ii-the-architecture-of-synthesis">Chapter II: The Architecture of Synthesis</h2>
+
+<p>Reading is easy. Writing is hard.
+How do you combine 10,000 words of scraped text into a 500-word cohesive summary?</p>
+
+<p><strong>Map-Reduce Summarization</strong>:</p>
+<ol>
+  <li><strong>Map</strong>: Summarize each individual document into key facts relevant to the query.</li>
+  <li><strong>Cluster</strong>: Group facts by theme (e.g., “Financials”, “Product”, “Legal”).</li>
+  <li><strong>Reduce</strong>: Write a paragraph for each theme.</li>
+</ol>
+
+<p>This avoids the “Lost in the Middle” phenomenon where LLMs forget the middle of a long context window.</p>
+
+<hr />
+
+<h2 id="chapter-iii-citation-and-verification">Chapter III: Citation and Verification</h2>
+
+<p>The cardinal sin of research is hallucination.
+Research Agents must enforce <strong>Citation Tracking</strong>.</p>
+
+<p>Every sentence in the final output must be back-traceable to a Source ID.</p>
+<ul>
+  <li><strong>Bad</strong>: “Revenue grew 20%.”</li>
+  <li><strong>Good</strong>: “Revenue grew 20% [Source: 10-K Report, Page 45].”</li>
+</ul>
+
+<p><strong>Implementation Tip</strong>: Force the model to generate XML tags <code class="language-plaintext highlighter-rouge">&lt;cite id="1"&gt;</code> immediately after facts.</p>
+
+<hr />
+
+<h2 id="chapter-iv-building-a-toy-research-agent">Chapter IV: Building a Toy Research Agent</h2>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">import</span> <span class="n">time</span>
+
+<span class="k">class</span> <span class="nc">ResearchAgent</span><span class="p">:</span>
+    <span class="k">def</span> <span class="nf">__init__</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">topic</span><span class="p">):</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">topic</span> <span class="o">=</span> <span class="n">topic</span>
+        <span class="n">self</span><span class="p">.</span><span class="n">knowledge_base</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">def</span> <span class="nf">step_1_plan</span><span class="p">(</span><span class="n">self</span><span class="p">):</span>
+        <span class="nf">print</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">Planning research for: </span><span class="si">{</span><span class="n">self</span><span class="p">.</span><span class="n">topic</span><span class="si">}</span><span class="sh">"</span><span class="p">)</span>
+        <span class="c1"># Mock LLM call to generating queries
+</span>        <span class="k">return</span> <span class="p">[</span><span class="sa">f</span><span class="sh">"</span><span class="si">{</span><span class="n">self</span><span class="p">.</span><span class="n">topic</span><span class="si">}</span><span class="s"> history</span><span class="sh">"</span><span class="p">,</span> <span class="sa">f</span><span class="sh">"</span><span class="si">{</span><span class="n">self</span><span class="p">.</span><span class="n">topic</span><span class="si">}</span><span class="s"> recent news</span><span class="sh">"</span><span class="p">]</span>
+
+    <span class="k">def</span> <span class="nf">step_2_execute</span><span class="p">(</span><span class="n">self</span><span class="p">,</span> <span class="n">queries</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">q</span> <span class="ow">in</span> <span class="n">queries</span><span class="p">:</span>
+            <span class="nf">print</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">Searching: </span><span class="si">{</span><span class="n">q</span><span class="si">}</span><span class="s">...</span><span class="sh">"</span><span class="p">)</span>
+            <span class="c1"># Mock Search API
+</span>            <span class="n">results</span> <span class="o">=</span> <span class="p">[{</span><span class="sh">"</span><span class="s">title</span><span class="sh">"</span><span class="p">:</span> <span class="sa">f</span><span class="sh">"</span><span class="s">Article about </span><span class="si">{</span><span class="n">q</span><span class="si">}</span><span class="sh">"</span><span class="p">,</span> <span class="sh">"</span><span class="s">url</span><span class="sh">"</span><span class="p">:</span> <span class="sh">"</span><span class="s">http://example.com</span><span class="sh">"</span><span class="p">}]</span>
+
+            <span class="k">for</span> <span class="n">res</span> <span class="ow">in</span> <span class="n">results</span><span class="p">:</span>
+                <span class="nf">print</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">  Reading: </span><span class="si">{</span><span class="n">res</span><span class="p">[</span><span class="sh">'</span><span class="s">title</span><span class="sh">'</span><span class="p">]</span><span class="si">}</span><span class="sh">"</span><span class="p">)</span>
+                <span class="c1"># Mock Scraper
+</span>                <span class="n">content</span> <span class="o">=</span> <span class="sa">f</span><span class="sh">"</span><span class="s">Important fact about </span><span class="si">{</span><span class="n">q</span><span class="si">}</span><span class="s"> found in </span><span class="si">{</span><span class="n">res</span><span class="p">[</span><span class="sh">'</span><span class="s">url</span><span class="sh">'</span><span class="p">]</span><span class="si">}</span><span class="sh">"</span>
+                <span class="n">self</span><span class="p">.</span><span class="n">knowledge_base</span><span class="p">.</span><span class="nf">append</span><span class="p">(</span><span class="n">content</span><span class="p">)</span>
+
+    <span class="k">def</span> <span class="nf">step_3_synthesize</span><span class="p">(</span><span class="n">self</span><span class="p">):</span>
+        <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="se">\n</span><span class="s">Synthesizing Report...</span><span class="sh">"</span><span class="p">)</span>
+        <span class="n">full_context</span> <span class="o">=</span> <span class="sh">"</span><span class="se">\n</span><span class="sh">"</span><span class="p">.</span><span class="nf">join</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">knowledge_base</span><span class="p">)</span>
+        <span class="c1"># Mock LLM Summarization
+</span>        <span class="n">report</span> <span class="o">=</span> <span class="sa">f</span><span class="sh">"</span><span class="s">## Report on </span><span class="si">{</span><span class="n">self</span><span class="p">.</span><span class="n">topic</span><span class="si">}</span><span class="se">\n</span><span class="s">Based on </span><span class="si">{</span><span class="nf">len</span><span class="p">(</span><span class="n">self</span><span class="p">.</span><span class="n">knowledge_base</span><span class="p">)</span><span class="si">}</span><span class="s"> sources:</span><span class="se">\n</span><span class="sh">"</span>
+        <span class="k">for</span> <span class="n">fact</span> <span class="ow">in</span> <span class="n">self</span><span class="p">.</span><span class="n">knowledge_base</span><span class="p">:</span>
+            <span class="n">report</span> <span class="o">+=</span> <span class="sa">f</span><span class="sh">"</span><span class="s">- </span><span class="si">{</span><span class="n">fact</span><span class="si">}</span><span class="se">\n</span><span class="sh">"</span>
+        <span class="k">return</span> <span class="n">report</span>
+
+<span class="n">agent</span> <span class="o">=</span> <span class="nc">ResearchAgent</span><span class="p">(</span><span class="sh">"</span><span class="s">Quantum Computing</span><span class="sh">"</span><span class="p">)</span>
+<span class="n">queries</span> <span class="o">=</span> <span class="n">agent</span><span class="p">.</span><span class="nf">step_1_plan</span><span class="p">()</span>
+<span class="n">agent</span><span class="p">.</span><span class="nf">step_2_execute</span><span class="p">(</span><span class="n">queries</span><span class="p">)</span>
+<span class="nf">print</span><span class="p">(</span><span class="n">agent</span><span class="p">.</span><span class="nf">step_3_synthesize</span><span class="p">())</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="chapter-v-use-cases-in-advertising">Chapter V: Use Cases in Advertising</h2>
+
+<p>Why does an Ad Tech engineer care?
+<strong>Creative Strategy</strong>.</p>
+
+<p>Instead of guessing what ads to write, a Research Agent can:</p>
+<ol>
+  <li>“Scan all competitor ads for ‘Running Shoes’ in the last month.”</li>
+  <li>“Identify the top 3 value propositions used (e.g., ‘Comfort’ vs ‘Speed’).”</li>
+  <li>“Find 1-star reviews on Amazon to identify user pain points.”</li>
+  <li>“Propose 5 new ad angles based on gaps.”</li>
+</ol>
+
+<p>This turns “Deep Research” into “High-Converting Copy”.</p>
+
+<hr />
+
+<h2 id="summary">Summary</h2>
+
+<p>Deep Research Agents automate the top of the funnel (Strategy).
+They don’t just find links; they <strong>synthesize knowledge</strong>.
+The next generation of CEOs will have a fleet of these agents reading the entire internet every morning.</p>
+
+<blockquote>
+  <h2 id="knowledge-is-power-synthesis-is-leverage"><em>“Knowledge is power. Synthesis is leverage.”</em></h2>
+  <p>title: “Deep Research Agents: Automating Literature Review and Synthesis”
+date: 2025-12-01
+categories:</p>
+  <ul>
+    <li>Artificial Intelligence</li>
+    <li>Machine Learning
+tags:</li>
+    <li>agentic-ai</li>
+    <li>llm</li>
+    <li>research-agents</li>
+    <li>
+      <h2 id="rag">rag</h2>
+    </li>
+  </ul>
+</blockquote>]]></content><author><name>Sid Verma</name></author><category term="Artificial Intelligence" /><category term="Machine Learning" /><category term="agentic-ai" /><category term="llm" /><category term="research-agents" /><category term="rag" /><summary type="html"><![CDATA[“An LLM knows what it was trained on. A Research Agent knows what was published 5 minutes ago.”]]></summary></entry><entry><title type="html">RAG: Retrieval-Augmented Generation for Grounded LLM Responses</title><link href="http://localhost:4000/posts/rag-retrieval-augmented-generation/" rel="alternate" type="text/html" title="RAG: Retrieval-Augmented Generation for Grounded LLM Responses" /><published>2025-11-01T00:00:00-07:00</published><updated>2025-11-01T00:00:00-07:00</updated><id>http://localhost:4000/posts/rag-retrieval-augmented-generation</id><content type="html" xml:base="http://localhost:4000/posts/rag-retrieval-augmented-generation/"><![CDATA[<blockquote>
   <p>In 2023, ChatGPT confidently told a user that the 2024 Olympics were canceled—because its training data cut off in 2021. LLMs are brilliant, but they’re frozen in time, prone to hallucination, and can’t access your private data.</p>
 </blockquote>
 
@@ -2046,185 +2063,4 @@ The value is no longer just the model weights; it’s the <strong>State Machine<
 
 <blockquote>
   <p><em>“The future of software is not writing code; it’s defining goals.”</em></p>
-</blockquote>]]></content><author><name>Sid Verma</name></author><category term="Artificial Intelligence" /><category term="Machine Learning" /><category term="agentic-ai" /><category term="llm" /><category term="agents" /><category term="systems" /><summary type="html"><![CDATA[“The future of AI isn’t just generating text; it’s doing work.”]]></summary></entry><entry><title type="html">Ad Tech Metrics Explained: CTR, CVR, ROAS, and Incrementality</title><link href="http://localhost:4000/posts/ad-tech-metrics-explained/" rel="alternate" type="text/html" title="Ad Tech Metrics Explained: CTR, CVR, ROAS, and Incrementality" /><published>2025-10-01T00:00:00-07:00</published><updated>2025-10-01T00:00:00-07:00</updated><id>http://localhost:4000/posts/ad-tech-metrics-explained</id><content type="html" xml:base="http://localhost:4000/posts/ad-tech-metrics-explained/"><![CDATA[<blockquote>
-  <p><em>“In God we trust. All others must bring data.”</em> — W. Edwards Deming
-<em>“In Ad Tech we trust. All others must understand conversion lag.”</em> — Anonymous</p>
-</blockquote>
-
-<p>Ad Tech is notorious for its alphabet soup of acronyms. But these aren’t just jargon—they are the physics of the marketplace.
-Understanding <strong>eCPM</strong> is as vital to an ad engineer as $F=ma$ is to a physicist.</p>
-
-<p>This post explains the key metrics, how they relate, and the statistical traps that ruin dashboards.</p>
-
-<blockquote>
-  <p><strong>Related reading</strong>: These metrics feed the <a href="/posts/online-bid-optimization/">Online Bid Optimization</a> controllers.</p>
-</blockquote>
-
-<hr />
-
-<h2 id="chapter-i-the-hierarchy-of-metrics">Chapter I: The Hierarchy of Metrics</h2>
-
-<p>Everything flows from the Auction to the Bank Account.</p>
-
-<h3 id="1-the-auction-currency-ecpm">1. The Auction Currency: eCPM</h3>
-<p><strong>effective Cost Per Mille</strong> (thousand impressions). This is the <em>only</em> thing the ad server cares about. It normalizes all bids (CPC, CPA, CPM) into a single revenue number for the publisher.</p>
-
-\[eCPM = \frac{Revenue}{Impressions} \times 1000\]
-
-<p>If Bidder A pays $1.00 per Click with $1\%$ CTR:
-\(eCPM = \$1.00 \times 0.01 \times 1000 = \$10.00\)</p>
-
-<h3 id="2-the-efficiency-metrics-advertiser-view">2. The Efficiency Metrics (Advertiser View)</h3>
-<ul>
-  <li><strong>CPC (Cost Per Click)</strong>: $\frac{Spend}{Clicks}$. Measures “Traffic Cost”.</li>
-  <li><strong>CPA (Cost Per Action)</strong>: $\frac{Spend}{Conversions}$. Measures “Acquisition Efficiency”.</li>
-  <li><strong>ROAS (Return On Ad Spend)</strong>: $\frac{Revenue}{Spend}$. Measures “Business Value”.
-    <ul>
-      <li>Good for e-commerce (Sales).</li>
-      <li>Target: $4.0x$ (spend $1, make $4).</li>
-    </ul>
-  </li>
-</ul>
-
-<h3 id="3-the-supply-metrics-publisher-view">3. The Supply Metrics (Publisher View)</h3>
-<ul>
-  <li><strong>Fill Rate</strong>: $\frac{Ads Shown}{Ad Requests}$. “Did we waste the opportunity?”</li>
-  <li><strong>Viewability</strong>: % of ads actually seen by user (IAB standard: 50% pixels for 1s).</li>
-</ul>
-
-<hr />
-
-<h2 id="chapter-ii-the-lagged-conversion-trap">Chapter II: The Lagged Conversion Trap</h2>
-
-<p><strong>Scenario</strong>: You launch a campaign on Monday.</p>
-<ul>
-  <li>Monday Spend: $1000.</li>
-  <li>Monday Revenue: $500.</li>
-  <li><strong>Monday ROAS</strong>: $0.5x$ (Disaster!)</li>
-</ul>
-
-<p><strong>Tuesday</strong>: User who clicked Monday finally buys.</p>
-<ul>
-  <li>Monday Revenue (updated): $2000.</li>
-  <li><strong>Monday ROAS</strong>: $2.0x$ (Success!)</li>
-</ul>
-
-<p>Most conversions happen days after the click. This is <strong>Conversion Lag</strong>.
-If you optimize based on <em>today’s</em> reported ROAS, you will kill your best campaigns because they haven’t matured yet.</p>
-
-<h3 id="the-solution-cohort-analysis">The Solution: Cohort Analysis</h3>
-<p>Always analyze based on <strong>Click Date</strong>, not <strong>Conversion Date</strong>.</p>
-
-<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">import</span> <span class="n">pandas</span> <span class="k">as</span> <span class="n">pd</span>
-<span class="kn">import</span> <span class="n">numpy</span> <span class="k">as</span> <span class="n">np</span>
-<span class="kn">import</span> <span class="n">matplotlib.pyplot</span> <span class="k">as</span> <span class="n">plt</span>
-
-<span class="k">def</span> <span class="nf">plot_cohort_roas</span><span class="p">(</span><span class="n">df</span><span class="p">):</span>
-    <span class="sh">"""</span><span class="s">
-    df has columns: click_date, conversion_date, spend, revenue
-    </span><span class="sh">"""</span>
-    <span class="c1"># 1. Group Spend by Click Date
-</span>    <span class="n">daily_spend</span> <span class="o">=</span> <span class="n">df</span><span class="p">.</span><span class="nf">groupby</span><span class="p">(</span><span class="sh">'</span><span class="s">click_date</span><span class="sh">'</span><span class="p">)[</span><span class="sh">'</span><span class="s">spend</span><span class="sh">'</span><span class="p">].</span><span class="nf">sum</span><span class="p">()</span>
-
-    <span class="c1"># 2. Group Revenue by Click Date (Critical!)
-</span>    <span class="c1"># Even if conversion happened 7 days later, it belongs to the click cohort
-</span>    <span class="n">daily_revenue</span> <span class="o">=</span> <span class="n">df</span><span class="p">.</span><span class="nf">groupby</span><span class="p">(</span><span class="sh">'</span><span class="s">click_date</span><span class="sh">'</span><span class="p">)[</span><span class="sh">'</span><span class="s">revenue</span><span class="sh">'</span><span class="p">].</span><span class="nf">sum</span><span class="p">()</span>
-
-    <span class="c1"># 3. Calculate Mature ROAS
-</span>    <span class="n">roas</span> <span class="o">=</span> <span class="n">daily_revenue</span> <span class="o">/</span> <span class="n">daily_spend</span>
-
-    <span class="k">return</span> <span class="n">roas</span>
-
-<span class="c1"># Simulating Lag
-</span><span class="n">clicks</span> <span class="o">=</span> <span class="n">pd</span><span class="p">.</span><span class="nf">date_range</span><span class="p">(</span><span class="n">start</span><span class="o">=</span><span class="sh">'</span><span class="s">2025-01-01</span><span class="sh">'</span><span class="p">,</span> <span class="n">periods</span><span class="o">=</span><span class="mi">10</span><span class="p">)</span>
-<span class="n">spend</span> <span class="o">=</span> <span class="n">np</span><span class="p">.</span><span class="n">random</span><span class="p">.</span><span class="nf">uniform</span><span class="p">(</span><span class="mi">1000</span><span class="p">,</span> <span class="mi">2000</span><span class="p">,</span> <span class="mi">10</span><span class="p">)</span>
-<span class="n">revenue_immediate</span> <span class="o">=</span> <span class="n">spend</span> <span class="o">*</span> <span class="mf">0.5</span>
-<span class="n">revenue_delayed</span> <span class="o">=</span> <span class="n">spend</span> <span class="o">*</span> <span class="mf">1.5</span> <span class="c1"># Comes 3 days later
-</span>
-<span class="c1"># If we looked at data on Day 1, we'd see 0.5 ROAS.
-# If we looked on Day 5, the first cohort would show 2.0 ROAS.
-</span></code></pre></div></div>
-
-<hr />
-
-<h2 id="chapter-iii-attribution-windows">Chapter III: Attribution Windows</h2>
-
-<p>When does credit expire?</p>
-<ul>
-  <li><strong>Click-Through Window</strong>: 7 days (Standard). If I buy 8 days after clicking, ad gets 0 credit.</li>
-  <li><strong>View-Through Window</strong>: 1 day. If I saw the ad (didn’t click) and bought tomorrow.</li>
-</ul>
-
-<p><strong>Trap</strong>: “View-Through” is often 90% cannibalization.
-See <a href="/posts/incrementality-testing-at-scale/">Incrementality Testing at Scale</a> for why View-Through ROAS is usually a lie.</p>
-
-<hr />
-
-<h2 id="chapter-iv-simpsons-paradox-in-ad-tech">Chapter IV: Simpson’s Paradox in Ad Tech</h2>
-
-<p><strong>Aggregated data lies.</strong></p>
-
-<table>
-  <thead>
-    <tr>
-      <th>Device</th>
-      <th>Spend</th>
-      <th>Revenue</th>
-      <th>ROAS</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Android</td>
-      <td>$100</td>
-      <td>$200</td>
-      <td>2.0</td>
-    </tr>
-    <tr>
-      <td>iOS</td>
-      <td>$1000</td>
-      <td>$1000</td>
-      <td>1.0</td>
-    </tr>
-    <tr>
-      <td><strong>Total</strong></td>
-      <td><strong>$1100</strong></td>
-      <td><strong>$1200</strong></td>
-      <td><strong>1.09</strong></td>
-    </tr>
-  </tbody>
-</table>
-
-<p>If you optimize for “Total ROAS”, you might cut Android budget because it’s small, or cut iOS because it’s inefficient.
-But maybe Android users are just cheaper to acquire?</p>
-
-<p><strong>Lesson</strong>: Always slice metrics by <strong>Dimension</strong> (OS, Country, Placement) before making decisions.</p>
-
-<hr />
-
-<h2 id="summary">Summary</h2>
-
-<p>Metrics guide the algorithms.</p>
-<ul>
-  <li><strong>eCPM</strong> rules the auction.</li>
-  <li><strong>ROAS</strong> rules the budget.</li>
-  <li><strong>Lag</strong> rules the reality.</li>
-</ul>
-
-<blockquote>
-  <h2 id="if-you-torture-the-data-long-enough-it-will-confess--ronald-coase"><em>“If you torture the data long enough, it will confess.”</em> — Ronald Coase</h2>
-  <p>title: “Ad Tech Metrics Explained: CTR, CVR, ROAS, and Incrementality”
-date: 2025-10-01
-categories:</p>
-  <ul>
-    <li>Artificial Intelligence</li>
-    <li>Machine Learning
-tags:</li>
-    <li>ad-tech</li>
-    <li>metrics</li>
-    <li>incrementality</li>
-    <li>
-      <h2 id="measurement">measurement</h2>
-    </li>
-  </ul>
-</blockquote>]]></content><author><name>Sid Verma</name></author><category term="Artificial Intelligence" /><category term="Machine Learning" /><category term="ad-tech" /><category term="metrics" /><category term="incrementality" /><category term="measurement" /><summary type="html"><![CDATA[“In God we trust. All others must bring data.” — W. Edwards Deming “In Ad Tech we trust. All others must understand conversion lag.” — Anonymous]]></summary></entry></feed>
+</blockquote>]]></content><author><name>Sid Verma</name></author><category term="Artificial Intelligence" /><category term="Machine Learning" /><category term="agentic-ai" /><category term="llm" /><category term="agents" /><category term="systems" /><summary type="html"><![CDATA[“The future of AI isn’t just generating text; it’s doing work.”]]></summary></entry></feed>
