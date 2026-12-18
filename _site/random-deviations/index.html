@@ -1,0 +1,762 @@
+<!doctype html>
+<!--
+  Minimal Mistakes Jekyll Theme 4.24.0 by Michael Rose
+  Copyright 2013-2020 Michael Rose - mademistakes.com | @mmistakes
+  Free for personal and commercial use under the MIT license
+  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE
+-->
+<html lang="en" class="no-js">
+
+<head>
+  <meta charset="utf-8">
+
+<!-- begin _includes/seo.html --><title>Random Deviations - AI &amp; ML Engineering Blog</title>
+<meta name="description" content="A detour into curiosity: a playable quiz spanning history, culture, science, and the unexpected connections between them.">
+
+
+  <meta name="author" content="Sid Verma">
+
+  <meta property="article:author" content="Sid Verma">
+
+
+
+<meta property="og:type" content="article">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="AI & ML Engineering Blog">
+<meta property="og:title" content="Random Deviations">
+<meta property="og:url" content="http://localhost:4000/random-deviations/">
+
+
+  <meta property="og:description" content="A detour into curiosity: a playable quiz spanning history, culture, science, and the unexpected connections between them.">
+
+
+
+
+
+
+
+  <meta property="article:published_time" content="2026-11-25T00:00:00-08:00">
+
+
+
+
+
+
+
+
+
+
+<link rel="canonical" href="http://localhost:4000/random-deviations/">
+
+
+
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+
+      "@type": "Person",
+      "name": "Sid Verma",
+      "url": "http://localhost:4000/"
+
+  }
+</script>
+
+
+
+
+
+
+
+<!-- end _includes/seo.html -->
+
+
+
+  <link href="/feed.xml" type="application/atom+xml" rel="alternate" title="AI & ML Engineering Blog Feed">
+
+
+<!-- https://t.co/dKP3o1e -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<script>
+  document.documentElement.className = document.documentElement.className.replace(/\bno-js\b/g, '') + ' js ';
+</script>
+
+<!-- For all browsers -->
+<link rel="stylesheet" href="/assets/css/main.css?v=1796405187">
+<link rel="preload" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5/css/all.min.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5/css/all.min.css"></noscript>
+
+
+
+  <!-- start custom head snippets -->
+
+<!-- Google Fonts: LW-inspired serif content + sans UI + mono code -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link
+    href="https://fonts.googleapis.com/css2?family=Libertinus+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+    rel="stylesheet">
+
+
+<!-- CSS custom properties for dark/light mode -->
+<style>
+    :root {
+        color-scheme: dark;
+        --bg-primary: #111111;
+        --bg-secondary: #1b1b1b;
+        --text-primary: #e6e6e6;
+        --text-secondary: #9e9e9e;
+        --accent: #ff9e67;
+        --accent-glow: rgba(255, 158, 103, 0.14);
+        --border: #424242;
+        --glass-bg: rgba(27, 27, 27, 0.78);
+        --glass-border: rgba(255, 158, 103, 0.16);
+        --lw-bg-hover: #27231f;
+        --lw-accent-soft: #32271f;
+    }
+
+    [data-theme="light"] {
+        color-scheme: light;
+        --bg-primary: #ffffff;
+        --bg-secondary: #fcfcfc;
+        --text-primary: #212121;
+        --text-secondary: #686868;
+        --accent: #835c2f;
+        --accent-glow: rgba(154, 110, 58, 0.12);
+        --border: #e0e0e0;
+        --glass-bg: rgba(255, 255, 255, 0.72);
+        --glass-border: rgba(154, 110, 58, 0.14);
+        --lw-bg-hover: #f3eee7;
+        --lw-accent-soft: #f1e8dc;
+    }
+
+    body {
+        background-color: var(--bg-primary) !important;
+        color: var(--text-primary) !important;
+    }
+
+    .initial-content,
+    .page {
+        background-color: var(--bg-primary);
+    }
+
+    .sidebar,
+    .author__content,
+    .author__name,
+    .author__bio {
+        color: var(--text-primary);
+    }
+
+    .author__bio {
+        color: var(--text-secondary) !important;
+    }
+
+    .page__content {
+        color: var(--text-primary);
+    }
+
+    .page__title,
+    .page__title a,
+    .archive__subtitle,
+    .archive__item-title a {
+        color: var(--text-primary) !important;
+    }
+
+    .archive__item-title a:hover {
+        color: var(--accent) !important;
+    }
+
+    .archive__item-excerpt {
+        color: var(--text-secondary) !important;
+    }
+
+    .page__meta,
+    .page__taxonomy-item {
+        color: var(--text-secondary);
+    }
+
+    .page__footer {
+        background-color: var(--bg-secondary) !important;
+    }
+
+    .page__footer-follow,
+    .page__footer-follow a {
+        color: var(--text-secondary);
+    }
+
+    /* Code blocks */
+    div.highlight,
+    pre,
+    code,
+    .highlight pre,
+    figure.highlight {
+        background: var(--bg-secondary) !important;
+        color: var(--text-primary);
+    }
+
+    code {
+        background: var(--bg-secondary) !important;
+    }
+
+    /* Links */
+    .page__content a:not(.btn) {
+        color: var(--accent);
+    }
+
+    .page__content a:not(.btn):hover {
+        color: var(--accent);
+        text-decoration: underline;
+    }
+
+    /* Notices */
+    .notice,
+    .notice--info,
+    .notice--primary,
+    .notice--warning,
+    .notice--success,
+    .notice--danger {
+        color: var(--text-primary);
+        background-color: var(--bg-secondary);
+    }
+
+    /* TOC */
+    .toc .nav__title {
+        color: var(--text-primary);
+        background: var(--bg-secondary);
+    }
+
+    /* Search */
+    .search-content {
+        background-color: var(--bg-primary);
+    }
+
+    .search-content .search-input {
+        color: var(--text-primary) !important;
+        background: var(--bg-secondary);
+    }
+
+    /* Pagination */
+    .pagination a,
+    .pagination .current {
+        color: var(--text-primary);
+    }
+
+    .pagination a:hover {
+        color: var(--accent);
+    }
+
+    /* Breadcrumbs, nav */
+    .breadcrumbs a {
+        color: var(--text-secondary);
+    }
+
+    .nav__title {
+        color: var(--text-primary);
+    }
+
+    /* Theme surfaces and text switch together to preserve contrast. Hover
+       feedback is animated by the individual component rules. */
+</style>
+
+<!-- Flash-free theme init -->
+<script>
+    (function () {
+        var preferred = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        var t = preferred;
+        try {
+            var saved = localStorage.getItem('theme');
+            t = saved === 'dark' || saved === 'light' ? saved : preferred;
+        } catch (error) {}
+        document.documentElement.setAttribute('data-theme', t);
+    })();
+</script>
+
+<!-- insert favicons. use https://realfavicongenerator.net/ -->
+
+<!-- end custom head snippets -->
+
+</head>
+
+<body
+  class="layout--single">
+  <nav class="skip-links">
+  <ul>
+    <li><a href="#main" class="screen-reader-shortcut">Skip to content</a></li>
+    <li><a href="#footer" class="screen-reader-shortcut">Skip to footer</a></li>
+  </ul>
+</nav>
+
+  <!--[if lt IE 9]>
+<div class="notice--danger align-center" style="margin: 0;">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience.</div>
+<![endif]-->
+
+  <header class="lw-header" role="banner">
+  <div class="lw-header__inner">
+    <button class="lw-icon-button lw-nav-toggle" type="button" aria-label="Open navigation" aria-controls="lw-left-nav" aria-expanded="false">
+      <i class="fas fa-bars" aria-hidden="true"></i>
+    </button>
+    <a class="lw-header__brand" href="/">AI & ML Engineering Blog</a>
+    <span class="lw-header__subtitle">Deep dives into ML, causal inference & AI systems</span>
+    <div class="lw-header__actions">
+      <button class="lw-icon-button lw-search-toggle" type="button" aria-label="Open search" aria-controls="lw-search-overlay" aria-expanded="false">
+        <i class="fas fa-search" aria-hidden="true"></i>
+      </button>
+      <button id="theme-toggle" class="lw-icon-button" type="button" aria-label="Toggle dark/light mode" aria-pressed="false">
+  <i id="theme-icon" class="fas fa-moon" aria-hidden="true"></i>
+</button>
+<script>
+(function() {
+  var btn = document.getElementById('theme-toggle');
+  var icon = document.getElementById('theme-icon');
+  if (!btn || !icon) return;
+  function writeStoredTheme(theme) {
+    try {
+      localStorage.setItem('theme', theme);
+    } catch (error) {}
+  }
+  function setTheme(theme) {
+    document.documentElement.setAttribute('data-theme', theme);
+    icon.className = theme === 'dark' ? 'fas fa-moon' : 'fas fa-sun';
+    btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+    btn.setAttribute('aria-label', theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
+  }
+  var current = document.documentElement.getAttribute('data-theme') || 'light';
+  setTheme(current);
+
+  var preference = window.matchMedia('(prefers-color-scheme: dark)');
+  function followSystem(event) {
+    var stored;
+    try { stored = localStorage.getItem('theme'); } catch (error) {}
+    if (stored !== 'light' && stored !== 'dark') setTheme(event.matches ? 'dark' : 'light');
+  }
+  if (preference.addEventListener) preference.addEventListener('change', followSystem);
+
+  btn.addEventListener('click', function() {
+    var html = document.documentElement;
+    var cur = html.getAttribute('data-theme') || 'light';
+    var next = cur === 'dark' ? 'light' : 'dark';
+    setTheme(next);
+    writeStoredTheme(next);
+  });
+})();
+</script>
+
+    </div>
+  </div>
+</header>
+
+
+  <div class="lw-shell">
+    <nav id="lw-left-nav" class="lw-left-nav" aria-label="Primary navigation">
+  <section class="lw-left-nav__section">
+
+
+
+      <a class="lw-left-nav__link" href="/">
+        <i class="fas fa-home" aria-hidden="true"></i>
+        <span>Home</span>
+      </a>
+
+
+
+      <a class="lw-left-nav__link" href="/posts/">
+        <i class="fas fa-newspaper" aria-hidden="true"></i>
+        <span>All Posts</span>
+      </a>
+
+
+
+      <a class="lw-left-nav__link is-active" href="/random-deviations/" aria-current="page">
+        <i class="fas fa-dice" aria-hidden="true"></i>
+        <span>Random Deviations</span>
+      </a>
+
+
+
+      <a class="lw-left-nav__link" href="/tags/">
+        <i class="fas fa-tags" aria-hidden="true"></i>
+        <span>Tags</span>
+      </a>
+
+
+
+      <a class="lw-left-nav__link" href="/sequences/">
+        <i class="fas fa-stream" aria-hidden="true"></i>
+        <span>Sequences</span>
+      </a>
+
+
+
+      <a class="lw-left-nav__link" href="/about/">
+        <i class="fas fa-user" aria-hidden="true"></i>
+        <span>About</span>
+      </a>
+
+
+
+      <a class="lw-left-nav__link" href="/feed.xml">
+        <i class="fas fa-rss" aria-hidden="true"></i>
+        <span>RSS</span>
+      </a>
+
+  </section>
+
+    <section class="lw-left-nav__section">
+      <h2 class="lw-left-nav__title">Featured Sequences</h2>
+      <ul class="lw-left-nav__children">
+
+          <li><a href="/sequences/causal-inference/">Causal Inference</a></li>
+
+          <li><a href="/sequences/ranking-retrieval/">Ranking & Retrieval</a></li>
+
+          <li><a href="/sequences/ad-tech-measurement/">Ad Tech & Measurement</a></li>
+
+          <li><a href="/sequences/agentic-ai/">Agentic AI</a></li>
+
+      </ul>
+    </section>
+
+    <section class="lw-left-nav__section">
+      <h2 class="lw-left-nav__title">Topics</h2>
+      <ul class="lw-left-nav__children">
+
+          <li><a href="/tags/#causal-inference">causal-inference</a></li>
+
+          <li><a href="/tags/#ranking">ranking</a></li>
+
+          <li><a href="/tags/#ad-tech">ad-tech</a></li>
+
+          <li><a href="/tags/#llm">llm</a></li>
+
+      </ul>
+    </section>
+
+</nav>
+
+    <aside class="lw-right-rail" aria-label="Recent and pinned links">
+  <details class="lw-post-links" open>
+    <summary>Recent and pinned posts</summary>
+    <section class="lw-right-rail__block">
+      <h2 class="lw-right-rail__title">Recent</h2>
+
+        <a class="lw-quick-take" href="/random-deviations/">
+          <span class="lw-quick-take__title">Random Deviations</span>
+          <span class="lw-quick-take__meta">Nov 25, 2026</span>
+        </a>
+
+        <a class="lw-quick-take" href="/posts/future-of-ai/">
+          <span class="lw-quick-take__title">The Next Decade of AI: Trends, Challenges, and Opportunities</span>
+          <span class="lw-quick-take__meta">Nov 1, 2026</span>
+        </a>
+
+        <a class="lw-quick-take" href="/posts/ml-platform-engineering/">
+          <span class="lw-quick-take__title">ML Platform Engineering: Building the Infrastructure for ML at Scale</span>
+          <span class="lw-quick-take__meta">Aug 1, 2026</span>
+        </a>
+
+        <a class="lw-quick-take" href="/posts/causal-discovery/">
+          <span class="lw-quick-take__title">Causal Discovery: Algorithms for Learning Causal Structure from Data</span>
+          <span class="lw-quick-take__meta">May 1, 2026</span>
+        </a>
+
+        <a class="lw-quick-take" href="/posts/agentic-ai/">
+          <span class="lw-quick-take__title">Agentic AI: Building Autonomous Systems That Reason and Act</span>
+          <span class="lw-quick-take__meta">Feb 1, 2026</span>
+        </a>
+
+    </section>
+
+      <section class="lw-right-rail__block">
+        <h2 class="lw-right-rail__title">Pinned</h2>
+
+          <a class="lw-quick-take" href="/sequences/causal-inference/">
+            <span class="lw-quick-take__title">Causal inference reading path</span>
+            <span class="lw-quick-take__meta">Start with econometrics, end with causal discovery</span>
+          </a>
+
+          <a class="lw-quick-take" href="/sequences/ranking-retrieval/">
+            <span class="lw-quick-take__title">Ranking systems path</span>
+            <span class="lw-quick-take__meta">Search, recommenders, LTR, metrics</span>
+          </a>
+
+          <a class="lw-quick-take" href="/sequences/agentic-ai/">
+            <span class="lw-quick-take__title">Agentic AI path</span>
+            <span class="lw-quick-take__meta">RAG, agents, and production systems</span>
+          </a>
+
+      </section>
+
+  </details>
+</aside>
+
+    <div class="initial-content lw-main">
+      <div id="reading-progress" class="lw-reading-progress" aria-hidden="true"></div>
+
+
+
+
+
+
+<div id="main" role="main">
+  <article class="page h-entry" itemscope itemtype="https://schema.org/CreativeWork">
+
+    <meta itemprop="headline" content="Random Deviations">
+
+    <meta itemprop="description" content="A detour into curiosity: a playable quiz spanning history, culture, science, and the unexpected connections between them.">
+
+
+    <meta itemprop="datePublished" content="2026-11-25T00:00:00-08:00">
+
+
+    <div class="page__inner-wrap">
+
+      <header>
+        <h1 id="page-title" class="page__title p-name" itemprop="headline">
+          <a href="http://localhost:4000/random-deviations/" class="u-url" itemprop="url">Random Deviations
+</a>
+        </h1>
+
+
+  <p class="page__meta">
+
+
+
+
+
+
+
+
+      <span class="page__meta-readtime">
+        <i class="far fa-clock" aria-hidden="true"></i>
+
+          less than 1 minute read
+
+      </span>
+
+  </p>
+
+
+
+          <div class="lw-post-tags">
+
+
+
+
+<a class="lw-tag-chip" href="/tags/#trivia" data-tag="trivia">
+  trivia
+</a>
+
+
+
+
+
+<a class="lw-tag-chip" href="/tags/#games" data-tag="games">
+  games
+</a>
+
+
+          </div>
+
+        <div class="lw-reader" data-reader>
+  <button class="lw-reader__button" type="button" data-reader-toggle aria-label="Read post aloud" title="Read post aloud">
+    <i class="fas fa-play" aria-hidden="true"></i>
+    <span data-reader-label>Listen</span>
+  </button>
+  <button class="lw-reader__icon" type="button" data-reader-stop aria-label="Stop reading" title="Stop reading" hidden>
+    <i class="fas fa-stop" aria-hidden="true"></i>
+  </button>
+  <label class="lw-reader__rate" title="Reading speed">
+    <span>Speed</span>
+    <input type="range" min="0.75" max="1.5" step="0.05" value="1" data-reader-rate aria-label="Reading speed">
+  </label>
+  <span class="lw-reader__status" data-reader-status aria-live="polite"></span>
+</div>
+
+
+
+
+
+
+
+
+      </header>
+
+
+      <section class="page__content e-content" itemprop="text">
+
+        <p>A place for curiosity to wander beyond the usual technical essays.</p>
+
+<h2 id="trivia">Trivia</h2>
+
+<p>Gather a few friends and explore ten categories, from history and mythology to
+music, literature, brands, sport, and the origins of words. Choose a category,
+then a question worth 10 to 50 points. A safety screen separates each question
+from its answer so the host controls the reveal.</p>
+
+<p><a href="/random-deviations/trivia/" class="btn btn--primary">Play the trivia game</a></p>
+
+<p>The game includes editable teams, ranked scores, completed-question tracking,
+and a host desk. Progress is saved in this browser; export a backup from the
+host desk if you want to move a game to another device. The game works without
+an account, and its questions and artwork load with the page.</p>
+
+<p>Use your browser’s Back button to return here. All trivia screens live under
+this page, with their own Home and Back controls for moving through the game.</p>
+
+
+
+
+
+
+
+
+
+      </section>
+
+      <footer class="page__meta">
+
+
+
+
+
+
+
+  <p class="page__taxonomy">
+    <strong><i class="fas fa-fw fa-tags" aria-hidden="true"></i> Tags: </strong>
+    <span itemprop="keywords">
+
+      <a href="/tags/#games" class="page__taxonomy-item p-category" rel="tag">games</a><span class="sep">, </span>
+
+      <a href="/tags/#trivia" class="page__taxonomy-item p-category" rel="tag">trivia</a>
+
+    </span>
+  </p>
+
+
+
+
+
+
+
+
+
+  <p class="page__taxonomy">
+    <strong><i class="fas fa-fw fa-folder-open" aria-hidden="true"></i> Categories: </strong>
+    <span itemprop="keywords">
+
+      <a href="/categories/#random-deviations" class="page__taxonomy-item p-category" rel="tag">Random Deviations</a>
+
+    </span>
+  </p>
+
+
+
+
+  <p class="page__date"><strong><i class="fas fa-fw fa-calendar-alt" aria-hidden="true"></i> Updated:</strong> <time class="dt-published" datetime="2026-11-25T00:00:00-08:00">November 25, 2026</time></p>
+
+      </footer>
+
+
+  <nav class="pagination">
+
+      <a href="/posts/future-of-ai/" class="pagination--pager" title="The Next Decade of AI: Trends, Challenges, and Opportunities
+">Previous</a>
+
+
+      <a href="#" class="pagination--pager disabled">Next</a>
+
+  </nav>
+
+    </div>
+
+
+  </article>
+
+</div>
+
+    </div>
+  </div>
+
+
+<div id="lw-search-overlay" class="lw-search-overlay" role="dialog" aria-modal="true" aria-label="Search" aria-hidden="true" inert>
+  <div class="lw-search-overlay__panel">
+    <div class="lw-search-overlay__top">
+      <div class="search-content__inner-wrap"><form class="search-content__form" onkeydown="return event.key != 'Enter';" role="search">
+    <label class="sr-only" for="search">
+      Enter your search term...
+    </label>
+    <input type="search" id="search" class="search-input" tabindex="-1" placeholder="Enter your search term..." />
+  </form>
+  <div id="results" class="results"></div></div>
+
+      <button class="lw-icon-button lw-search-close" type="button" aria-label="Close search">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+    </div>
+    <p class="lw-search-status" data-search-status role="status" aria-live="polite">Search titles, topics, and article text.</p>
+  </div>
+</div>
+
+
+
+  <div id="footer" class="page__footer">
+    <footer>
+      <!-- start custom footer snippets -->
+
+<!-- end custom footer snippets -->
+      <div class="page__footer-follow">
+  <ul class="social-icons">
+
+      <li><strong>Follow:</strong></li>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      <li><a href="/feed.xml"><i class="fas fa-fw fa-rss-square" aria-hidden="true"></i> Feed</a></li>
+
+  </ul>
+</div>
+
+<div class="page__footer-copyright">&copy; 2026 Sid Verma. Powered by <a href="https://jekyllrb.com" rel="nofollow">Jekyll</a> &amp; <a href="https://mademistakes.com/work/minimal-mistakes-jekyll-theme/" rel="nofollow">Minimal Mistakes</a>.</div>
+
+    </footer>
+  </div>
+
+
+  <script src="/assets/js/main.min.js"></script>
+
+
+
+
+<script src="/assets/js/lunr/lunr.min.js"></script>
+<script src="/assets/js/lunr/lunr-store.js"></script>
+<script src="/assets/js/lunr/lunr-en.js"></script>
+
+
+
+
+
+
+    <script src="/assets/js/custom.js?v=1796405187"></script>
+
+
+
+</body>
+
+</html>
