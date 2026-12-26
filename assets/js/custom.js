@@ -147,6 +147,55 @@
 })();
 
 // ============================================================
+// 4. Editorial masthead and search overlay
+// ============================================================
+(function () {
+  var header = document.querySelector('.lw-header');
+  var toggle = document.getElementById('lw-menu-toggle');
+  var nav = document.getElementById('lw-primary-nav');
+  if (!header || !toggle || !nav) return;
+  var compact = window.matchMedia('(max-width: 1023px)');
+  var open = false;
+  function first() { return nav.querySelector('[aria-current="page"]') || nav.querySelector('a'); }
+  function setOpen(next, restore) {
+    open = next && compact.matches;
+    toggle.setAttribute('aria-expanded', String(open));
+    nav.hidden = compact.matches && !open;
+    if (restore && compact.matches) toggle.focus();
+  }
+  function resize() {
+    var focus = document.activeElement;
+    toggle.hidden = !compact.matches;
+    setOpen(false, nav.contains(focus));
+    if (!compact.matches && focus === toggle) first()?.focus();
+  }
+  function measure() {
+    document.documentElement.style.setProperty('--lw-header-height', header.getBoundingClientRect().height + 'px');
+  }
+  toggle.addEventListener('click', function () {
+    setOpen(!open, open);
+    if (open) first()?.focus();
+  });
+  document.addEventListener('keydown', function (event) {
+    if (!open || event.key !== 'Escape') return;
+    event.preventDefault();
+    setOpen(false, true);
+  });
+  document.addEventListener('focusin', function (event) {
+    if (open && !nav.contains(event.target) && event.target !== toggle) setOpen(false, false);
+  });
+  document.addEventListener('pointerdown', function (event) {
+    if (open && !nav.contains(event.target) && !toggle.contains(event.target)) setOpen(false, nav.contains(document.activeElement));
+  });
+  document.addEventListener('lw:search-open', function () { setOpen(false, false); });
+  compact.addEventListener('change', resize);
+  header.dataset.menuReady = '';
+  resize();
+  measure();
+  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(header);
+})();
+
+// ============================================================
 // 4. LessWrong-style search overlay
 // ============================================================
 (function () {
