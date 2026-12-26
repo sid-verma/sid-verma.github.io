@@ -1,0 +1,192 @@
+(() => {
+  const root = document.querySelector('[data-about-resume]');
+  const masthead = document.querySelector('.lw-header');
+  if (!root || !masthead) return;
+  const artCards = [...root.querySelectorAll('[data-resume-art]')].map(art => art.parentElement);
+  let artObserver;
+  function observeArt() {
+    if (!('IntersectionObserver' in window)) return;
+    artObserver?.disconnect();
+    // Activate tiles near the reading area, not as soon as they enter at the fold.
+    const top = Math.round(innerHeight * .28);
+    const bottom = Math.round(innerHeight * .36);
+    artObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => entry.target.toggleAttribute('data-art-current', entry.isIntersecting));
+    }, {rootMargin: `-${top}px 0px -${bottom}px 0px`});
+    artCards.forEach(card => artObserver.observe(card));
+  }
+  observeArt();
+  addEventListener('resize', observeArt);
+  const links = [...root.querySelectorAll('[data-about-nav] a')];
+  const chapters = links.map(link => root.querySelector(link.hash));
+  const headings = chapters.map(chapter => chapter.querySelector('h2, [data-about-intro]'));
+  const bodies = chapters.map(chapter => chapter.querySelector('[data-about-body]'));
+  const banner = root.querySelector('[data-about-banner]');
+  const headline = banner.querySelector('h1');
+  const headlines = new Map([...banner.querySelectorAll('[data-about-headline]')].map(node=>[node.dataset.aboutHeadline,node]));
+  const motion = matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 380px)');
+  let anchor = -1;
+  let frame = 0;
+  let selectedHeadline = 'intro';
+
+  let typing = [];
+  let bypassEntry = -1;
+
+  function stopTyping() {
+    typing.forEach(animation => animation.cancel());
+    typing = [];
+  }
+
+  function typeSentence(sentence) {
+    let letters = [...sentence.querySelectorAll('[data-about-letter]')];
+    if (!letters.length) {
+      // Reveal the prefix too, keeping the existing bold text and Intro link.
+      const walker = document.createTreeWalker(sentence, NodeFilter.SHOW_TEXT);
+      const textNodes = [];
+      while (walker.nextNode()) textNodes.push(walker.currentNode);
+      textNodes.forEach(node => {
+        const glyphs = document.createDocumentFragment();
+        for (const char of node.data) {
+          if (/\s/.test(char)) { glyphs.append(char); continue; }
+          const letter = document.createElement('span');
+          letter.dataset.aboutLetter = '';
+          letter.textContent = char;
+          glyphs.append(letter);
+          letters.push(letter);
+        }
+        node.replaceWith(glyphs);
+      });
+    }
+    const interval = Math.min(24, 432 / Math.max(1, letters.length - 1));
+    typing = letters.map((letter, i) => letter.animate([{opacity:0}, {opacity:1}], {
+      delay:i * interval, duration:68, fill:'backwards', easing:'ease-out'
+    }));
+  }
+
+  function showHeadline(key, animate = false) {
+    const next = headlines.get(key);
+    headlines.get(selectedHeadline).hidden = true;
+    stopTyping();
+    next.hidden = false;
+    selectedHeadline = key;
+    if (key === 'intro') headline.removeAttribute('aria-label');
+    else headline.setAttribute('aria-label', next.textContent);
+    if (animate) typeSentence(next);
+  }
+
+  function updateHeadline(key, animate) {
+    if (!headlines.has(key) || (animate && banner.contains(document.activeElement))) return;
+    if (key === selectedHeadline) {
+      if (!animate) stopTyping();
+      return;
+    }
+    // Hide the old sentence and start typing the new one in the same frame.
+    showHeadline(key, animate);
+  }
+
+  function current(index, animate = false) {
+    links.forEach((link, i) => {
+      chapters[i].toggleAttribute('data-about-active', i === index);
+      if (i === index) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+    updateHeadline(motion.matches ? chapters[index].id : 'intro', animate);
+  }
+
+  const progress = value => Math.max(0, Math.min(1, value));
+  function fade(rects, index, line) {
+    if (!motion.matches) return;
+    if (index !== bypassEntry) bypassEntry = -1;
+    const entry = index === 0 || bypassEntry === index ? 1 : progress((line - rects[index].top) / 96);
+    const exit = index === rects.length - 1 ? 1 : progress((rects[index + 1].top - line) / 96);
+    // Both sides of the handoff meet at low opacity. Only the active chapter
+    // paints, and it never becomes entirely invisible at a stopped scroll.
+    const handoff = Math.min(entry, exit);
+    const eased = handoff * handoff * (3 - 2 * handoff);
+    bodies[index].style.setProperty('--about-fade', (.24 + .76 * eased).toFixed(3));
+  }
+  function clearFades() { bodies.forEach(body => body.style.removeProperty('--about-fade')); }
+
+  function readPosition() {
+    frame = 0;
+    if (anchor !== -1) return;
+    const mastheadBottom = masthead.getBoundingClientRect().bottom;
+    const readingLine = (motion.matches ? mastheadBottom + banner.offsetHeight : mastheadBottom) + 28;
+    const rects = chapters.map(chapter => chapter.getBoundingClientRect());
+    let index = 0;
+    rects.forEach((rect, i) => {
+      if (rect.top <= readingLine) index = i;
+    });
+    if (Math.ceil(scrollY + innerHeight) >= document.documentElement.scrollHeight - 1) index = headings.length - 1;
+    fade(rects, index, readingLine);
+    current(index, motion.matches && scrollY > 0);
+  }
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(readPosition);
+  }
+
+  function measure() {
+    const mastheadHeight = masthead.getBoundingClientRect().height;
+    const bannerHeight = motion.matches ? banner.offsetHeight : 0;
+    document.documentElement.style.setProperty('--about-masthead-height', `${mastheadHeight}px`);
+    document.documentElement.style.setProperty('--about-banner-height', `${bannerHeight}px`);
+    const readingHeight = Math.max(0, innerHeight - mastheadHeight - bannerHeight);
+    root.style.setProperty('--about-reading-height', `${readingHeight}px`);
+    root.style.setProperty('--about-handoff-overlap', `${Math.max(0, readingHeight - 170)}px`);
+    chapters.forEach((chapter,i)=>chapter.toggleAttribute('data-about-pin',motion.matches && bodies[i].offsetHeight > readingHeight - 32));
+  }
+  function align(index, focus = false) {
+    bypassEntry = index;
+    clearFades();
+    measure();
+    chapters[index].scrollIntoView({block:'start', behavior:'instant'});
+    if (focus) headings[index].focus({preventScroll:true});
+  }
+  function fromHash(focus = false) {
+    anchor = links.findIndex(link => link.hash === location.hash);
+    if (anchor < 0) { schedule(); return; }
+    current(anchor);
+    align(anchor, focus);
+  }
+  function releaseAnchor() {
+    anchor = -1;
+    schedule();
+  }
+
+  links.forEach((link, index) => link.addEventListener('click', event => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    if (link.hash !== location.hash) history.pushState(null, '', link.hash);
+    anchor = index;
+    current(index);
+    align(index, true);
+  }));
+  addEventListener('hashchange', () => fromHash(true));
+  addEventListener('scroll', schedule, {passive:true});
+  banner.addEventListener('focusout', schedule);
+  addEventListener('wheel', releaseAnchor, {passive:true});
+  addEventListener('touchmove', releaseAnchor, {passive:true});
+  addEventListener('keydown', event => {
+    if (['ArrowDown','ArrowUp','PageDown','PageUp','Home','End',' '].includes(event.key) &&
+        !event.target.closest?.('input, textarea, select, button, summary, [contenteditable]')) releaseAnchor();
+  });
+  addEventListener('resize', () => {
+    if (anchor !== -1) align(anchor);
+    else { measure(); schedule(); }
+  });
+  motion.addEventListener('change', () => {
+    stopTyping();
+    root.toggleAttribute('data-about-motion', motion.matches);
+    clearFades();
+    if (anchor !== -1) { current(anchor); align(anchor); }
+    else { measure(); schedule(); }
+  });
+  root.toggleAttribute('data-about-motion',motion.matches);
+  current(0);
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(measure);
+    [masthead, banner, ...chapters].forEach(element=>observer.observe(element));
+  }
+  measure();
+  fromHash();
+})();

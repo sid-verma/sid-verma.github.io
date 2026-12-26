@@ -1,0 +1,165 @@
+intro: "I like following interesting ideas, building things with AI, and running experiments to see what actually works."
+headings:
+  experience: "I'm an Applied Scientist."
+  research: "I'm an AI/ML enthusiast."
+  education: "I'm a Lifelong Learner"
+  interests: "I'm an Internet Explorer"
+experience:
+  - title: Senior Applied Scientist · Moloco Ads
+    art: moloco-refresh.svg
+    art_dark: moloco-refresh-dark.svg
+    date: Apr 2026–Present
+    subtitle: Ads Quality Research Science
+    summary: Lead research on supply-path optimization and bidding to improve how campaigns spend their media budgets.
+    tags: [Supply-path optimization, Bid optimization, Ad tech]
+  - title: Senior Applied Scientist · Amazon Ads
+    art: amazon-ads.png
+    art_dark: amazon-ads-dark.png
+    date: Jul 2025–Mar 2026
+    subtitle: Full Funnel Agentic Intelligence & Models · Seattle
+    summary: Built keyword optimization models for full-funnel campaigns and led development of an automated continual-learning system.
+    details:
+      - Used explicit mixture models to identify low share-of-voice, high-conversion opportunities for small and midsize brands.
+      - Improved full-funnel return on ad spend from 1.1× to 2.4×.
+    tags: [Mixture models, Continual learning, Keyword optimization, Advertising measurement]
+  - title: Senior Applied Scientist · Amazon.com
+    art: amazon-retail.svg
+    date: Apr 2024–Jul 2025
+    subtitle: Marketing Incrementality & Decision Support · Seattle
+    summary: Developed a framework to explain causal marketing lift and track lift per impression.
+    details:
+      - Decomposed lift estimates into interpretable components and automated weekly marketing-efficiency tracking.
+      - Put post-inference and explainability libraries into AWS SageMaker pipelines across 21+ marketplaces.
+    tags: [Causal inference, Incrementality, Explainable ML, AWS SageMaker]
+  - title: Applied Scientist II (Tech Lead) · Amazon Payments
+    art: amazon-pay.svg
+    art_dark: amazon-pay-dark.svg
+    date: Jan 2022–Apr 2024
+    subtitle: Consumer Payments & Fintech · Seattle
+    summary: Led the launch of a payment-method recommender in Amazon checkout and designed customer segmentation metrics that improved A/B test power from 25% to 70%.
+    details:
+      - Evaluated tree-based and boosting models, learning-to-rank and FT-Transformer designs. Two ranking experiments delivered $50M incremental revenue and $10M in annual long-term free cash flow.
+      - Led 2022–23 payment personalization planning and advised on design and evaluation of five or more ranking experiments.
+      - Advised 15+ teams on observational customer lifetime value estimation and consulted on 11+ experiments across five or more businesses.
+      - Mentored scientists building transformer-based sequence-to-sequence models that represent customer journeys as probabilistic directed acyclic graphs.
+    tags: [Learning-to-rank, Gradient boosting, FT-Transformer, A/B testing, Causal inference, Lifetime value, Seq2Seq, Probabilistic DAGs]
+  - title: Applied Scientist · Amazon.com
+    art: amazon-retail.svg
+    date: Jan 2019–Dec 2021
+    subtitle: Consumer Behavior Analytics · Seattle
+    summary: Built causal models for business counterfactuals and extended long-term impact estimates from one year to five or more years.
+    details:
+      - Worked with economists on causal graphs for business shutdown scenarios and attribution reporting across 23 business verticals, including Consumer, Devices, Prime, Prime Video and Whole Foods.
+      - Presented the work internally at the Amazon Machine Learning Conference (2021) and Amazon Consumer Science Summit (2020).
+    tags: [Causal graphs, Counterfactual simulation, Attribution, Neural forecasting]
+  - title: Machine Learning Engineering Intern · FactSet Research Systems
+    art: factset.png
+    date: May–Aug 2018
+    subtitle: ML & Language Technology · New York
+    summary: Built NLP pipelines for financial transcripts, including a 12-class entity recognizer that achieved 91% F1.
+    details:
+      - Curated datasets from 10,000+ meeting summaries and earnings calls for entity recognition, sentiment analysis and topic modeling, increasing coverage by 400%.
+      - Improved entity recognition by 2,000 basis points over the rule-based system; created dashboards for mentions, sentiment and key phrases.
+      - Built a sentence-level sentiment engine with time-series dashboards that flagged negative trends two weeks before clients needed them.
+    tags: [TensorFlow, CNN–BiLSTM–CRF, NLTK, scikit-learn, Named entity recognition, Sentiment analysis, Topic modeling]
+  - title: Software Engineering Intern · Amazon.com
+    art: amazon-retail.svg
+    date: May–Aug 2017
+    subtitle: Marketplace Fulfillment Tech · Seattle
+    summary: Built a multi-tenant reporting service handling more than 1.5M requests per day and scaling to 10,000 requests per second.
+    details:
+      - Redesigned the seller reporting data model in DynamoDB, reducing p95 latency from 240 ms to 85 ms and monthly storage costs by 30%.
+      - A/B tested the change and deployed it using a shadow-mode pipeline.
+    tags: [DynamoDB, Microservices, A/B testing, Shadow deployment]
+  - title: Associate Design Engineer · Qualcomm
+    art: qualcomm.png
+    date: Jun 2014–Nov 2015
+    subtitle: Physical Design · Bengaluru
+    summary: Improved chip timing analysis and developed methods to predict timing violations across four flagship Snapdragon mobile designs.
+    details:
+      - Received the Qualstar-Diamond award for timing convergence work on Snapdragon 615, completed seven business days ahead of schedule.
+    tags: [SoC physical design, Timing convergence, Snapdragon]
+research:
+  - title: Incorporating ML Recommendations into the Presentation of Network Information
+    art: network-ranking.svg
+    date: Jun 2024
+    subtitle: Patent entry listed in résumé · Reference P86504-US01
+    summary: With Gaurav Khandelwal, Afreen Afreen, Sridhar Komandur, Pradeep Ramesha and Hasamatulla Baig.
+    tags: [ML recommendations, Personalization]
+  - title: An Effective Heuristics-Based Approach to Personalized Payment Recommendations
+    art: payment-heuristics.svg
+    date: Aug 2023
+    subtitle: Accepted oral presentation · Amazon ML Conference payments and fintech workshop
+    summary: Work on heuristic methods for personalizing payment recommendations, with coauthors.
+    tags: [Heuristics, Recommender systems, Fintech]
+  - title: Towards Personalized Payments Recommendation
+    art: payment-affinity.svg
+    date: Aug 2022
+    subtitle: Research entry · With coauthors
+    summary: Research on recommending payment methods for individual customers.
+    tags: [Personalization, Payment recommendations]
+  - title: Dynamic Causal Modeling for Business-Level Counterfactuals and Investment Optimization
+    art: causal-counterfactuals.svg
+    date: Aug 2021
+    subtitle: Accepted oral/poster presentation · Amazon ML Conference
+    summary: Modeled business-level counterfactuals with Chris Khawand, Rodrigo Azuero and coauthors to inform investment decisions.
+    tags: [Causal graphs, Counterfactual simulation, Investment optimization]
+  - title: From Single to Multi-Year DSI Estimation
+    art: multi-year-impact.svg
+    date: Aug 2020
+    subtitle: Accepted wiki presentation · Amazon Research Science Summit
+    summary: Used neural forecasting to estimate long-term causal impact over multiple years, with coauthors.
+    tags: [Causal impact estimation, Neural networks, Forecasting]
+  - title: Understanding Bias and Helpfulness in Online Reviews
+    art: review-bias.svg
+    date: Dec 2018
+    subtitle: M.S. thesis · Texas A&M University
+    summary: Studied bias and helpfulness in online reviews with thesis advisor James Caverlee.
+    tags: [Online reviews, Bias, Helpfulness]
+  - title: De-Occlusion Using Generative Adversarial Frameworks for Facial Verification
+    art: generative-occlusion.svg
+    date: Nov 2017
+    subtitle: Research project · With Aayush Gupta and Zhangyang Wang
+    summary: Explored generative models for face verification when part of the face is obscured or disguised.
+    tags: [Computer vision, DC-GANs, Facial verification]
+interests:
+  - title: Analyzing the Chicago Cab Industry Decline
+    art: chicago-ridership.svg
+    date: Feb–Mar 2018
+    subtitle: Texas A&M Institute of Data Science challenge
+    summary: Modeled five years of declining Chicago cab ridership and mapped the results in interactive visualizations.
+    tags: [Time-series forecasting, LSTM, Generalized additive models, Prophet, Plotly, Dash Maps]
+  - title: Facial De-Occlusion with Deep Neural Networks
+    art: vision-features.svg
+    date: Oct–Dec 2017
+    subtitle: Computational computer vision project
+    summary: Built a deep learning system to improve face recognition on photographs with occlusions or disguises.
+    tags: [DC-GANs, Deep learning, Computer vision, Face recognition]
+  - title: MyTunes · Hybrid Music Recommendation
+    art: music-neighbors.svg
+    date: Mar–May 2017
+    subtitle: Information storage and retrieval project
+    summary: Built a personalized playlist recommender on Last.fm data. Combined nearest-neighbor similarity, faceted track scoring and next-track optimization.
+    tags: [Last.fm, k-nearest neighbors, Similarity metrics, Information retrieval, Recommender systems]
+education:
+  - institution: Texas A&M University
+    degree: M.S. (thesis), Computer Science & Engineering
+    date: Dec 2018
+    location: College Station, TX
+    gpa: 3.9/4.0
+  - institution: National Institute of Technology, Trichy
+    degree: B.Tech., Instrumentation & Control Engineering
+    date: May 2014
+    location: Tiruchirappalli, India
+    gpa: 8.31/10.0
+certifications:
+  - title: Machine Learning with TensorFlow Specialization
+    issuer: Google Cloud · Coursera
+    date: Dec 2018
+  - title: Machine Learning Specialization
+    issuer: Stanford University · Coursera
+    date: Jul 2016
+  - title: Data Science Specialization
+    issuer: Johns Hopkins University · Coursera
+    date: Apr 2016
+skills: [Python, SQL, Redshift, BigQuery, Scala, Java, Go, R, PyTorch, TensorFlow, AWS, GCP, Airflow, Docker, Claude Code, Codex, Predictive modeling, Causal inference, Personalization, Deep learning]
