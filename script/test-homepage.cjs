@@ -1,17 +1,17 @@
 const assert = require('node:assert/strict');
-const {chromium} = require('playwright');
+const {chromium} = require('node:module').createRequire(process.env.REA_ENTRY)('playwright-core');
 (async()=>{
-  const browser=await chromium.launch({headless:true,executablePath:process.env.QUIZ_CHROME});
+  const browser=await chromium.launch({headless:true,executablePath:process.env.QUIZ_CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});
   try {
     const page=await browser.newPage();
     const errors=[];
     page.on('pageerror',e=>errors.push(e.message));
-    const url=process.env.BLOG_URL || 'http://127.0.0.1:4011/';
+    const url=process.env.BLOG_URL || 'http://127.0.0.1:4407/';
     const results=[];
     for(const width of [390,768,1440]) {
       await page.setViewportSize({width,height:900});
       await page.goto(url);
-      await page.locator('[data-lw-feed-status]').filter({hasText:/All \d+ posts/}).waitFor();
+      await page.locator('[data-lw-feed-status]').filter({hasText:/\d+ posts/}).waitFor();
       const rows=page.locator('[data-lw-post-list] [data-lw-post-row]');
       const total=await rows.count();
       assert(total>=51);
@@ -22,17 +22,17 @@ const {chromium} = require('playwright');
       const geometry=await page.evaluate(()=>({
         intro:document.querySelector('.lw-home-intro').getBoundingClientRect().top,
         feed:document.querySelector('[data-lw-post-list]').getBoundingClientRect().top,
-        catalog:document.querySelector('.lw-bestof').getBoundingClientRect().top,
+        featured:document.querySelector('[data-featured-post]').getBoundingClientRect().top,
         overflow:document.documentElement.scrollWidth>innerWidth+1
       }));
-      assert(geometry.feed<geometry.catalog);
+      assert(geometry.intro<geometry.featured && geometry.featured<geometry.feed);
       assert.equal(geometry.overflow,false);
-      assert((await rows.first().boundingBox()).y<900);
-      await page.locator('[data-filter-tag="trivia"]').click();
+
+      await page.getByLabel('Filter by tag').selectOption('trivia');
       assert.equal(await rows.filter({visible:true}).count(),1);
-      await page.locator('[data-filter-tag="all"]').click();
+      await page.getByRole('button',{name:'Clear filters'}).click();
       assert.equal(await rows.filter({visible:true}).count(),total);
-      await page.screenshot({path:`/tmp/homepage-posts-${width}.png`});
+
       results.push({width,total,latestVisible:true,filter:true});
     }
     assert.deepEqual(errors,[]);

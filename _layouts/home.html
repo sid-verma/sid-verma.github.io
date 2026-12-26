@@ -1,45 +1,57 @@
 ---
 layout: default
 ---
-
+{% assign essays = site.posts | where_exp: 'post', 'post.hidden != true' %}
+{% assign years = essays | group_by_exp: 'post', 'post.date | date: "%Y"' %}
+{% assign latest = essays.first %}
 <div id="main" role="main">
   <section class="archive lw-home">
     {{ content }}
     <header class="lw-home-intro">
-      <h1>Latest writing</h1>
-      <p>Essays on machine learning, causal inference, and AI systems — plus a few detours.</p>
-      <a class="lw-home-intro__game" href="{{ '/random-deviations/' | relative_url }}">Random Deviations: play the trivia game <span aria-hidden="true">→</span></a>
+      <h1>sidv.log</h1>
+      <p class="lw-home-intro__subtitle">My random essays, notes and unfinished thoughts, plus a few interesting detours...</p>
     </header>
-
-    <div class="lw-feed__header" id="recent-posts">
-      <h2 class="lw-feed__title">{{ site.data.ui-text[site.locale].recent_posts | default: "Recent Posts" }}</h2>
-      <nav class="lw-feed__tabs" aria-label="Explore writing">
-        <a class="lw-feed__tab is-active" href="#recent-posts">Recent</a>
-        <a class="lw-feed__tab" href="{{ '/sequences/' | relative_url }}">Sequences</a>
-        <a class="lw-feed__tab" href="#lw-bestof-title">Selected essays</a>
-      </nav>
-    </div>
-
-    <div class="lw-tag-filter" aria-label="Filter posts by tag">
-      <button class="lw-tag-chip is-active" type="button" data-filter-tag="all" aria-pressed="true">all</button>
-      {% assign popular_tags = "causal-inference,ranking,ad-tech,llm,experimentation,trivia" | split: "," %}
-      {% for tag in popular_tags %}
-        <button class="lw-tag-chip" type="button" data-filter-tag="{{ tag | slugify }}" aria-pressed="false">{{ tag }}</button>
-      {% endfor %}
-    </div>
-
-    <p class="lw-feed__status" data-lw-feed-status role="status" aria-live="polite">Browse all {{ site.posts.size }} essays, newest first.</p>
-    <p class="lw-feed__empty" data-lw-feed-empty hidden>No essays match this topic. Choose “all” to see every essay.</p>
-
-    <div class="lw-post-list" data-lw-post-list>
-      {% for post in site.posts %}
-        {% include lw-post-row.html post=post %}
-      {% endfor %}
-    </div>
-
-    <div class="lw-feed__more">
-      <a class="lw-feed__archive" href="{{ '/posts/' | relative_url }}">Browse the full archive <span aria-hidden="true">→</span></a>
-    </div>
-    {% include lw-home-bestof.html %}
+    <section class="lw-featured" data-featured-post aria-labelledby="featured-title">
+      <div class="lw-featured__meta">
+        <p class="lw-featured__label">Latest Post</p>
+        <time datetime="{{ latest.date | date_to_xmlschema }}">{{ latest.date | date: '%b %-d, %Y' }}</time>
+      </div>
+      <div class="lw-featured__content">
+        <h2 id="featured-title"><a href="{{ latest.url | relative_url }}">{{ latest.title | escape }}</a></h2>
+        <p class="lw-featured__excerpt">{{ latest.excerpt | markdownify | strip_html | normalize_whitespace | truncate: 145 | escape }}</p>
+      </div>
+    </section>
+    <section class="lw-catalog" id="recent-posts" aria-labelledby="catalog-title">
+      <h2 id="catalog-title">Posts by year</h2>
+      <ul class="taxonomy__index" data-year-index>
+        {% for year in years %}
+          <li data-year="{{ year.name }}"><a href="#year-{{ year.name }}"><strong>{{ year.name }}</strong> <span class="taxonomy__count">{{ year.items.size }}</span></a></li>
+        {% endfor %}
+      </ul>
+      <div class="lw-catalog__controls" data-catalog-controls hidden>
+        <label>Sort posts <span class="lw-catalog__select"><select data-sort-posts><option value="newest">Most recent</option><option value="oldest">Least recent</option></select></span></label>
+        <label>Filter by tag <span class="lw-catalog__select"><select data-tag-select>
+          <option value="">Choose a tag</option>
+          <option value="sequence">Sequences</option>
+          {% for topic in site.data.sequences %}<option data-sequence-topic value="{{ topic.slug }}">{{ topic.title | escape }}</option>{% endfor %}
+          {% for tag in site.tags %}<option value="{{ tag[0] | slugify }}">{{ tag[0] | escape }}</option>{% endfor %}
+        </select></span></label>
+        <div class="lw-catalog__chips" data-active-tags aria-label="Active filters"></div>
+        <button type="button" class="lw-tag-chip" data-clear-tags hidden>Clear filters</button>
+      </div>
+      <div class="lw-density">
+        <p class="lw-feed__status" data-lw-feed-status role="status">{{ essays.size }} posts · Most recent first</p>
+        <label class="lw-density-toggle" hidden data-density-control><input type="checkbox" data-density-toggle> Compact view</label>
+      </div>
+      <p class="lw-feed__empty" data-lw-feed-empty hidden>No posts match all selected tags.</p>
+      <div class="lw-post-list" data-lw-post-list>
+        {% for year in years %}
+          <section class="lw-catalog__year" data-year-group="{{ year.name }}" id="year-{{ year.name }}">
+            <h3 class="archive__subtitle">{{ year.name }}</h3>
+            {% for post in year.items %}{% include lw-post-row.html post=post %}{% endfor %}
+          </section>
+        {% endfor %}
+      </div>
+    </section>
   </section>
 </div>
