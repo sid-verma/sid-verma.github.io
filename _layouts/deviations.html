@@ -1,0 +1,33 @@
+---
+layout: default
+---
+<div id="main" role="main">
+  <section class="archive deviations">
+    <header class="deviations__intro">
+      <h1 class="page__title" id="page-title">{{ page.title | escape }}</h1>
+      <p>A place for curiosity to wander beyond the usual technical essays.</p>
+    </header>
+    {% for group in site.data.deviations %}
+      <section class="deviations__group" aria-labelledby="deviations-{{ group.name | slugify }}">
+        <h2 id="deviations-{{ group.name | slugify }}">{{ group.name | escape }}</h2>
+        <ul class="deviations__tiles" role="list">
+          {% for tile in group.tiles %}
+            <li><a class="deviations__tile" href="{{ tile.url | relative_url }}">
+              <img src="{{ tile.icon | relative_url }}" width="56" height="56" alt="">
+              <span>{{ tile.name | escape }}</span>
+            </a></li>
+          {% endfor %}
+        </ul>
+      </section>
+    {% endfor %}
+    <details class="deviations__notes">
+      <summary>How to play Trivia</summary>
+      {{ content }}
+    </details>
+    <footer class="deviations__credits">
+      {% for group in site.data.deviations %}{% for tile in group.tiles %}
+        <a href="{{ tile.credit_url | escape }}">{{ tile.credit | escape }}</a>
+      {% endfor %}{% endfor %}
+    </footer>
+  </section>
+</div>
