@@ -1,0 +1,97 @@
+.contact-page .lw-main > .contact-main { margin-block: clamp(12px, 4vh, 42px); }
+.contact-postcard {
+  --postcard: #fcf7ed;
+  --postcard-ink: #23392e;
+  --postcard-rule: #dadccd;
+  display: grid;
+  grid-template: "intro booking" 1fr "socials booking" auto / minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px 0;
+  min-height: 392px;
+  --postcard-padding: clamp(24px, 5vw, 62px);
+  padding: var(--postcard-padding);
+  border: 1px solid var(--postcard-rule);
+  border-radius: 5px;
+  background: var(--postcard);
+  color: var(--postcard-ink);
+  box-shadow: 0 2px 0 var(--postcard-rule);
+}
+[data-theme="dark"] .contact-postcard {
+  --postcard: var(--bg-secondary);
+  --postcard-ink: var(--text-primary);
+  --postcard-rule: var(--border);
+}
+.contact-postcard__intro { grid-area: intro; container-type: inline-size; padding-inline-end: 16px; }
+.contact-postcard__intro h1 {
+  margin: .25em 0;
+  font: 400 min(14.5cqi, 5rem)/.98 var(--editorial-serif);
+  letter-spacing: -.045em;
+  color: var(--postcard-ink);
+}
+.contact-dial { display: block; }
+.contact-dial__window { display: block; block-size: 1.18em; overflow: hidden; }
+.contact-dial__strip { display: grid; grid-auto-rows: 1.18em; line-height: 1.18; white-space: nowrap; }
+.contact-dial__static { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .contact-dial__strip { animation: contact-topic-roll 10.2s cubic-bezier(.33, 0, .2, 1) infinite; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-dial__window { display: none; }
+  .contact-dial__static { display: block; line-height: 1.18; text-wrap: balance; }
+}
+@keyframes contact-topic-roll {
+  0%, 30% { transform: translateY(0); }
+  33.3333%, 63.3333% { transform: translateY(-1.18em); }
+  66.6667%, 96.6667% { transform: translateY(-2.36em); }
+  // The last row repeats ML so the reset is invisible.
+  100% { transform: translateY(-3.54em); }
+}
+.contact-postcard__intro p { max-width: 34ch; margin: 0; text-align: start; }
+.contact-postcard__booking {
+  grid-area: booking;
+  display: grid;
+  place-items: center;
+  margin-inline-end: calc(-1 * var(--postcard-padding) + 1px);
+  padding-inline: 16px;
+  border-inline-start: 1px solid var(--postcard-rule);
+}
+.contact-postcard__booking-inner { min-inline-size: 0; max-inline-size: 100%; }
+.contact-postcard__booking-actions { display: flex; align-items: center; gap: 10px; }
+.contact-postcard__stamp {
+  flex: none;
+  display: grid;
+  justify-items: center;
+  min-width: 58px;
+  padding: 8px;
+  border: 1px dotted var(--accent);
+  color: var(--accent);
+  font: .62rem/1.2 var(--editorial-sans);
+  letter-spacing: .12em;
+}
+.contact-postcard__stamp strong { font: 400 1.35rem/1 var(--editorial-serif); letter-spacing: 0; }
+.contact-postcard__booking h2 { margin: 0 0 12px; font: 400 clamp(1.3rem, 2.5vw, 1.65rem)/1.1 var(--editorial-serif); }
+.contact-postcard__book {
+  display: inline-flex;
+  align-items: center;
+  gap: .7em;
+  min-height: 44px;
+  min-inline-size: 0;
+  padding: .65em .95em;
+  border: 1px solid var(--postcard-ink);
+  border-radius: 3px;
+  background: var(--postcard-ink);
+  color: var(--postcard);
+  font: 600 .86rem/1.25 var(--editorial-sans);
+  text-decoration: none;
+}
+.contact-postcard__book:is(:hover,:focus-visible) { background: var(--postcard); color: var(--postcard-ink); text-decoration: none; }
+.contact-postcard__socials { grid-area: socials; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.contact-postcard__socials a { display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; color: inherit; text-decoration: none; }
+.contact-postcard__socials a:is(:hover, :focus-visible) { color: var(--accent); text-decoration: none; }
+.contact-postcard__socials i { font-size: 1.2rem; }
+
+@media (max-width: 650px) {
+  .contact-postcard { grid-template: "intro" auto "booking" auto "socials" auto / minmax(0, 1fr); min-height: 0; gap: 18px; }
+  .contact-postcard__intro { padding-inline-end: 0; }
+  .contact-postcard__booking { display: block; margin: 0; padding: 15px 0 0; border-inline-start: 0; border-block-start: 1px solid var(--postcard-rule); }
+  .contact-postcard__book { padding-inline: .65em; }
+}
