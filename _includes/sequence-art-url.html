@@ -1,0 +1,6 @@
+{%- assign sizes = site.data.sequence_tile_art[include.topic][include.key] -%}
+{%- if sizes -%}
+  {{- '/assets/images/sequences/tiles/' | append: include.topic | append: '/' | append: include.key | append: '-' | append: sizes[1] | append: '.webp' | relative_url -}}
+{%- else -%}
+  {{- '/assets/images/sequences/provisional/composition-' | append: include.fallback | append: '.webp' | relative_url -}}
+{%- endif -%}

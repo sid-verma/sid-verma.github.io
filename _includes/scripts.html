@@ -21,6 +21,7 @@
 {% include analytics.html %}
 <script src="{{ '/assets/js/post-preview.js' | relative_url }}" defer></script>
 {% if page.layout == 'home' %}<script src="{{ '/assets/js/home-catalog.js' | relative_url }}" defer></script>{% endif %}
+{% if page.url == '/sequences/' %}<script src="{{ '/assets/js/sequence-mosaic.js' | relative_url }}" defer></script>{% endif %}
 {% include /comments-providers/scripts.html %}
 
 {% if site.after_footer_scripts %}

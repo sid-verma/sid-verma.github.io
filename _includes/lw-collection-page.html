@@ -1,0 +1,13 @@
+{% assign collection = site.data.sequences | where: 'slug', page.sequence | first %}
+<div id="main" role="main"><section class="archive lw-sequence-page">
+  <h1 class="page__title">{{ collection.title }}</h1>
+  <p>{{ collection.description | escape }}</p>
+  <p data-sequence-count>{{ collection.posts.size }} essays</p>
+  <p><a href="{{ '/sequences/' | relative_url }}#sequence-{{ collection.slug }}">Back to Sequences</a></p>
+  <div class="lw-post-list" data-lw-post-list>
+    {% for slug in collection.posts %}
+      {% assign entry = site.posts | where: 'slug', slug | first %}
+      {% if entry %}{% include lw-post-row.html post=entry %}{% endif %}
+    {% endfor %}
+  </div>
+</section></div>

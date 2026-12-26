@@ -5,4 +5,4 @@ layout: default
 sequence: causal-inference
 ---
 
-{% include sequence-page.html slug=page.sequence %}
+{% include lw-collection-page.html %}

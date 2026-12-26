@@ -106,13 +106,13 @@ const base = process.env.BLOG_URL || 'http://127.0.0.1:4407';
   assert.equal(await page.locator('[data-active-tags] button').count(),2);
   await page.goto(base+'/sequences/');
   const topics = JSON.parse(require('node:child_process').execFileSync('ruby',['-ryaml','-rjson','-e', 'puts YAML.load_file(ARGV[0]).to_json',require('node:path').join(__dirname,'../_data/sequences.yml')],{encoding:'utf8'}));
-  const overview = await page.locator('.lw-sequence-card h2 a').evaluateAll(es=>es.map(e=>e.href));
+  const overview = await page.locator('[data-sequence-full]').evaluateAll(es=>es.map(e=>e.href));
   assert.deepEqual(overview,topics.map(topic=>`${base}/sequences/${topic.slug}/`));
   for (const [i,url] of overview.entries()) {
    const topic=topics[i];
    await page.goto(url);
    assert.equal(await page.getByRole('heading',{level:1}).innerText(),topic.title);
-   assert.deepEqual(await page.locator('.lw-sequence-posts a').evaluateAll(es=>es.map(e=>new URL(e.href).pathname.split('/').filter(Boolean).pop())),topic.posts);
+   assert.deepEqual(await page.locator('[data-lw-post-row]').evaluateAll(es=>es.map(e=>e.dataset.postSlug)),topic.posts);
   }
   await page.goto(base+'/');
   await page.getByLabel('Filter by tag').selectOption('trivia');
