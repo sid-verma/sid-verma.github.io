@@ -9,6 +9,7 @@ tags:
   - observational-data
   - causal-inference
   - bias
+  - sequence
 ---
 
 Observational data is abundant but treacherous for causal inference. Confounders, selection bias, and measurement error can make correlations misleading. This primer catalogs the challenges and solutions for extracting causal insights from non-experimental data—essential knowledge for any data scientist making causal claims.

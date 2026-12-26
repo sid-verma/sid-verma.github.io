@@ -9,6 +9,7 @@ tags:
   - causal-inference
   - marketing
   - measurement
+  - sequence
 ---
 
 Most marketing measurement conflates correlation with causation. "Users who saw our ad converted at 5%!" But would they have converted anyway? Incrementality measurement isolates what marketing actually causes—separating true lift from baseline behavior among people who would have been reached.

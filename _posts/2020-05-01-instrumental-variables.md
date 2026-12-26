@@ -9,6 +9,7 @@ tags:
   - causal-inference
   - econometrics
   - endogeneity
+  - sequence
 ---
 
 When unmeasured confounders bias your estimates, instrumental variables (IV) offer a path to causal inference. By finding exogenous variation that affects treatment but not outcome directly, IV methods isolate causal effects even with hidden confounding. This technique is a cornerstone of causal econometrics.

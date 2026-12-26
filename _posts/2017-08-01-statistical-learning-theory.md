@@ -10,6 +10,7 @@ tags:
   - vc-dimension
   - generalization
   - pac-learning
+  - sequence
 ---
 
 > *"Nothing is more practical than a good theory."*

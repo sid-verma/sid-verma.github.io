@@ -9,6 +9,7 @@ tags:
   - experimentation
   - statistics
   - hypothesis-testing
+  - sequence
 ---
 
 > In 2012, Google ran over 7,000 A/B tests. By 2020, that number exceeded 100,000 per year. A/B testing is the backbone of data-driven decision making—but most experiments are run incorrectly.

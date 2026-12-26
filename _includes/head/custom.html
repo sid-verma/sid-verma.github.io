@@ -96,18 +96,14 @@
         color: var(--text-secondary);
     }
 
-    /* Code blocks */
-    div.highlight,
-    pre,
-    code,
-    .highlight pre,
-    figure.highlight {
-        background: var(--bg-secondary) !important;
+    /* Dark code surfaces only. Light syntax is owned by the scoped Rouge
+       GitHub palette, not a global !important background override. */
+    html[data-theme="dark"] div.highlight,
+    html[data-theme="dark"] pre,
+    html[data-theme="dark"] code,
+    html[data-theme="dark"] figure.highlight {
+        background: var(--bg-secondary);
         color: var(--text-primary);
-    }
-
-    code {
-        background: var(--bg-secondary) !important;
     }
 
     /* Links */

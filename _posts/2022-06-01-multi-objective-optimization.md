@@ -9,6 +9,7 @@ tags:
   - optimization
   - pareto
   - machine-learning
+  - sequence
 ---
 
 Real-world ML problems rarely have a single objective. Recommenders balance relevance and diversity. Ranking balances engagement and revenue. Models trade off accuracy and latency. Multi-objective optimization provides frameworks for navigating these trade-offs systematically.

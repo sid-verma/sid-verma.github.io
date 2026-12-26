@@ -10,6 +10,7 @@ tags:
   - nlp
   - text-processing
   - neural-search
+  - sequence
 ---
 
 > *"The problem of storing and retrieving information is not new. It is as old as civilization itself."*

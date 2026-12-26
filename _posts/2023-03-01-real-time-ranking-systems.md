@@ -9,6 +9,7 @@ tags:
   - systems
   - low-latency
   - ranking
+  - sequence
 ---
 
 Real-time ranking systems serve billions of personalized decisions daily with millisecond latency constraints. From ad auctions to search results, these systems combine ML sophistication with engineering excellence. This primer covers the architectures, optimizations, and trade-offs that make real-time ML possible.

@@ -9,6 +9,7 @@ tags:
   - ab-testing
   - causal-inference
   - marketplace-design
+  - sequence
 ---
 
 > *"Randomized Controlled Trials are the gold standard of causal inference, but in the real world, the standard is often impossible to meet. That's where design comes in."*

@@ -9,6 +9,7 @@ tags:
   - search
   - neural-ir
   - bert
+  - sequence
 ---
 
 Information retrieval has evolved dramatically from Boolean keyword matching to neural semantic understanding. This evolution mirrors broader AI progress—from hand-crafted rules to learned representations. Understanding this history illuminates current best practices and future directions in search technology.

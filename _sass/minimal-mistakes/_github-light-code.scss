@@ -1,0 +1,28 @@
+// GitHub light palette from the installed Rouge `github` theme (Primer colors).
+// Scoped to light mode; the existing dark syntax palette remains unchanged.
+html[data-theme="light"], html:not([data-theme]) {
+  .highlighter-rouge, figure.highlight, .highlight, .highlight .w {
+    background-color: #f6f8fa;
+    color: #24292f;
+  }
+  .highlight pre, .highlight code { background: transparent; color: inherit; }
+  .highlight span { color: inherit; background-color: transparent; }
+  .highlight {
+    .k, .kd, .kn, .kp, .kr, .kt, .kv { color: #cf222e; }
+    .nb, .nc, .no, .nn { color: #953800; }
+    .sr, .na, .nt { color: #116329; }
+    .kc, .l, .ld, .m, .mb, .mf, .mh, .mi, .il, .mo, .mx, .sb, .bp, .ne, .nl, .py, .nv, .vc, .vg, .vi, .vm, .o, .ow { color: #0550ae; }
+    .s, .sa, .sc, .dl, .sd, .s2, .se, .sh, .sx, .s1, .ss { color: #0a3069; }
+    .nd, .nf, .fm { color: #8250df; }
+    .c, .ch, .cd, .cm, .cp, .cpf, .c1, .cs, .gl, .gt { color: #6e7781; }
+    .gd { color: #82071e; background-color: #ffebe9; }
+    .gi { color: #116329; background-color: #dafbe1; }
+    .err { color: #f6f8fa; background-color: #82071e; }
+    .gh, .gu { color: #0550ae; font-weight: bold; }
+    .ge { color: #24292f; font-style: italic; }
+    .gs, .ges { font-weight: bold; }
+    .ges { font-style: italic; }
+    .gr { color: #82071e; }
+  }
+  .copy-btn { background: #f6f8fa; color: #57606a; border-color: #d0d7de; }
+}

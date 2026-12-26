@@ -9,6 +9,7 @@ tags:
   - llm
   - resources
   - agents
+  - sequence
 ---
 
 > *"The best way to predict the future is to invent it. The second best way is to read the papers of those who are inventing it."*

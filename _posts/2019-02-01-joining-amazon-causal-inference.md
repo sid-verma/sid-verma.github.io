@@ -9,6 +9,7 @@ tags:
   - observational-data
   - confounding
   - business-analytics
+  - sequence
 ---
 
 Correlation doesn't imply causation—but business decisions require causal understanding. Will this promotion increase sales, or are sales increasing anyway? Does our drug work, or are healthier patients choosing it? Causal inference provides tools to answer these questions from observational data when experiments aren't possible.

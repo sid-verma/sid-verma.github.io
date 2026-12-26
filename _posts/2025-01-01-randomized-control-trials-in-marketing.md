@@ -9,6 +9,7 @@ tags:
   - incrementality
   - randomized-control-trials
   - causal-inference
+  - sequence
 ---
 
 > *"Half the money I spend on advertising is wasted; the trouble is I don't know which half."*

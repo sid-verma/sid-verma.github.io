@@ -9,6 +9,7 @@ tags:
   - bert
   - colbert
   - information-retrieval
+  - sequence
 ---
 
 Neural ranking models have revolutionized search by capturing semantic relationships between queries and documents. From cross-encoders to efficient late interaction models like ColBERT, understanding these architectures is essential for modern IR systems.

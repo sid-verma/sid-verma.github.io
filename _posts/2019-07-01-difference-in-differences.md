@@ -9,6 +9,7 @@ tags:
   - causal-inference
   - quasi-experiments
   - econometrics
+  - sequence
 ---
 
 Difference-in-Differences (DiD) is the workhorse method for evaluating policies, interventions, and product changes when true experiments aren't feasible. By comparing changes over time between treated and control groups, DiD controls for both group-specific and time-specific confounders—under the right assumptions.

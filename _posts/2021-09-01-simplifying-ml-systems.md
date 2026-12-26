@@ -9,6 +9,7 @@ tags:
   - production-ml
   - mlops
   - engineering
+  - sequence
 ---
 
 The gap between ML research and production systems is vast. Complex models that shine in papers often fail in production. This primer covers principles for building ML systems that are maintainable, debuggable, and actually deliver business value—lessons learned from scaling ML at major tech companies.

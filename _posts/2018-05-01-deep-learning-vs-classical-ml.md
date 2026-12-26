@@ -9,6 +9,7 @@ tags:
   - classical-ml
   - neural-networks
   - model-selection
+  - sequence
 ---
 
 Deep learning has achieved remarkable success in vision, language, and speech—but it's not always the right choice. Understanding when to use neural networks versus classical ML methods is crucial for efficient, effective ML engineering. This guide provides practical decision frameworks based on data characteristics and constraints.

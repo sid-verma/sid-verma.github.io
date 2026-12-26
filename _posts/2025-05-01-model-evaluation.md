@@ -9,6 +9,7 @@ tags:
   - metrics
   - mlops
   - machine-learning
+  - sequence
 ---
 
 Accuracy alone doesn't tell you if a model is production-ready. Class imbalance, calibration, fairness, latency, and robustness all matter. This primer covers the full spectrum of model evaluation—from offline metrics to online A/B tests—for building ML systems you can trust.

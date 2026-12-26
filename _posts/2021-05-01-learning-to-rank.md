@@ -9,6 +9,7 @@ tags:
   - search
   - neural-ranking
   - information-retrieval
+  - sequence
 ---
 
 Learning to Rank (LTR) trains machine learning models to order items by relevance. From search engines to recommendation systems, ranking is fundamental to information access. This primer covers pointwise, pairwise, and listwise approaches, along with modern neural ranking architectures.
