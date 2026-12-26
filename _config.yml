@@ -58,9 +58,9 @@ reCaptcha:
   secret                 :
 atom_feed:
   path                   : # blank (default) uses feed.xml
-  hide                   : # true, false (default)
+  hide                   : true
 search                   : true
-search_full_content      : true
+search_full_content      : false
 search_provider          : # lunr (default), algolia, google
 algolia:
   application_id         : # YOUR_APPLICATION_ID
@@ -156,6 +156,29 @@ include:
   - _pages
   - _redirects
 exclude:
+  - BLOG_POST_REVIEW_SUGGESTIONS.md
+  - BUILD_AND_AUDIT.md
+  - COMPONENT_IMPROVEMENT_SPEC.md
+  - DRAWIO_DIAGRAMS_GUIDE.md
+  - HOOKS_AND_DIAGRAMS_PLAN.md
+  - JEKYLL_DRAWIO_INTEGRATION_GUIDE.md
+  - LESSWRONG_UI_TASK_LOG.md
+  - MINIMAL_SHELL_REVISION.md
+  - READING_POLISH_REVISION.md
+  - SEQUENCE_ART_DIRECTION.md
+  - SEQUENCE_MOSAIC_REVISION.md
+  - WEBSITE_REFINEMENT_PLAN.md
+  - WEBSITE_TEST_SPEC.md
+  - /agent-feature-development
+  - /qa
+  - /script
+  - /_site
+  - /Gemfile.lock
+  - /minimal-mistakes-jekyll.gemspec
+  - /screenshot.png
+  - /screenshot-layouts.png
+  - /staticman.yml
+  - /random-deviations/trivia/README.md
   - "*.sublime-project"
   - "*.sublime-workspace"
   - vendor
@@ -229,18 +252,14 @@ timezone: # https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 # Plugins (previously gems:)
 plugins:
   - jekyll-paginate
-  - jekyll-sitemap
   - jekyll-gist
-  - jekyll-feed
   - jekyll-include-cache
   - jekyll-drawio
 
 # mimic GitHub Pages with --safe
 whitelist:
   - jekyll-paginate
-  - jekyll-sitemap
   - jekyll-gist
-  - jekyll-feed
   - jekyll-include-cache
   - jekyll-drawio
 
