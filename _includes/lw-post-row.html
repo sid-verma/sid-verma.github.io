@@ -2,15 +2,32 @@
 {% assign words = post.content | strip_html | number_of_words %}
 {% assign reading_speed = site.words_per_minute | default: 200 %}
 {% assign reading_minutes = words | divided_by: reading_speed | at_least: 1 %}
-<article class="lw-post-row" data-post-slug="{{ post.slug | escape }}" data-tags="{% for tag in post.tags %}{{ tag | slugify }}{% unless forloop.last %},{% endunless %}{% endfor %}" data-lw-post-row>
-  <div class="lw-post-row__reading-time" aria-label="{{ reading_minutes }} minute read">{{ reading_minutes }}<span>min read</span></div>
+{% assign sequence_topics = '' | split: ',' %}
+{% for topic in site.data.sequences %}
+  {% if topic.posts contains post.slug %}{% assign sequence_topics = sequence_topics | push: topic.slug %}{% endif %}
+{% endfor %}
+<article class="lw-post-row" data-post-slug="{{ post.slug | escape }}" data-sequence-topics="{{ sequence_topics | join: ',' }}" data-tags="{% for tag in post.tags %}{{ tag | slugify }}{% unless forloop.last %},{% endunless %}{% endfor %}" data-lw-post-row>
+  <button class="lw-post-row__reading-time" type="button" data-preview-toggle disabled aria-expanded="false" aria-controls="lw-post-preview" aria-label="{{ reading_minutes }} min read · Preview {{ post.title | escape }}">{{ reading_minutes }}<span>min read</span></button>
   <div class="lw-post-row__body">
     <h2 class="lw-post-row__title">
-      <a href="{{ post.url | relative_url }}">{{ post.title | default: post.slug }}</a>
+      <a href="{{ post.url | relative_url }}" data-preview-link>{{ post.title | default: post.slug }}</a>
     </h2>
     <div class="lw-post-row__meta">
-      {{ site.author.name | default: site.name }} · <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time><span class="lw-post-row__inline-time"> · {{ reading_minutes }} min read</span>
+      {{ site.author.name | default: site.name }} · <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
     </div>
+    <template data-post-preview>
+      <span class="lw-preview__eyebrow">Quick read · {{ reading_minutes }} min read</span>
+      <h2>{{ post.title | escape }}</h2>
+      {% assign paragraphs = post.content | split: '<p>' %}
+      {% assign summary = post.excerpt | markdownify | strip_html | normalize_whitespace %}
+      {% if paragraphs.size > 2 and summary.size < 360 %}
+        {% assign detail = paragraphs[2] | split: '</p>' | first | strip_html | normalize_whitespace %}
+        {% unless summary contains detail %}{% assign summary = summary | append: ' ' | append: detail %}{% endunless %}
+      {% endif %}
+      <p>{{ summary | default: post.content | strip_html | normalize_whitespace | truncatewords: 100 | escape }}</p>
+      <div class="lw-preview__tags">{% for tag in post.tags limit:4 %}<span>{{ tag | escape }}</span>{% endfor %}</div>
+      <a class="lw-preview__read" href="{{ post.url | relative_url }}">Read the essay <span aria-hidden="true">→</span></a>
+    </template>
     {% if post.excerpt %}
       <p class="lw-post-row__excerpt">{{ post.excerpt | markdownify | strip_html | normalize_whitespace | truncate: 150 }}</p>
     {% endif %}

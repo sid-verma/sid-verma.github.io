@@ -244,21 +244,17 @@ sass:
 
 # Outputting
 permalink: /posts/:title/
-paginate: 20 # amount of posts to show
-paginate_path: /page:num/
 timezone: # https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 
 
 # Plugins (previously gems:)
 plugins:
-  - jekyll-paginate
   - jekyll-gist
   - jekyll-include-cache
   - jekyll-drawio
 
 # mimic GitHub Pages with --safe
 whitelist:
-  - jekyll-paginate
   - jekyll-gist
   - jekyll-include-cache
   - jekyll-drawio
@@ -277,9 +273,6 @@ whitelist:
 category_archive:
   type: liquid
   path: /categories/
-tag_archive:
-  type: liquid
-  path: /tags/
 # https://github.com/jekyll/jekyll-archives
 # jekyll-archives:
 #   enabled:

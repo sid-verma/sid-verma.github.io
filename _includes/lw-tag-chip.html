@@ -3,7 +3,7 @@
 {% if include.url %}
   {% assign chip_url = include.url %}
 {% else %}
-  {% assign chip_url = "/tags/#" | append: chip_slug %}
+  {% assign chip_url = "/?tag=" | append: chip_slug | append: "#recent-posts" %}
 {% endif %}
 <a class="lw-tag-chip{% if include.active %} is-active{% endif %}" href="{{ chip_url | relative_url }}" data-tag="{{ chip_tag | slugify }}">
   {{ chip_tag }}
