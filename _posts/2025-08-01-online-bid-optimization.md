@@ -9,6 +9,7 @@ tags:
   - bid-optimization
   - auctions
   - reinforcement-learning
+  - sequence
 ---
 
 > *"A budget is not just a constraint; it's a signal. It tells you that opportunity is scarce, and therefore, you must be picky."*

@@ -9,6 +9,7 @@ tags:
   - causal-inference
   - regression
   - statistics
+  - sequence
 ---
 
 Econometrics bridges economic theory, statistics, and data to estimate causal relationships. For ML engineers transitioning to causal inference, econometric methods provide battle-tested techniques for extracting causal insights from observational data. This primer covers essential concepts every data scientist should know.

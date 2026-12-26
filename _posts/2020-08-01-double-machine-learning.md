@@ -9,6 +9,7 @@ tags:
   - causal-inference
   - machine-learning
   - econometrics
+  - sequence
 ---
 
 Double Machine Learning (DML) bridges the gap between flexible ML prediction and rigorous causal inference. By using ML for nuisance parameters while maintaining valid statistical inference for causal effects, DML enables estimation of treatment effects even with many confounders and complex functional forms.

@@ -9,6 +9,7 @@ tags:
   - trends
   - predictions
   - artificial-intelligence
+  - sequence
 ---
 
 A decade of deep learning has transformed what's possible. LLMs write code, diffusion models create art, and AI systems increasingly assist in scientific discovery. What comes next? This post explores emerging trends, fundamental challenges, and opportunities for the next era of AI.

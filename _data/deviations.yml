@@ -1,0 +1,7 @@
+- name: Games
+  tiles:
+    - name: Trivia
+      url: /random-deviations/trivia/
+      icon: /assets/images/deviations/trivia-quiz.png
+      credit: Quiz icon designed by Talha Dogar from Flaticon
+      credit_url: https://www.flaticon.com/free-icon/quiz_3341090

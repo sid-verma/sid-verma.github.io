@@ -1,7 +1,7 @@
 .layout--single .lw-main {
   width: 100%;
-  max-width: 78ch;
-  justify-self: start;
+  max-width: 72ch;
+  justify-self: center;
 }
 
 .layout--single .page {
@@ -10,14 +10,24 @@
 
 .layout--single .page__inner-wrap {
   float: none;
-  width: auto;
+  width: 100%;
   margin: 0;
+  > header {
+    display: flow-root;
+    float: none;
+    width: 100%;
+    > * { float: none; clear: both; }
+  }
 }
+
+.layout--single .lw-main { max-width: 700px; }
+.layout--single .page__content { clear: both; }
+.layout--single .lw-post-tags { width: 100%; }
 
 .page__title {
   margin-top: 0;
   color: var(--text-primary);
-  font-family: $global-font-family;
+  font-family: $serif;
   font-size: clamp(1.8rem, 3.3vw, 2.4rem);
   line-height: 1.18;
   overflow-wrap: anywhere;
@@ -32,7 +42,7 @@
 .page__meta,
 .page__meta a {
   color: var(--text-secondary);
-  font-family: $header-font-family;
+  font-family: $global-font-family;
   font-size: 0.86rem;
 }
 

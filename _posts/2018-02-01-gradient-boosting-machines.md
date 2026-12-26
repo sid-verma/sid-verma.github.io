@@ -10,6 +10,7 @@ tags:
   - lightgbm
   - catboost
   - ensemble-methods
+  - sequence
 ---
 
 > *"Boosting is based on a simple strategic principle: use a committee of weak prediction rules to produce a powerful predictor."*

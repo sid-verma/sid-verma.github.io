@@ -9,6 +9,7 @@ tags:
   - recommendations
   - user-modeling
   - machine-learning
+  - sequence
 ---
 
 Personalization has evolved from simple segmentation to models that understand individual preferences in real-time. From Netflix recommendations to personalized search results, hyper-personalization drives engagement across digital products. This primer covers architectures, techniques, and trade-offs for building personalization systems at scale.

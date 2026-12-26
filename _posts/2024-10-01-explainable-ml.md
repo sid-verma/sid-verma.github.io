@@ -9,6 +9,7 @@ tags:
   - interpretability
   - shap
   - xai
+  - sequence
 ---
 
 As ML models make high-stakes decisions, explaining *why* becomes essential. Explainability methods reveal what input features drive predictions, enabling debugging, building trust, and meeting regulatory requirements. This primer covers SHAP, LIME, and other key techniques for making black-box models interpretable.

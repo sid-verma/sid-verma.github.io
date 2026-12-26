@@ -9,6 +9,7 @@ tags:
   - causal-inference
   - structure-learning
   - graphical-models
+  - sequence
 ---
 
 Can we discover causal relationships from data alone? Causal discovery algorithms attempt to learn the causal graph structure—which variables cause which—from observational or experimental data. This is among the most ambitious goals in machine learning.

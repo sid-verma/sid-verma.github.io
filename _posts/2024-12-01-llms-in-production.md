@@ -9,6 +9,7 @@ tags:
   - large-language-models
   - prompting
   - nlp
+  - sequence
 ---
 
 Large Language Models have transformed NLP, enabling capabilities that seemed impossible just years ago. But deploying LLMs in production requires understanding prompting strategies, fine-tuning approaches, and the engineering challenges of serving large models efficiently.

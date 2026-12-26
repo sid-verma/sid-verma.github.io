@@ -9,6 +9,7 @@ tags:
   - retrieval-augmented-generation
   - llms
   - information-retrieval
+  - sequence
 ---
 
 > In 2023, ChatGPT confidently told a user that the 2024 Olympics were canceled—because its training data cut off in 2021. LLMs are brilliant, but they're frozen in time, prone to hallucination, and can't access your private data.

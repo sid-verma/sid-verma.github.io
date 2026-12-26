@@ -9,6 +9,7 @@ tags:
   - ranking
   - ndcg
   - information-retrieval
+  - sequence
 ---
 
 > In 2009, Microsoft researchers published a paper showing that improving NDCG@10 by just 0.01 could increase revenue by millions of dollars. Yet many ML engineers optimize for accuracy or AUC—metrics that don't measure what actually matters in ranking systems.

@@ -9,6 +9,7 @@ tags:
   - incrementality
   - experimentation
   - measurement
+  - sequence
 ---
 
 > *"Attribution tells you who got the credit. Incrementality tells you who did the work."*

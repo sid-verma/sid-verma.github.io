@@ -9,6 +9,7 @@ tags:
   - funnel-optimization
   - measurement
   - incrementality
+  - sequence
 ---
 
 > *"Performance marketing harvests existing demand. Brand marketing creates future demand. If you only harvest, you will starve."*

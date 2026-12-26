@@ -9,6 +9,7 @@ tags:
   - ranking
   - auctions
   - systems
+  - sequence
 ---
 
 > *"In the milliseconds it takes your page to load, a global auction happens. Millions of advertisers compete for your attention, and one winner emerges. This is the most sophisticated real-time market in human history."*

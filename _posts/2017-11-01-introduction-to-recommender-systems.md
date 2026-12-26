@@ -10,6 +10,7 @@ tags:
   - personalization
   - matrix-factorization
   - neural-ranking
+  - sequence
 ---
 
 > *"We're not competing with sleep. We're competing with HBO, Amazon, Hulu, and everything else out there."*

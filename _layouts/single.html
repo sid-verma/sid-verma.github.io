@@ -2,13 +2,30 @@
 layout: default
 ---
 
-{% include reading-progress.html %}
+{% unless page.reading_navigation == false %}{% include reading-progress.html %}{% endunless %}
 
-{% if page.header.overlay_color or page.header.overlay_image or page.header.image %}
-{% include page__hero.html %}
-{% elsif page.header.video.id and page.header.video.provider %}
-{% include page__hero_video.html %}
-{% endif %}
+{% assign article_sequence = nil %}
+{% for topic in site.data.sequences %}
+  {% if topic.posts contains page.slug %}
+    {% assign article_sequence = topic %}
+    {% assign article_fallback = topic.panel %}
+    {% assign tile_posts = topic.posts | slice: 0, 8 %}
+    {% for slug in tile_posts %}
+      {% if slug == page.slug %}{% assign article_fallback = forloop.index0 %}{% break %}{% endif %}
+    {% endfor %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+
+{% assign show_article_header = true %}
+{% unless article_sequence %}
+  {% if page.header.overlay_color or page.header.overlay_image %}{% assign show_article_header = false %}{% endif %}
+  {% if page.header.overlay_color or page.header.overlay_image or page.header.image %}
+    {% include page__hero.html %}
+  {% elsif page.header.video.id and page.header.video.provider %}
+    {% include page__hero_video.html %}
+  {% endif %}
+{% endunless %}
 
 {% if page.url != "/" and site.breadcrumbs %}
 {% unless paginator %}
@@ -17,7 +34,7 @@ layout: default
 {% endif %}
 
 <div id="main" role="main">
-  <article class="page h-entry" itemscope itemtype="https://schema.org/CreativeWork">
+  <article class="page h-entry{% if article_sequence %} sequence-article{% endif %}" itemscope itemtype="https://schema.org/CreativeWork">
     {% if page.title %}
     <meta itemprop="headline" content="{{ page.title | markdownify | strip_html | strip_newlines | escape_once }}">{%
     endif %}
@@ -30,8 +47,15 @@ layout: default
     <meta itemprop="dateModified" content="{{ page.last_modified_at | date_to_xmlschema }}">{% endif %}
 
     <div class="page__inner-wrap">
-      {% unless page.header.overlay_color or page.header.overlay_image %}
-      <header>
+      {% if show_article_header %}
+      <header{% if article_sequence %} class="sequence-article__header"{% endif %}>
+        {% if article_sequence %}
+          {% capture hero_art %}{% include sequence-art-url.html topic=article_sequence.slug key=page.slug fallback=article_fallback %}{% endcapture %}
+          <div class="sequence-article__hero" aria-hidden="true">
+            <img class="sequence-article__art" data-sequence-hero src="{{ hero_art | strip }}" alt="" fetchpriority="high" decoding="async">
+          </div>
+          <p class="sequence-article__topic"><a href="{{ '/sequences/' | relative_url }}#sequence-{{ article_sequence.slug }}">{{ article_sequence.title | escape }} sequence</a></p>
+        {% endif %}
         {% if page.title %}<h1 id="page-title" class="page__title p-name" itemprop="headline">
           <a href="{{ page.url | absolute_url }}" class="u-url" itemprop="url">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</a>
         </h1>{% endif %}
@@ -46,7 +70,7 @@ layout: default
         {% include lw-reader.html %}
         {% include lw-sequence-nav.html %}
       </header>
-      {% endunless %}
+      {% endif %}
 
       <section class="page__content e-content" itemprop="text">
         {% if page.toc %}

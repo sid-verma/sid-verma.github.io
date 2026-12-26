@@ -9,6 +9,7 @@ tags:
   - embeddings
   - dense-retrieval
   - nlp
+  - sequence
 ---
 
 Semantic search understands meaning, not just keywords. When a user searches "tips for a job interview," semantic search knows to return content about "career advice" and "interview preparation"—even without those exact words. This capability is powered by dense embeddings and neural retrieval systems.

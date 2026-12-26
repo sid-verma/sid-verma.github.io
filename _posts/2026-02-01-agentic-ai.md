@@ -9,6 +9,7 @@ tags:
   - autonomous-agents
   - llms
   - reasoning
+  - sequence
 ---
 
 > In 2023, an AI agent autonomously completed a software engineering task that would have taken a human hours—writing code, running tests, fixing bugs, and iterating until it worked. This wasn't science fiction; it was AutoGPT, one of the first agentic AI systems to capture public imagination.

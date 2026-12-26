@@ -9,6 +9,7 @@ tags:
   - llm
   - research-agents
   - rag
+  - sequence
 ---
 
 > *"An LLM knows what it was trained on. A Research Agent knows what was published 5 minutes ago."*

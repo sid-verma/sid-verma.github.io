@@ -9,6 +9,7 @@ tags:
   - explicit-feedback
   - recommendations
   - user-signals
+  - sequence
 ---
 
 Should you train on clicks or ratings? Views or purchases? The choice between implicit and explicit feedback fundamentally shapes your model's behavior. This primer explores the trade-offs, biases, and techniques for building systems that learn from the signals users actually generate.

@@ -9,6 +9,7 @@ tags:
   - cate
   - causal-ml
   - personalization
+  - sequence
 ---
 
 Not everyone responds to treatment the same way. Some customers buy regardless of promotions; others never will. Uplift modeling identifies who is persuadable—predicting individual treatment effects to optimize intervention targeting. This is causal machine learning in action.

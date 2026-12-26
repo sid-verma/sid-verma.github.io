@@ -9,6 +9,7 @@ tags:
   - lambdamart
   - learning-to-rank
   - gradient-boosting
+  - sequence
 ---
 
 Tree-based ranking models—especially LambdaMART—remain state-of-the-art for feature-rich ranking problems. They combine gradient boosting's power with ranking-specific loss functions, achieving top performance in search ranking while maintaining interpretability and efficiency.

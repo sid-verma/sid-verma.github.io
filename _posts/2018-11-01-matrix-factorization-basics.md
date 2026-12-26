@@ -9,6 +9,7 @@ tags:
   - svd
   - recommendations
   - dimensionality-reduction
+  - sequence
 ---
 
 Matrix factorization revolutionized recommender systems and earned fame through the Netflix Prize. By decomposing user-item matrices into latent factors, it captures hidden patterns in sparse data. The technique extends far beyond recommendations to topic modeling, feature learning, and data imputation.

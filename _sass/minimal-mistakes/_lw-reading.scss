@@ -1,0 +1,47 @@
+// One grid owns the measure: avoid centering a 700px child in an 820px track.
+.lw-shell {
+  grid-template-columns: 168px minmax(0, 760px) minmax(180px, 220px);
+  width: min(calc(100% - 48px), 1192px);
+  gap: 22px;
+  padding-top: 24px;
+}
+.lw-header__inner { width: min(calc(100% - 48px), 1192px); }
+.layout--single .lw-shell { grid-template-columns: 168px minmax(0, 700px) minmax(180px, 220px); max-width: 1132px; }
+.layout--single .lw-main { width: 100%; justify-self: stretch; }
+.layout--single .lw-main .page .page__content { float: none; width: 100%; }
+.lw-header__brand { font-family: "JetBrains Mono", monospace; font-size: 1rem; font-weight: 700; letter-spacing: -.06em; }
+.lw-header__subtitle { display: inline; font-family: var(--editorial-serif); font-style: italic; padding-left: 14px; border-left: 1px solid var(--border); }
+.lw-home-intro { container-type: inline-size; padding: 12px 0 18px; margin-bottom: 8px; }
+.lw-home-intro h1 { font-family: var(--editorial-heading-sans); font-weight: 700; font-size: clamp(3.6rem, 7vw, 5.6rem); letter-spacing: -.065em; line-height: 1; margin: 0; }
+.lw-main .lw-home-intro p.lw-home-intro__subtitle { font-family: "JetBrains Mono", monospace; font-size: clamp(.7rem, 1.84cqi, .945rem); font-weight: 400; text-transform: uppercase; letter-spacing: .03em; text-align: start; text-wrap: balance; hyphens: none; color: var(--text-primary); margin: 6px 0 8px; }
+.lw-home-intro > p:not([class]) { margin: 0 0 8px; font-size: .86rem; }
+.lw-main .archive > .page__title { border-bottom: 1px solid var(--border); padding-bottom: 16px; font-family: var(--editorial-heading-sans); font-size: clamp(2rem,5vw,3.5rem); font-weight: 700; letter-spacing: -.04em; }
+.layout--single .page__title { font-size: clamp(1.9rem,3vw,2.4rem); line-height: 1.12; }
+.layout--single .page__inner-wrap > header { margin-bottom: 18px; padding-bottom: 6px; }
+.layout--single .page__content { font-size: 1.04rem; line-height: 1.52; text-align: start; font-kerning: normal; }
+.page__content p, .page__content ul, .page__content ol { margin: 0 0 1.05em; }
+.page__content h2 { margin: 1.35em 0 .55em; font-size: 1.5rem; line-height: 1.2; }
+.page__content h3 { margin: 1.2em 0 .5em; font-size: 1.22rem; line-height: 1.25; }
+.page__content blockquote { margin: 1.2em 0; padding: .45em 1.15em; border-left: 2px solid var(--border); background: transparent; font-size: 1em; font-style: normal; }
+.page__content blockquote > :last-child { margin-bottom: 0; }
+.page__content li { margin-bottom: .35em; }
+.lw-reader { margin: 10px 0; padding: 5px 0; }
+.lw-left-nav__link { min-height: 38px; font-size: .83rem; }
+.lw-left-nav__section { margin-bottom: 18px; padding-bottom: 14px; }
+@media(min-width:900px) and (max-width:1199px) {
+ .lw-shell, .layout--single .lw-shell { grid-template-columns: minmax(0, 700px) 200px; max-width: 922px; }
+}
+@media(max-width:899px) {
+ .lw-shell, .layout--single .lw-shell { width: min(calc(100% - 36px), 700px); grid-template-columns: minmax(0,1fr); padding-top: 18px; gap: 22px; }
+ .lw-header__inner { width: calc(100% - 24px); }
+}
+@media(max-width:479px) {
+ .lw-header__subtitle { font-size: .68rem; padding-left: 8px; }
+ .lw-header__brand { font-size: .9rem; }
+ .lw-header__inner { gap: 4px; }
+ .lw-header__actions .lw-icon-button { width: 36px; }
+ .lw-home-intro h1 { font-size: 3.5rem; }
+ .layout--single .page__title { font-size: 1.8rem; }
+ .layout--single .page__content { font-size: 1rem; line-height: 1.55; }
+}
+@media(max-width:359px) { .lw-header__subtitle { max-width: 55px; line-height: 1.1; } }

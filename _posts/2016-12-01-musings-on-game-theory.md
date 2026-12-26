@@ -10,6 +10,7 @@ tags:
   - minimax
   - ai-algorithms
   - adversarial-learning
+  - sequence
 ---
 
 > *"Real life consists of bluffing, of little tactics of deception, of asking yourself what is the other man going to think I mean to do. And that is what games are about in my theory."*

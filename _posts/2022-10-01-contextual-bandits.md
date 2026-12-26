@@ -9,6 +9,7 @@ tags:
   - exploration-exploitation
   - reinforcement-learning
   - personalization
+  - sequence
 ---
 
 Contextual bandits solve the exploration-exploitation dilemma in personalization. Unlike A/B tests that commit to fixed treatments, bandits adapt allocation based on observed rewards. They power adaptive recommendations, personalized treatments, and dynamic pricing across tech platforms.

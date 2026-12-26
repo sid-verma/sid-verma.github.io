@@ -9,6 +9,7 @@ tags:
   - matching
   - causal-inference
   - observational-studies
+  - sequence
 ---
 
 When randomized experiments aren't possible, propensity score methods create pseudo-randomization from observational data. By balancing treated and control groups on observed characteristics, we can estimate causal effects—under the assumption that we've measured all relevant confounders.
