@@ -1,44 +1,9 @@
 main:
-  - title: "Home"
+  - title: Home
     url: /
-    icon: "home"
-  - title: "All Posts"
-    url: /posts/
-    icon: "newspaper"
-  - title: "Random Deviations"
-    url: /random-deviations/
-    icon: "dice"
-  - title: "Tags"
-    url: /tags/
-    icon: "tags"
-  - title: "Sequences"
+  - title: Sequences
     url: /sequences/
-    icon: "stream"
-  - title: "About"
+  - title: Random Deviations
+    url: /random-deviations/
+  - title: About
     url: /about/
-    icon: "user"
-  - title: "RSS"
-    url: /feed.xml
-    icon: "rss"
-
-sidebar:
-  - title: "Featured Sequences"
-    children:
-      - title: "Causal Inference"
-        url: /sequences/causal-inference/
-      - title: "Ranking & Retrieval"
-        url: /sequences/ranking-retrieval/
-      - title: "Ad Tech & Measurement"
-        url: /sequences/ad-tech-measurement/
-      - title: "Agentic AI"
-        url: /sequences/agentic-ai/
-  - title: "Topics"
-    children:
-      - title: "causal-inference"
-        url: /tags/#causal-inference
-      - title: "ranking"
-        url: /tags/#ranking
-      - title: "ad-tech"
-        url: /tags/#ad-tech
-      - title: "llm"
-        url: /tags/#llm

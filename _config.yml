@@ -16,9 +16,9 @@ minimal_mistakes_skin    : "lesswrong-hybrid"
 
 # Site Settings
 locale                   : "en-US"
-title                    : "AI & ML Engineering Blog"
+title                    : "sidv.log"
 title_separator          : "-"
-subtitle                 : "Deep dives into ML, causal inference & AI systems"
+subtitle                 : "my random walks"
 name                     : "Sid Verma"
 description              : "Deep dives into machine learning, causal inference, ad tech, and AI systems."
 url                      : # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
