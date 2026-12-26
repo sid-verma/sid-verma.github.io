@@ -1,0 +1,101 @@
+.sequence-gallery__intro .page__title {
+  margin: 0 0 12px;
+  font-size: clamp(1.8rem, 3.5vw, 3rem);
+  font-weight: 400;
+  width: 100%;
+  text-wrap: wrap;
+}
+.sequence-gallery__intro > p:last-child { max-width: none; font-size: .95rem; line-height: 1.5; color: var(--text-secondary); }
+.sequence-gallery__index {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: clamp(.8rem, 2vw, 1.4rem);
+  margin: 0 0 20px;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--editorial-sans);
+  font-size: .75rem;
+}
+.sequence-gallery__index a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  max-width: 100%;
+  border-bottom: 2px solid transparent;
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+.sequence-gallery__index a:hover, .sequence-gallery__index a[aria-selected="true"] { color: var(--text-primary); }
+.sequence-gallery__index a[aria-selected="true"] { box-shadow: inset 0 -2px currentColor; }
+.sequence-gallery__index a:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.sequence-panel {
+  position: relative;
+  min-width: 0;
+  scroll-margin-top: 120px;
+}
+.sequence-panel[hidden] { display: none; }
+.sequence-panel + .sequence-panel:not([role="tabpanel"]) { margin-top: 2rem; }
+.sequence-panel__heading {
+  font-family: var(--editorial-serif);
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  font-weight: 400;
+  line-height: 1;
+  margin: 0 0 10px;
+}
+@media (min-width: 1200px) {
+  .sequence-panel__heading { position: absolute; right: calc(100% + 12px); top: 0; margin: 0; writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; }
+}
+.sequence-mosaic { position: relative; display: grid; grid-template: repeat(3, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr)); width: 100%; aspect-ratio: 3 / 1; isolation: isolate; background: #86765e; }
+.sequence-mosaic__art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; pointer-events: none; }
+[data-mosaic-incoming] { opacity: 0; }
+.mosaic-tile { position: relative; display: block; min-width: 0; min-height: 0; overflow: hidden; color: #fff; text-decoration: none; z-index: 1; }
+.mosaic-tile:hover, .mosaic-tile:focus { color: #fff; text-decoration: none; }
+.mosaic-tile::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.85), inset 0 -7px 14px rgba(0,0,0,.18);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 140ms ease-out;
+}
+.mosaic-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-inline-end: 1px solid rgba(255,255,255,.52);
+  border-block-end: 1px solid rgba(255,255,255,.52);
+  pointer-events: none;
+
+}
+.mosaic-tile:nth-of-type(n)::after { box-sizing: border-box; }
+.mosaic-tile:nth-child(3n + 1)::after { border-inline-end: 0; }
+.mosaic-tile:nth-child(n+8)::after { border-block-end: 0; }
+.mosaic-tile__scrim { position: absolute; inset: 0; width: 100%; pointer-events: none; }
+.mosaic-tile__scrim { top: auto; height: min(100%, 3em); background: linear-gradient(to bottom, transparent, rgba(16,13,9,.65)); }
+.mosaic-tile__copy {
+  position: absolute;
+  inset-inline: clamp(4px, 1vw, 12px);
+  inset-block-end: clamp(3px, .6vw, 8px);
+  font-family: var(--editorial-heading-sans);
+  font-size: clamp(.62rem, 1.35vw, .82rem);
+  font-weight: 400;
+  line-height: 1.2;
+  text-shadow: 0 1px 2px #191411, 0 0 4px #191411, 0 0 8px #191411;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  max-height: calc(100% - 6px);
+  transition: transform 140ms ease-out;
+  pointer-events: none;
+}
+.sequence-mosaic .mosaic-tile.is-active { z-index: 3; }
+.sequence-mosaic .mosaic-tile.is-active::before { opacity: 1; }
+.sequence-mosaic .mosaic-tile.is-active .mosaic-tile__copy { transform: translateY(-2px); }
+.mosaic-tile:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
+.sequence-panel__description { margin: 12px 0 0; font-family: var(--editorial-sans); font-size: .78rem; color: var(--text-secondary); line-height: 1.45; }
+@media (prefers-reduced-motion: reduce) {
+  .mosaic-tile::before, .mosaic-tile__copy { transition: none; }
+  .sequence-mosaic .mosaic-tile.is-active .mosaic-tile__copy { transform: none; }
+}

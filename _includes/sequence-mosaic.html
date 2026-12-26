@@ -1,0 +1,40 @@
+{% assign sequence = include.sequence %}
+{% assign featured = sequence.posts | slice: 0, 8 %}
+{% assign topic_art = site.data.sequence_tile_art[sequence.slug] %}
+<article class="sequence-panel" id="sequence-{{ sequence.slug }}">
+  <h2 class="sequence-panel__heading">{{ sequence.title }}</h2>
+  <div class="sequence-mosaic" data-mosaic aria-label="{{ sequence.title }} featured essays">
+    {% capture default_art %}/assets/images/sequences/provisional/composition-{{ sequence.panel }}.webp{% endcapture %}
+    {% for default_slug in featured %}
+      {% assign default_sizes = topic_art[default_slug] %}
+      {% if default_sizes %}
+        {% capture default_art %}/assets/images/sequences/tiles/{{ sequence.slug }}/{{ default_slug }}-{{ default_sizes[1] }}.webp{% endcapture %}
+        {% break %}
+      {% endif %}
+    {% endfor %}
+    <img class="sequence-mosaic__art" data-mosaic-art src="{{ default_art | relative_url }}" alt="" loading="lazy" decoding="async">
+    {% for cell in (0..8) %}
+      {% assign slug = featured[cell] %}
+      {% assign entry = site.posts | where: 'slug', slug | first %}
+
+      {% if cell == 8 %}{% assign art_key = '_overview' %}
+      {% elsif entry %}{% assign art_key = slug %}
+      {% else %}{% assign art_key = '_interlude-' | append: cell %}{% endif %}
+      {% capture art_url %}{% include sequence-art-url.html topic=sequence.slug key=art_key fallback=cell %}{% endcapture %}
+      {% if cell == 8 %}
+        <a class="mosaic-tile mosaic-tile--all" data-sequence-full data-mosaic-tile data-art-src="{{ art_url | strip }}" href="{{ '/sequences/' | append: sequence.slug | append: '/' | relative_url }}">
+      {% elsif entry %}
+        <a class="mosaic-tile" data-mosaic-tile data-art-src="{{ art_url | strip }}" href="{{ entry.url | relative_url }}">
+      {% else %}
+        <div class="mosaic-tile mosaic-tile--art" data-mosaic-tile data-art-src="{{ art_url | strip }}" tabindex="0" role="img" aria-label="{{ sequence.title }} artwork study {{ cell | plus: 1 }}">
+      {% endif %}
+
+        {% if cell == 8 or entry %}
+          <span class="mosaic-tile__scrim" aria-hidden="true"></span>
+          <span class="mosaic-tile__copy">{% if cell == 8 %}Read the full sequence <span aria-hidden="true">↗</span>{% else %}{{ entry.title }}{% endif %}</span>
+        {% endif %}
+      {% if cell == 8 or entry %}</a>{% else %}</div>{% endif %}
+    {% endfor %}
+  </div>
+  <p class="sequence-panel__description">{{ sequence.description }}</p>
+</article>

@@ -1,0 +1,114 @@
+{
+  "ad-tech-measurement": {
+    "ab-testing-designs": [
+      640,
+      1024
+    ],
+    "ab-testing-statistics": [
+      640,
+      1024
+    ],
+    "marketing-incrementality-measurement": [
+      640,
+      1024
+    ],
+    "uplift-modeling": [
+      640,
+      1024
+    ]
+  },
+  "agentic-ai": {
+    "deep-research-agents": [
+      640,
+      2048
+    ],
+    "rag-retrieval-augmented-generation": [
+      640,
+      2048
+    ]
+  },
+  "causal-inference": {
+    "difference-in-differences": [
+      640,
+      1888
+    ],
+    "instrumental-variables": [
+      640,
+      1024
+    ],
+    "introduction-to-econometrics": [
+      640,
+      1024
+    ],
+    "joining-amazon-causal-inference": [
+      640,
+      1024
+    ],
+    "propensity-score-matching": [
+      640,
+      1024
+    ]
+  },
+  "foundations": {
+    "classical-machine-learning-algorithms": [
+      640,
+      1024
+    ],
+    "musings-on-game-theory": [
+      640,
+      2048
+    ],
+    "overview-of-artificial-intelligence": [
+      640,
+      1024
+    ],
+    "statistical-learning-theory": [
+      640,
+      2048
+    ]
+  },
+  "ml-systems-evaluation": {
+    "contextual-bandits": [
+      640,
+      1024
+    ],
+    "explainable-ml": [
+      640,
+      1024
+    ],
+    "model-evaluation": [
+      640,
+      1024
+    ],
+    "multi-objective-optimization": [
+      640,
+      1024
+    ],
+    "personalization-at-scale": [
+      640,
+      1024
+    ],
+    "simplifying-ml-systems": [
+      640,
+      1024
+    ]
+  },
+  "ranking-retrieval": {
+    "evolution-of-information-retrieval": [
+      640,
+      1024
+    ],
+    "information-retrieval-key-concepts": [
+      640,
+      1024
+    ],
+    "introduction-to-recommender-systems": [
+      640,
+      1024
+    ],
+    "matrix-factorization-basics": [
+      640,
+      1024
+    ]
+  }
+}

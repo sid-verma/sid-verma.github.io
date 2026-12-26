@@ -5,4 +5,4 @@ layout: default
 sequence: ad-tech-measurement
 ---
 
-{% include sequence-page.html slug=page.sequence %}
+{% include lw-collection-page.html %}

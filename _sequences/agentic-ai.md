@@ -5,4 +5,4 @@ layout: default
 sequence: agentic-ai
 ---
 
-{% include sequence-page.html slug=page.sequence %}
+{% include lw-collection-page.html %}
