@@ -23,12 +23,14 @@ jobs:
           ruby-version: '3.4'
           bundler-cache: true
       - name: Build with the repository dependencies (including drawio)
-        run: bundle exec jekyll build --trace
+        run: bundle exec jekyll build --trace --destination "$RUNNER_TEMP/pages-site"
         env:
           JEKYLL_ENV: production
+      - name: Verify publication privacy policy
+        run: python3 script/test-publish-privacy.py "$RUNNER_TEMP/pages-site"
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: _site
+          path: ${{ runner.temp }}/pages-site
 
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
