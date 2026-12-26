@@ -1,0 +1,69 @@
+---
+layout: default
+---
+{% assign resume = site.data.about_resume %}
+{% assign sections = 'Intro,Experience,Research,Education,Interests' | split: ',' %}
+<main id="main" class="about-resume" data-about-resume>
+  <header class="about-resume__banner" data-about-banner>
+    <h1><span data-about-headline="intro">Hi! I'm <a class="about-resume__sid" href="https://www.linkedin.com/in/sidv1993/">Sid</a>. <span aria-hidden="true">👋</span></span>{% for item in resume.headings %}<span data-about-headline="{{ item[0] }}" hidden>I'm <strong>{{ item[1] | remove_first: "I'm " | escape }}</strong></span>{% endfor %}</h1>
+  </header>
+  <div class="about-resume__masthead">
+    {% if resume.portrait %}<img class="about-resume__portrait" src="{{ resume.portrait | relative_url }}" alt="Portrait of Sid Verma" width="240" height="240">{% endif %}
+    <nav class="about-resume__nav" aria-label="About sections" data-about-nav>
+      {% for label in sections %}{% assign key = label | downcase %}
+        <a id="about-tab-{{ key }}" href="#{{ key }}" aria-controls="{{ key }}">{{ label }}</a>
+      {% endfor %}
+    </nav>
+  </div>
+  <div class="about-resume__stage">
+    {% for label in sections %}{% assign key = label | downcase %}
+      <section id="{{ key }}" data-about-panel{% if key == 'intro' %} aria-label="Introduction"{% else %} aria-labelledby="about-heading-{{ key }}"{% endif %} tabindex="-1">
+        <div data-about-body>
+        {% if key == 'intro' %}
+          <p class="about-resume__intro" data-about-intro tabindex="-1">{{ resume.intro | escape }}</p>
+        {% else %}
+          <div class="about-resume__section-title" data-about-section-title>
+            <h2 id="about-heading-{{ key }}" tabindex="-1">{{ label }}</h2>
+          </div>
+        {% endif %}
+        {% if key == 'education' %}
+          <div class="about-resume__education">
+            <h3>Degrees</h3>
+            <ul>{% for item in resume.education %}<li><strong>{{ item.institution | escape }}</strong><span>{{ item.degree | escape }} · {{ item.date | escape }} · {{ item.location | escape }} · GPA {{ item.gpa | escape }}</span></li>{% endfor %}</ul>
+            <h3>Certifications</h3>
+            <ul data-about-certifications>{% for item in resume.certifications %}<li><strong>{{ item.title | escape }}</strong><span>{{ item.issuer | escape }} · {{ item.date | escape }}</span></li>{% endfor %}</ul>
+          </div>
+        {% elsif key != 'intro' %}
+          <ol class="about-resume__cards">
+            {% for item in resume[key] %}
+              <li><article class="about-resume__card">
+                {% if item.art %}
+                  <div class="about-resume__card-art" data-resume-art aria-hidden="true">
+                    <img src="{{ '/assets/images/about/cards/' | append: item.art | relative_url }}" alt="" loading="lazy" decoding="async"{% if item.art_dark %} class="about-resume__art-light"{% endif %}>
+                    {% if item.art_dark %}<img class="about-resume__art-dark" src="{{ '/assets/images/about/cards/' | append: item.art_dark | relative_url }}" alt="" loading="lazy" decoding="async">{% endif %}
+                  </div>
+                {% endif %}
+                <p class="about-resume__date">{{ item.date | escape }}</p>
+                <div class="about-resume__card-copy">
+                  <h3>{{ item.title | escape }}</h3>
+                  <p class="about-resume__subtitle">{{ item.subtitle | escape }}</p>
+                  <p>{{ item.summary | escape }}</p>
+                  {% if item.details %}
+                    <details><summary>More details</summary><ul>{% for detail in item.details %}<li>{{ detail | escape }}</li>{% endfor %}</ul></details>
+                  {% endif %}
+                  <ul class="about-resume__tags" data-resume-tags aria-label="Methods, skills, and tools">{% for tag in item.tags %}<li>{{ tag | escape }}</li>{% endfor %}</ul>
+                </div>
+              </article></li>
+            {% endfor %}
+          </ol>
+          {% if key == 'experience' %}
+            <h3 class="about-resume__skills">Broader toolkit</h3>
+            <ul class="about-resume__tags" aria-label="Broader toolkit">{% for skill in resume.skills %}<li>{{ skill | escape }}</li>{% endfor %}</ul>
+          {% endif %}
+        {% endif %}
+        </div>
+      </section>
+    {% endfor %}
+  </div>
+</main>
+<script src="{{ '/assets/js/about-resume.js' | relative_url }}" defer></script>
