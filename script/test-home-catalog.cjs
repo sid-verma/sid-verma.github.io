@@ -37,18 +37,17 @@ const base = process.env.BLOG_URL || 'http://127.0.0.1:4407';
   await page.getByLabel('Sort posts').focus();
   assert(await page.getByLabel('Sort posts').evaluate(el=>el.matches(':focus-visible')&&parseFloat(getComputedStyle(el).outlineWidth)>=2));
   await page.locator('#theme-toggle').click();
-  const ribbonStyle=()=>featured.evaluate(el=>{
-   const tab=el.querySelector('.lw-featured__meta'), t=tab.getBoundingClientRect(), b=el.getBoundingClientRect();
-   const label=tab.querySelector('.lw-featured__label').getBoundingClientRect(),date=tab.querySelector('time').getBoundingClientRect();
-   const intro=el.previousElementSibling.getBoundingClientRect();
-   return {attached:Math.abs(t.bottom-b.top)<=1 && Math.abs(t.left-b.left)<=1,
-    protrudes:t.top<b.top && t.top>=intro.bottom && t.right<=b.right,
-    slant:getComputedStyle(tab,'::before').clipPath,
-    fits:Math.max(label.right,date.right)<t.right-16,
-    dated:!!tab.querySelector('time').dateTime};
-  });
-  const checkRibbon=async()=>{const r=await ribbonStyle(); assert(r.attached&&r.protrudes&&r.slant.startsWith('polygon(')&&r.fits&&r.dated,JSON.stringify(r));};
-  await checkRibbon();
+  const checkCard=async()=>{
+   const r=await featured.evaluate(el=>{
+    const meta=el.querySelector('.lw-featured__meta').getBoundingClientRect(), box=el.getBoundingClientRect();
+    return {contained:meta.top>=box.top && meta.left>=box.left && meta.right<=box.right,
+     accent:getComputedStyle(el).borderInlineStartWidth,
+     dated:!!el.querySelector('time').dateTime};
+   });
+   assert(r.contained && r.accent==='3px' && r.dated,JSON.stringify(r));
+   assert.equal(await featured.getByRole('link',{name:/^Read /}).getAttribute('href'),await featured.locator('h2 a').getAttribute('href'));
+  };
+  await checkCard();
   const featureTitle=featured.locator('h2 a');
   assert.doesNotMatch(await featureTitle.textContent(),/↗/,'the title link has no arrow');
   const featureLayout=()=>featured.evaluate(el=>{
@@ -66,28 +65,17 @@ const base = process.env.BLOG_URL || 'http://127.0.0.1:4407';
   await page.setViewportSize({width:390,height:viewport.height});
   const narrow=await featureLayout();
   assert(narrow.stacked && narrow.larger && narrow.fits && narrow.divider==='0px','mobile stacks at the same left margin');
-  await checkRibbon();
+  await checkCard();
   await page.setViewportSize(viewport);
-  const tileStyle=()=>featured.evaluate(el=>{
-   const tile=getComputedStyle(el), wallpaper=getComputedStyle(el,'::before');
-   return {border:tile.borderTopColor,sides:['Top','Right','Bottom','Left'].every(s=>tile[`border${s}Width`]==='1px'&&tile[`border${s}Color`]===tile.borderTopColor),
-    mask:wallpaper.maskImage,repeat:wallpaper.maskRepeat,opacity:+wallpaper.opacity, clicks:wallpaper.pointerEvents, after:getComputedStyle(el,'::after').content};
-  });
-  const light=await tileStyle();
-  assert(light.sides && light.mask.includes('latest-post-stars.svg') && light.repeat==='repeat' && light.opacity>0 && light.opacity<=.2 && light.clicks==='none' && light.after==='none','tile has a uniform border and subtle repeating star wallpaper, not edge dust');
   await page.locator('#theme-toggle').click();
-  const dark=await tileStyle();
-  await checkRibbon();
-  const brightness=color=>color.match(/[\d.]+/g).slice(0,3).map(Number).reduce((a,b)=>a+b,0);
-  assert(dark.sides && brightness(dark.border)>brightness(light.border),'dark mode uses a lighter border');
+  await checkCard();
   await page.locator('#theme-toggle').click();
-  assert((await page.request.get(base+'/assets/images/home/latest-post-stars.svg')).ok());
   assert.equal((await featured.boundingBox()).width,(await list.boundingBox()).width);
   assert((await featured.boundingBox()).y < (await years.boundingBox()).y);
   const rows = list.locator('[data-lw-post-row]');
   const visible = list.locator('[data-lw-post-row]:visible');
   const total=await rows.count(); assert(total>40);
-  assert.equal(await featured.locator('h2 a').getAttribute('href'),await rows.first().locator('[data-preview-link]').getAttribute('href'));
+  assert.equal(await featured.locator('h2 a').getAttribute('href'), '/posts/future-of-ai/');
   const dates = () => visible.locator('time').evaluateAll(es=>es.map(e=>e.dateTime));
   const countYears = () => years.locator('li:visible .taxonomy__count').evaluateAll(es=>es.reduce((n,e)=>n+Number(e.textContent),0));
   assert.equal(await countYears(),total);

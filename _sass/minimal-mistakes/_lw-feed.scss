@@ -9,7 +9,7 @@
 }
 
 .lw-featured {
-  padding: clamp(16px, 2.3vw, 24px);
+  padding: 14px clamp(16px, 2.3vw, 24px);
   border: 1px solid var(--border);
   border-inline-start: 3px solid var(--accent);
   border-radius: 6px;
@@ -21,13 +21,13 @@
   align-items: baseline;
   flex-wrap: wrap;
   gap: .3rem .8rem;
-  margin-block-end: .7rem;
+  margin-block-end: .5rem;
 }
 .lw-featured__read {
   display: inline-flex;
   align-items: center;
   gap: .5rem;
-  margin-block-start: .8rem;
+  margin-block-start: .5rem;
   font: 600 .75rem var(--editorial-sans);
 }
 .lw-featured a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
