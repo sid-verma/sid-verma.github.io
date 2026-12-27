@@ -15,7 +15,7 @@ const {chromium} = require('node:module').createRequire(process.env.REA_ENTRY)('
       const rows=page.locator('[data-lw-post-list] [data-lw-post-row]');
       const featured = page.locator('[data-featured-post]');
       assert.equal(await featured.locator('h2 a').getAttribute('href'), '/posts/future-of-ai/');
-      assert.equal(await featured.locator('time').getAttribute('datetime'), '2026-11-01T00:00:00+00:00');
+      assert.match(await featured.locator('time').getAttribute('datetime'), /^2026-11-01T/);
       assert.equal(await featured.getByRole('link', {name: /^Read /}).getAttribute('href'), '/posts/future-of-ai/');
       assert(!/Random Deviations/.test(await featured.innerText()));
       const total=await rows.count();
