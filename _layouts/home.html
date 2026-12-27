@@ -3,7 +3,8 @@ layout: default
 ---
 {% assign essays = site.posts | where_exp: 'post', 'post.hidden != true' %}
 {% assign years = essays | group_by_exp: 'post', 'post.date | date: "%Y"' %}
-{% assign latest = essays.first %}
+{% assign latest_posts = essays | where_exp: 'post', 'post.layout != "deviations"' %}
+{% assign latest = latest_posts.first %}
 <div id="main" role="main">
   <section class="archive lw-home">
     {{ content }}
@@ -11,6 +12,7 @@ layout: default
       <h1>sidv.log</h1>
       <p class="lw-home-intro__subtitle">My random essays, notes and unfinished thoughts, plus a few interesting detours...</p>
     </header>
+    {% if latest %}
     <section class="lw-featured" data-featured-post aria-labelledby="featured-title">
       <div class="lw-featured__meta">
         <p class="lw-featured__label">Latest Post</p>
@@ -20,7 +22,9 @@ layout: default
         <h2 id="featured-title"><a href="{{ latest.url | relative_url }}">{{ latest.title | escape }}</a></h2>
         <p class="lw-featured__excerpt">{{ latest.excerpt | markdownify | strip_html | normalize_whitespace | truncate: 145 | escape }}</p>
       </div>
+      <a class="lw-featured__read" href="{{ latest.url | relative_url }}" aria-label="Read {{ latest.title | escape }}">Read post <span aria-hidden="true">&rarr;</span></a>
     </section>
+    {% endif %}
     <section class="lw-catalog" id="recent-posts" aria-labelledby="catalog-title">
       <h2 id="catalog-title">Posts by year</h2>
       <ul class="taxonomy__index" data-year-index>

@@ -9,50 +9,28 @@
 }
 
 .lw-featured {
-  --featured-outline: #68816c;
-  --featured-star-opacity: .13;
-  --featured-tab-slant: 18px;
-  position: relative;
-  isolation: isolate;
-  padding: 10px clamp(14px, 2.3vw, 28px) 12px;
-  border: 1px solid var(--featured-outline);
-  border-radius: 3px;
-  margin: 2.75rem 0 1.15rem;
+  padding: 14px clamp(16px, 2.3vw, 24px);
+  border: 1px solid var(--border);
+  border-inline-start: 3px solid var(--accent);
+  border-radius: 6px;
+  margin: 1.5rem 0;
   background: var(--bg-secondary);
 }
-[data-theme="dark"] .lw-featured { --featured-outline: #bc9a6b; --featured-star-opacity: .16; }
-.lw-featured::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  z-index: -1;
-  pointer-events: none;
-  background: var(--accent);
-  opacity: var(--featured-star-opacity);
-  mask: url('../images/home/latest-post-stars.svg') 0 0 / 104px 76px repeat;
-}
 .lw-featured__meta {
-  position: absolute;
-  inset-inline-start: -1px;
-  inset-block-end: calc(100% + 1px);
-  isolation: isolate;
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: .15rem .65rem;
-  max-inline-size: 100%;
-  padding: .45rem calc(var(--featured-tab-slant) + 10px) .4rem 14px;
+  gap: .3rem .8rem;
+  margin-block-end: .5rem;
 }
-.lw-featured__meta::before, .lw-featured__meta::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  clip-path: polygon(0 0, calc(100% - var(--featured-tab-slant)) 0, 100% 100%, 0 100%);
+.lw-featured__read {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  margin-block-start: .5rem;
+  font: 600 .75rem var(--editorial-sans);
 }
-.lw-featured__meta::before { z-index: -2; background: var(--featured-outline); }
-.lw-featured__meta::after { z-index: -1; inset: 1px 1px 0; background: var(--lw-accent-soft); }
+.lw-featured a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .lw-featured__content { display: grid; align-items: center; gap: 6px; }
 .lw-featured h2 { font: 400 clamp(1.25rem, 2.15vw, 1.9rem)/1.13 var(--editorial-serif); margin: 0; min-inline-size: 0; overflow-wrap: anywhere; }
 .lw-featured .lw-featured__label, .lw-featured time { margin: 0; font: .7rem var(--editorial-sans); color: var(--text-secondary); }

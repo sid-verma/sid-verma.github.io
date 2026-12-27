@@ -6,3 +6,11 @@
 
 @import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // skin
 @import "minimal-mistakes"; // main partials
+
+/* Keep links free of underlines in every state, including theme overrides. */
+a:any-link,
+a:any-link:hover,
+a:any-link:focus,
+a:any-link:active {
+  text-decoration: none !important;
+}
