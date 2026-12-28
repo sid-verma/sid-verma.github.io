@@ -136,15 +136,3 @@ The job of the CMO (and the algorithm) is to balance **Efficiency** (ROAS) and *
 - The Sweet Spot = Using MMM to fund the top of the funnel just enough to feed the bottom.
 
 > *"Don't eat your seed corn."*
----
-title: "Funnel Tradeoffs in Advertising: Optimizing Awareness, Conversion, and Retention"
-date: 2025-12-01
-categories:
-  - Artificial Intelligence
-  - Machine Learning
-tags:
-  - ad-tech
-  - funnel-optimization
-  - measurement
-  - incrementality
----

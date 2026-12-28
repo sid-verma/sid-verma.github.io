@@ -154,15 +154,3 @@ Bid optimization turns a binary "buy/no-buy" decision into a probabilistic portf
 
 > *"The market can remain irrational longer than you can remain solvent."* — Keynes
 > *"Unless you have a PID controller."* — Ad Tech Engineer
----
-title: "Online Bid Optimization: Real-Time Control for Advertising Markets"
-date: 2025-08-01
-categories:
-  - Artificial Intelligence
-  - Machine Learning
-tags:
-  - ad-tech
-  - bid-optimization
-  - auctions
-  - reinforcement-learning
----
