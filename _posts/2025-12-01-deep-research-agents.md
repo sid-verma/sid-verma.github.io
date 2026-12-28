@@ -147,15 +147,3 @@ They don't just find links; they **synthesize knowledge**.
 The next generation of CEOs will have a fleet of these agents reading the entire internet every morning.
 
 > *"Knowledge is power. Synthesis is leverage."*
----
-title: "Deep Research Agents: Automating Literature Review and Synthesis"
-date: 2025-12-01
-categories:
-  - Artificial Intelligence
-  - Machine Learning
-tags:
-  - agentic-ai
-  - llm
-  - research-agents
-  - rag
----

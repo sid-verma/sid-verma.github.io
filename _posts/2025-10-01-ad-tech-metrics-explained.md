@@ -135,15 +135,3 @@ Metrics guide the algorithms.
 - **Lag** rules the reality.
 
 > *"If you torture the data long enough, it will confess."* — Ronald Coase
----
-title: "Ad Tech Metrics Explained: CTR, CVR, ROAS, and Incrementality"
-date: 2025-10-01
-categories:
-  - Artificial Intelligence
-  - Machine Learning
-tags:
-  - ad-tech
-  - metrics
-  - incrementality
-  - measurement
----
