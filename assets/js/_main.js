@@ -53,13 +53,15 @@ $(document).ready(function() {
     }, 400);
   });
 
-  // Smooth scrolling
-  var scroll = new SmoothScroll('a[href*="#"]', {
-    offset: 20,
-    speed: 400,
-    speedAsDuration: true,
-    durationMax: 500
-  });
+  // The editorial rail uses native fragment scrolling and browser history.
+  if (!document.body.matches('.layout--article, .layout--home')) {
+    new SmoothScroll('a[href*="#"]', {
+      offset: 20,
+      speed: 400,
+      speedAsDuration: true,
+      durationMax: 500
+    });
+  }
 
   // Gumshoe scroll spy init
   if($("nav.toc").length > 0) {
