@@ -472,24 +472,48 @@
 // 8. Code block copy button
 // ============================================================
 (function () {
-  document.querySelectorAll('div.highlight pre, pre.highlight').forEach(function (pre) {
-    var code = pre.querySelector('code');
+  document.querySelectorAll('div.highlight pre, pre.highlight, .layout--article .page__content > pre').forEach(function (pre) {
+    if (pre.closest('.article-figure') || pre.querySelector('.language-mermaid')) return;
+    var code = pre.querySelector('.rouge-code code, .rouge-code pre') || pre.querySelector('code');
     var source = code ? code.textContent : pre.textContent;
     var btn = document.createElement('button');
     btn.className = 'copy-btn';
     btn.textContent = 'Copy';
     btn.type = 'button';
     btn.setAttribute('aria-label', 'Copy code to clipboard');
-    pre.style.position = 'relative';
-    pre.appendChild(btn);
     var feedback = document.createElement('span');
     feedback.className = 'sr-only';
     feedback.setAttribute('role', 'status');
-    pre.parentNode.insertBefore(feedback, pre.nextSibling);
+
+    if (pre.closest('.layout--article .page__content')) {
+      // Rouge nests separate gutter and code pre elements when line numbers are on.
+      if (pre.closest('.rouge-gutter, .rouge-code')) return;
+      var block = pre.closest('.highlighter-rouge, figure.highlight') || pre;
+      var languageClass = Array.from(block.classList).concat(code ? Array.from(code.classList) : [])
+        .find(function (name) { return name.startsWith('language-'); });
+      var language = languageClass ? languageClass.slice('language-'.length) : 'text';
+      var labels = { js: 'JavaScript', javascript: 'JavaScript', python: 'Python', sql: 'SQL', bash: 'Shell', sh: 'Shell', plaintext: 'Text', text: 'Text' };
+      var label = document.createElement('span');
+      label.textContent = labels[language] || language;
+      var toolbar = document.createElement('div');
+      toolbar.className = 'article-code__toolbar';
+      toolbar.append(label, btn, feedback);
+      var panel = document.createElement('div');
+      panel.className = 'article-code';
+      block.before(panel);
+      panel.append(toolbar, block);
+      pre.tabIndex = 0;
+      pre.setAttribute('role', 'region');
+      pre.setAttribute('aria-label', label.textContent + ' code example');
+    } else {
+      pre.style.position = 'relative';
+      pre.appendChild(btn);
+      pre.after(feedback);
+    }
     var reset;
 
     btn.addEventListener('click', function () {
-      var text = code ? code.textContent : source;
+      var text = source;
       clearTimeout(reset);
       var copy = navigator.clipboard && window.isSecureContext
         ? navigator.clipboard.writeText(text)

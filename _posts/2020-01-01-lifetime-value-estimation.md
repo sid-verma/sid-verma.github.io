@@ -29,9 +29,11 @@ LTV prediction is foundational for subscription businesses, e-commerce, gaming, 
 
 The diagram below summarizes the core components of LTV and how RFM analysis rolls them up into customer segments:
 
-{% drawio path="assets/diagrams/ltv-components.drawio" page_number=0 height=520 %}
-
-*Figure: LTV components (frequency, monetary value, retention) and how RFM scores map customers into value-based segments.*
+{% capture diagram %}{% drawio path="assets/diagrams/ltv-components.drawio" page_number=0 height=520 %}{% endcapture %}
+<figure class="article-figure">
+  <div class="article-figure__canvas">{{ diagram | replace: '<iframe ', '<iframe loading="lazy" title="Interactive diagram" ' }}</div>
+  <figcaption>LTV components (frequency, monetary value, retention) and how RFM scores map customers into value-based segments.</figcaption>
+</figure>
 
 **Key components**:
 - **Monetary value**: How much does the customer spend per transaction?

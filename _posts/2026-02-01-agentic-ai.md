@@ -30,9 +30,11 @@ From coding assistants to research agents to customer service automation, agenti
 
 At a high level, an agent repeatedly observes the world, thinks about what to do next, and acts using tools:
 
-{% drawio path="assets/diagrams/agent-loop.drawio" page_number=0 height=520 %}
-
-*Figure: Agentic AI loop showing how Observe, Think, and Act steps interact with tools and feed back into new observations.*
+{% capture diagram %}{% drawio path="assets/diagrams/agent-loop.drawio" page_number=0 height=520 %}{% endcapture %}
+<figure class="article-figure">
+  <div class="article-figure__canvas">{{ diagram | replace: '<iframe ', '<iframe loading="lazy" title="Interactive diagram" ' }}</div>
+  <figcaption>Agentic AI loop showing how Observe, Think, and Act steps interact with tools and feed back into new observations.</figcaption>
+</figure>
 
 1. **Observe**: Receive task or feedback from environment
 2. **Think**: Reason about what to do next
