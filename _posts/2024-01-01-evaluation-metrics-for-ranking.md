@@ -38,9 +38,11 @@ Choosing the wrong metric leads you astray. Optimize for the wrong thing, and yo
 
 Before diving into the formulas, this decision tree summarizes when each metric is most appropriate:
 
-{% drawio path="assets/diagrams/evaluation-metrics-decision-tree.drawio" page_number=0 height=460 %}
-
-*Figure: Decision tree for choosing between MRR, MAP, and NDCG based on query type and relevance labels.*
+{% capture diagram %}{% drawio path="assets/diagrams/evaluation-metrics-decision-tree.drawio" page_number=0 height=460 %}{% endcapture %}
+<figure class="article-figure">
+  <div class="article-figure__canvas">{{ diagram | replace: '<iframe ', '<iframe loading="lazy" title="Interactive diagram" ' }}</div>
+  <figcaption>Decision tree for choosing between MRR, MAP, and NDCG based on query type and relevance labels.</figcaption>
+</figure>
 
 ### Precision@K and Recall@K
 

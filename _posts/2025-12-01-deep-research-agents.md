@@ -38,10 +38,12 @@ Most research agents use a **DFS (Depth-First Search)** approach with a "satisfa
 
 ```mermaid
 graph TD
+    accTitle: How a research agent branches and follows sources
+    accDescr: The agent splits a research goal into sub-questions, then follows a promising search result to a primary source.
     Goal[User Goal: Analyze Competitors] --> Plan[Generate 3 Sub-Questions]
-    Plan --> Q1[Q1: Who are they?]
-    Plan --> Q2[Q2: Revenue?]
-    Plan --> Q3[Q3: Strategy?]
+    Plan --> Q1["Q1: Who are they?"]
+    Plan --> Q2["Q2: Revenue?"]
+    Plan --> Q3["Q3: Strategy?"]
 
     Q1 --> Search1[Search: 'Nike competitors']
     Search1 --> Read1[Read: Article 1]

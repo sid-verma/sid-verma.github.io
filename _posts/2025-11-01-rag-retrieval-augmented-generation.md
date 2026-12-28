@@ -28,9 +28,11 @@ Instead of relying solely on what the model memorized during training, RAG retri
 
 The diagram below shows the end-to-end RAG pipeline—from the user query, through retrieval and context construction, to grounded generation:
 
-{% drawio path="assets/diagrams/rag-architecture.drawio" page_number=0 height=560 %}
-
-*Figure: RAG architecture connecting the query encoder, vector database, document store, and LLM to produce grounded answers.*
+{% capture diagram %}{% drawio path="assets/diagrams/rag-architecture.drawio" page_number=0 height=560 %}{% endcapture %}
+<figure class="article-figure">
+  <div class="article-figure__canvas">{{ diagram | replace: '<iframe ', '<iframe loading="lazy" title="Interactive diagram" ' }}</div>
+  <figcaption>RAG architecture connecting the query encoder, vector database, document store, and LLM to produce grounded answers.</figcaption>
+</figure>
 
 ### Basic Pipeline
 

@@ -28,9 +28,11 @@ But A/B testing done wrong leads to false conclusions. P-hacking, underpowered t
 
 At a high level, a trustworthy A/B test follows the workflow below—from experiment design and power analysis through randomization, data collection, analysis, and interpretation:
 
-{% drawio path="assets/diagrams/ab-testing-workflow.drawio" page_number=0 height=620 %}
-
-*Figure: End-to-end A/B testing workflow from experiment design and power analysis to randomization, data collection, analysis, and decision-making.*
+{% capture diagram %}{% drawio path="assets/diagrams/ab-testing-workflow.drawio" page_number=0 height=620 %}{% endcapture %}
+<figure class="article-figure">
+  <div class="article-figure__canvas">{{ diagram | replace: '<iframe ', '<iframe loading="lazy" title="Interactive diagram" ' }}</div>
+  <figcaption>End-to-end A/B testing workflow from experiment design and power analysis to randomization, data collection, analysis, and decision-making.</figcaption>
+</figure>
 
 ### Hypothesis Testing
 
