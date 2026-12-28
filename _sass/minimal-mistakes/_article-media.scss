@@ -109,7 +109,7 @@
   }
 
   .article-figure__canvas a { display: block; }
-  .article-figure__canvas :is(img, iframe) { display: block; margin-inline: auto; }
+  .page__content .article-figure .article-figure__canvas :is(img, iframe) { display: block; margin-inline: auto; }
   .article-figure__canvas img { max-block-size: 680px; block-size: auto; inline-size: auto; object-fit: contain; }
   .article-figure__canvas iframe { border: 0; }
   .article-figure__source,

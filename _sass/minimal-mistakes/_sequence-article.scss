@@ -55,28 +55,6 @@
   text-wrap: wrap;
 }
 
-.scroll-rail--sequence .scroll-rail__checkpoint.is-current .scroll-rail__label { font-weight: 650; }
-.scroll-rail--sequence .is-deeper .scroll-rail__label { padding-inline-start: 1.15rem; }
-.scroll-rail--sequence .scroll-rail__checkpoint.is-article-title .scroll-rail__label { font-family: var(--editorial-serif); font-size: 14px; }
-
-@media (min-width: 1410px) {
-  .scroll-rail--sequence { bottom: 80px; }
-  .scroll-rail--sequence .scroll-rail__track { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
-  .scroll-rail--sequence .scroll-rail__viewport { display: none; }
-  .scroll-rail--sequence .scroll-rail__checkpoint {
-    position: relative;
-    left: auto;
-    right: auto;
-    transform: none;
-    gap: 5px;
-    min-height: 27px;
-    padding: 4px 4px 4px 0;
-  }
-  .scroll-rail--sequence .scroll-rail__checkpoint.is-current { background: var(--lw-accent-soft); border-inline-start: 2px solid var(--accent); }
-  .scroll-rail--sequence .scroll-rail__checkpoint.is-article-title { margin-bottom: .45rem; }
-  .scroll-rail--sequence .scroll-rail__checkpoint:focus-visible { outline-offset: -2px; }
-}
-
 @media (max-width: 600px) {
   .sequence-article__hero { block-size: clamp(100px, 30vw, 160px); }
   .sequence-article__art { object-position: center 40%; }

@@ -1,32 +1,82 @@
-const assert=require('node:assert/strict');
-const {chromium}=require('node:module').createRequire(process.env.REA_ENTRY)('playwright-core');
-const fs=require('node:fs'),path=require('node:path');const out=(process.env.QA_OUTPUT || path.resolve(__dirname,'../qa/scroll-rail'));fs.mkdirSync(out,{recursive:true});
-(async()=>{const browser=await chromium.launch({executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});const page=await browser.newPage({viewport:{width:1440,height:1000},colorScheme:'light'});const errors=[],results=[];page.on('pageerror',e=>errors.push(e.message));
-const waitCurrent=(label,timeout=15000)=>page.waitForFunction(lbl=>document.querySelector('[data-scroll-rail] [aria-current="location"]')?.textContent===lbl,label,{timeout}).then(()=>true).catch(()=>false);
-const jumpTo=async(locator,label)=>{for(let attempt=0;attempt<3;attempt++){await locator.click();if(await waitCurrent(label))return;await page.waitForTimeout(250);}throw new Error(`could not activate scroll checkpoint ${label}`);};
-try{
-await page.goto('http://127.0.0.1:4407/');const rail=page.locator('[data-scroll-rail]');assert.equal(await rail.count(),1,'homepage year rail exists');
-const expected=await page.locator('[data-lw-post-row] time').evaluateAll(es=>[...new Set(es.map(e=>e.dateTime.slice(0,4)))]);
-assert.deepEqual(await rail.locator('[data-rail-label]').allTextContents(),expected);
-const firstYear=expected[0],lastYear=expected.at(-1);await jumpTo(rail.getByRole('link',{name:lastYear,exact:true}),lastYear);
-assert.equal(await rail.locator('[aria-current="location"]').textContent(),lastYear);
-assert.equal(await page.evaluate(()=>scrollY>0),true,'year jump scrolls the feed');
-await page.screenshot({path:path.join(out,'home-year-rail.png')});
-await page.getByLabel('Filter by tag').selectOption('trivia');await page.waitForTimeout(150);assert.equal(await rail.locator('a').count(),1,'filter removes unavailable year checkpoints');
-results.push({test:'year checkpoints, jump and filtered-year reconciliation',years:expected});
-await page.goto('http://127.0.0.1:4407/posts/future-of-ai/');assert.equal(await rail.count(),1);
-const sections=await page.locator('.page__content > h2,.page__content > h3').count();assert.equal(await rail.locator('a').count(),sections+1);
-const target=rail.locator('a').nth(2),label=await target.textContent();await jumpTo(target,label);
-await page.mouse.move(1100,700);await page.waitForTimeout(350);
-const opacity=await rail.locator('[data-rail-label]').evaluateAll(es=>es.map(e=>parseFloat(getComputedStyle(e).opacity)));assert(Math.min(...opacity)>=.75,'inactive labels stay legible');
-const spacing=await rail.locator('.scroll-rail__checkpoint').evaluateAll(es=>{const tops=es.map(e=>e.getBoundingClientRect().top);return Math.min(...tops.slice(1).map((t,i)=>t-tops[i]));});assert(spacing>=18,'checkpoint spacing stays clean');
-assert.equal(await page.locator('.page__content').evaluate(e=>getComputedStyle(e).opacity),'1','reading content never fades');
-await page.screenshot({path:path.join(out,'article-section-rail.png')});
-await page.locator('#theme-toggle').click();await page.waitForTimeout(300);await page.screenshot({path:path.join(out,'article-dark.png')});
-const railTrack=rail.locator('.scroll-rail__track');
-await railTrack.evaluate(el=>{el.scrollTop=el.scrollHeight;});
-const lastBox=await rail.locator('[data-rail-label]').last().boundingBox();assert(lastBox.y+lastBox.height<1000-70,'last checkpoint is reachable above the footer');
-await page.emulateMedia({reducedMotion:'reduce'});assert.equal(await rail.locator('[data-rail-label]').first().evaluate(e=>getComputedStyle(e).transitionDuration),'0s');
-for(const width of [320,390,768,1024,1440]){await page.setViewportSize({width,height:900});assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);if(width<1100){assert(await page.locator('[data-rail-toggle]').isVisible());await page.locator('[data-rail-toggle]').click();assert.equal(await page.locator('[data-rail-toggle]').getAttribute('aria-expanded'),'true');await page.keyboard.press('Escape');assert.equal(await page.locator('[data-rail-toggle]').getAttribute('aria-expanded'),'false');}results.push({test:'responsive rail',width,pass:true});}
-const noJs=await browser.newPage({javaScriptEnabled:false});await noJs.goto('http://127.0.0.1:4407/posts/future-of-ai/');assert((await noJs.locator('.page__content').innerText()).length>500);await noJs.close();
-assert.deepEqual(errors,[]);fs.writeFileSync(path.join(out,'results.json'),JSON.stringify({results,errors},null,2));console.log(JSON.stringify({results,errors},null,2));}finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1});
+const assert = require('node:assert/strict');
+const { chromium } = require('node:module').createRequire(process.env.REA_ENTRY)('playwright-core');
+const base = process.env.BLOG_URL || 'http://127.0.0.1:4407';
+const article = base + '/posts/deep-research-agents/';
+
+(async () => {
+  const browser = await chromium.launch({
+    executablePath: process.env.QUIZ_CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+  });
+  try {
+    const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce' });
+    const rail = page.locator('[data-scroll-rail]');
+    const active = rail.locator('[aria-current="location"]');
+    const toggle = rail.getByRole('button');
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+
+    await page.goto(base + '/');
+    const years = await page.locator('[data-year-group]').evaluateAll(groups => groups.map(group => group.dataset.yearGroup));
+    assert.deepEqual(await rail.locator('[data-rail-label]').allTextContents(), years);
+    await page.getByLabel('Filter by tag').selectOption('trivia');
+    assert.equal(await rail.locator('a').count(), 1);
+
+    async function checkJump(hash) {
+      await page.waitForURL(url => url.hash === hash);
+      await page.waitForFunction(fragment => {
+        const target = document.getElementById(decodeURIComponent(fragment.slice(1)));
+        const gap = target.getBoundingClientRect().top - document.querySelector('.lw-header').offsetHeight;
+        const current = document.querySelector('[data-scroll-rail] [aria-current="location"]');
+        return gap >= 0 && gap <= 32 && current?.hash === fragment;
+      }, hash);
+      assert.equal(await active.getAttribute('href'), hash);
+    }
+
+    await page.goto(article);
+    const chapter = rail.getByRole('link', { name: 'Chapter II: The Architecture of Synthesis' });
+    const chapterHash = await chapter.getAttribute('href');
+    await chapter.click();
+    await checkJump(chapterHash);
+    assert.equal(await page.evaluate(() => '#' + document.activeElement.id), chapterHash);
+    const next = rail.getByRole('link', { name: 'Chapter IV: Building a Toy Research Agent' });
+    const nextHash = await next.getAttribute('href');
+    await next.click();
+    await checkJump(nextHash);
+    await page.goBack();
+    await checkJump(chapterHash);
+    await page.goForward();
+    await checkJump(nextHash);
+
+    const progress = page.locator('#reading-progress');
+    const reading = await progress.evaluate(el => Number(el.style.transform.match(/scaleX\(([^)]+)/)[1]));
+    assert(reading > 0 && reading < 1);
+    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+    await page.waitForFunction(() => document.querySelector('#reading-progress').style.transform === 'scaleX(1)');
+
+    await page.setViewportSize({ width: 390, height: 850 });
+    await page.goto(article + chapterHash);
+    await checkJump(chapterHash);
+    await toggle.click();
+    assert.equal(await toggle.getAttribute('aria-expanded'), 'true');
+    assert(await active.evaluate(link => link === document.activeElement));
+    await page.keyboard.press('Escape');
+    assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+    assert(await toggle.evaluate(button => button === document.activeElement));
+    await toggle.click();
+    await next.click();
+    await checkJump(nextHash);
+    assert.equal(await toggle.getAttribute('aria-expanded'), 'false');
+
+    const noScript = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 390, height: 850 } });
+    await noScript.goto(article + chapterHash);
+    assert(await noScript.locator('.page__content h2').first().isVisible());
+    assert.equal(await noScript.locator('[data-scroll-rail]').count(), 0);
+    assert.deepEqual(errors, []);
+    console.log('Verified year filters, article jumps, direct fragments, history, progress, and mobile keyboard focus.');
+  } finally {
+    await browser.close();
+  }
+})().catch(error => {
+  console.error(error);
+  process.exitCode = 1;
+});

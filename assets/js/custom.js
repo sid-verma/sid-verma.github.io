@@ -52,37 +52,6 @@
 })();
 
 // ============================================================
-// 2. Reading progress bar
-// ============================================================
-(function () {
-  var bar = document.getElementById('reading-progress');
-  var article = document.querySelector('.page__content');
-  if (!bar || !article) return;
-  var ticking = false;
-
-  function updateProgress() {
-    var rect = article.getBoundingClientRect();
-    var header = document.querySelector('.lw-header');
-    var top = header ? header.getBoundingClientRect().height : 0;
-    var available = window.innerHeight - top;
-    var max = rect.height - available;
-    var pct = max > 0 ? ((top - rect.top) / max) * 100 : (rect.bottom <= window.innerHeight ? 100 : 0);
-    bar.style.width = Math.max(0, Math.min(pct, 100)) + '%';
-    ticking = false;
-  }
-
-  window.addEventListener('scroll', function () {
-    if (ticking) return;
-    ticking = true;
-    (window.requestAnimationFrame || window.setTimeout)(updateProgress);
-  }, { passive: true });
-  window.addEventListener('resize', updateProgress);
-  window.addEventListener('load', updateProgress);
-  if ('ResizeObserver' in window) new ResizeObserver(updateProgress).observe(article);
-  updateProgress();
-})();
-
-// ============================================================
 // 3. Mobile navigation drawer
 // ============================================================
 (function () {
