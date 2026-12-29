@@ -2,11 +2,11 @@ const { readFileSync } = require('node:fs');
 const katex = require('katex');
 
 const expressions = JSON.parse(readFileSync(0, 'utf8'));
-const rendered = expressions.map(({ tex, display }, index) => {
+const rendered = expressions.map(({ tex, display, vector }, index) => {
   try {
     return katex.renderToString(tex, {
       displayMode: display,
-      output: 'htmlAndMathml',
+      output: vector ? 'mathml' : 'htmlAndMathml',
       throwOnError: true,
       strict: 'error',
       trust: false

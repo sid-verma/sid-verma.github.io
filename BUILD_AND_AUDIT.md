@@ -51,9 +51,24 @@ and `\lvert … \rvert` for absolute values or cardinality so Markdown never
 mistakes mathematical bars for table separators. Use regular dollar signs
 with prices, for example `$10`, and write `\$` for a dollar sign inside TeX.
 
-The build uses the pinned [KaTeX server-side API](https://katex.org/docs/api)
-to render every expression as HTML and MathML. Math pages load the matching
-stylesheet and fonts from the site. Run
-`python3 script/test-article-math.py _site` after building to check that each
-source expression made it to the published article. Unsupported syntax
-fails the Jekyll build with the post filename and expression.
+[Terence Tao’s blog](https://terrytao.wordpress.com/category/expository/tricks/)
+delivers equations as pre-rendered WordPress LaTeX images. This site uses the
+same approach with local SVG vectors typeset with [Tectonic](https://tectonic-typesetting.github.io/en-US/)
+and Computer Modern. Each post loads a single sprite. At build time,
+[KaTeX](https://katex.org/docs/api) supplies the MathML for assistive technology.
+It also supplies a local visual preview for any formula awaiting regeneration.
+
+After editing a formula, build the site and refresh the sprites. The generator
+requires Tectonic and Python 3.10+ with `pymupdf==1.26.7`.
+
+```bash
+bundle exec jekyll build
+python3 script/render-article-math-vectors.py _site
+bundle exec jekyll build
+python3 script/test-article-math.py _site
+```
+
+Commit the changed sprites in `assets/math` and the metrics in
+`_data/article_math_vectors.json` alongside the source edits. CI checks that
+every source expression has matching MathML and a published SVG symbol.
+Unsupported syntax fails the build with the post filename and expression.

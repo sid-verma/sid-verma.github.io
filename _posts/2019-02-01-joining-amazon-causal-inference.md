@@ -56,7 +56,14 @@ To estimate causal effects from observational data:
 2. **Ignorability** (Unconfoundedness): $$Y(0), Y(1) \perp T \mid X$$ — no unmeasured confounders
 3. **Positivity**: $$0 < P(T=1 \mid X) < 1$$ — all units have some chance of treatment
 
-When these hold: $$\mathbb{E}[Y(1) - Y(0) \mid X] = \mathbb{E}[Y \mid T=1, X] - \mathbb{E}[Y \mid T=0, X]$$
+When these hold:
+
+$$
+\begin{aligned}
+&\mathbb{E}[Y(1) - Y(0) \mid X] \\
+&\quad = \mathbb{E}[Y \mid T=1, X] - \mathbb{E}[Y \mid T=0, X]
+\end{aligned}
+$$
 
 ## Key Algorithms and Methods
 
