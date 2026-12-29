@@ -451,7 +451,7 @@
     btn.type = 'button';
     btn.setAttribute('aria-label', 'Copy code to clipboard');
     var feedback = document.createElement('span');
-    feedback.className = 'sr-only';
+    feedback.className = 'visually-hidden';
     feedback.setAttribute('role', 'status');
 
     if (pre.closest('.layout--article .page__content')) {
