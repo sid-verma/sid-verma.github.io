@@ -1,26 +1,52 @@
-# Research framework preview
+# Astro research site
 
-This foundation implements the Astro and Svelte proposal from the [migration blueprint](../docs/migration/architecture.md). It has a plain reading page at `/` and a synthetic causal-inference experiment at `/fixtures/causal/`.
+Astro renders the homepage, all articles, sequences, category archive, About, Contact, Random Deviations, historical URL aliases and the custom 404. The causal notebook at `/lab/causal/` is authored in MDX and loads its Svelte figure when visible.
 
-The content adapter reads the existing source with the locked Ruby renderers and exports validated article bodies, metadata, heading fragments and route references to the ignored `.generated/` directory. Run `npm run prepare:content` followed by `npm run check:content` to verify all 51 articles and their 639 equations before changing page templates.
+The [architecture blueprint](../docs/migration/architecture.md) documents the staged migration and optional future compute and service integrations.
 
-Use a standard Node.js 24 installation with npm. Direct dependencies are pinned in this directory's lockfile.
+## Build and inspect
+
+Use a standard Node.js 24 installation with npm and the locked Ruby dependencies. From the repository root, install both toolchains.
 
 ```sh
-cd _research
-npm ci
-npm run build
-npx playwright install chromium
-npm test
-npm run preview -- --host 127.0.0.1
+npm ci --ignore-scripts
+bundle install
+npm --prefix _research ci
+npm --prefix _research run build
+npm --prefix _research run check
+npm --prefix _research run preview -- --host 127.0.0.1
 ```
 
-Open the URL printed by Astro. If a background preview is running, use `npm run preview -- stop` before restarting it. The tests run their own foreground server on port 4329. Set `CHROME_PATH` to an installed Chrome executable to use it in local tests.
+Open the URL printed by Astro. Stop a background preview with `npm --prefix _research run preview -- stop`.
 
-The reading page contains HTML and CSS. The figure renders its initial SVG, estimate and data table on the server and loads Svelte when it enters the viewport. The slider updates an assumed trend, while observed values stay fixed. Controls activate after hydration. With JavaScript disabled, the default chart and disclosure table remain readable.
+The build generates an ignored `.generated/` directory with the reference Jekyll artifact and the content contract. Astro writes the candidate site to `dist/`. Its public input allows only compiled styles, artwork, math, diagrams, vendor math assets, robots policy, the excerpt search index and the standalone trivia release.
 
-The preview uses system fonts and local assets. Its five browser checks cover script-free reading, disabled-JavaScript output, synchronized keyboard interaction, light/dark layouts from 320 to 1440 px, same-origin requests and a 60 KiB gzip ceiling for all generated figure JS.
+## Authoring
 
-`research-preview.yml` runs a separate build and browser check with read-only repository permissions. Jekyll skips the underscored source directory. The publication check rejects preview source, preview chunks and fixture routes in the production artifact. Generated output, dependencies and browser reports are ignored by Git.
+Keep legacy articles in `_posts/` and collection/profile data in `_data/`. The locked Ruby converter supplies their existing Kramdown, Liquid, draw.io and LaTeX behavior. Astro owns their page templates and public paths. Rebuild after editing legacy content or shared Sass.
 
-During local verification in Codex, the application-bundled Node runtime rejected native build bindings. The standard Node binary under the Codex runtime cache worked. `ASTRO_TELEMETRY_DISABLED=1` also avoids writing Astro's telemetry preferences outside the workspace. These are local environment choices.
+New interactive notebooks can use MDX under `src/content/notebooks/`. The causal notebook demonstrates a local Svelte component with a server-rendered figure, exact values and visibility-triggered hydration. Use single-dollar delimiters for inline LaTeX and double-dollar blocks for display equations. KaTeX renders them during the build with MathML and matching local styles and fonts. Add a typed route in `src/lib/routes.ts` to publish another notebook. Native Astro and MDX edits support the usual Astro development server.
+
+Public article URLs and heading fragments are checked against the reference artifact. Historical category URLs receive HTML alias pages because GitHub Pages serves static files. The game keeps its existing origin, path, storage key and export format.
+
+## Verify
+
+Run from the repository root after the build.
+
+```sh
+bundle exec ruby script/test-research-site.rb
+bundle exec ruby script/site_audit.rb . _research/dist
+python3 script/test-migration-routes.py _research/dist
+python3 script/test-article-math.py _research/dist
+python3 script/test-publish-privacy.py _research/dist
+npm --prefix _research exec playwright install chromium
+npm --prefix _research run test:site
+npm --prefix _research run build:fixtures
+npm --prefix _research test
+```
+
+Set `CHROME_PATH` to an installed Chrome executable for local browser tests. The site tests use port 4330. The fixture tests use port 4329 and a separate `dist-fixtures/` build. Fixtures stay outside production routing.
+
+The browser checks exercise the entire article collection, mobile layout, JavaScript-disabled reading, search, filters, history, theme persistence, profile sections and the interactive figure. Static checks compare all article bodies, heading IDs, equations, SVG symbols and local links. Existing scripts under `script/` continue to accept `BLOG_URL` for deeper visual and game regression checks.
+
+Codex's application-bundled Node rejected native build bindings during local verification. The standard Node binary in its runtime cache worked. `ASTRO_TELEMETRY_DISABLED=1` avoids writing telemetry preferences outside the workspace.

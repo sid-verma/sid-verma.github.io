@@ -90,7 +90,9 @@ class SiteAudit
 
   def audit_assets
     audit_size("assets/js/lunr/lunr-store.js", SOURCE_SEARCH_BUDGET, "source Lunr template")
-    audit_size(File.join(@destination, "assets/js/lunr/lunr-store.js"), BUILT_SEARCH_BUDGET, "built Lunr search store")
+    search_index = File.join(@destination, "assets/search.json")
+    search_index = File.join(@destination, "assets/js/lunr/lunr-store.js") unless File.file?(search_index)
+    audit_size(search_index, BUILT_SEARCH_BUDGET, "built excerpt search index")
     audit_size("assets/images/home/renaissance-topic-sheet.jpg", HOME_IMAGE_BUDGET, "homepage atlas delivery image")
 
     dimensions = image_dimensions(path("assets/images/home/renaissance-topic-sheet.jpg"))

@@ -9,15 +9,26 @@
   "scripts": {
     "prepare:content": "bundle exec ruby ../script/export-research-content.rb",
     "check:content": "node scripts/check-content.mjs",
+    "check": "astro check",
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "node scripts/build.mjs",
+    "build:fixtures": "node scripts/build.mjs --fixtures",
     "preview": "astro preview",
-    "test": "playwright test"
+    "test": "playwright test",
+    "test:site": "playwright test --config playwright.site.config.mjs"
   },
   "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@astrojs/markdown-remark": "7.4.0",
+    "@astrojs/mdx": "8.2.1",
     "@astrojs/svelte": "9.1.7",
     "@playwright/test": "1.66.1",
+    "@types/node": "24.19.5",
     "astro": "7.5.4",
-    "svelte": "5.63.0"
+    "katex": "0.16.47",
+    "rehype-katex": "7.0.1",
+    "remark-math": "6.0.0",
+    "svelte": "5.63.0",
+    "typescript": "6.0.3"
   }
 }

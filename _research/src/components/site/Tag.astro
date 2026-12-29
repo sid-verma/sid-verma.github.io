@@ -1,0 +1,5 @@
+---
+import { slugify } from '../../lib/presentation';
+const { tag } = Astro.props;
+---
+<a href={`/?tag=${slugify(tag)}#recent-posts`} class="lw-tag-chip" data-filter-tag={slugify(tag)}>{tag}</a>

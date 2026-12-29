@@ -1,10 +1,10 @@
-import { readFileSync } from 'node:fs';
 import { z } from 'astro/zod';
+import snapshot from '../../.generated/content.json' with { type: 'json' };
 
 const publicPath = z.string().regex(/^\/(?:[a-z0-9-]+\/)*$/);
 const postSchema = z.object({
   id: z.string(), source: z.string(), path: publicPath, slug: z.string(),
-  title: z.string().min(1), date: z.string().datetime({ offset: true }),
+  title: z.string().min(1), date: z.iso.datetime({ offset: true }),
   layout: z.string(), hidden: z.boolean(),
   tags: z.array(z.string()), categories: z.array(z.string()),
   excerpt: z.string(), html: z.string(), minutes: z.number().int().positive(),
@@ -21,7 +21,7 @@ export const contentSchema = z.object({
   routes: z.array(z.object({ path: publicPath, ids: z.array(z.string()), title: z.string() })),
   site: z.object({
     title: z.string(), name: z.string(), description: z.string(),
-    author: z.object({ name: z.string() }).passthrough(), words_per_minute: z.number(),
+    author: z.looseObject({ name: z.string() }), words_per_minute: z.number(),
   }),
   data: z.object({
     navigation: z.object({ main: z.array(z.object({ title: z.string(), url: publicPath })) }),
@@ -29,7 +29,7 @@ export const contentSchema = z.object({
     sequence_tile_art: z.record(z.string(), z.record(z.string(), z.array(z.number().positive()))),
     about_resume: z.record(z.string(), z.unknown()),
     deviations: z.array(z.object({ name: z.string(), tiles: z.array(z.object({
-      name: z.string(), url: publicPath, icon: z.string(), credit: z.string(), credit_url: z.string().url(),
+      name: z.string(), url: publicPath, icon: z.string(), credit: z.string(), credit_url: z.url(),
     })) })),
   }),
 }).superRefine((content, context) => {
@@ -45,9 +45,7 @@ export const contentSchema = z.object({
   }
 });
 
-export const content = contentSchema.parse(JSON.parse(
-  readFileSync(new URL('../../.generated/content.json', import.meta.url), 'utf8'),
-));
+export const content = contentSchema.parse(snapshot);
 export type Post = z.infer<typeof postSchema>;
 export type Sequence = z.infer<typeof sequenceSchema>;
 export const posts = content.posts;

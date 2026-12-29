@@ -1,0 +1,19 @@
+---
+import { posts } from '../../lib/content';
+import { slugify, truncate } from '../../lib/presentation';
+const names = [...new Set(posts.flatMap(post => post.categories))];
+const groups = names.map(name => ({ name, posts: posts.filter(post => post.categories.includes(name)) })).sort((a, b) => b.posts.length - a.posts.length);
+---
+<div id="main" role="main"><section class="archive">
+  <h1 id="page-title" class="page__title">Posts by Category</h1>
+  <ul class="taxonomy__index">{groups.map(group => <li><a href={`#${slugify(group.name)}`}><strong>{group.name}</strong> <span class="taxonomy__count">{group.posts.length}</span></a></li>)}</ul>
+  {groups.map(group => <section id={slugify(group.name)} class="taxonomy__section">
+    <h2 class="archive__subtitle">{group.name}</h2>
+    <div class="entries-list">{group.posts.map(post => <div class="list__item"><article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">
+      <h2 class="archive__item-title no_toc" itemprop="headline"><a href={post.path} rel="permalink">{post.title}</a></h2>
+      <p class="page__meta"><span class="page__meta-readtime">{post.minutes} minute read</span></p>
+      <p class="archive__item-excerpt" itemprop="description">{truncate(post.excerpt, 160)}</p>
+    </article></div>)}</div>
+    <a href="#page-title" class="back-to-top">Back to Top ↑</a>
+  </section>)}
+</section></div>

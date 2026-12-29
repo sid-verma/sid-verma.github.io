@@ -12,7 +12,7 @@ test('reading page ships HTML and CSS without scripts', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Ideas are easier to understand when you can move them.');
   await expect(page.getByRole('link', { name: /What would have happened anyway/ })).toHaveAttribute('href', '/fixtures/causal/');
   expect(scripts).toEqual([]);
-  const html = await readFile('dist/index.html', 'utf8');
+  const html = await readFile('dist-fixtures/index.html', 'utf8');
   expect(html).not.toContain('<script');
   expect(html).not.toContain('<astro-island');
 });
@@ -75,7 +75,7 @@ test('preview makes only same-origin requests and keeps JS under the figure budg
   await slider.scrollIntoViewIfNeeded();
   await expect(slider).toBeEnabled();
   expect([...origins]).toEqual(['http://127.0.0.1:4329']);
-  const directory = 'dist/_research-assets';
+  const directory = 'dist-fixtures/_research-assets';
   const files = (await readdir(directory)).filter(file => file.endsWith('.js'));
   expect(files.length).toBeGreaterThan(0);
   let bytes = 0;

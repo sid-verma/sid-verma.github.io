@@ -1,0 +1,55 @@
+---
+import { sequences, postBySlug, content, type Sequence } from '../../lib/content';
+import { artFor } from '../../lib/presentation';
+import PostRow from './PostRow.astro';
+interface Props { sequence?: Sequence }
+const { sequence } = Astro.props;
+---
+<div id="main" role="main">
+  <section class="archive lw-sequence-page">
+    {sequence ? <>
+      <h1 id="page-title" class="page__title">{sequence.title}</h1>
+      <p>{sequence.description}</p>
+      <p data-sequence-count>{sequence.posts.length} essays</p>
+      <p><a href={`/sequences/#sequence-${sequence.slug}`}>Back to Sequences</a></p>
+      <div class="lw-post-list" data-lw-post-list>{sequence.posts.map(slug => {
+        const post = postBySlug.get(slug)!;
+        return <PostRow post={post} />;
+      })}</div>
+    </> : <>
+      <header class="sequence-gallery__intro">
+        <h1 id="page-title" class="page__title">A few enduring curiosities</h1>
+        <p>Some questions stay with me long enough to become a sequence. These essays explore what draws me to a subject: how a theory explains something familiar, where its assumptions break down in a complicated world, and the less obvious questions that emerge along the way.</p>
+      </header>
+      <nav class="sequence-gallery__index" aria-label="Sequence topics" data-sequence-tabs>{sequences.map(topic =>
+        <a id={`topic-${topic.slug}`} href={`#sequence-${topic.slug}`}>{topic.title}</a>
+      )}</nav>
+      <div class="sequence-gallery">{sequences.map(topic => {
+        const featured = topic.posts.slice(0, 8);
+        const defaultSlug = featured.find(slug => content.data.sequence_tile_art[topic.slug]?.[slug]);
+        const defaultArt = defaultSlug ? artFor(topic.slug, defaultSlug, topic.panel) : `/assets/images/sequences/provisional/composition-${topic.panel}.webp`;
+        return <article class="sequence-panel" id={`sequence-${topic.slug}`}>
+          <h2 class="sequence-panel__heading">{topic.title}</h2>
+          <div class="sequence-mosaic" data-mosaic aria-label={`${topic.title} featured essays`}>
+            <img class="sequence-mosaic__art" data-mosaic-art src={defaultArt} alt="" loading="lazy" decoding="async" />
+            {Array.from({length: 9}, (_, cell) => {
+              const post = postBySlug.get(featured[cell]);
+              const all = cell === 8;
+              const key = all ? '_overview' : post ? post.slug : `_interlude-${cell}`;
+              const art = artFor(topic.slug, key, cell);
+              const copy = <><span class="mosaic-tile__scrim" aria-hidden="true"></span><span class="mosaic-tile__copy">{all ? <>Read the full sequence <span aria-hidden="true">↗</span></> : post?.title}</span></>;
+              return all || post
+                ? <a class:list={['mosaic-tile', all && 'mosaic-tile--all']} data-sequence-full={all || undefined} data-mosaic-tile data-art-src={art} href={all ? `/sequences/${topic.slug}/` : post!.path}>{copy}</a>
+                : <div class="mosaic-tile mosaic-tile--art" data-mosaic-tile data-art-src={art} tabindex="0" role="img" aria-label={`${topic.title} artwork study ${cell + 1}`}></div>;
+            })}
+          </div>
+          <p class="sequence-panel__description">{topic.description}</p>
+        </article>;
+      })}</div>
+    </>}
+  </section>
+</div>
+<script>
+  import '../../../../assets/js/sequence-mosaic.js';
+  import '../../../../assets/js/post-preview.js';
+</script>

@@ -34,5 +34,10 @@ jobs:
       - run: npm run prepare:content
       - run: npm run check:content
       - run: npm run build
+      - run: npm run check
+      - run: bundle exec ruby ../script/test-research-site.rb
+      - run: python3 ../script/test-publish-privacy.py dist
+      - run: npm run build:fixtures
       - run: npx playwright install --with-deps chromium
       - run: npm test
+      - run: npm run test:site

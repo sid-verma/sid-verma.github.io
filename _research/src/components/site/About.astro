@@ -1,0 +1,46 @@
+---
+import { content } from '../../lib/content';
+interface Card { title: string; art?: string; art_dark?: string; date: string; subtitle: string; summary: string; details?: string[]; tags: string[] }
+interface Resume {
+  intro: string; portrait?: string; headings: Record<string, string>;
+  experience: Card[]; research: Card[]; interests: Card[];
+  education: { institution: string; degree: string; date: string; location: string; gpa: string }[];
+  certifications: {title: string; issuer: string; date: string}[]; skills: string[];
+}
+const resume = content.data.about_resume as unknown as Resume;
+const sections = ['Intro', 'Experience', 'Research', 'Education', 'Interests'];
+---
+<main id="main" class="about-resume" data-about-resume>
+  <header class="about-resume__banner" data-about-banner>
+    <h1><span data-about-headline="intro">Hi! I'm <a class="about-resume__sid" href="https://www.linkedin.com/in/sidv1993/">Sid</a>. <span aria-hidden="true">👋</span></span>{Object.entries(resume.headings).map(([key, heading]) => <span data-about-headline={key} hidden>I'm <strong>{heading.replace("I'm ", '')}</strong></span>)}</h1>
+  </header>
+  <div class="about-resume__masthead">
+    {resume.portrait && <img class="about-resume__portrait" src={resume.portrait} alt="Portrait of Sid Verma" width="240" height="240" />}
+    <nav class="about-resume__nav" aria-label="About sections" data-about-nav>{sections.map(label => <a id={`about-tab-${label.toLowerCase()}`} href={`#${label.toLowerCase()}`} aria-controls={label.toLowerCase()}>{label}</a>)}</nav>
+  </div>
+  <div class="about-resume__stage">{sections.map(label => {
+    const key = label.toLowerCase();
+    const cards = ['experience', 'research', 'interests'].includes(key) ? resume[key as 'experience' | 'research' | 'interests'] : [];
+    return <section id={key} data-about-panel aria-label={key === 'intro' ? 'Introduction' : undefined} aria-labelledby={key !== 'intro' ? `about-heading-${key}` : undefined} tabindex="-1"><div data-about-body>
+      {key === 'intro' ? <p class="about-resume__intro" data-about-intro tabindex="-1">{resume.intro}</p> : <div class="about-resume__section-title" data-about-section-title><h2 id={`about-heading-${key}`} tabindex="-1">{label}</h2></div>}
+      {key === 'education' ? <div class="about-resume__education">
+        <h3>Degrees</h3><ul>{resume.education.map(item => <li><strong>{item.institution}</strong><span>{item.degree} · {item.date} · {item.location} · GPA {item.gpa}</span></li>)}</ul>
+        <h3>Certifications</h3><ul data-about-certifications>{resume.certifications.map(item => <li><strong>{item.title}</strong><span>{item.issuer} · {item.date}</span></li>)}</ul>
+      </div> : key !== 'intro' && <>
+        <ol class="about-resume__cards">{cards.map(item => <li><article class="about-resume__card">
+          {item.art && <div class="about-resume__card-art" data-resume-art aria-hidden="true">
+            <img src={`/assets/images/about/cards/${item.art}`} alt="" loading="lazy" decoding="async" class:list={[item.art_dark && 'about-resume__art-light']} />
+            {item.art_dark && <img class="about-resume__art-dark" src={`/assets/images/about/cards/${item.art_dark}`} alt="" loading="lazy" decoding="async" />}
+          </div>}
+          <p class="about-resume__date">{item.date}</p>
+          <div class="about-resume__card-copy"><h3>{item.title}</h3><p class="about-resume__subtitle">{item.subtitle}</p><p>{item.summary}</p>
+            {item.details && <details><summary>More details</summary><ul>{item.details.map(detail => <li>{detail}</li>)}</ul></details>}
+            <ul class="about-resume__tags" data-resume-tags aria-label="Methods, skills, and tools">{item.tags.map(tag => <li>{tag}</li>)}</ul>
+          </div>
+        </article></li>)}</ol>
+        {key === 'experience' && <><h3 class="about-resume__skills">Broader toolkit</h3><ul class="about-resume__tags" aria-label="Broader toolkit">{resume.skills.map(skill => <li>{skill}</li>)}</ul></>}
+      </>}
+    </div></section>;
+  })}</div>
+</main>
+<script>import '../../../../assets/js/about-resume.js';</script>

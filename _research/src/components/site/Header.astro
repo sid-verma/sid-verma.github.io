@@ -1,0 +1,20 @@
+---
+import { content } from '../../lib/content';
+const path = Astro.url.pathname;
+const links = content.data.navigation.main;
+const active = links.find(item => item.url !== '/' && path.startsWith(item.url)) || links[0];
+---
+<header class="lw-header" role="banner">
+  <div class="lw-header__inner">
+    <a class="lw-header__brand" href="/">{content.site.title}</a>
+    <span class="lw-header__subtitle">{active.title}</span>
+    <div class="lw-header__actions">
+      <button class="lw-icon-button lw-search-toggle" type="button" aria-label="Open search" aria-controls="lw-search-overlay" aria-expanded="false"><i class="fas fa-search" aria-hidden="true"></i></button>
+      <button id="theme-toggle" class="lw-icon-button" type="button" aria-label="Toggle dark/light mode" aria-pressed="false"><i id="theme-icon" class="fas fa-moon" aria-hidden="true"></i></button>
+      <button class="lw-menu-toggle" id="lw-menu-toggle" type="button" aria-controls="lw-primary-nav" aria-expanded="false" hidden>Menu</button>
+    </div>
+    <nav class="lw-top-nav" id="lw-primary-nav" aria-label="Primary navigation">
+      {links.map(item => <a href={item.url} aria-current={item.url === active.url ? path === item.url ? 'page' : 'location' : undefined}>{item.title}</a>)}
+    </nav>
+  </div>
+</header>

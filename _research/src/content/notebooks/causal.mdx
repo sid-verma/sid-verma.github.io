@@ -1,0 +1,27 @@
+import Counterfactual from '../../components/Counterfactual.svelte';
+
+<header>
+  <p className="research-lab__topic">Causal inference · Interactive notebook</p>
+  <h1 id="page-title">What would have happened anyway?</h1>
+  <p>An observed improvement is only half the story. The other half is the outcome we never get to observe.</p>
+</header>
+
+<Counterfactual client:visible />
+
+<section className="page__content">
+
+## An assumption you can change
+
+The treated group starts eight points higher than the control group. Under parallel trends, its final counterfactual is 66 points. The observed outcome is 78, giving an estimated effect of 12 points.
+
+The slider changes the assumed growth after the intervention. An extra point per period lifts the final counterfactual to 69 and lowers the effect to 9. The observed series stay fixed.
+
+For an assumed extra growth rate $\delta$, the final estimate is
+
+$$
+\widehat{\tau}(\delta) = 78 - \left[54 + (58 - 46) + 3\delta\right].
+$$
+
+This synthetic example explores sensitivity to an assumption. Read the [Difference-in-Differences essay](/posts/difference-in-differences/) for the identification assumptions and methods.
+
+</section>

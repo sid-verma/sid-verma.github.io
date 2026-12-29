@@ -1,0 +1,23 @@
+---
+import type { Post } from '../../lib/content';
+import { content } from '../../lib/content';
+import { formatDate, slugify, topicsFor, truncate } from '../../lib/presentation';
+import Tag from './Tag.astro';
+interface Props { post: Post }
+const { post } = Astro.props;
+---
+<article class="lw-post-row" data-post-slug={post.slug} data-sequence-topics={topicsFor(post).map(topic => topic.slug).join(',')} data-tags={post.tags.map(slugify).join(',')} data-lw-post-row>
+  <button class="lw-post-row__reading-time" type="button" data-preview-toggle disabled aria-expanded="false" aria-controls="lw-post-preview" aria-label={`${post.minutes} min read · Preview ${post.title}`}>{post.minutes}<span>min read</span></button>
+  <div class="lw-post-row__body">
+    <h2 class="lw-post-row__title"><a href={post.path} data-preview-link>{post.title}</a></h2>
+    <div class="lw-post-row__meta">{content.site.author.name} · <time datetime={post.date}>{formatDate(post.date)}</time></div>
+    <template data-post-preview>
+      <span class="lw-preview__eyebrow">Quick read · {post.minutes} min read</span>
+      <h2>{post.title}</h2><p>{post.excerpt}</p>
+      <div class="lw-preview__tags">{post.tags.slice(0, 4).map(tag => <span>{tag}</span>)}</div>
+      <a class="lw-preview__read" href={post.path}>Read the essay <span aria-hidden="true">→</span></a>
+    </template>
+    {post.excerpt && <p class="lw-post-row__excerpt">{truncate(post.excerpt, 150)}</p>}
+    <div class="lw-tag-row">{post.tags.slice(0, 3).map(tag => <Tag tag={tag} />)}</div>
+  </div>
+</article>

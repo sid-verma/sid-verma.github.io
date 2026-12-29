@@ -1,0 +1,50 @@
+---
+import { posts, sequences } from '../../lib/content';
+import { formatDate, slugify, truncate } from '../../lib/presentation';
+import PostRow from './PostRow.astro';
+const essays = posts.filter(post => !post.hidden);
+const latest = essays.find(post => post.layout !== 'deviations');
+const years = [...new Set(essays.map(post => post.date.slice(0, 4)))];
+const tags = [...new Set(essays.flatMap(post => post.tags))];
+---
+<div id="main" role="main">
+  <section class="archive lw-home">
+    <header class="lw-home-intro">
+      <h1>sidv.log</h1>
+      <p class="lw-home-intro__subtitle">My random essays, notes, and unfinished thoughts. Plus a few interesting detours.</p>
+    </header>
+    {latest && <section class="lw-featured" data-featured-post aria-labelledby="featured-title">
+      <div class="lw-featured__meta"><p class="lw-featured__label">Latest Post</p><time datetime={latest.date}>{formatDate(latest.date)}</time></div>
+      <div class="lw-featured__content"><h2 id="featured-title"><a href={latest.path}>{latest.title}</a></h2><p class="lw-featured__excerpt">{truncate(latest.excerpt, 145)}</p></div>
+      <a class="lw-featured__read" href={latest.path} aria-label={`Read ${latest.title}`}>Read post <span aria-hidden="true">→</span></a>
+    </section>}
+    <section class="lw-catalog" id="recent-posts" aria-labelledby="catalog-title">
+      <h2 id="catalog-title">Posts by year</h2>
+      <ul class="taxonomy__index" data-year-index>{years.map(year =>
+        <li data-year={year}><a href={`#year-${year}`}><strong>{year}</strong> <span class="taxonomy__count">{essays.filter(post => post.date.startsWith(year)).length}</span></a></li>
+      )}</ul>
+      <div class="lw-catalog__controls" data-catalog-controls hidden>
+        <label>Sort posts <span class="lw-catalog__select"><select data-sort-posts><option value="newest">Most recent</option><option value="oldest">Least recent</option></select></span></label>
+        <label>Filter by tag <span class="lw-catalog__select"><select data-tag-select>
+          <option value="">Choose a tag</option><option value="sequence">Sequences</option>
+          {sequences.map(topic => <option data-sequence-topic value={topic.slug}>{topic.title}</option>)}
+          {tags.map(tag => <option value={slugify(tag)}>{tag}</option>)}
+        </select></span></label>
+        <div class="lw-catalog__chips" data-active-tags aria-label="Active filters"></div>
+        <button type="button" class="lw-tag-chip" data-clear-tags hidden>Clear filters</button>
+      </div>
+      <div class="lw-density"><p class="lw-feed__status" data-lw-feed-status role="status">{essays.length} posts · Most recent first</p><label class="lw-density-toggle" hidden data-density-control><input type="checkbox" data-density-toggle /> Compact view</label></div>
+      <p class="lw-feed__empty" data-lw-feed-empty hidden>No posts match all selected tags.</p>
+      <div class="lw-post-list" data-lw-post-list>{years.map(year =>
+        <section class="lw-catalog__year" data-year-group={year} id={`year-${year}`}>
+          <h3 class="archive__subtitle">{year}</h3>{essays.filter(post => post.date.startsWith(year)).map(post => <PostRow post={post} />)}
+        </section>
+      )}</div>
+    </section>
+  </section>
+</div>
+<script>
+  import '../../../../assets/js/home-catalog.js';
+  import '../../../../assets/js/post-preview.js';
+  import '../../../../assets/js/scroll-rail.js';
+</script>
