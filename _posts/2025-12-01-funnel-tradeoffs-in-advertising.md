@@ -15,10 +15,10 @@ tags:
 > *"Performance marketing harvests existing demand. Brand marketing creates future demand. If you only harvest, you will starve."*
 
 A common tragedy in Ad Tech:
-1. CFO joins. Demands $ROAS \ge 4.0$.
+1. CFO joins. Demands $$ROAS \ge 4.0$$.
 2. Marketing team cuts TV, YouTube, and "Brand Awareness" because they have low ROAS.
 3. They shift budget to "Retargeting" (showing shoes to people who just looked at shoes).
-4. **Short term**: ROAS skyrockets to $8.0$.
+4. **Short term**: ROAS skyrockets to $$8.0$$.
 5. **Long term**: New user growth flatlines. The brand dies.
 
 This post explores the **Upper Funnel vs Lower Funnel** problem and how to solve it mathematically.
@@ -49,7 +49,9 @@ We need to split metrics.
 | **Upper Funnel** | Lift in Search Volume, Brand Lift | Geo-Experiments / Surveys |
 
 **The Correlation**:
+
 $$Volume(Search) \propto Spend(Brand, t-30 \text{days})$$
+
 There is a lag. Spending on TV today increases Google Search volume next month.
 
 ---
@@ -59,12 +61,13 @@ There is a lag. Spending on TV today increases Google Search volume next month.
 We can model the total system revenue as a coupled differential equation or a multi-stage regression.
 
 $$NewUsers_t = \alpha \cdot BrandSpend_t + \beta \cdot NewUsers_{t-1}$$
+
 $$Conversions_t = \gamma \cdot NewUsers_t \cdot PerfSpend_t$$
 
-If $BrandSpend \to 0$, then $NewUsers \to 0$. Eventually $Conversions \to 0$, no matter how high $PerfSpend$ is.
+If $$BrandSpend \to 0$$, then $$NewUsers \to 0$$. Eventually $$Conversions \to 0$$, no matter how high $$PerfSpend$$ is.
 
 ### Optimization with MMM
-Marketing Mix Modeling (MMM) estimates the $\alpha$ and $\gamma$ parameters without needing user-level tracking.
+Marketing Mix Modeling (MMM) estimates the $$\alpha$$ and $$\gamma$$ parameters without needing user-level tracking.
 
 ---
 

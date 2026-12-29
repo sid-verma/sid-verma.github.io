@@ -63,8 +63,10 @@ MTA models (Shapley, Markov) are granular but biased. Incrementality (RCT) is un
 
 $$iROAS_{channel} = \underbrace{ROAS_{MTA}}_{\text{Always on}} \times \underbrace{\beta_{calibration}}_{\text{From RCT}}$$
 
-If MTA says Facebook ROAS is $4.0$, but a quarterly Geo-Lift test shows actual lift is $2.0$:
+If MTA says Facebook ROAS is $$4.0$$, but a quarterly Geo-Lift test shows actual lift is $$2.0$$:
+
 $$\beta_{FB} = 0.5$$
+
 We effectively "downweight" the biased attribution model using the ground truth from experiments.
 
 ---
@@ -75,9 +77,11 @@ Once we have **Incremental ROAS (iROAS)**, how do we spend the next dollar?
 We use the **Marginal** iROAS. Advertising follows a diminishing returns curve (saturation).
 
 $$Revenue = A \times Spend^B$$
-where $0 < B < 1$.
+
+where $$0 < B < 1$$.
 
 Optimization problem:
+
 $$\max \sum A_i \cdot x_i^{B_i} \text{ subject to } \sum x_i \le Budget$$
 
 This is a convex optimization problem easily solved with Lagrange Multipliers (or `scipy`).
@@ -139,7 +143,7 @@ allocation = optimizer.optimize(total_budget=10000)
 print("Optimal Allocation:", allocation)
 # Optimal Allocation: {'Facebook': 3788.12, 'Google': 5985.45, 'TikTok': 226.43}
 ```
-*Note how Google gets more budget because its $\beta$ (0.8) indicates it scales better than Facebook (0.6).*
+*Note how Google gets more budget because its $$\beta$$ (0.8) indicates it scales better than Facebook (0.6).*
 
 ---
 

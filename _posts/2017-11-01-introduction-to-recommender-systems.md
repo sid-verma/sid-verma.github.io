@@ -56,7 +56,7 @@ For the ML practitioner, recommendation is a unique arena:
 
 ### The User-Item Matrix
 
-At its core, recommendation is matrix completion. We observe a sparse matrix $\mathbf{R} \in \mathbb{R}^{m \times n}$ where $R_{ui}$ is user $u$'s interaction with item $i$. Most entries are missing.
+At its core, recommendation is matrix completion. We observe a sparse matrix $$\mathbf{R} \in \mathbb{R}^{m \times n}$$ where $$R_{ui}$$ is user $$u$$'s interaction with item $$i$$. Most entries are missing.
 
 ```mermaid
 flowchart LR
@@ -112,11 +112,12 @@ Factor the rating matrix into latent representations:
 $$\mathbf{R} \approx \mathbf{P}\mathbf{Q}^T$$
 
 where:
-- $\mathbf{P} \in \mathbb{R}^{m \times k}$: User latent factors (each row is a user's "taste vector")
-- $\mathbf{Q} \in \mathbb{R}^{n \times k}$: Item latent factors (each row is an item's "characteristic vector")
-- $k$: Latent dimension (typically 50-200)
+- $$\mathbf{P} \in \mathbb{R}^{m \times k}$$: User latent factors (each row is a user's "taste vector")
+- $$\mathbf{Q} \in \mathbb{R}^{n \times k}$$: Item latent factors (each row is an item's "characteristic vector")
+- $$k$$: Latent dimension (typically 50-200)
 
 Predicted rating:
+
 $$\hat{R}_{ui} = \mathbf{p}_u^T \mathbf{q}_i = \sum_{f=1}^{k} p_{uf} \cdot q_{if}$$
 
 The latent factors learn interpretable patterns: one dimension might capture "cerebral vs. popcorn," another "romance vs. action."
@@ -130,23 +131,26 @@ The SVD++ model captures this:
 $$\hat{R}_{ui} = \mu + b_u + b_i + \mathbf{p}_u^T\mathbf{q}_i$$
 
 where:
-- $\mu$: Global average rating
-- $b_u$: User bias (tendency to rate high/low)
-- $b_i$: Item bias (overall popularity)
+- $$\mu$$: Global average rating
+- $$b_u$$: User bias (tendency to rate high/low)
+- $$b_i$$: Item bias (overall popularity)
 
 ### Training: ALS and SGD
 
 **Alternating Least Squares (ALS)**:
-1. Fix $\mathbf{Q}$, solve for each $\mathbf{p}_u$ (closed-form)
-2. Fix $\mathbf{P}$, solve for each $\mathbf{q}_i$ (closed-form)
+1. Fix $$\mathbf{Q}$$, solve for each $$\mathbf{p}_u$$ (closed-form)
+2. Fix $$\mathbf{P}$$, solve for each $$\mathbf{q}_i$$ (closed-form)
 3. Repeat until convergence
 
 ALS parallelizes elegantly—each user/item update is independent.
 
 **Stochastic Gradient Descent (SGD)**:
-For each observed $(u, i, R_{ui})$:
+For each observed $$(u, i, R_{ui})$$:
+
 $$e_{ui} = R_{ui} - \hat{R}_{ui}$$
+
 $$\mathbf{p}_u \leftarrow \mathbf{p}_u + \alpha(e_{ui}\mathbf{q}_i - \lambda\mathbf{p}_u)$$
+
 $$\mathbf{q}_i \leftarrow \mathbf{q}_i + \alpha(e_{ui}\mathbf{p}_u - \lambda\mathbf{q}_i)$$
 
 SGD works better for explicit ratings; ALS shines with implicit feedback.
@@ -164,8 +168,8 @@ The implicit feedback formulation (Hu, Koren & Volinsky, 2008):
 $$\min_{\mathbf{P}, \mathbf{Q}} \sum_{u,i} c_{ui}(p_{ui} - \mathbf{p}_u^T\mathbf{q}_i)^2 + \lambda(\|\mathbf{P}\|^2 + \|\mathbf{Q}\|^2)$$
 
 where:
-- $p_{ui} \in \{0, 1\}$: preference (did user interact?)
-- $c_{ui} = 1 + \alpha \cdot r_{ui}$: confidence (more interactions → higher confidence)
+- $$p_{ui} \in \{0, 1\}$$: preference (did user interact?)
+- $$c_{ui} = 1 + \alpha \cdot r_{ui}$$: confidence (more interactions → higher confidence)
 
 The insight: treat missing values as weak negatives (low confidence), not unknown.
 
@@ -199,7 +203,7 @@ Rather than predicting absolute ratings, optimize relative rankings. For each us
 
 $$\sum_{(u,i,j) \in D_s} \log \sigma(\hat{R}_{ui} - \hat{R}_{uj}) - \lambda \|\Theta\|^2$$
 
-where $(u, i, j)$ means user $u$ prefers item $i$ over item $j$.
+where $$(u, i, j)$$ means user $$u$$ prefers item $$i$$ over item $$j$$.
 
 BPR connects recommendation to [Learning to Rank](/posts/learning-to-rank/)—a pairwise ranking loss.
 

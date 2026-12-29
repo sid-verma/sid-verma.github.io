@@ -35,24 +35,27 @@ While neural rankers excel with raw text, tree-based rankers shine when you have
 ### Gradient Boosting for Ranking
 
 Ensemble of trees:
+
 $$F(x) = \sum_{m=1}^M \gamma_m h_m(x)$$
 
 Train by gradient descent in function space:
+
 $$F_m(x) = F_{m-1}(x) + \nu \cdot h_m(x)$$
 
-where $h_m$ fits the negative gradient (pseudo-residuals).
+where $$h_m$$ fits the negative gradient (pseudo-residuals).
 
 ### Lambda Gradients
 
-For ranking pair $(i, j)$ where $y_i > y_j$:
+For ranking pair $$(i, j)$$ where $$y_i > y_j$$:
 
-$$\lambda_{ij} = \frac{-\sigma}{1 + e^{\sigma(s_i - s_j)}} \cdot |\Delta\text{NDCG}_{ij}|$$
+$$\lambda_{ij} = \frac{-\sigma}{1 + e^{\sigma(s_i - s_j)}} \cdot \lvert \Delta\text{NDCG}_{ij} \rvert$$
 
-The $|\Delta\text{NDCG}_{ij}|$ term weights errors by their impact: swapping items near the top matters more.
+The $$\lvert \Delta\text{NDCG}_{ij} \rvert$$ term weights errors by their impact: swapping items near the top matters more.
 
 ### Tree Splitting for LambdaMART
 
 For each leaf, the lambda gradient determines split value:
+
 $$\text{Leaf value} = \frac{\sum_i \lambda_i}{\sum_i \lambda_i (1 - \lambda_i) + \text{regularization}}$$
 
 Using Newton step (second-order approximation) for faster convergence.
@@ -228,6 +231,7 @@ Combine neural features with tree-based ranking:
 ### Unbiased LambdaMART
 
 Weight samples by inverse propensity to correct position bias:
+
 $$\lambda_{ij}^{unbiased} = \frac{\lambda_{ij}}{P(\text{observe } i, j)}$$
 
 ## Comparison with Methods

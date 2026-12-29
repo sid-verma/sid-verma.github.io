@@ -47,23 +47,28 @@ Before diving into the formulas, this decision tree summarizes when each metric 
 ### Precision@K and Recall@K
 
 **Precision@K**: Fraction of top-K results that are relevant
-$$P@K = \frac{|\text{relevant} \cap \text{top-K}|}{K}$$
+
+$$P@K = \frac{\lvert \text{relevant} \cap \text{top-K} \rvert}{K}$$
 
 **Recall@K**: Fraction of all relevant documents in top-K
-$$R@K = \frac{|\text{relevant} \cap \text{top-K}|}{|\text{relevant}|}$$
+
+$$R@K = \frac{\lvert \text{relevant} \cap \text{top-K} \rvert}{\lvert \text{relevant} \rvert}$$
 
 ### Mean Reciprocal Rank (MRR)
 
 Position of **first** relevant result:
-$$\text{MRR} = \frac{1}{|Q|}\sum_{q=1}^{|Q|} \frac{1}{\text{rank}_q}$$
+
+$$\text{MRR} = \frac{1}{\lvert Q \rvert}\sum_{q=1}^{\lvert Q \rvert} \frac{1}{\text{rank}_q}$$
 
 Best when there's one main answer (navigational queries, QA).
 
 ### Mean Average Precision (MAP)
 
 Average precision across recall levels:
-$$\text{AP} = \frac{\sum_{k=1}^n P@k \cdot \text{rel}(k)}{|\text{relevant}|}$$
-$$\text{MAP} = \frac{1}{|Q|}\sum_{q=1}^{|Q|} \text{AP}_q$$
+
+$$\text{AP} = \frac{\sum_{k=1}^n P@k \cdot \text{rel}(k)}{\lvert \text{relevant} \rvert}$$
+
+$$\text{MAP} = \frac{1}{\lvert Q \rvert}\sum_{q=1}^{\lvert Q \rvert} \text{AP}_q$$
 
 Considers all relevant documents, not just first. Good for informational queries.
 
@@ -80,9 +85,10 @@ where IDCG is DCG of ideal ranking. NDCG ∈ [0, 1].
 ### Expected Reciprocal Rank (ERR)
 
 Models cascading browsing—user stops at satisfying result:
+
 $$\text{ERR} = \sum_{r=1}^n \frac{1}{r} \prod_{i=1}^{r-1}(1 - R_i) \cdot R_r$$
 
-where $R_i = \frac{2^{rel_i} - 1}{2^{max\_rel}}$ is probability of satisfaction.
+where $$R_i = \frac{2^{rel_i} - 1}{2^{max\_rel}}$$ is probability of satisfaction.
 
 ## Mathematical Properties
 

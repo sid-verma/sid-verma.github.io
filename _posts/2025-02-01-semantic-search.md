@@ -60,7 +60,7 @@ InfoNCE loss for learning embeddings:
 
 $$\mathcal{L} = -\log\frac{\exp(\text{sim}(q, d^+)/\tau)}{\sum_{d \in \{d^+\} \cup D^-} \exp(\text{sim}(q, d)/\tau)}$$
 
-where $\tau$ is temperature, $d^+$ is positive (relevant) document, $D^-$ are negatives.
+where $$\tau$$ is temperature, $$d^+$$ is positive (relevant) document, $$D^-$$ are negatives.
 
 ### Similarity Measures
 

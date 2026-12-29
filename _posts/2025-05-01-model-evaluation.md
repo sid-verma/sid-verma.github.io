@@ -52,7 +52,8 @@ Model outputs probabilities; you choose threshold:
 ### What is Calibration?
 
 A model is calibrated if predicted probability matches actual probability:
-$$P(Y=1 | \hat{p} = 0.8) = 0.8$$
+
+$$P(Y=1 \mid \hat{p} = 0.8) = 0.8$$
 
 Overconfident: predicts 0.9 when actually 0.6
 Underconfident: predicts 0.5 when actually 0.8
@@ -60,7 +61,8 @@ Underconfident: predicts 0.5 when actually 0.8
 ### Measuring Calibration
 
 **Expected Calibration Error (ECE)**:
-$$\text{ECE} = \sum_{b=1}^{B} \frac{n_b}{N} |acc(b) - conf(b)|$$
+
+$$\text{ECE} = \sum_{b=1}^{B} \frac{n_b}{N} \lvert acc(b) - conf(b) \rvert$$
 
 Bin predictions, compare average confidence to accuracy.
 
@@ -224,7 +226,7 @@ print(f"  Brier Score: {cal['brier_score']:.4f}")
 
 ### Measuring Disparities
 
-$$\text{Disparate Impact} = \frac{P(\hat{Y}=1|A=0)}{P(\hat{Y}=1|A=1)}$$
+$$\text{Disparate Impact} = \frac{P(\hat{Y}=1 \mid A=0)}{P(\hat{Y}=1 \mid A=1)}$$
 
 Rule of thumb: Disparate impact < 0.8 indicates bias.
 

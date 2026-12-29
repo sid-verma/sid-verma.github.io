@@ -47,18 +47,19 @@ Instead of randomizing users, we randomize:
 - **Classrooms/Schools**: For EdTech products.
 
 ### The Math: Inflation Factor
-Clustering treats a group of $N$ users as a single unit, drastically reducing effective sample size. The variance inflation is given by the **Design Effect**:
+Clustering treats a group of $$N$$ users as a single unit, drastically reducing effective sample size. The variance inflation is given by the **Design Effect**:
 
 $$DE = 1 + (m-1)\rho$$
 
 Where:
-- $m$: Average cluster size
-- $\rho$: Intra-class correlation (ICC)
+- $$m$$: Average cluster size
+- $$\rho$$: Intra-class correlation (ICC)
 
 The effective sample size becomes:
+
 $$N_{eff} = \frac{N}{1 + (m-1)\rho}$$
 
-Even a small ICC ($0.01$) with large clusters ($m=1000$) increases variance by $11x$, requiring $11x$ more data.
+Even a small ICC ($$0.01$$) with large clusters ($$m=1000$$) increases variance by $$11x$$, requiring $$11x$$ more data.
 
 ```python
 def calculate_design_effect(cluster_size, icc):
@@ -115,7 +116,7 @@ In a Crossover design, each subject serves as their own control.
 - Period 2: User A gets Control, User B gets Treatment.
 
 ### The Estimator
-We compare $\Delta_A = (Y_{A,T} - Y_{A,C})$ and $\Delta_B = (Y_{B,T} - Y_{B,C})$.
+We compare $$\Delta_A = (Y_{A,T} - Y_{A,C})$$ and $$\Delta_B = (Y_{B,T} - Y_{B,C})$$.
 
 $$ATE = \frac{1}{2} E[(\bar{Y}_{T1} - \bar{Y}_{C1}) + (\bar{Y}_{T2} - \bar{Y}_{C2})]$$
 
@@ -133,17 +134,19 @@ Regardless of design, high variance kills statistical power. **CUPED** (Controll
 Users who buy a lot today probably bought a lot yesterday. We can use pre-experiment data (covariates) to predict the outcome and test on the *residuals*.
 
 ### The Math
-Instead of comparing means of metric $Y$, we compare:
+Instead of comparing means of metric $$Y$$, we compare:
 
 $$Y'_{i} = Y_{i} - \theta (X_{i} - \bar{X})$$
 
-Where $X_i$ is the pre-experiment value of the metric. The optimal $\theta$ is:
+Where $$X_i$$ is the pre-experiment value of the metric. The optimal $$\theta$$ is:
 
 $$\theta = \frac{Cov(Y, X)}{Var(X)}$$
 
-The variance of $Y'$ is reduced by:
+The variance of $$Y'$$ is reduced by:
+
 $$Var(Y') = Var(Y) (1 - \rho^2)$$
-where $\rho$ is the correlation between pre- and post-values. Even moderate correlation ($0.5$) reduces variance by $25\%$, equal to increasing sample size by $33\%$.
+
+where $$\rho$$ is the correlation between pre- and post-values. Even moderate correlation ($$0.5$$) reduces variance by $$25\%$$, equal to increasing sample size by $$33\%$$.
 
 ### Implementation
 
@@ -209,9 +212,9 @@ Sometimes, no design works.
 When you launch a TV ad or a nationwide change, you have N=1 treated unit (the country).
 We build a **Synthetic Control**—a weighted combination of other countries/regions that mimics the treated unit's pre-trend perfectly.
 
-$$J(\mathbf{W}) = || \mathbf{X}_1 - \mathbf{X}_0 \mathbf{W} ||^2$$
+$$J(\mathbf{W}) = \lVert \mathbf{X}_1 - \mathbf{X}_0 \mathbf{W} \rVert^2$$
 
-Subject to $\sum w_i = 1$. The difference between the treated unit and the synthetic unit post-launch is the causal effect.
+Subject to $$\sum w_i = 1$$. The difference between the treated unit and the synthetic unit post-launch is the causal effect.
 
 ---
 

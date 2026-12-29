@@ -39,25 +39,31 @@ LTR bridges IR and ML: use ML techniques optimized for ranking metrics like NDCG
 ### Ranking Metrics
 
 **NDCG (Normalized Discounted Cumulative Gain)**:
+
 $$\text{DCG}_k = \sum_{i=1}^k \frac{2^{rel_i} - 1}{\log_2(i+1)}$$
+
 $$\text{NDCG}_k = \frac{\text{DCG}_k}{\text{IDCG}_k}$$
 
 Higher relevance at higher ranks → higher NDCG.
 
 **MAP (Mean Average Precision)**:
-$$\text{AP} = \frac{\sum_{k=1}^n P(k) \cdot \text{rel}(k)}{|\text{relevant docs}|}$$
+
+$$\text{AP} = \frac{\sum_{k=1}^n P(k) \cdot \text{rel}(k)}{\lvert \text{relevant docs} \rvert}$$
 
 **MRR (Mean Reciprocal Rank)**:
-$$\text{MRR} = \frac{1}{|Q|}\sum_{i=1}^{|Q|} \frac{1}{\text{rank}_i}$$
+
+$$\text{MRR} = \frac{1}{\lvert Q \rvert}\sum_{i=1}^{\lvert Q \rvert} \frac{1}{\text{rank}_i}$$
 
 ### Pointwise Loss
 
 Treat as regression on relevance scores:
+
 $$\mathcal{L}_{\text{pointwise}} = \sum_{q,d} (y_{qd} - f(q, d))^2$$
 
 ### Pairwise Loss
 
 Compare document pairs—should rank more relevant higher:
+
 $$\mathcal{L}_{\text{pairwise}} = \sum_{y_i > y_j} \max(0, f(q, d_j) - f(q, d_i) + \epsilon)$$
 
 ### Listwise Loss
@@ -68,18 +74,21 @@ Optimize ranking directly. ListNet uses cross-entropy on permutation probabiliti
 
 ### RankNet (Pairwise)
 
-Learn probability that $d_i$ should rank above $d_j$:
+Learn probability that $$d_i$$ should rank above $$d_j$$:
+
 $$P_{ij} = \frac{1}{1 + e^{-\sigma(s_i - s_j)}}$$
 
 Minimize cross-entropy:
+
 $$\mathcal{L} = -\bar{P}_{ij}\log P_{ij} - (1-\bar{P}_{ij})\log(1-P_{ij})$$
 
 ### LambdaRank
 
 Weight pairs by their impact on NDCG:
-$$|\Delta\text{NDCG}_{ij}|$$
 
-Lambda gradient: $\lambda_{ij} = |\Delta\text{NDCG}_{ij}| \cdot \frac{-\sigma}{1 + e^{\sigma(s_i - s_j)}}$
+$$\lvert \Delta\text{NDCG}_{ij} \rvert$$
+
+Lambda gradient: $$\lambda_{ij} = \lvert \Delta\text{NDCG}_{ij} \rvert \cdot \frac{-\sigma}{1 + e^{\sigma(s_i - s_j)}}$$
 
 This directly optimizes NDCG despite its non-differentiability.
 
@@ -90,11 +99,13 @@ Combines LambdaRank with gradient boosting (MART). State-of-the-art for traditio
 ### Neural Ranking Models
 
 **Cross-Encoder**: Joint query-document encoding with BERT:
+
 $$\text{score} = \text{MLP}(\text{BERT}([q; d]))$$
 
 Accurate but expensive (can't precompute document representations).
 
 **Bi-Encoder (Two-Tower)**: Separate encoders:
+
 $$\text{score} = \text{sim}(E_q(q), E_d(d))$$
 
 Efficient (precompute document embeddings) but less accurate.
@@ -249,6 +260,7 @@ Address position bias in click data:
 ### Multi-Objective Ranking
 
 Balance relevance, diversity, freshness, revenue:
+
 $$\text{score} = \alpha \cdot \text{relevance} + \beta \cdot \text{diversity} + \gamma \cdot \text{revenue}$$
 
 ## Comparison with Related Methods

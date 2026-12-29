@@ -37,28 +37,30 @@ Traditional models can't distinguish these. Uplift models can.
 
 ### Conditional Average Treatment Effect (CATE)
 
-$$\tau(x) = \mathbb{E}[Y(1) - Y(0) | X = x]$$
+$$\tau(x) = \mathbb{E}[Y(1) - Y(0) \mid X = x]$$
 
-The expected treatment effect for individuals with characteristics $x$.
+The expected treatment effect for individuals with characteristics $$x$$.
 
 ### Fundamental Problem
 
-We observe $Y_i = T_i \cdot Y_i(1) + (1-T_i) \cdot Y_i(0)$
+We observe $$Y_i = T_i \cdot Y_i(1) + (1-T_i) \cdot Y_i(0)$$
 
 Never both potential outcomes for same individual. Must estimate counterfactuals.
 
 ### Transformed Outcome
 
-Under unconfoundedness with propensity $e(x)$:
+Under unconfoundedness with propensity $$e(x)$$:
+
 $$\tilde{Y} = \frac{T \cdot Y}{e(X)} - \frac{(1-T) \cdot Y}{1-e(X)}$$
 
-$\mathbb{E}[\tilde{Y}|X] = \tau(X)$. Regress $\tilde{Y}$ on $X$ to estimate CATE.
+$$\mathbb{E}[\tilde{Y} \mid X] = \tau(X)$$. Regress $$\tilde{Y}$$ on $$X$$ to estimate CATE.
 
 ## Key Methods
 
 ### T-Learner (Two-Model)
 
 Train separate models for treatment and control:
+
 $$\hat{\tau}(x) = \hat{\mu}_1(x) - \hat{\mu}_0(x)$$
 
 Simple but sensitive to model capacity differences.
@@ -66,19 +68,21 @@ Simple but sensitive to model capacity differences.
 ### S-Learner (Single Model)
 
 Single model with treatment as feature:
+
 $$\hat{\mu}(x, t) = f(x, t)$$
+
 $$\hat{\tau}(x) = \hat{\mu}(x, 1) - \hat{\mu}(x, 0)$$
 
 May underestimate effects if treatment signal is weak.
 
 ### X-Learner
 
-1. Fit $\hat{\mu}_0, \hat{\mu}_1$ (T-learner step)
+1. Fit $$\hat{\mu}_0, \hat{\mu}_1$$ (T-learner step)
 2. Impute treatment effects:
-   - For treated: $D_i^1 = Y_i - \hat{\mu}_0(X_i)$
-   - For control: $D_i^0 = \hat{\mu}_1(X_i) - Y_i$
-3. Fit $\hat{\tau}_0, \hat{\tau}_1$ on imputed effects
-4. Combine: $\hat{\tau}(x) = g(x)\hat{\tau}_0(x) + (1-g(x))\hat{\tau}_1(x)$
+   - For treated: $$D_i^1 = Y_i - \hat{\mu}_0(X_i)$$
+   - For control: $$D_i^0 = \hat{\mu}_1(X_i) - Y_i$$
+3. Fit $$\hat{\tau}_0, \hat{\tau}_1$$ on imputed effects
+4. Combine: $$\hat{\tau}(x) = g(x)\hat{\tau}_0(x) + (1-g(x))\hat{\tau}_1(x)$$
 
 Best when treatment/control imbalanced.
 
@@ -212,7 +216,7 @@ print(f"  X-Learner: {np.corrcoef(x_learner.predict_uplift(X_test), true_cate_te
 
 Rank by predicted uplift, measure cumulative effect:
 
-1. Sort by $\hat{\tau}(x)$ descending
+1. Sort by $$\hat{\tau}(x)$$ descending
 2. At each percentile, compute actual lift in that group
 3. Compare to random targeting
 

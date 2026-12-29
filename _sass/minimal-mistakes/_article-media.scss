@@ -103,6 +103,20 @@
     border-radius: 8px;
   }
 
+  .page__content .katex-display {
+    margin-block: 1.4em;
+    padding-block: .2em;
+    overflow-x: auto;
+    text-align: start;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+  }
+
+  .page__content .katex-display > .katex {
+    display: inline-block;
+    min-inline-size: 100%;
+  }
+
   .article-figure__canvas {
     background: #f8f9f6;
     text-align: center;

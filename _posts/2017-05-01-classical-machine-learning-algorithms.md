@@ -69,7 +69,7 @@ flowchart TB
 
 Every ML journey starts here. Linear regression is the "hello world" of statistical learning—seemingly simple, yet containing ideas that pervade all of machine learning.
 
-We seek weights $\mathbf{w}$ that minimize squared error between predictions and targets:
+We seek weights $$\mathbf{w}$$ that minimize squared error between predictions and targets:
 
 $$\hat{y} = \mathbf{w}^T \mathbf{x} + b = \sum_{j=1}^{p} w_j x_j + b$$
 
@@ -85,9 +85,9 @@ This is the Normal Equation—derived by setting the gradient to zero and solvin
 
 ### Logistic Regression: Classification's Workhorse
 
-For binary classification, we need probabilities in $[0, 1]$. The sigmoid (logistic) function transforms any real number:
+For binary classification, we need probabilities in $$[0, 1]$$. The sigmoid (logistic) function transforms any real number:
 
-$$P(y=1|\mathbf{x}) = \sigma(\mathbf{w}^T\mathbf{x}) = \frac{1}{1 + e^{-\mathbf{w}^T\mathbf{x}}}$$
+$$P(y=1 \mid \mathbf{x}) = \sigma(\mathbf{w}^T\mathbf{x}) = \frac{1}{1 + e^{-\mathbf{w}^T\mathbf{x}}}$$
 
 ```mermaid
 flowchart LR
@@ -116,11 +116,11 @@ With high-dimensional features, linear models overfit. **Regularization** adds a
 
 | Type | Formula | Effect |
 |------|---------|--------|
-| L2 (Ridge) | $\mathcal{L} + \lambda\|\mathbf{w}\|_2^2$ | Shrinks weights uniformly |
-| L1 (Lasso) | $\mathcal{L} + \lambda\|\mathbf{w}\|_1$ | Drives some weights to exactly zero (sparsity) |
-| Elastic Net | $\mathcal{L} + \lambda_1\|\mathbf{w}\|_1 + \lambda_2\|\mathbf{w}\|_2^2$ | Best of both |
+| L2 (Ridge) | $$\mathcal{L} + \lambda\lVert\mathbf{w}\rVert_2^2$$ | Shrinks weights uniformly |
+| L1 (Lasso) | $$\mathcal{L} + \lambda\lVert\mathbf{w}\rVert_1$$ | Drives some weights to exactly zero (sparsity) |
+| Elastic Net | $$\mathcal{L} + \lambda_1\lVert\mathbf{w}\rVert_1 + \lambda_2\lVert\mathbf{w}\rVert_2^2$$ | Best of both |
 
-The hyperparameter $\lambda$ controls regularization strength—a key lever in the **bias-variance tradeoff**.
+The hyperparameter $$\lambda$$ controls regularization strength—a key lever in the **bias-variance tradeoff**.
 
 ---
 
@@ -183,9 +183,9 @@ This tradeoff is **the fundamental rhythm of applied ML**. Every modeling decisi
 
 A decision tree recursively partitions feature space with splits that maximize **information gain**:
 
-$$\text{Gain}(S, A) = H(S) - \sum_{v \in \text{Values}(A)} \frac{|S_v|}{|S|} H(S_v)$$
+$$\text{Gain}(S, A) = H(S) - \sum_{v \in \text{Values}(A)} \frac{\lvert S_v \rvert}{\lvert S \rvert} H(S_v)$$
 
-where entropy $H(S) = -\sum_c p_c \log p_c$ measures class impurity.
+where entropy $$H(S) = -\sum_c p_c \log p_c$$ measures class impurity.
 
 ```mermaid
 flowchart TB
@@ -215,8 +215,8 @@ flowchart TB
 In 2001, Leo Breiman introduced **Random Forests**—a breakthrough that addressed trees' variance problem through **bagging** (bootstrap aggregating) and **random feature selection**.
 
 The algorithm:
-1. Create $B$ bootstrap samples (randomly sample with replacement)
-2. For each sample, grow a tree, but at each split, consider only $\sqrt{p}$ random features
+1. Create $$B$$ bootstrap samples (randomly sample with replacement)
+2. For each sample, grow a tree, but at each split, consider only $$\sqrt{p}$$ random features
 3. Average predictions (regression) or vote (classification)
 
 **Why does this work?** Breiman's insight: if trees are uncorrelated, averaging reduces variance without increasing bias much. Random feature selection decorrelates trees by forcing each to find different patterns.
@@ -225,7 +225,7 @@ The error bound from Breiman's original paper:
 
 $$\text{Generalization Error} \leq \frac{\bar{\rho}(1 - s^2)}{s^2}$$
 
-where $\bar{\rho}$ is average tree correlation and $s$ is strength (1 - error rate). Lower correlation → lower error.
+where $$\bar{\rho}$$ is average tree correlation and $$s$$ is strength (1 - error rate). Lower correlation → lower error.
 
 ### Vladimir Vapnik's Support Vector Machines
 
@@ -233,16 +233,16 @@ Vladimir Vapnik, working at AT&T Bell Labs in the 1990s (after decades of founda
 
 $$\min_{\mathbf{w}, b} \frac{1}{2}\|\mathbf{w}\|^2 \quad \text{s.t.} \quad y_i(\mathbf{w}^T\mathbf{x}_i + b) \geq 1 \quad \forall i$$
 
-The margin is $\frac{2}{\|\mathbf{w}\|}$, so minimizing $\|\mathbf{w}\|^2$ maximizes margin.
+The margin is $$\frac{2}{\|\mathbf{w}\|}$$, so minimizing $$\|\mathbf{w}\|^2$$ maximizes margin.
 
 **The kernel trick** enables non-linear boundaries without explicitly computing high-dimensional features:
 
 $$K(\mathbf{x}_i, \mathbf{x}_j) = \phi(\mathbf{x}_i)^T\phi(\mathbf{x}_j)$$
 
 Common kernels:
-- **Linear**: $K(\mathbf{x}, \mathbf{z}) = \mathbf{x}^T\mathbf{z}$
-- **RBF**: $K(\mathbf{x}, \mathbf{z}) = \exp(-\gamma\|\mathbf{x} - \mathbf{z}\|^2)$
-- **Polynomial**: $K(\mathbf{x}, \mathbf{z}) = (\mathbf{x}^T\mathbf{z} + c)^d$
+- **Linear**: $$K(\mathbf{x}, \mathbf{z}) = \mathbf{x}^T\mathbf{z}$$
+- **RBF**: $$K(\mathbf{x}, \mathbf{z}) = \exp(-\gamma\|\mathbf{x} - \mathbf{z}\|^2)$$
+- **Polynomial**: $$K(\mathbf{x}, \mathbf{z}) = (\mathbf{x}^T\mathbf{z} + c)^d$$
 
 SVMs were state-of-the-art for many problems in the 2000s. They remain valuable for high-dimensional, sparse data (text classification) and when margins matter (anomaly detection).
 
@@ -256,13 +256,13 @@ While Random Forests use **bagging** (parallel trees on bootstrapped samples), *
 
 The insight (Friedman, 2001): view boosting as **gradient descent in function space**.
 
-For loss function $L(y, F(\mathbf{x}))$, at iteration $m$:
+For loss function $$L(y, F(\mathbf{x}))$$, at iteration $$m$$:
 
-1. Compute pseudo-residuals: $r_i^{(m)} = -\left[\frac{\partial L(y_i, F(\mathbf{x}_i))}{\partial F(\mathbf{x}_i)}\right]_{F=F_{m-1}}$
-2. Fit tree $h_m$ to residuals
-3. Update model: $F_m(\mathbf{x}) = F_{m-1}(\mathbf{x}) + \eta \cdot h_m(\mathbf{x})$
+1. Compute pseudo-residuals: $$r_i^{(m)} = -\left[\frac{\partial L(y_i, F(\mathbf{x}_i))}{\partial F(\mathbf{x}_i)}\right]_{F=F_{m-1}}$$
+2. Fit tree $$h_m$$ to residuals
+3. Update model: $$F_m(\mathbf{x}) = F_{m-1}(\mathbf{x}) + \eta \cdot h_m(\mathbf{x})$$
 
-The learning rate $\eta$ controls update size—smaller values require more iterations but often achieve better final performance.
+The learning rate $$\eta$$ controls update size—smaller values require more iterations but often achieve better final performance.
 
 ### XGBoost: The Kaggle Champion
 

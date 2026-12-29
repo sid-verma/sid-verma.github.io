@@ -41,9 +41,11 @@ The answer isn't mystical—it's mathematical. Statistical learning theory provi
 All supervised learning can be framed as **Empirical Risk Minimization (ERM)**:
 
 We want to minimize **true risk** (expected loss on the data distribution):
+
 $$R(h) = \mathbb{E}_{(x,y) \sim D}[\ell(h(x), y)]$$
 
-But we can't compute this—we don't know the true distribution $D$. Instead, we minimize **empirical risk** (average loss on training data):
+But we can't compute this—we don't know the true distribution $$D$$. Instead, we minimize **empirical risk** (average loss on training data):
+
 $$\hat{R}(h) = \frac{1}{n}\sum_{i=1}^n \ell(h(x_i), y_i)$$
 
 The question: when does low empirical risk imply low true risk?
@@ -85,12 +87,14 @@ For regression with squared loss, expected test error can be decomposed exactly:
 $$\mathbb{E}[(y - \hat{f}(x))^2] = \underbrace{\text{Bias}[\hat{f}(x)]^2}_{\text{Underfitting}} + \underbrace{\text{Var}[\hat{f}(x)]}_{\text{Overfitting}} + \underbrace{\sigma^2}_{\text{Noise}}$$
 
 **Bias** measures how far the average prediction is from the truth:
+
 $$\text{Bias}[\hat{f}(x)] = \mathbb{E}[\hat{f}(x)] - f(x)$$
 
 **Variance** measures how much predictions vary across different training sets:
+
 $$\text{Var}[\hat{f}(x)] = \mathbb{E}[(\hat{f}(x) - \mathbb{E}[\hat{f}(x)])^2]$$
 
-**Irreducible noise** ($\sigma^2$) is inherent randomness in the target—no model can eliminate it.
+**Irreducible noise** ($$\sigma^2$$) is inherent randomness in the target—no model can eliminate it.
 
 ### The Tradeoff Visualized
 
@@ -132,27 +136,27 @@ flowchart TB
 
 ### Leslie Valiant's Framework
 
-In 1984, Leslie Valiant introduced **Probably Approximately Correct (PAC)** learning. The question: given a hypothesis class $\mathcal{H}$, how many training examples do we need to learn a good hypothesis?
+In 1984, Leslie Valiant introduced **Probably Approximately Correct (PAC)** learning. The question: given a hypothesis class $$\mathcal{H}$$, how many training examples do we need to learn a good hypothesis?
 
 **PAC-learnable**: A concept class is PAC-learnable if there exists an algorithm that, for any target concept and distribution:
-- With probability at least $1 - \delta$ (high confidence)
-- Returns a hypothesis with error at most $\epsilon$ (approximately correct)
-- Using polynomially many examples in $1/\epsilon$, $1/\delta$, and problem size
+- With probability at least $$1 - \delta$$ (high confidence)
+- Returns a hypothesis with error at most $$\epsilon$$ (approximately correct)
+- Using polynomially many examples in $$1/\epsilon$$, $$1/\delta$$, and problem size
 
 ### The Sample Complexity Formula
 
-For a finite hypothesis class $|\mathcal{H}|$:
+For a finite hypothesis class $$\lvert \mathcal{H} \rvert$$:
 
-$$m \geq \frac{1}{\epsilon}\left(\ln|\mathcal{H}| + \ln\frac{1}{\delta}\right)$$
+$$m \geq \frac{1}{\epsilon}\left(\ln\lvert \mathcal{H} \rvert + \ln\frac{1}{\delta}\right)$$
 
-For hypothesis classes characterized by VC dimension $d$:
+For hypothesis classes characterized by VC dimension $$d$$:
 
 $$m \geq \frac{c}{\epsilon^2}\left(d \ln\frac{1}{\epsilon} + \ln\frac{1}{\delta}\right)$$
 
 **Interpretation**:
-- Need more examples for higher accuracy (smaller $\epsilon$)
-- Need more examples for higher confidence (smaller $\delta$)
-- Need more examples for more complex hypothesis classes (larger $d$)
+- Need more examples for higher accuracy (smaller $$\epsilon$$)
+- Need more examples for higher confidence (smaller $$\delta$$)
+- Need more examples for more complex hypothesis classes (larger $$d$$)
 
 ### The Fundamental Theorem
 
@@ -168,7 +172,7 @@ This is profound: it means we can determine learnability purely from hypothesis 
 
 In the 1960s and 1970s, Vladimir Vapnik and Alexey Chervonenkis developed a rigorous measure of hypothesis class complexity: the **VC dimension**.
 
-**Definition**: The VC dimension of a hypothesis class $\mathcal{H}$ is the maximum number of points that can be **shattered** by $\mathcal{H}$—meaning $\mathcal{H}$ can realize all $2^n$ possible labelings.
+**Definition**: The VC dimension of a hypothesis class $$\mathcal{H}$$ is the maximum number of points that can be **shattered** by $$\mathcal{H}$$—meaning $$\mathcal{H}$$ can realize all $$2^n$$ possible labelings.
 
 **Example: Linear classifiers in 2D**
 
@@ -197,12 +201,12 @@ For 4 points, no matter how arranged, there's at least one labeling (like XOR) t
 
 | Hypothesis Class | VC Dimension |
 |-----------------|--------------|
-| Linear classifiers in $\mathbb{R}^d$ | $d + 1$ |
-| Axis-aligned rectangles in $\mathbb{R}^2$ | 4 |
-| Circles in $\mathbb{R}^2$ | 3 |
+| Linear classifiers in $$\mathbb{R}^d$$ | $$d + 1$$ |
+| Axis-aligned rectangles in $$\mathbb{R}^2$$ | 4 |
+| Circles in $$\mathbb{R}^2$$ | 3 |
 | Decision stumps | 2 |
-| 1-hidden-layer neural net (d inputs, k hidden) | $O(dk)$ |
-| k-NN (k=1) | $\infty$ |
+| 1-hidden-layer neural net (d inputs, k hidden) | $$O(dk)$$ |
+| k-NN (k=1) | $$\infty$$ |
 
 **Key insight**: VC dimension captures *representation power*, not number of parameters. Infinite VC dimension means any labeling can be realized—essentially memorization.
 
@@ -212,13 +216,13 @@ Vapnik-Chervonenkis theory gives us:
 
 $$R(h) \leq \hat{R}(h) + \sqrt{\frac{d(\ln(2n/d) + 1) - \ln(\delta/4)}{n}}$$
 
-with probability at least $1 - \delta$.
+with probability at least $$1 - \delta$$.
 
 **Reading this**: True error is bounded by training error plus a complexity term that:
-- Grows with VC dimension $d$ (more complex → larger bound)
-- Shrinks with sample size $n$ (more data → tighter bound)
+- Grows with VC dimension $$d$$ (more complex → larger bound)
+- Shrinks with sample size $$n$$ (more data → tighter bound)
 
-This justifies regularization: by constraining the hypothesis class, we reduce $d$ and tighten the bound.
+This justifies regularization: by constraining the hypothesis class, we reduce $$d$$ and tighten the bound.
 
 ---
 
@@ -228,9 +232,10 @@ This justifies regularization: by constraining the hypothesis class, we reduce $
 
 Given VC theory, Vladimir Vapnik proposed **Structural Risk Minimization** (SRM): don't just minimize training error—balance it against model complexity.
 
-Create nested hypothesis classes: $\mathcal{H}_1 \subset \mathcal{H}_2 \subset ... \subset \mathcal{H}_K$
+Create nested hypothesis classes: $$\mathcal{H}_1 \subset \mathcal{H}_2 \subset ... \subset \mathcal{H}_K$$
 
 For each, compute:
+
 $$\text{Risk Bound}_k = \hat{R}_k + \text{Complexity Penalty}_k$$
 
 Choose the class minimizing this bound.
@@ -254,9 +259,10 @@ flowchart TB
 ### Regularization as SRM
 
 L2-regularized loss:
+
 $$\min_{\mathbf{w}} \frac{1}{n}\sum_{i=1}^n \ell(f_\mathbf{w}(x_i), y_i) + \lambda\|\mathbf{w}\|^2$$
 
-The constraint $\|\mathbf{w}\| \leq B$ defines a hypothesis class with bounded complexity. Larger $\lambda$ → smaller effective class → lower VC dimension → tighter bound (but higher bias).
+The constraint $$\|\mathbf{w}\| \leq B$$ defines a hypothesis class with bounded complexity. Larger $$\lambda$$ → smaller effective class → lower VC dimension → tighter bound (but higher bias).
 
 ---
 
@@ -445,7 +451,7 @@ print(f"Optimal regularization: α = {optimal_alpha:.4f}")
 
 ### What Theory Actually Tells You
 
-1. **Sample complexity scales with model complexity**: The VC generalization bound gives rough guidance. For useful learning, you typically need $n \gg d$.
+1. **Sample complexity scales with model complexity**: The VC generalization bound gives rough guidance. For useful learning, you typically need $$n \gg d$$.
 
 2. **Regularization works because it controls complexity**: L1/L2 penalties shrink the effective hypothesis class.
 

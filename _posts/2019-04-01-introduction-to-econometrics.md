@@ -24,7 +24,7 @@ These methods are directly applicable to industry problems. Tech companies incre
 
 **Econometrics vs. ML**: ML minimizes prediction error on held-out data. Econometrics cares about coefficient interpretation—specifically, what happens when you intervene to change X.
 
-**Endogeneity**: The core problem in econometrics. X is endogenous if $\text{Cov}(X, \epsilon) \neq 0$. Sources include:
+**Endogeneity**: The core problem in econometrics. X is endogenous if $$\text{Cov}(X, \epsilon) \neq 0$$. Sources include:
 - Omitted variable bias (confounding)
 - Measurement error
 - Simultaneity (X affects Y AND Y affects X)
@@ -38,24 +38,26 @@ These methods are directly applicable to industry problems. Tech companies incre
 
 $$Y_i = \beta_0 + \beta_1 X_i + \beta_2 Z_i + \epsilon_i$$
 
-OLS estimates: $\hat{\beta} = (\mathbf{X}^T\mathbf{X})^{-1}\mathbf{X}^T\mathbf{y}$
+OLS estimates: $$\hat{\beta} = (\mathbf{X}^T\mathbf{X})^{-1}\mathbf{X}^T\mathbf{y}$$
 
 ### OLS Assumptions for Causal Interpretation
 
-1. **Linearity**: $E[Y|X]$ is linear in parameters
+1. **Linearity**: $$E[Y \mid X]$$ is linear in parameters
 2. **Random sampling**: Observations are i.i.d.
-3. **No perfect multicollinearity**: $(\mathbf{X}^T\mathbf{X})$ is invertible
-4. **Zero conditional mean**: $E[\epsilon|X] = 0$ ← Critical for causality
-5. **Homoskedasticity**: $\text{Var}(\epsilon|X) = \sigma^2$ (for standard errors)
+3. **No perfect multicollinearity**: $$(\mathbf{X}^T\mathbf{X})$$ is invertible
+4. **Zero conditional mean**: $$E[\epsilon \mid X] = 0$$ ← Critical for causality
+5. **Homoskedasticity**: $$\text{Var}(\epsilon \mid X) = \sigma^2$$ (for standard errors)
 
-When (4) fails, $\hat{\beta}$ is biased and inconsistent.
+When (4) fails, $$\hat{\beta}$$ is biased and inconsistent.
 
 ### Standard Errors and Inference
 
 Standard errors measure coefficient uncertainty:
+
 $$\text{SE}(\hat{\beta}_j) = \sqrt{\hat{\sigma}^2 (\mathbf{X}^T\mathbf{X})^{-1}_{jj}}$$
 
 **Robust (heteroskedasticity-consistent) standard errors** don't assume homoskedasticity:
+
 $$\text{HC SE} = (\mathbf{X}^T\mathbf{X})^{-1}\mathbf{X}^T\text{diag}(\hat{e}_i^2)\mathbf{X}(\mathbf{X}^T\mathbf{X})^{-1}$$
 
 **Clustered standard errors** account for within-group correlation (e.g., by user, by store).
@@ -64,30 +66,32 @@ $$\text{HC SE} = (\mathbf{X}^T\mathbf{X})^{-1}\mathbf{X}^T\text{diag}(\hat{e}_i^
 
 ### Omitted Variable Bias
 
-If we omit variable $Z$ that's correlated with $X$ and affects $Y$:
+If we omit variable $$Z$$ that's correlated with $$X$$ and affects $$Y$$:
 
 $$\hat{\beta}_1 = \beta_1 + \beta_2 \gamma$$
 
-where $\gamma = \frac{\text{Cov}(X, Z)}{\text{Var}(X)}$
+where $$\gamma = \frac{\text{Cov}(X, Z)}{\text{Var}(X)}$$
 
-Bias direction: sign($\beta_2$) × sign($\gamma$)
+Bias direction: sign($$\beta_2$$) × sign($$\gamma$$)
 
 ### Instrumental Variables (IV)
 
-Find instrument $Z$ that:
-1. Affects $X$ (relevance): $\text{Cov}(Z, X) \neq 0$
-2. Doesn't directly affect $Y$ (exclusion): $\text{Cov}(Z, \epsilon) = 0$
+Find instrument $$Z$$ that:
+1. Affects $$X$$ (relevance): $$\text{Cov}(Z, X) \neq 0$$
+2. Doesn't directly affect $$Y$$ (exclusion): $$\text{Cov}(Z, \epsilon) = 0$$
 
 Two-Stage Least Squares (2SLS):
-1. Stage 1: Regress $X$ on $Z$, get fitted values $\hat{X}$
-2. Stage 2: Regress $Y$ on $\hat{X}$
+1. Stage 1: Regress $$X$$ on $$Z$$, get fitted values $$\hat{X}$$
+2. Stage 2: Regress $$Y$$ on $$\hat{X}$$
 
 ### Fixed Effects
 
 Panel data with unit-specific unobserved heterogeneity:
+
 $$Y_{it} = \alpha_i + \beta X_{it} + \epsilon_{it}$$
 
 De-mean to remove fixed effects:
+
 $$Y_{it} - \bar{Y}_i = \beta(X_{it} - \bar{X}_i) + (\epsilon_{it} - \bar{\epsilon}_i)$$
 
 Controls for all time-invariant confounders.
@@ -177,16 +181,19 @@ print(f"First stage F-stat: {iv_result.first_stage.diagnostics['f.stat'].iloc[0]
 ### Generalized Method of Moments (GMM)
 
 Unifies many estimators. Finds parameters satisfying moment conditions:
+
 $$\mathbb{E}[g(Y, X, \theta_0)] = 0$$
 
 ### Maximum Likelihood Estimation
 
 For models where OLS doesn't apply (discrete outcomes, censored data):
-$$\hat{\theta} = \arg\max_\theta \sum_i \log f(Y_i | X_i, \theta)$$
+
+$$\hat{\theta} = \arg\max_\theta \sum_i \log f(Y_i \mid X_i, \theta)$$
 
 ### Quantile Regression
 
 Estimate effects at different points of the outcome distribution, not just the mean:
+
 $$\min_\beta \sum_i \rho_\tau(Y_i - X_i\beta)$$
 
 ## Comparison with Related Methods

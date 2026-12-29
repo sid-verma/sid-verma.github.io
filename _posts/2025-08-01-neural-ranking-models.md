@@ -56,6 +56,7 @@ $$\text{score}(q, d) = \sum_{i \in q} \max_{j \in d} E_{q_i}^T \cdot E_{d_j}$$
 Full transformer attention across query and document:
 
 $$\mathbf{h} = \text{Transformer}([\text{CLS}, q_1, ..., q_m, \text{SEP}, d_1, ..., d_n])$$
+
 $$s = \mathbf{W}^T \mathbf{h}_{CLS}$$
 
 ### Contrastive Training
@@ -70,7 +71,7 @@ Hard negatives (BM25 retrievals that aren't relevant) improve learning.
 
 Per-query-term maximum similarity:
 
-$$\text{MaxSim}(q, d) = \sum_{i=1}^{|q|} \max_{j=1}^{|d|} \mathbf{E}_{q_i}^T \mathbf{E}_{d_j}$$
+$$\text{MaxSim}(q, d) = \sum_{i=1}^{\lvert q \rvert} \max_{j=1}^{\lvert d \rvert} \mathbf{E}_{q_i}^T \mathbf{E}_{d_j}$$
 
 Captures best-matching document term for each query term.
 
@@ -211,6 +212,7 @@ class NeuralReranker:
 ### Knowledge Distillation
 
 Train smaller bi-encoder from cross-encoder teacher:
+
 $$\mathcal{L} = \text{CE}(s_{student}, \sigma(s_{teacher}/T))$$
 
 ### Quantization

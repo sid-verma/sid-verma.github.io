@@ -45,9 +45,9 @@ $$\hat{\tau}_{DiD} = (\bar{Y}_{T,post} - \bar{Y}_{T,pre}) - (\bar{Y}_{C,post} - 
 
 $$Y_{it} = \alpha + \beta_1 \text{Treat}_i + \beta_2 \text{Post}_t + \beta_3 (\text{Treat}_i \times \text{Post}_t) + \epsilon_{it}$$
 
-- $\beta_1$: Pre-treatment difference between groups
-- $\beta_2$: Common time effect
-- $\beta_3$: **DiD estimator** (treatment effect)
+- $$\beta_1$$: Pre-treatment difference between groups
+- $$\beta_2$$: Common time effect
+- $$\beta_3$$: **DiD estimator** (treatment effect)
 
 ### Two-Way Fixed Effects (Generalized DiD)
 
@@ -55,10 +55,10 @@ With multiple periods and units:
 
 $$Y_{it} = \alpha_i + \gamma_t + \beta D_{it} + \epsilon_{it}$$
 
-- $\alpha_i$: Unit fixed effects
-- $\gamma_t$: Time fixed effects
-- $D_{it}$: Treatment indicator
-- $\beta$: Average treatment effect
+- $$\alpha_i$$: Unit fixed effects
+- $$\gamma_t$$: Time fixed effects
+- $$D_{it}$$: Treatment indicator
+- $$\beta$$: Average treatment effect
 
 ## Key Algorithms and Methods
 
@@ -79,7 +79,7 @@ While untestable for the counterfactual period, examine pre-trends:
 
 $$Y_{it} = \alpha_i + \gamma_t + \sum_{k \neq -1} \beta_k \cdot \mathbb{1}[t - t_i^* = k] + \epsilon_{it}$$
 
-Pre-treatment coefficients ($k < 0$) should be zero.
+Pre-treatment coefficients ($$k < 0$$) should be zero.
 
 ### Staggered DiD
 
@@ -186,13 +186,17 @@ plt.savefig('parallel_trends.png', dpi=150)
 Add another comparison dimension when parallel trends is questionable:
 
 $$\tau = [(\text{Treat}, \text{Post}, \text{Affected}) - (\text{Treat}, \text{Pre}, \text{Affected})]$$
+
 $$- [(\text{Treat}, \text{Post}, \text{Unaffected}) - (\text{Treat}, \text{Pre}, \text{Unaffected})]$$
+
 $$- [(\text{Control}, \text{Post}, \text{Affected}) - (\text{Control}, \text{Pre}, \text{Affected})]$$
+
 $$+ [(\text{Control}, \text{Post}, \text{Unaffected}) - (\text{Control}, \text{Pre}, \text{Unaffected})]$$
 
 ### Synthetic Control
 
 When no good control group exists, construct one:
+
 $$\hat{Y}_t^{(0)} = \sum_j w_j Y_{jt}$$
 
 Choose weights to match pre-treatment outcomes.

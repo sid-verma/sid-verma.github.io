@@ -78,11 +78,11 @@ We build an ensemble by summing tree predictions:
 
 $$F_M(x) = \sum_{m=1}^{M} \eta \cdot h_m(x)$$
 
-where $h_m$ is the $m$-th tree and $\eta$ is the learning rate (shrinkage).
+where $$h_m$$ is the $$m$$-th tree and $$\eta$$ is the learning rate (shrinkage).
 
 ### Gradient Descent in Function Space
 
-At iteration $m$, we want to add a tree that most reduces loss:
+At iteration $$m$$, we want to add a tree that most reduces loss:
 
 $$F_m(x) = F_{m-1}(x) + \arg\min_h \sum_{i=1}^n L(y_i, F_{m-1}(x_i) + h(x_i))$$
 
@@ -90,15 +90,15 @@ $$F_m(x) = F_{m-1}(x) + \arg\min_h \sum_{i=1}^n L(y_i, F_{m-1}(x_i) + h(x_i))$$
 
 $$r_{im} = -\left[\frac{\partial L(y_i, F(x_i))}{\partial F(x_i)}\right]_{F=F_{m-1}}$$
 
-We fit tree $h_m$ to these **pseudo-residuals** $r_{im}$.
+We fit tree $$h_m$$ to these **pseudo-residuals** $$r_{im}$$.
 
 ### Loss-Specific Gradients
 
 | Loss Function | Use Case | Gradient (Residual) |
 |--------------|----------|---------------------|
-| Squared Error | Regression | $y_i - F(x_i)$ |
-| Log Loss | Classification | $y_i - \sigma(F(x_i))$ |
-| MAE | Regression | $\text{sign}(y_i - F(x_i))$ |
+| Squared Error | Regression | $$y_i - F(x_i)$$ |
+| Log Loss | Classification | $$y_i - \sigma(F(x_i))$$ |
+| MAE | Regression | $$\text{sign}(y_i - F(x_i))$$ |
 | Huber | Robust Regression | Mixed |
 
 The same algorithm handles regression, classification, ranking—just change the loss.
@@ -110,9 +110,9 @@ XGBoost uses a **second-order Taylor expansion** for more efficient optimization
 $$\mathcal{L}^{(m)} \approx \sum_{i=1}^{n}\left[g_i h_m(x_i) + \frac{1}{2}h_i h_m(x_i)^2\right] + \Omega(h_m)$$
 
 where:
-- $g_i = \frac{\partial L}{\partial F_{m-1}(x_i)}$ — first derivative (gradient)
-- $h_i = \frac{\partial^2 L}{\partial F_{m-1}(x_i)^2}$ — second derivative (Hessian)
-- $\Omega(h_m) = \gamma T + \frac{1}{2}\lambda\sum_j w_j^2$ — regularization
+- $$g_i = \frac{\partial L}{\partial F_{m-1}(x_i)}$$ — first derivative (gradient)
+- $$h_i = \frac{\partial^2 L}{\partial F_{m-1}(x_i)^2}$$ — second derivative (Hessian)
+- $$\Omega(h_m) = \gamma T + \frac{1}{2}\lambda\sum_j w_j^2$$ — regularization
 
 Using the Hessian enables Newton-Raphson-style updates that converge faster than pure gradient descent.
 

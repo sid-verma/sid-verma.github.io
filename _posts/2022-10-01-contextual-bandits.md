@@ -29,39 +29,44 @@ Contextual bandits extend multi-armed bandits by using context (user features, t
 **Key challenge**: Observed rewards are biased—we only see outcomes for actions we took. "What would have happened if we'd shown a different item?"
 
 **Regret**: Difference between optimal policy and our policy:
+
 $$\text{Regret}_T = \sum_{t=1}^T \mathbb{E}[r_t^* - r_t]$$
 
-Good algorithms have sublinear regret: $O(\sqrt{T})$ or $O(\log T)$.
+Good algorithms have sublinear regret: $$O(\sqrt{T})$$ or $$O(\log T)$$.
 
 ## Mathematical Foundations
 
 ### Contextual Bandit Setting
 
-At each round $t$:
-1. Observe context $x_t \in \mathcal{X}$
-2. Choose action $a_t \in \{1, ..., K\}$
-3. Observe reward $r_t = r(x_t, a_t) + \epsilon_t$
+At each round $$t$$:
+1. Observe context $$x_t \in \mathcal{X}$$
+2. Choose action $$a_t \in \{1, ..., K\}$$
+3. Observe reward $$r_t = r(x_t, a_t) + \epsilon_t$$
 
-Goal: Learn policy $\pi: \mathcal{X} \rightarrow \{1, ..., K\}$ that maximizes expected reward.
+Goal: Learn policy $$\pi: \mathcal{X} \rightarrow \{1, ..., K\}$$ that maximizes expected reward.
 
 ### Linear Bandits
 
 Assume linear reward:
-$$\mathbb{E}[r | x, a] = x_a^T \theta_a$$
 
-where $x_a$ is feature vector for action $a$ and $\theta_a$ is unknown parameter.
+$$\mathbb{E}[r \mid x, a] = x_a^T \theta_a$$
+
+where $$x_a$$ is feature vector for action $$a$$ and $$\theta_a$$ is unknown parameter.
 
 ### Upper Confidence Bound (UCB)
 
 Optimism in the face of uncertainty. Choose action with highest:
+
 $$a_t = \arg\max_a \hat{\mu}_a + \beta \cdot \hat{\sigma}_a$$
 
-where $\hat{\mu}_a$ is estimated mean, $\hat{\sigma}_a$ is uncertainty, $\beta$ controls exploration.
+where $$\hat{\mu}_a$$ is estimated mean, $$\hat{\sigma}_a$$ is uncertainty, $$\beta$$ controls exploration.
 
 ### Thompson Sampling
 
 Bayesian approach: sample from posterior of each action's mean:
-$$\tilde{\theta}_a \sim P(\theta_a | \text{history})$$
+
+$$\tilde{\theta}_a \sim P(\theta_a \mid \text{history})$$
+
 $$a_t = \arg\max_a x_t^T \tilde{\theta}_a$$
 
 Naturally balances exploration (high variance) and exploitation (high mean).
@@ -71,17 +76,18 @@ Naturally balances exploration (high variance) and exploitation (high mean).
 ### ε-Greedy
 
 Simplest approach:
-- With probability $1-\epsilon$: choose best action (exploit)
-- With probability $\epsilon$: choose random action (explore)
+- With probability $$1-\epsilon$$: choose best action (exploit)
+- With probability $$\epsilon$$: choose random action (explore)
 
 Simple but inefficient—explores uniformly regardless of uncertainty.
 
 ### LinUCB
 
 Linear reward model with UCB exploration:
+
 $$a_t = \arg\max_a x^T\hat{\theta}_a + \alpha\sqrt{x^T A_a^{-1} x}$$
 
-where $A_a = \sum_t x_t x_t^T$ (for action $a$) and $\hat{\theta}_a = A_a^{-1} b_a$.
+where $$A_a = \sum_t x_t x_t^T$$ (for action $$a$$) and $$\hat{\theta}_a = A_a^{-1} b_a$$.
 
 ### Thompson Sampling for Contextual Bandits
 
@@ -241,9 +247,10 @@ print(f"Thompson Sampling cumulative regret: {cumulative_regret_ts:.2f}")
 ### Off-Policy Evaluation
 
 Estimate policy value from logged data:
-$$\hat{V}(\pi) = \frac{1}{n}\sum_t \frac{\pi(a_t|x_t)}{\mu(a_t|x_t)} r_t$$
 
-where $\mu$ is logging policy (inverse propensity weighting).
+$$\hat{V}(\pi) = \frac{1}{n}\sum_t \frac{\pi(a_t \mid x_t)}{\mu(a_t \mid x_t)} r_t$$
+
+where $$\mu$$ is logging policy (inverse propensity weighting).
 
 ### Batch Bandits
 
@@ -255,6 +262,7 @@ Update policy on batches rather than every observation:
 ### Constrained Bandits
 
 Maximize reward subject to constraints (fairness, budget):
+
 $$\max \mathbb{E}[r(a)] \quad \text{s.t.} \quad \mathbb{E}[c(a)] \leq B$$
 
 ## Summary and Further Reading

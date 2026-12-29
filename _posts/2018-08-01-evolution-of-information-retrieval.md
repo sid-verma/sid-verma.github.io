@@ -34,7 +34,8 @@ The trajectory—Boolean → TF-IDF → BM25 → Neural → Hybrid—illustrates
 
 ### Boolean Model
 
-Document $d$ is relevant if Boolean query $q$ evaluates to true:
+Document $$d$$ is relevant if Boolean query $$q$$ evaluates to true:
+
 $$\text{rel}(d, q) \in \{0, 1\}$$
 
 Operators: AND, OR, NOT. No ranking—documents are relevant or not.
@@ -42,19 +43,23 @@ Operators: AND, OR, NOT. No ranking—documents are relevant or not.
 ### Vector Space Model
 
 Documents and queries as TF-IDF vectors:
-$$\text{sim}(d, q) = \cos(\mathbf{d}, \mathbf{q}) = \frac{\mathbf{d} \cdot \mathbf{q}}{|\mathbf{d}||\mathbf{q}|}$$
+
+$$\text{sim}(d, q) = \cos(\mathbf{d}, \mathbf{q}) = \frac{\mathbf{d} \cdot \mathbf{q}}{\lvert \mathbf{d} \rvert\lvert \mathbf{q} \rvert}$$
 
 ### BM25 Probabilistic Model
 
 Best Match 25 extends TF-IDF with saturation and length normalization:
-$$\text{BM25}(d, q) = \sum_{t \in q} \text{IDF}(t) \cdot \frac{f(t,d)(k_1+1)}{f(t,d) + k_1(1-b+b\frac{|d|}{\text{avgdl}})}$$
+
+$$\text{BM25}(d, q) = \sum_{t \in q} \text{IDF}(t) \cdot \frac{f(t,d)(k_1+1)}{f(t,d) + k_1(1-b+b\frac{\lvert d \rvert}{\text{avgdl}})}$$
 
 ### Neural Relevance
 
 Dense retrieval computes similarity in learned embedding space:
+
 $$\text{sim}(d, q) = \mathbf{E}_q(q)^T \mathbf{E}_d(d)$$
 
 Cross-encoders jointly encode query-document pairs:
+
 $$\text{rel}(d, q) = \text{Transformer}([q; d])$$
 
 ## Key Algorithms and Methods
@@ -162,6 +167,7 @@ hybrid_search("statistical learning patterns")
 ### Multi-Vector Representations (ColBERT)
 
 Instead of single vector, represent documents as sets of token embeddings:
+
 $$\text{sim}(q, d) = \sum_{i \in q} \max_{j \in d} E_{q_i}^T E_{d_j}$$
 
 Enables efficient late interaction with MaxSim.
@@ -169,6 +175,7 @@ Enables efficient late interaction with MaxSim.
 ### Learned Sparse Retrieval (SPLADE)
 
 Learn term importance weights for sparse vectors:
+
 $$w_t = \text{ReLU}(\text{MLP}(h_t)) \cdot \log(1 + \text{ReLU}(\text{MLP}(h_t)))$$
 
 Combines interpretability of sparse with learned representations.

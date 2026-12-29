@@ -28,34 +28,37 @@ This is crucial in high-dimensional settings where you have many potential confo
 1. **Neyman-orthogonal scores**: Construct estimating equations insensitive to nuisance parameter errors
 2. **Cross-fitting**: Avoid overfitting bias by predicting on held-out folds
 
-Together, these allow using any ML method for nuisance estimation while obtaining $\sqrt{n}$-consistent, asymptotically normal treatment effect estimates.
+Together, these allow using any ML method for nuisance estimation while obtaining $$\sqrt{n}$$-consistent, asymptotically normal treatment effect estimates.
 
 ## Mathematical Foundations
 
 ### Partial Linear Model
 
 $$Y = D\theta_0 + g_0(X) + \epsilon$$
+
 $$D = m_0(X) + V$$
 
-where $\theta_0$ is the causal parameter of interest, $g_0$ and $m_0$ are nuisance functions.
+where $$\theta_0$$ is the causal parameter of interest, $$g_0$$ and $$m_0$$ are nuisance functions.
 
 ### Naive Approach Fails
 
-If we estimate $\hat{g}, \hat{m}$ on full sample and plug in:
+If we estimate $$\hat{g}, \hat{m}$$ on full sample and plug in:
+
 $$\hat{\theta} = \frac{\sum_i (D_i - \hat{m}(X_i))(Y_i - \hat{g}(X_i))}{\sum_i (D_i - \hat{m}(X_i))^2}$$
 
-Regularization bias from $\hat{g}, \hat{m}$ contaminates $\hat{\theta}$.
+Regularization bias from $$\hat{g}, \hat{m}$$ contaminates $$\hat{\theta}$$.
 
 ### Neyman-Orthogonality
 
 Construct moment condition:
+
 $$\psi(W; \theta, \eta) = (Y - D\theta - g(X))(D - m(X))$$
 
-where $\eta = (g, m)$ are nuisance parameters.
+where $$\eta = (g, m)$$ are nuisance parameters.
 
-This is **orthogonal**: $\partial_\eta \mathbb{E}[\psi]|_{\eta=\eta_0} = 0$
+This is **orthogonal**: $$\partial_\eta \mathbb{E}[\psi]\vert_{\eta=\eta_0} = 0$$
 
-First-order errors in nuisance estimation don't affect $\hat{\theta}$.
+First-order errors in nuisance estimation don't affect $$\hat{\theta}$$.
 
 ### Cross-Fitting
 
@@ -71,20 +74,22 @@ This avoids overfitting bias by ensuring predictions are always out-of-sample.
 
 1. Split data into K folds
 2. For each fold k:
-   - Train $\hat{g}_{-k}$ predicting Y from X on folds $\neq k$
-   - Train $\hat{m}_{-k}$ predicting D from X on folds $\neq k$
+   - Train $$\hat{g}_{-k}$$ predicting Y from X on folds $$\neq k$$
+   - Train $$\hat{m}_{-k}$$ predicting D from X on folds $$\neq k$$
    - Compute residuals on fold k:
-     - $\tilde{Y}_i = Y_i - \hat{g}_{-k}(X_i)$
-     - $\tilde{D}_i = D_i - \hat{m}_{-k}(X_i)$
+     - $$\tilde{Y}_i = Y_i - \hat{g}_{-k}(X_i)$$
+     - $$\tilde{D}_i = D_i - \hat{m}_{-k}(X_i)$$
 3. Pool residuals across folds
-4. Regress $\tilde{Y}$ on $\tilde{D}$: $\hat{\theta} = (\tilde{D}'\tilde{D})^{-1}\tilde{D}'\tilde{Y}$
+4. Regress $$\tilde{Y}$$ on $$\tilde{D}$$: $$\hat{\theta} = (\tilde{D}'\tilde{D})^{-1}\tilde{D}'\tilde{Y}$$
 
 ### AIPW for Binary Treatment
 
 Augmented IPW combines propensity weighting and outcome regression:
 
 $$\hat{\theta} = \frac{1}{n}\sum_i \left[\hat{\mu}_1(X_i) - \hat{\mu}_0(X_i)\right]$$
+
 $$+ \frac{1}{n}\sum_i \frac{D_i(Y_i - \hat{\mu}_1(X_i))}{\hat{e}(X_i)}$$
+
 $$- \frac{1}{n}\sum_i \frac{(1-D_i)(Y_i - \hat{\mu}_0(X_i))}{1-\hat{e}(X_i)}$$
 
 Doubly robust: consistent if either propensity or outcome model is correct.
@@ -199,7 +204,8 @@ print(f"\nDoubleML library: {dml_plr.coef[0]:.2f} (SE: {dml_plr.se[0]:.2f})")
 ### CATE Estimation
 
 Estimate heterogeneous treatment effects:
-$$\tau(x) = \mathbb{E}[Y(1) - Y(0) | X = x]$$
+
+$$\tau(x) = \mathbb{E}[Y(1) - Y(0) \mid X = x]$$
 
 Methods: Causal Forests, Meta-learners (T-learner, X-learner), DR-learner.
 

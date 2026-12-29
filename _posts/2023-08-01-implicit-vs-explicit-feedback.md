@@ -49,9 +49,11 @@ Inferred from behavior:
 ### Explicit Feedback Modeling
 
 Predict rating directly:
+
 $$\hat{r}_{ui} = f(\mathbf{p}_u, \mathbf{q}_i)$$
 
 Minimize squared error on observed ratings:
+
 $$\mathcal{L} = \sum_{(u,i) \in \text{observed}} (r_{ui} - \hat{r}_{ui})^2$$
 
 ### Implicit Feedback Modeling
@@ -60,23 +62,26 @@ Binary outcomes: interaction happened (1) or not (0).
 But unobserved ≠ negative—just **unknown**.
 
 Weighted matrix factorization:
+
 $$\mathcal{L} = \sum_{u,i} c_{ui}(p_{ui} - \mathbf{p}_u^T\mathbf{q}_i)^2$$
 
-where $c_{ui} = 1 + \alpha \cdot (\text{interaction count})$ gives higher confidence to observed interactions.
+where $$c_{ui} = 1 + \alpha \cdot (\text{interaction count})$$ gives higher confidence to observed interactions.
 
 ### Bayesian Personalized Ranking (BPR)
 
 Learn from pairwise comparisons:
+
 $$\mathcal{L}_{BPR} = -\sum_{u,i,j} \ln\sigma(\hat{r}_{ui} - \hat{r}_{uj})$$
 
-where $(i, j)$ pairs have observed $i$ and unobserved $j$ for user $u$.
+where $$(i, j)$$ pairs have observed $$i$$ and unobserved $$j$$ for user $$u$$.
 
 ## Key Considerations
 
 ### Position Bias
 
 Users click higher-ranked items regardless of relevance:
-$$P(\text{click}|i) = P(\text{relevant}|i) \cdot P(\text{examine}|position_i)$$
+
+$$P(\text{click} \mid i) = P(\text{relevant} \mid i) \cdot P(\text{examine} \mid position_i)$$
 
 Items shown higher get more clicks—not because they're better.
 
@@ -228,6 +233,7 @@ Weight implicit signals by strength:
 ### Multi-Signal Fusion
 
 Combine multiple signals:
+
 $$\text{score} = \alpha \cdot \text{clicks} + \beta \cdot \text{dwell} + \gamma \cdot \text{purchase}$$
 
 Or train multi-task model with shared representations.

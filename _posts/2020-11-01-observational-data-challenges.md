@@ -34,26 +34,28 @@ The gap between "X predicts Y" and "X causes Y" has real consequences. A predict
 
 ### Confounding Bias
 
-True model: $Y = \beta_0 + \beta_1 D + \beta_2 C + \epsilon$
+True model: $$Y = \beta_0 + \beta_1 D + \beta_2 C + \epsilon$$
 
-If we omit $C$:
+If we omit $$C$$:
+
 $$\hat{\beta}_1 = \beta_1 + \beta_2 \cdot \frac{\text{Cov}(D, C)}{\text{Var}(D)}$$
 
-Bias = $\beta_2 \cdot \gamma$ where $\gamma$ is regression of $C$ on $D$.
+Bias = $$\beta_2 \cdot \gamma$$ where $$\gamma$$ is regression of $$C$$ on $$D$$.
 
 ### Selection Bias (Berkson's Paradox)
 
-If selection $S$ depends on both $D$ and $Y$:
-$$P(D, Y | S=1) \neq P(D | S=1) \cdot P(Y | S=1)$$
+If selection $$S$$ depends on both $$D$$ and $$Y$$:
 
-$D$ and $Y$ become dependent in selected sample even if independent in population.
+$$P(D, Y \mid S=1) \neq P(D \mid S=1) \cdot P(Y \mid S=1)$$
+
+$$D$$ and $$Y$$ become dependent in selected sample even if independent in population.
 
 ### DAGs for Bias
 
 Directed Acyclic Graphs visualize causal structure:
-- **Fork**: $D \leftarrow C \rightarrow Y$ (confounding)
-- **Chain**: $D \rightarrow M \rightarrow Y$ (mediation)
-- **Collider**: $D \rightarrow S \leftarrow Y$ (don't condition on colliders!)
+- **Fork**: $$D \leftarrow C \rightarrow Y$$ (confounding)
+- **Chain**: $$D \rightarrow M \rightarrow Y$$ (mediation)
+- **Collider**: $$D \rightarrow S \leftarrow Y$$ (don't condition on colliders!)
 
 ## Key Algorithms and Methods
 
@@ -77,7 +79,7 @@ Avoid controlling for:
 
 ### Sensitivity Analysis
 
-Rosenbaum bounds: How much unmeasured confounding ($\Gamma$) would be needed to explain away the effect?
+Rosenbaum bounds: How much unmeasured confounding ($$\Gamma$$) would be needed to explain away the effect?
 
 E-value: What would the minimum strength of confounder-treatment AND confounder-outcome association need to be?
 

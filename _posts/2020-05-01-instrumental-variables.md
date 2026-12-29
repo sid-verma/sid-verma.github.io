@@ -34,31 +34,35 @@ Imagine studying whether education increases earnings. Ability confounds this re
 
 ### The Endogeneity Problem
 
-Model: $Y = \beta_0 + \beta_1 X + \epsilon$
+Model: $$Y = \beta_0 + \beta_1 X + \epsilon$$
 
-If $\text{Cov}(X, \epsilon) \neq 0$, OLS is biased:
+If $$\text{Cov}(X, \epsilon) \neq 0$$, OLS is biased:
+
 $$\hat{\beta}_{OLS} = \beta_1 + \frac{\text{Cov}(X, \epsilon)}{\text{Var}(X)}$$
 
 ### IV Solution
 
-Let $Z$ be instrument. Identify $\beta_1$ using:
+Let $$Z$$ be instrument. Identify $$\beta_1$$ using:
+
 $$\beta_1 = \frac{\text{Cov}(Y, Z)}{\text{Cov}(X, Z)} = \frac{\text{Reduced Form}}{\text{First Stage}}$$
 
-If $\text{Cov}(Z, \epsilon) = 0$ (exclusion), this is consistent.
+If $$\text{Cov}(Z, \epsilon) = 0$$ (exclusion), this is consistent.
 
 ### Two-Stage Least Squares (2SLS)
 
 **Stage 1**: Regress treatment on instrument
+
 $$X = \gamma_0 + \gamma_1 Z + \nu$$
 
 **Stage 2**: Regress outcome on fitted values
+
 $$Y = \beta_0 + \beta_1 \hat{X} + \epsilon$$
 
 ### Local Average Treatment Effect (LATE)
 
 IV estimates the effect on **compliers**—those whose treatment status is changed by the instrument. This is a local effect, not ATE.
 
-$$\text{LATE} = \frac{E[Y|Z=1] - E[Y|Z=0]}{E[X|Z=1] - E[X|Z=0]}$$
+$$\text{LATE} = \frac{E[Y \mid Z=1] - E[Y \mid Z=0]}{E[X \mid Z=1] - E[X \mid Z=0]}$$
 
 ## Key Algorithms and Methods
 
@@ -172,13 +176,14 @@ print(f"\nManual 2SLS: {stage2.params['education_hat']:.0f}")
 
 Alternative to 2SLS that's more efficient with non-linear first stages:
 
-1. Estimate first stage, get residuals $\hat{\nu}$
-2. Include $\hat{\nu}$ as control in outcome regression:
-   $Y = \beta_0 + \beta_1 X + \theta \hat{\nu} + \epsilon$
+1. Estimate first stage, get residuals $$\hat{\nu}$$
+2. Include $$\hat{\nu}$$ as control in outcome regression:
+   $$Y = \beta_0 + \beta_1 X + \theta \hat{\nu} + \epsilon$$
 
 ### Regression Discontinuity as IV
 
 RD can be viewed as IV where instrument is crossing the threshold:
+
 $$Z_i = \mathbb{1}[X_i \geq c]$$
 
 ### Machine Learning for IV

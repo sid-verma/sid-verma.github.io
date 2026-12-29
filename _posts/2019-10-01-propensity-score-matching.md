@@ -24,7 +24,7 @@ Propensity score methods address this by modeling the treatment assignment mecha
 
 **The propensity score** is the probability of receiving treatment given observed characteristics:
 
-$$e(X) = P(T = 1 | X)$$
+$$e(X) = P(T = 1 \mid X)$$
 
 **Why it works** (Rosenbaum & Rubin, 1983): If treatment assignment is ignorable given X, it's also ignorable given e(X). This reduces the dimensionality curse—instead of balancing on many covariates, we balance on a single score.
 
@@ -36,13 +36,13 @@ $$e(X) = P(T = 1 | X)$$
 
 The propensity score balances covariates:
 
-$$T \perp X | e(X)$$
+$$T \perp X \mid e(X)$$
 
 At any propensity score value, treatment is independent of covariates. This enables valid comparison of treated/control within propensity strata.
 
 ### Identification
 
-Under unconfoundedness ($Y(0), Y(1) \perp T | X$) and positivity ($0 < e(X) < 1$):
+Under unconfoundedness ($$Y(0), Y(1) \perp T \mid X$$) and positivity ($$0 < e(X) < 1$$):
 
 $$\text{ATE} = \mathbb{E}\left[\frac{TY}{e(X)} - \frac{(1-T)Y}{1-e(X)}\right]$$
 
@@ -59,6 +59,7 @@ Reweights the sample to create pseudo-population where treatment is random.
 ### Propensity Score Estimation
 
 Usually logistic regression:
+
 $$\log\frac{e(X)}{1-e(X)} = \beta_0 + \beta^T X$$
 
 Can also use machine learning (Random Forests, GBM), but beware of overfitting.
@@ -77,9 +78,9 @@ Can also use machine learning (Random Forests, GBM), but beware of overfitting.
 
 **IPW**: Weight by inverse propensity (can have high variance with extreme weights).
 
-**Stabilized weights**: $w_1 = P(T=1)/e(X)$ and $w_0 = P(T=0)/(1-e(X))$
+**Stabilized weights**: $$w_1 = P(T=1)/e(X)$$ and $$w_0 = P(T=0)/(1-e(X))$$
 
-**Overlap weights**: $w = T(1-e(X)) + (1-T)e(X)$ — emphasizes overlap region.
+**Overlap weights**: $$w = T(1-e(X)) + (1-T)e(X)$$ — emphasizes overlap region.
 
 ### Balance Checking
 
@@ -192,6 +193,7 @@ print(f"  After - Income: {smd(treated['income'], matched_control['income']):.3f
 Combine propensity weighting with outcome regression:
 
 $$\hat{\tau}_{DR} = \frac{1}{n}\sum_i \left[\frac{T_i(Y_i - \hat{m}_1(X_i))}{\hat{e}(X_i)} + \hat{m}_1(X_i)\right]$$
+
 $$- \frac{1}{n}\sum_i \left[\frac{(1-T_i)(Y_i - \hat{m}_0(X_i))}{1-\hat{e}(X_i)} + \hat{m}_0(X_i)\right]$$
 
 Consistent if either propensity or outcome model is correct.
@@ -199,7 +201,8 @@ Consistent if either propensity or outcome model is correct.
 ### Generalized Propensity Score
 
 For continuous or multi-valued treatments:
-$$GPS(t, X) = f_{T|X}(t|X)$$
+
+$$GPS(t, X) = f_{T \mid X}(t \mid X)$$
 
 ### Sensitivity Analysis
 

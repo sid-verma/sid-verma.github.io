@@ -34,7 +34,12 @@ Algorithms target people *likely to buy*.
 
 If Group A buys more shoes, is it the ad, or did they just like shoes?
 
-$$E[Y | T=1] - E[Y | T=0] = \underbrace{ATT}_{\text{True Effect}} + \underbrace{Bias}_{\text{Selection}}$$
+$$
+\begin{aligned}
+&E[Y \mid T=1] - E[Y \mid T=0] \\
+&\quad = \underbrace{ATT}_{\text{True Effect}} + \underbrace{Bias}_{\text{Selection}}
+\end{aligned}
+$$
 
 To zero out the Bias, we must randomize.
 
@@ -124,8 +129,10 @@ We analyze based on assignment, not exposure.
 
 $$LATE = \frac{ITT}{\text{Compliance Rate}}$$
 
-If valid assignment increased sales by $10 (ITT), but only $50\%$ of people opened the email (Compliance):
+If valid assignment increased sales by $10 (ITT), but only $$50\%$$ of people opened the email (Compliance):
+
 $$LATE = \$10 / 0.5 = \$20$$
+
 Every *opened* email generated $20.
 
 ---
