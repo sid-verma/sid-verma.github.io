@@ -24,11 +24,11 @@ This is **Online Bid Optimization**. It sits at the intersection of Control Theo
 ## Chapter I: The Problem Statement
 
 You have:
-- Total Budget $B$.
-- Unknown stream of queries $q_1, q_2, \dots$.
-- For each query, a Value $v_i$ (predicted conversion value) and a Cost $c_i$ (what used to pay).
+- Total Budget $$B$$.
+- Unknown stream of queries $$q_1, q_2, \dots$$.
+- For each query, a Value $$v_i$$ (predicted conversion value) and a Cost $$c_i$$ (what used to pay).
 
-**Objective**: Maximize Total Value $\sum v_i x_i$ subject to $\sum c_i x_i \le B$, where $x_i \in \{0, 1\}$.
+**Objective**: Maximize Total Value $$\sum v_i x_i$$ subject to $$\sum c_i x_i \le B$$, where $$x_i \in \{0, 1\}$$.
 
 This is the **0/1 Knapsack Problem**, but online (we don't know future items).
 
@@ -37,30 +37,32 @@ This is the **0/1 Knapsack Problem**, but online (we don't know future items).
 ## Chapter II: Multiplicative Pacing
 
 The optimal solution to the continuous relaxation of the Knapsack problem is to pick items with the highest Value-to-Cost ratio.
-In bidding terms, we "shade" our bid by a factor $\alpha \in [0, 1]$.
+In bidding terms, we "shade" our bid by a factor $$\alpha \in [0, 1]$$.
 
 $$Bid_{shaded} = \alpha \times Valuation$$
 
-- If $\alpha=1$: We bid aggressively. We win high-value auctions but spend fast.
-- If $\alpha=0.5$: We bid conservatively. We only win auctions where we can get the item for half its value.
+- If $$\alpha=1$$: We bid aggressively. We win high-value auctions but spend fast.
+- If $$\alpha=0.5$$: We bid conservatively. We only win auctions where we can get the item for half its value.
 
-**The Goal**: Find the largest $\alpha$ such that we spend *exactly* our budget $B$ just as the day ends ($T=24h$).
+**The Goal**: Find the largest $$\alpha$$ such that we spend *exactly* our budget $$B$$ just as the day ends ($$T=24h$$).
 
 ---
 
 ## Chapter III: PID Controllers for Pacing
 
-Since auction pressure fluctuates, a static $\alpha$ fails. We need a controller that adjusts $\alpha_t$ in real-time.
+Since auction pressure fluctuates, a static $$\alpha$$ fails. We need a controller that adjusts $$\alpha_t$$ in real-time.
 
 **Error Signal**:
+
 $$e(t) = \text{TargetSpend}(t) - \text{ActualSpend}(t)$$
 
 we use a **PID Controller**:
+
 $$u(t) = K_p e(t) + K_i \int e(t) dt + K_d \frac{de(t)}{dt}$$
 
-- **Proportional ($K_p$)**: Corrects current error.
-- **Integral ($K_i$)**: Corrects accumulated drift (if we consistently underspend).
-- **Derivative ($K_d$)**: Dampens oscillation.
+- **Proportional ($$K_p$$)**: Corrects current error.
+- **Integral ($$K_i$$)**: Corrects accumulated drift (if we consistently underspend).
+- **Derivative ($$K_d$$)**: Dampens oscillation.
 
 ### Implementation
 

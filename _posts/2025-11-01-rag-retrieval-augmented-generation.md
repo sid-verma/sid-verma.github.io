@@ -59,21 +59,23 @@ Query → Retriever → Top-K Documents → Context + Query → LLM → Response
 
 ### Retrieval
 
-Given query $q$, retrieve documents maximizing:
+Given query $$q$$, retrieve documents maximizing:
+
 $$d^* = \arg\max_{d \in D} s(q, d)$$
 
-where $s$ is similarity (dot product, cosine, learned).
+where $$s$$ is similarity (dot product, cosine, learned).
 
 ### Generation with Context
 
-$$P(y | q, D) = P(y | q, \text{top-k}(D))$$
+$$P(y \mid q, D) = P(y \mid q, \text{top-k}(D))$$
 
 The LLM conditions on retrieved documents.
 
 ### Joint Optimization
 
 End-to-end RAG:
-$$P(y | q) = \sum_{d \in D} P(y | q, d) \cdot P(d | q)$$
+
+$$P(y \mid q) = \sum_{d \in D} P(y \mid q, d) \cdot P(d \mid q)$$
 
 Marginalize over retrieved documents.
 
@@ -287,6 +289,7 @@ Generate multiple query variants:
 ### Hybrid Retrieval
 
 Combine dense and sparse:
+
 $$s_{hybrid} = \alpha \cdot s_{dense} + (1-\alpha) \cdot s_{sparse}$$
 
 ### Iterative Retrieval

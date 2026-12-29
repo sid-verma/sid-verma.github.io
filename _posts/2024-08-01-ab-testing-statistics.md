@@ -36,26 +36,29 @@ At a high level, a trustworthy A/B test follows the workflow below—from experi
 
 ### Hypothesis Testing
 
-**Null hypothesis** ($H_0$): Treatment has no effect
-**Alternative hypothesis** ($H_1$): Treatment has effect
+**Null hypothesis** ($$H_0$$): Treatment has no effect
+**Alternative hypothesis** ($$H_1$$): Treatment has effect
 
 **Two types of errors**:
-- Type I (α): Reject $H_0$ when true (false positive)
-- Type II (β): Fail to reject $H_0$ when false (false negative)
+- Type I (α): Reject $$H_0$$ when true (false positive)
+- Type II (β): Fail to reject $$H_0$$ when false (false negative)
 
 **Power** = 1 - β: Probability of detecting true effect
 
 ### Test Statistics
 
 For comparing proportions (conversion rates):
+
 $$z = \frac{\hat{p}_T - \hat{p}_C}{\sqrt{\hat{p}(1-\hat{p})(\frac{1}{n_T} + \frac{1}{n_C})}}$$
 
 For comparing means (revenue, time spent):
+
 $$t = \frac{\bar{X}_T - \bar{X}_C}{\sqrt{\frac{s_T^2}{n_T} + \frac{s_C^2}{n_C}}}$$
 
 ### Minimum Detectable Effect (MDE)
 
 With power = 0.8 and α = 0.05:
+
 $$\text{MDE} \approx 2.8 \times \sqrt{\frac{2\sigma^2}{n}}$$
 
 Smaller effects require larger samples.
@@ -66,7 +69,7 @@ Smaller effects require larger samples.
 
 $$n = \frac{2(z_{\alpha/2} + z_\beta)^2 p(1-p)}{\delta^2}$$
 
-where $p$ is baseline conversion, $\delta$ is minimum detectable effect.
+where $$p$$ is baseline conversion, $$\delta$$ is minimum detectable effect.
 
 ### For Continuous Metrics
 
@@ -239,7 +242,7 @@ Running 20 tests at α=0.05 means ~64% chance of at least one false positive.
 
 ### Solutions
 
-**Bonferroni correction**: $\alpha_{adj} = \alpha / m$
+**Bonferroni correction**: $$\alpha_{adj} = \alpha / m$$
 - Conservative; controls family-wise error rate
 
 **Benjamini-Hochberg (FDR)**:
@@ -255,9 +258,10 @@ Running 20 tests at α=0.05 means ~64% chance of at least one false positive.
 ### CUPED
 
 Use pre-experiment data to reduce variance:
+
 $$\hat{Y}_{adj} = Y - \theta(X - \bar{X})$$
 
-where $X$ is pre-period metric. Can reduce variance by 50%+.
+where $$X$$ is pre-period metric. Can reduce variance by 50%+.
 
 ### Stratification
 

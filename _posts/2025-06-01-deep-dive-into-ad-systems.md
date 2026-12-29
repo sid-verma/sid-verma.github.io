@@ -163,11 +163,12 @@ If I have a \$100/day budget, I shouldn't spend it all at 8 AM.
 The **Pacing Controller** throttles the bid.
 
 $$Bid_{sharded} = Bid_{value} \times \psi(t)$$
-where $\psi(t) \in [0, 1]$ is the pacing multiplier.
 
-We use **PID Controllers** (Proportional-Integral-Derivative) to adjust $\psi$ in real-time.
-- Spending too fast? Drop $\psi$.
-- Spending too slow? Raise $\psi$.
+where $$\psi(t) \in [0, 1]$$ is the pacing multiplier.
+
+We use **PID Controllers** (Proportional-Integral-Derivative) to adjust $$\psi$$ in real-time.
+- Spending too fast? Drop $$\psi$$.
+- Spending too slow? Raise $$\psi$$.
 
 See [Online Bid Optimization](/posts/online-bid-optimization/) for the control theory details.
 

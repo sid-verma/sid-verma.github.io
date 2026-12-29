@@ -76,7 +76,7 @@ Compare similar markets with different treatments:
 
 $$\text{Incrementality} = E[Y(1)] - E[Y(0)]$$
 
-where $Y(1)$ is outcome with marketing, $Y(0)$ is outcome without.
+where $$Y(1)$$ is outcome with marketing, $$Y(0)$$ is outcome without.
 
 ### Lift Calculation
 

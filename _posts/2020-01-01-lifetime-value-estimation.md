@@ -51,21 +51,22 @@ The diagram below summarizes the core components of LTV and how RFM analysis rol
 
 $$LTV = \sum_{t=1}^T \frac{m_t \cdot r^{t-1}}{(1+d)^t}$$
 
-where $m_t$ is margin at time $t$, $r$ is retention rate, $d$ is discount rate, $T$ is time horizon.
+where $$m_t$$ is margin at time $$t$$, $$r$$ is retention rate, $$d$$ is discount rate, $$T$$ is time horizon.
 
 For constant margin and retention:
+
 $$LTV = m \cdot \frac{1}{1 + d - r}$$
 
 ### BG/NBD Model (Non-Contractual)
 
 For non-contractual settings, the Beta-Geometric/Negative Binomial Distribution model (Fader et al., 2005) models:
 
-1. **Transaction rate** ($\lambda$): Poisson process
-2. **Dropout probability** ($p$): Geometric after each transaction
+1. **Transaction rate** ($$\lambda$$): Poisson process
+2. **Dropout probability** ($$p$$): Geometric after each transaction
 
-Expected transactions in period $(0, T]$ for customer with $x$ purchases in $(0, T]$, most recent at $t_x$:
+Expected transactions in period $$(0, T]$$ for customer with $$x$$ purchases in $$(0, T]$$, most recent at $$t_x$$:
 
-$$E[Y(t^*) | x, t_x, T] = \frac{a + b + x - 1}{a - 1} \cdot \left[1 - \left(\frac{\alpha + T}{\alpha + T + t^*}\right)^{a-1}\right]$$
+$$E[Y(t^*) \mid x, t_x, T] = \frac{a + b + x - 1}{a - 1} \cdot \left[1 - \left(\frac{\alpha + T}{\alpha + T + t^*}\right)^{a-1}\right]$$
 
 ## Key Algorithms and Methods
 
@@ -195,6 +196,7 @@ print(returning.nlargest(10, 'clv_1y')[['frequency', 'monetary_value', 'clv_1y']
 ### Covariates in Probabilistic Models
 
 Incorporate customer attributes into BG/NBD:
+
 $$\lambda_i = \exp(\beta^T X_i)$$
 
 Allows heterogeneity based on observable characteristics.

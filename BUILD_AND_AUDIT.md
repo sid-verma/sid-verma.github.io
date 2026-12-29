@@ -4,6 +4,8 @@ This repo is a Jekyll site built on Minimal Mistakes with custom LessWrong-style
 
 ## Local Commands
 
+Use Node.js 24 and install the pinned build dependencies with `npm ci` before running Jekyll.
+
 Use the Homebrew Ruby on this machine; the system Ruby is too old for the lockfile's Bundler version.
 
 ```bash
@@ -38,3 +40,20 @@ The audit checks:
 ## Known Non-Blocking Build Noise
 
 The site currently builds with Sass deprecation warnings from the Minimal Mistakes/vendor Sass stack. They do not block the build, but they are the next modernization track if the project moves toward Dart Sass 3 compatibility.
+
+
+## Article math
+
+All posts use [Kramdown math delimiters](https://kramdown.gettalong.org/syntax.html#math-blocks).
+Use `$$x_i$$` for inline TeX. For display math, put the expression on a line
+by itself with a blank line on either side. Use `\mid` for a conditioning bar
+and `\lvert … \rvert` for absolute values or cardinality so Markdown never
+mistakes mathematical bars for table separators. Use regular dollar signs
+with prices, for example `$10`, and write `\$` for a dollar sign inside TeX.
+
+The build uses the pinned [KaTeX server-side API](https://katex.org/docs/api)
+to render every expression as HTML and MathML. Math pages load the matching
+stylesheet and fonts from the site. Run
+`python3 script/test-article-math.py _site` after building to check that each
+source expression made it to the published article. Unsupported syntax
+fails the Jekyll build with the post filename and expression.

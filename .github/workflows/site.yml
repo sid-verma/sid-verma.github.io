@@ -18,6 +18,12 @@ jobs:
         run: node script/test-trivia-balance.cjs
       - name: Check split scoring
         run: node script/test-trivia-scoring.cjs
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install the math renderer
+        run: npm ci --ignore-scripts
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: '3.4'
@@ -26,6 +32,8 @@ jobs:
         run: bundle exec jekyll build --trace --destination "$RUNNER_TEMP/pages-site"
         env:
           JEKYLL_ENV: production
+      - name: Verify rendered article math
+        run: python3 script/test-article-math.py "$RUNNER_TEMP/pages-site"
       - name: Verify publication privacy policy
         run: python3 script/test-publish-privacy.py "$RUNNER_TEMP/pages-site"
       - uses: actions/upload-pages-artifact@v3

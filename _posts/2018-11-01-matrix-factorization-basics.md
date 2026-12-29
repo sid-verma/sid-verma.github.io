@@ -26,22 +26,25 @@ Imagine a matrix where rows are users, columns are movies, and entries are ratin
 
 **Key insight**: A 5-star rating of *The Matrix* might decompose into: User likes sci-fi (+) × Movie is sci-fi (+) + User likes action (+) × Movie is action (+). The latent factors capture these hidden attributes.
 
-Mathematically, we factor the rating matrix $\mathbf{R} \in \mathbb{R}^{m \times n}$ as:
+Mathematically, we factor the rating matrix $$\mathbf{R} \in \mathbb{R}^{m \times n}$$ as:
+
 $$\mathbf{R} \approx \mathbf{P}\mathbf{Q}^T$$
 
-where $\mathbf{P} \in \mathbb{R}^{m \times k}$ (user factors) and $\mathbf{Q} \in \mathbb{R}^{n \times k}$ (item factors), with $k \ll \min(m, n)$.
+where $$\mathbf{P} \in \mathbb{R}^{m \times k}$$ (user factors) and $$\mathbf{Q} \in \mathbb{R}^{n \times k}$$ (item factors), with $$k \ll \min(m, n)$$.
 
 ## Mathematical Foundations
 
 ### Singular Value Decomposition (SVD)
 
 Classical SVD factors a matrix exactly:
+
 $$\mathbf{R} = \mathbf{U}\mathbf{\Sigma}\mathbf{V}^T$$
 
-For recommendations, we use truncated SVD keeping only top-$k$ singular values:
+For recommendations, we use truncated SVD keeping only top-$$k$$ singular values:
+
 $$\mathbf{R}_k = \mathbf{U}_k\mathbf{\Sigma}_k\mathbf{V}_k^T$$
 
-This gives the best rank-$k$ approximation in Frobenius norm.
+This gives the best rank-$$k$$ approximation in Frobenius norm.
 
 ### Funk SVD (for Sparse Data)
 
@@ -52,22 +55,23 @@ $$\min_{\mathbf{P}, \mathbf{Q}} \sum_{(u,i) \in \text{observed}} (R_{ui} - \math
 ### Biased Matrix Factorization
 
 Add biases to capture systematic effects:
+
 $$\hat{R}_{ui} = \mu + b_u + b_i + \mathbf{p}_u^T\mathbf{q}_i$$
 
-- $\mu$: Global average rating
-- $b_u$: User bias (tough vs. lenient rater)
-- $b_i$: Item bias (popular vs. niche item)
+- $$\mu$$: Global average rating
+- $$b_u$$: User bias (tough vs. lenient rater)
+- $$b_i$$: Item bias (popular vs. niche item)
 
 ## Key Algorithms and Methods
 
 ### Stochastic Gradient Descent (SGD)
 
-For each observed rating $(u, i, R_{ui})$:
+For each observed rating $$(u, i, R_{ui})$$:
 
-1. Compute prediction error: $e_{ui} = R_{ui} - \hat{R}_{ui}$
+1. Compute prediction error: $$e_{ui} = R_{ui} - \hat{R}_{ui}$$
 2. Update factors:
-   - $\mathbf{p}_u \leftarrow \mathbf{p}_u + \alpha(e_{ui}\mathbf{q}_i - \lambda\mathbf{p}_u)$
-   - $\mathbf{q}_i \leftarrow \mathbf{q}_i + \alpha(e_{ui}\mathbf{p}_u - \lambda\mathbf{q}_i)$
+   - $$\mathbf{p}_u \leftarrow \mathbf{p}_u + \alpha(e_{ui}\mathbf{q}_i - \lambda\mathbf{p}_u)$$
+   - $$\mathbf{q}_i \leftarrow \mathbf{q}_i + \alpha(e_{ui}\mathbf{p}_u - \lambda\mathbf{q}_i)$$
 
 SGD scales well but may converge slowly.
 
@@ -75,15 +79,18 @@ SGD scales well but may converge slowly.
 
 Fix one factor matrix, solve for the other in closed form:
 
-1. Fix $\mathbf{Q}$, solve for each $\mathbf{p}_u$:
+1. Fix $$\mathbf{Q}$$, solve for each $$\mathbf{p}_u$$:
+
    $$\mathbf{p}_u = (\mathbf{Q}_{I_u}^T\mathbf{Q}_{I_u} + \lambda\mathbf{I})^{-1}\mathbf{Q}_{I_u}^T\mathbf{r}_u$$
-2. Fix $\mathbf{P}$, solve for each $\mathbf{q}_i$
+
+2. Fix $$\mathbf{P}$$, solve for each $$\mathbf{q}_i$$
 
 ALS parallelizes easily and handles implicit feedback well.
 
 ### Non-negative Matrix Factorization (NMF)
 
 Constrain factors to be non-negative:
+
 $$\mathbf{R} \approx \mathbf{W}\mathbf{H}^T \quad \text{where } W_{ij} \geq 0, H_{ij} \geq 0$$
 
 Produces interpretable, additive parts (topics in text, components in images).
@@ -180,18 +187,21 @@ print(f"\nTest RMSE (Funk SVD): {rmse_funk:.4f}")
 ### Temporal Dynamics
 
 User preferences change over time:
+
 $$\hat{R}_{ui}(t) = \mu + b_u(t) + b_i(t) + \mathbf{p}_u(t)^T\mathbf{q}_i(t)$$
 
 ### Side Information (SVD++)
 
 Incorporate implicit feedback into user factors:
-$$\hat{R}_{ui} = \mu + b_u + b_i + \left(\mathbf{p}_u + \frac{1}{\sqrt{|N_u|}}\sum_{j \in N_u} \mathbf{y}_j\right)^T\mathbf{q}_i$$
 
-where $N_u$ is items user $u$ has interacted with.
+$$\hat{R}_{ui} = \mu + b_u + b_i + \left(\mathbf{p}_u + \frac{1}{\sqrt{\lvert N_u \rvert}}\sum_{j \in N_u} \mathbf{y}_j\right)^T\mathbf{q}_i$$
+
+where $$N_u$$ is items user $$u$$ has interacted with.
 
 ### Neural Matrix Factorization
 
 Replace dot product with neural network:
+
 $$\hat{R}_{ui} = f_\theta([\mathbf{p}_u; \mathbf{q}_i])$$
 
 Captures non-linear user-item interactions.

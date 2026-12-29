@@ -63,13 +63,13 @@ As Hal Varian (Google's chief economist) acknowledged: TREC "revitalized informa
 
 The intuition behind TF-IDF is elegant: important terms appear frequently *in this document* but rarely *across the corpus*.
 
-**Term Frequency (TF)**: How often does term $t$ appear in document $d$?
+**Term Frequency (TF)**: How often does term $$t$$ appear in document $$d$$?
 
 $$\text{TF}(t, d) = \frac{f_{t,d}}{\sum_{t' \in d} f_{t',d}}$$
 
-**Inverse Document Frequency (IDF)**: How rare is term $t$ across corpus $D$?
+**Inverse Document Frequency (IDF)**: How rare is term $$t$$ across corpus $$D$$?
 
-$$\text{IDF}(t, D) = \log \frac{|D|}{|\{d \in D : t \in d\}|}$$
+$$\text{IDF}(t, D) = \log \frac{\lvert D \rvert}{\lvert \{d \in D : t \in d\} \rvert}$$
 
 **TF-IDF**: The product captures term importance:
 
@@ -83,19 +83,19 @@ Common words ("the", "is", "and") have low IDF; domain-specific terms ("eigenval
 
 Karen Spärck Jones and Stephen Robertson, working at Cambridge and City University London, developed **BM25** (Best Match 25) in the 1990s—a probabilistic ranking function that remains the default in modern search engines like Elasticsearch and Solr.
 
-$$\text{score}(d, Q) = \sum_{i=1}^{n} \text{IDF}(q_i) \cdot \frac{f(q_i, d) \cdot (k_1 + 1)}{f(q_i, d) + k_1 \cdot \left(1 - b + b \cdot \frac{|d|}{\text{avgdl}}\right)}$$
+$$\text{score}(d, Q) = \sum_{i=1}^{n} \text{IDF}(q_i) \cdot \frac{f(q_i, d) \cdot (k_1 + 1)}{f(q_i, d) + k_1 \cdot \left(1 - b + b \cdot \frac{\lvert d \rvert}{\text{avgdl}}\right)}$$
 
 The key improvements over TF-IDF:
 
 | Parameter | Purpose | Typical Value |
 |-----------|---------|---------------|
-| $k_1$ | Term frequency saturation | 1.2-2.0 |
-| $b$ | Document length normalization | 0.75 |
+| $$k_1$$ | Term frequency saturation | 1.2-2.0 |
+| $$b$$ | Document length normalization | 0.75 |
 | avgdl | Average document length | Corpus-dependent |
 
 **Term saturation**: BM25 uses a saturation function—the jump from 0 to 1 occurrence matters more than from 10 to 11. This prevents long documents from dominating just by repeating terms.
 
-**Length normalization**: Parameter $b$ controls how much longer documents are penalized. At $b=0$, no penalty; at $b=1$, full penalty.
+**Length normalization**: Parameter $$b$$ controls how much longer documents are penalized. At $$b=0$$, no penalty; at $$b=1$$, full penalty.
 
 ### The Vector Space Model
 
@@ -103,11 +103,11 @@ Salton formalized retrieval as geometry. Documents become vectors in term-space:
 
 $$\vec{d} = (w_1, w_2, ..., w_n)$$
 
-where $w_i$ is the weight (TF-IDF or raw count) for term $i$.
+where $$w_i$$ is the weight (TF-IDF or raw count) for term $$i$$.
 
 Query similarity uses cosine:
 
-$$\text{sim}(q, d) = \frac{\vec{q} \cdot \vec{d}}{|\vec{q}| \cdot |\vec{d}|} = \cos(\theta)$$
+$$\text{sim}(q, d) = \frac{\vec{q} \cdot \vec{d}}{\lvert \vec{q} \rvert \cdot \lvert \vec{d} \rvert} = \cos(\theta)$$
 
 This geometric view enabled powerful operations:
 - Query expansion (move query toward relevant documents)
@@ -329,9 +329,9 @@ None fully solved the problem. Then came BERT.
 In 2020, Facebook AI released **Dense Passage Retrieval (DPR)**, demonstrating that neural embeddings could match or exceed BM25 for open-domain question answering.
 
 The architecture is a **dual encoder**:
-- **Query encoder**: $\mathbf{q} = E_Q(\text{query})$ — maps query to 768-dimensional vector
-- **Document encoder**: $\mathbf{d} = E_D(\text{document})$ — maps document to same space
-- **Similarity**: $s(q, d) = \mathbf{q} \cdot \mathbf{d}$ (dot product)
+- **Query encoder**: $$\mathbf{q} = E_Q(\text{query})$$ — maps query to 768-dimensional vector
+- **Document encoder**: $$\mathbf{d} = E_D(\text{document})$$ — maps document to same space
+- **Similarity**: $$s(q, d) = \mathbf{q} \cdot \mathbf{d}$$ (dot product)
 
 Both encoders are BERT-based, trained to maximize similarity for relevant pairs and minimize for irrelevant ones.
 
@@ -356,6 +356,7 @@ Dense vectors are fast, but they lose exact lexical matching. **SPLADE** learns 
 The insight: represent queries and documents as *matrices* of token embeddings, not single vectors:
 
 $$\text{Query: } Q = [q_1, q_2, ..., q_m] \in \mathbb{R}^{m \times d}$$
+
 $$\text{Document: } D = [d_1, d_2, ..., d_n] \in \mathbb{R}^{n \times d}$$
 
 Similarity uses maximum similarity per query token:
@@ -577,9 +578,9 @@ How do you measure if retrieval is good?
 
 | Metric | Formula | Interpretation |
 |--------|---------|----------------|
-| Precision@k | $\frac{\text{relevant in top-k}}{k}$ | How accurate is top-k? |
-| Recall@k | $\frac{\text{relevant in top-k}}{\text{total relevant}}$ | How complete is top-k? |
-| MRR | $\frac{1}{|Q|}\sum_{i=1}^{|Q|}\frac{1}{\text{rank}_i}$ | Where's the first relevant result? |
+| Precision@k | $$\frac{\text{relevant in top-k}}{k}$$ | How accurate is top-k? |
+| Recall@k | $$\frac{\text{relevant in top-k}}{\text{total relevant}}$$ | How complete is top-k? |
+| MRR | $$\frac{1}{\lvert Q\rvert}\sum_{i=1}^{\lvert Q\rvert}\frac{1}{\text{rank}_i}$$ | Where's the first relevant result? |
 | nDCG@k | Discounted cumulative gain | How well-ordered is the ranking? |
 
 For RAG systems, also measure:

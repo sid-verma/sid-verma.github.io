@@ -22,10 +22,10 @@ Causal discovery attempts to learn the graph from data. While impossible in comp
 
 ## The Goal
 
-Learn a Directed Acyclic Graph (DAG) $G$ where:
+Learn a Directed Acyclic Graph (DAG) $$G$$ where:
 - Nodes are observed variables
 - Edges represent direct causal effects
-- $X \rightarrow Y$ means "X directly causes Y"
+- $$X \rightarrow Y$$ means "X directly causes Y"
 
 From this graph, we can:
 - Identify confounders
@@ -37,7 +37,8 @@ From this graph, we can:
 ### Causal Markov Condition
 
 Every variable is independent of its non-descendants given its parents:
-$$X \perp \text{NonDesc}(X) | \text{Parents}(X)$$
+
+$$X \perp \text{NonDesc}(X) \mid \text{Parents}(X)$$
 
 ### Faithfulness
 
@@ -62,7 +63,8 @@ Use conditional independence tests to learn skeleton, then orient edges.
 ### Score-Based (GES, CAM)
 
 Search over DAG space, maximizing a score (BIC, BGe):
-$$\text{Score}(G) = \log P(D|G) - \text{complexity}(G)$$
+
+$$\text{Score}(G) = \log P(D \mid G) - \text{complexity}(G)$$
 
 **GES (Greedy Equivalence Search)**:
 1. Forward phase: Add edges greedily
@@ -73,6 +75,7 @@ $$\text{Score}(G) = \log P(D|G) - \text{complexity}(G)$$
 Assume specific functional form (linear, ANM), exploit asymmetries.
 
 **LiNGAM (Linear Non-Gaussian Acyclic Model)**:
+
 $$X = BX + \epsilon$$
 
 Non-Gaussianity of errors enables causal direction identification.
@@ -231,7 +234,7 @@ Independence tests can fail with limited data. Use regularization, bootstrap.
 
 ### Scaling
 
-$O(n^k)$ for conditioning set size $k$. Modern variants use local search.
+$$O(n^k)$$ for conditioning set size $$k$$. Modern variants use local search.
 
 ### Latent Confounders
 

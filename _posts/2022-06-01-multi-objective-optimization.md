@@ -38,20 +38,22 @@ No single optimal solution; seek Pareto frontier.
 
 ### Pareto Dominance
 
-Solution $x$ dominates $y$ ($x \prec y$) if:
-- $f_i(x) \leq f_i(y)$ for all $i$
-- $f_j(x) < f_j(y)$ for at least one $j$
+Solution $$x$$ dominates $$y$$ ($$x \prec y$$) if:
+- $$f_i(x) \leq f_i(y)$$ for all $$i$$
+- $$f_j(x) < f_j(y)$$ for at least one $$j$$
 
 ### Weighted Sum Scalarization
 
 Convert to single objective:
+
 $$\min_x \sum_{i=1}^k w_i f_i(x)$$
 
-Different weights $w$ trace different points on Pareto frontier.
+Different weights $$w$$ trace different points on Pareto frontier.
 
 ### Constraint Approach
 
 Optimize one objective, constrain others:
+
 $$\min_x f_1(x) \quad \text{s.t.} \quad f_i(x) \leq \epsilon_i \text{ for } i > 1$$
 
 ## Key Algorithms and Methods
@@ -80,6 +82,7 @@ def epsilon_constraint(f1, f2, epsilon, optimizer):
 ### Multi-Gradient Methods
 
 For neural networks, compute gradients for each objective:
+
 $$\nabla_\theta f_i(\theta)$$
 
 Find update direction that improves all (or most) objectives:
@@ -221,7 +224,8 @@ Use multi-objective Bayesian optimization.
 ### Fair ML as Multi-Objective
 
 Balance accuracy across groups:
-$$\min_\theta \{\text{Loss}(\theta), |\text{Accuracy}_A - \text{Accuracy}_B|\}$$
+
+$$\min_\theta \{\text{Loss}(\theta), \lvert \text{Accuracy}_A - \text{Accuracy}_B \rvert\}$$
 
 Pareto frontier shows accuracy-fairness trade-off.
 

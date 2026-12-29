@@ -16,7 +16,7 @@ tags:
 > *"In Ad Tech we trust. All others must understand conversion lag."* — Anonymous
 
 Ad Tech is notorious for its alphabet soup of acronyms. But these aren't just jargon—they are the physics of the marketplace.
-Understanding **eCPM** is as vital to an ad engineer as $F=ma$ is to a physicist.
+Understanding **eCPM** is as vital to an ad engineer as $$F=ma$$ is to a physicist.
 
 This post explains the key metrics, how they relate, and the statistical traps that ruin dashboards.
 
@@ -33,18 +33,19 @@ Everything flows from the Auction to the Bank Account.
 
 $$eCPM = \frac{Revenue}{Impressions} \times 1000$$
 
-If Bidder A pays \$1.00 per Click with $1\%$ CTR:
+If Bidder A pays \$1.00 per Click with $$1\%$$ CTR:
+
 $$eCPM = \$1.00 \times 0.01 \times 1000 = \$10.00$$
 
 ### 2. The Efficiency Metrics (Advertiser View)
-- **CPC (Cost Per Click)**: $\frac{Spend}{Clicks}$. Measures "Traffic Cost".
-- **CPA (Cost Per Action)**: $\frac{Spend}{Conversions}$. Measures "Acquisition Efficiency".
-- **ROAS (Return On Ad Spend)**: $\frac{Revenue}{Spend}$. Measures "Business Value".
+- **CPC (Cost Per Click)**: $$\frac{Spend}{Clicks}$$. Measures "Traffic Cost".
+- **CPA (Cost Per Action)**: $$\frac{Spend}{Conversions}$$. Measures "Acquisition Efficiency".
+- **ROAS (Return On Ad Spend)**: $$\frac{Revenue}{Spend}$$. Measures "Business Value".
   - Good for e-commerce (Sales).
-  - Target: $4.0x$ (spend \$1, make \$4).
+  - Target: $$4.0x$$ (spend \$1, make \$4).
 
 ### 3. The Supply Metrics (Publisher View)
-- **Fill Rate**: $\frac{Ads Shown}{Ad Requests}$. "Did we waste the opportunity?"
+- **Fill Rate**: $$\frac{Ads Shown}{Ad Requests}$$. "Did we waste the opportunity?"
 - **Viewability**: % of ads actually seen by user (IAB standard: 50% pixels for 1s).
 
 ---
@@ -54,11 +55,11 @@ $$eCPM = \$1.00 \times 0.01 \times 1000 = \$10.00$$
 **Scenario**: You launch a campaign on Monday.
 - Monday Spend: \$1000.
 - Monday Revenue: \$500.
-- **Monday ROAS**: $0.5x$ (Disaster!)
+- **Monday ROAS**: $$0.5x$$ (Disaster!)
 
 **Tuesday**: User who clicked Monday finally buys.
 - Monday Revenue (updated): \$2000.
-- **Monday ROAS**: $2.0x$ (Success!)
+- **Monday ROAS**: $$2.0x$$ (Success!)
 
 Most conversions happen days after the click. This is **Conversion Lag**.
 If you optimize based on *today's* reported ROAS, you will kill your best campaigns because they haven't matured yet.

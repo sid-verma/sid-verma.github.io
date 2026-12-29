@@ -108,9 +108,10 @@ Update all parameters. Requires:
 ### LoRA (Low-Rank Adaptation)
 
 Train small adapter matrices:
+
 $$W' = W + BA$$
 
-where $B \in \mathbb{R}^{d \times r}$, $A \in \mathbb{R}^{r \times k}$, $r \ll \min(d, k)$.
+where $$B \in \mathbb{R}^{d \times r}$$, $$A \in \mathbb{R}^{r \times k}$$, $$r \ll \min(d, k)$$.
 
 Benefits:
 - 10-100x fewer trainable parameters

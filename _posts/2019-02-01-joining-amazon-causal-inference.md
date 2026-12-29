@@ -36,44 +36,45 @@ Simpson's Paradox illustrates the danger: a treatment can appear helpful overall
 
 ### Potential Outcomes Framework (Rubin Causal Model)
 
-For each unit $i$, define potential outcomes:
-- $Y_i(1)$: Outcome if treated
-- $Y_i(0)$: Outcome if not treated
+For each unit $$i$$, define potential outcomes:
+- $$Y_i(1)$$: Outcome if treated
+- $$Y_i(0)$$: Outcome if not treated
 
-**Individual Treatment Effect**: $\tau_i = Y_i(1) - Y_i(0)$
+**Individual Treatment Effect**: $$\tau_i = Y_i(1) - Y_i(0)$$
 
-We only observe one: $Y_i = T_i \cdot Y_i(1) + (1-T_i) \cdot Y_i(0)$
+We only observe one: $$Y_i = T_i \cdot Y_i(1) + (1-T_i) \cdot Y_i(0)$$
 
-**Average Treatment Effect (ATE)**: $\tau = \mathbb{E}[Y(1) - Y(0)]$
+**Average Treatment Effect (ATE)**: $$\tau = \mathbb{E}[Y(1) - Y(0)]$$
 
-**Average Treatment Effect on Treated (ATT)**: $\tau_{ATT} = \mathbb{E}[Y(1) - Y(0) | T=1]$
+**Average Treatment Effect on Treated (ATT)**: $$\tau_{ATT} = \mathbb{E}[Y(1) - Y(0) \mid T=1]$$
 
 ### Identification Assumptions
 
 To estimate causal effects from observational data:
 
 1. **SUTVA** (Stable Unit Treatment Value): No interference between units; one version of treatment
-2. **Ignorability** (Unconfoundedness): $Y(0), Y(1) \perp T | X$ — no unmeasured confounders
-3. **Positivity**: $0 < P(T=1|X) < 1$ — all units have some chance of treatment
+2. **Ignorability** (Unconfoundedness): $$Y(0), Y(1) \perp T \mid X$$ — no unmeasured confounders
+3. **Positivity**: $$0 < P(T=1 \mid X) < 1$$ — all units have some chance of treatment
 
-When these hold: $\mathbb{E}[Y(1) - Y(0) | X] = \mathbb{E}[Y | T=1, X] - \mathbb{E}[Y | T=0, X]$
+When these hold: $$\mathbb{E}[Y(1) - Y(0) \mid X] = \mathbb{E}[Y \mid T=1, X] - \mathbb{E}[Y \mid T=0, X]$$
 
 ## Key Algorithms and Methods
 
 ### Randomized Controlled Trials (RCTs)
 
-Gold standard: randomly assign treatment. Randomization ensures $T \perp X$, eliminating confounding. A/B tests are online RCTs.
+Gold standard: randomly assign treatment. Randomization ensures $$T \perp X$$, eliminating confounding. A/B tests are online RCTs.
 
 ### Statistical Adjustment
 
 Control for confounders via regression:
+
 $$Y = \beta_0 + \beta_1 T + \beta_2 X + \epsilon$$
 
-$\beta_1$ estimates treatment effect conditional on $X$. Assumes correct functional form.
+$$\beta_1$$ estimates treatment effect conditional on $$X$$. Assumes correct functional form.
 
 ### Propensity Score Methods
 
-Model treatment probability: $e(X) = P(T=1|X)$
+Model treatment probability: $$e(X) = P(T=1 \mid X)$$
 
 - **Matching**: Pair treated/control with similar propensity scores
 - **Weighting (IPW)**: Weight by inverse of treatment probability
@@ -82,6 +83,7 @@ Model treatment probability: $e(X) = P(T=1|X)$
 ### Difference-in-Differences
 
 Compare changes over time between treated and control groups:
+
 $$\tau = (Y_{treat,after} - Y_{treat,before}) - (Y_{control,after} - Y_{control,before})$$
 
 Requires parallel trends assumption.

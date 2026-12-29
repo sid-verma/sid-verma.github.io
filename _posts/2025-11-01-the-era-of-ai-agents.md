@@ -14,7 +14,7 @@ tags:
 
 > *"The future of AI isn't just generating text; it's doing work."*
 
-For the past decade, AI has been a **function**: $y = f(x)$. Input image, output label. Input text, output translation.
+For the past decade, AI has been a **function**: $$y = f(x)$$. Input image, output label. Input text, output translation.
 But starting 2024, AI became a **system**. It can plan, use tools, and correct its mistakes.
 This is the **Agentic Era**.
 
@@ -28,8 +28,8 @@ This post moves beyond LLMs (Large Language Models) to LAMs (Large Action Models
 
 A Chatbot answers questions. An Agent achieves goals.
 
-**Chatbot**: "How do I check the weather?" $\to$ "You can check weather.com."
-**Agent**: "Check the weather in NYC and if it's raining, cancel my dinner reservation." $\to$ *Actually cancels the reservation via API.*
+**Chatbot**: "How do I check the weather?" $$\to$$ "You can check weather.com."
+**Agent**: "Check the weather in NYC and if it's raining, cancel my dinner reservation." $$\to$$ *Actually cancels the reservation via API.*
 
 ### The Agentic Loop
 The core architecture is the **OODA Loop** (Observe, Orient, Decide, Act):

@@ -129,11 +129,11 @@ The ImageNet moment established three principles that would drive the next decad
 
 ### Learning as Optimization
 
-At its heart, modern deep learning is optimization. We seek parameters $\theta$ that minimize a loss function over a dataset:
+At its heart, modern deep learning is optimization. We seek parameters $$\theta$$ that minimize a loss function over a dataset:
 
 $$\theta^* = \arg\min_\theta \frac{1}{n} \sum_{i=1}^{n} L(f_\theta(x_i), y_i)$$
 
-where $f_\theta$ is the neural network, $(x_i, y_i)$ are input-output pairs, and $L$ is a loss (cross-entropy for classification, MSE for regression).
+where $$f_\theta$$ is the neural network, $$(x_i, y_i)$$ are input-output pairs, and $$L$$ is a loss (cross-entropy for classification, MSE for regression).
 
 **Backpropagation** makes this tractable by efficiently computing gradients via the chain rule:
 
@@ -147,7 +147,7 @@ In 2020, OpenAI published a landmark paper revealing **scaling laws**: predictab
 
 $$L(N, D, C) = \left(\frac{N_c}{N}\right)^{\alpha_N} + \left(\frac{D_c}{D}\right)^{\alpha_D}$$
 
-where $L$ is loss, $N$ is parameters, $D$ is data tokens, and $\alpha$ values are empirical exponents (~0.076 for parameters, ~0.095 for data).
+where $$L$$ is loss, $$N$$ is parameters, $$D$$ is data tokens, and $$\alpha$$ values are empirical exponents (~0.076 for parameters, ~0.095 for data).
 
 The implication was profound: **performance improves predictably with scale**. Double your compute budget, and loss decreases by a known amount. This turned AI research into something resembling engineering—you could plan investments with confidence.
 
@@ -177,7 +177,7 @@ In 2017, a team at Google published *"Attention Is All You Need"*, introducing t
 
 $$\text{Attention}(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V$$
 
-where queries ($Q$), keys ($K$), and values ($V$) are learned projections of input embeddings.
+where queries ($$Q$$), keys ($$K$$), and values ($$V$$) are learned projections of input embeddings.
 
 The architecture enabled:
 - **Parallelization**: All tokens processed simultaneously (unlike sequential RNNs)

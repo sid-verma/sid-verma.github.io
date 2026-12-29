@@ -38,20 +38,20 @@ But personalization is technically challenging: you need real-time feature syste
 
 ### User-Item Preference Modeling
 
-Learn scoring function $f(u, i, c)$ for user $u$, item $i$, context $c$:
+Learn scoring function $$f(u, i, c)$$ for user $$u$$, item $$i$$, context $$c$$:
 
 $$\text{score}(u, i, c) = \mathbf{e}_u^T \mathbf{e}_i + \text{MLP}([\mathbf{e}_u; \mathbf{e}_i; \mathbf{e}_c])$$
 
 Decompose into:
-- **User embedding** $\mathbf{e}_u$: Learned representation of user
-- **Item embedding** $\mathbf{e}_i$: Learned representation of item
-- **Context features** $\mathbf{e}_c$: Time, device, location
+- **User embedding** $$\mathbf{e}_u$$: Learned representation of user
+- **Item embedding** $$\mathbf{e}_i$$: Learned representation of item
+- **Context features** $$\mathbf{e}_c$$: Time, device, location
 
 ### Implicit Feedback
 
 Most signals are implicit (clicks, views, time spent) not explicit (ratings). Model binary outcomes:
 
-$$P(\text{interaction} | u, i) = \sigma(f(u, i))$$
+$$P(\text{interaction} \mid u, i) = \sigma(f(u, i))$$
 
 Negative sampling critical: contrast positive items against negatives.
 
@@ -189,6 +189,7 @@ def retrieve_candidates(model, user_id, all_item_embeddings, k=100):
 ### Multi-Task Learning
 
 Jointly optimize multiple objectives (clicks, purchases, engagement):
+
 $$\mathcal{L} = \sum_t w_t \mathcal{L}_t$$
 
 Architectures: Shared-bottom, MMoE (Mixture of Experts), PLE.

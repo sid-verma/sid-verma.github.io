@@ -50,7 +50,7 @@ Explainability serves multiple purposes:
 
 Based on Shapley values from cooperative game theory. For each feature, compute its average marginal contribution across all feature combinations.
 
-$$\phi_i = \sum_{S \subseteq N \setminus \{i\}} \frac{|S|!(|N|-|S|-1)!}{|N|!}[f(S \cup \{i\}) - f(S)]$$
+$$\phi_i = \sum_{S \subseteq N \setminus \{i\}} \frac{\lvert S \rvert!(\lvert N \rvert-\lvert S \rvert-1)!}{\lvert N \rvert!}[f(S \cup \{i\}) - f(S)]$$
 
 Properties:
 - **Local accuracy**: Contributions sum to prediction

@@ -55,11 +55,11 @@ Game theory provides the mathematical language to reason about all these scenari
 
 The central concept in game theory is the **Nash Equilibrium**, named after mathematician John Nash (whose life was dramatized in *A Beautiful Mind*). A Nash Equilibrium is a strategy profile where no player can improve their outcome by unilaterally changing their strategy.
 
-Formally, for a game with players $i \in \{1, ..., n\}$, strategy sets $S_i$, and utility functions $u_i$, a strategy profile $s^* = (s_1^*, ..., s_n^*)$ is a Nash Equilibrium if:
+Formally, for a game with players $$i \in \{1, ..., n\}$$, strategy sets $$S_i$$, and utility functions $$u_i$$, a strategy profile $$s^* = (s_1^*, ..., s_n^*)$$ is a Nash Equilibrium if:
 
 $$u_i(s_i^*, s_{-i}^*) \geq u_i(s_i, s_{-i}^*) \quad \forall s_i \in S_i, \forall i$$
 
-Here, $s_{-i}^*$ denotes the strategies of all players except $i$. The key insight: at equilibrium, everyone is playing their best response to everyone else's strategy.
+Here, $$s_{-i}^*$$ denotes the strategies of all players except $$i$$. The key insight: at equilibrium, everyone is playing their best response to everyone else's strategy.
 
 **Nash's theorem (1950)**: Every finite game has at least one Nash Equilibrium, possibly in mixed strategies (probability distributions over actions).
 
@@ -69,7 +69,7 @@ For two-player zero-sum games—where one player's gain is the other's loss—vo
 
 $$\max_{s_1} \min_{s_2} u_1(s_1, s_2) = \min_{s_2} \max_{s_1} u_1(s_1, s_2) = v^*$$
 
-This **minimax theorem** guarantees that both players can secure a value $v^*$ regardless of the opponent's strategy. In chess, this means theoretically optimal play exists (though the game tree is too large to compute it).
+This **minimax theorem** guarantees that both players can secure a value $$v^*$$ regardless of the opponent's strategy. In chess, this means theoretically optimal play exists (though the game tree is too large to compute it).
 
 ### Why This Matters for ML
 
@@ -212,13 +212,13 @@ While minimax works beautifully for perfect-information games, real-world strate
 2. **Regret tracking**: For each decision point, track how much the agent "regrets" not choosing each action
 3. **Strategy update**: Shift probability toward actions with positive regret
 
-The mathematical core: at each information state $h$, the regret for not taking action $a$ is:
+The mathematical core: at each information state $$h$$, the regret for not taking action $$a$$ is:
 
-$$R^T(h, a) = \sum_{t=1}^{T} \pi_{-i}^{\sigma^t}(h) \cdot (u_i(\sigma^t|_{h \to a}) - u_i(\sigma^t))$$
+$$R^T(h, a) = \sum_{t=1}^{T} \pi_{-i}^{\sigma^t}(h) \cdot (u_i(\sigma^t\vert_{h \to a}) - u_i(\sigma^t))$$
 
-Where $\pi_{-i}$ is the probability of reaching $h$ given opponents' strategies, and $u_i(\sigma^t|_{h \to a})$ is the utility of always choosing action $a$ at state $h$.
+Where $$\pi_{-i}$$ is the probability of reaching $$h$$ given opponents' strategies, and $$u_i(\sigma^t\vert_{h \to a})$$ is the utility of always choosing action $$a$$ at state $$h$$.
 
-**CFR's key result**: As iterations $T \to \infty$, the average strategy converges to a Nash Equilibrium.
+**CFR's key result**: As iterations $$T \to \infty$$, the average strategy converges to a Nash Equilibrium.
 
 This algorithm powered **Libratus** (2017) and **Pluribus** (2019), AI systems that achieved superhuman performance in heads-up no-limit Texas Hold'em and 6-player poker respectively—feats previously thought impossible due to the game's complexity.
 
@@ -386,7 +386,7 @@ flowchart LR
     style Game fill:#f3e5f5
 ```
 
-**The goal**: Reach Nash Equilibrium where $G$ produces samples indistinguishable from real data, and $D$ outputs 0.5 for all samples.
+**The goal**: Reach Nash Equilibrium where $$G$$ produces samples indistinguishable from real data, and $$D$$ outputs 0.5 for all samples.
 
 **Training challenges from a game-theoretic lens**:
 
@@ -404,7 +404,7 @@ Understanding GAN training as game dynamics has led to innovations like **Wasser
 
 ### AlphaGo: Monte Carlo Tree Search Meets Deep Learning
 
-In March 2016, AlphaGo made history. Demis Hassabis described the game of Go as *"a bit of a holy grail for AI research"*—with $10^{170}$ possible board positions (dwarfing chess's $10^{47}$), brute-force search was impossible.
+In March 2016, AlphaGo made history. Demis Hassabis described the game of Go as *"a bit of a holy grail for AI research"*—with $$10^{170}$$ possible board positions (dwarfing chess's $$10^{47}$$), brute-force search was impossible.
 
 AlphaGo combined:
 
@@ -433,7 +433,7 @@ Key innovations:
 - **CFR for abstracted game** to find baseline strategy
 - **Real-time search** that adapts to opponents' actual play
 
-The game-theoretic achievement: Pluribus finds approximately Nash Equilibrium strategies in games with $10^{164}$ decision points.
+The game-theoretic achievement: Pluribus finds approximately Nash Equilibrium strategies in games with $$10^{164}$$ decision points.
 
 ---
 
@@ -444,9 +444,10 @@ The game-theoretic achievement: Pluribus finds approximately Nash Equilibrium st
 When games involve *many* players (thousands of autonomous vehicles, millions of market participants), classical game theory becomes intractable. **Mean Field Game Theory** handles this by approximating the aggregate behavior of the population:
 
 Instead of tracking individual players, model:
+
 $$\frac{\partial \rho}{\partial t} + \nabla \cdot (\rho v) = 0$$
 
-Where $\rho$ is the distribution of agents and $v$ is their velocity field.
+Where $$\rho$$ is the distribution of agents and $$v$$ is their velocity field.
 
 **Applications**: Traffic flow, epidemic modeling, market dynamics, multi-robot coordination.
 
