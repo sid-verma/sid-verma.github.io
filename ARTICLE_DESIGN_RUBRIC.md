@@ -10,7 +10,7 @@ The Deep Research Agents article is the reference page. In a 1,440px desktop vie
 
 | Element | Design rule | Review check |
 | --- | --- | --- |
-| Reading measure | Center prose at up to 680px. Give artwork and technical media up to 900px. Keep at least 18px of mobile gutter. | At 320px, 390px, 768px and desktop, paragraph edges line up and the document never scrolls horizontally. |
+| Reading measure | Use a full-width banner and a desktop grid with 20% for contents, 75% for the article and 5% right margin. Align prose, rules, and code in the article column. Keep at least 18px of mobile gutter. | At 320px, 390px, 768px and desktop, code and paragraph edges line up, the banner spans the viewport, and the document never scrolls horizontally. |
 | Prose | Use the site's serif at 18–20px, 1.68 line height, left aligned with a natural right edge. Set lists on the same rhythm. | Scan the opening paragraph, a long paragraph, and a list in both themes. Words and list markers stay easy to follow. |
 | Headings and dividers | Give the title a balanced serif setting and use a clear sans hierarchy below it. Leave 40–61px before major sections and about 16–22px after headings. Use a hairline where the author marked a section break. | A heading feels attached to the text it introduces. A rule and its heading read as one break. |
 | Inline code and links | Make identifiers distinct at reading size. Keep the site's underline-free treatment and give inline links weight, color, and visible keyboard focus. | Inline tokens wrap within narrow prose. Links remain discernible in text, on hover, and from the keyboard. |

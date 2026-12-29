@@ -129,7 +129,7 @@
   .article-figure__source,
   .page__content figcaption {
     margin: .7rem auto 0;
-    max-inline-size: var(--article-measure);
+    max-inline-size: 100%;
     color: var(--text-secondary);
     font: .78rem/1.55 var(--article-interface);
     text-align: start;

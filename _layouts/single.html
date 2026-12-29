@@ -47,13 +47,25 @@ layout: default
     <meta itemprop="dateModified" content="{{ page.last_modified_at | date_to_xmlschema }}">{% endif %}
 
     <div class="page__inner-wrap">
+      {% if article_sequence %}
+        {% assign hero_sizes = site.data.sequence_tile_art[article_sequence.slug][page.slug] %}
+        {% capture hero_art %}{% include sequence-art-url.html topic=article_sequence.slug key=page.slug fallback=article_fallback %}{% endcapture %}
+        <div class="sequence-article__hero" aria-hidden="true">
+          <img class="sequence-article__art" data-sequence-hero src="{{ hero_art | strip }}"
+            {% if hero_sizes %}
+            srcset="{% for size in hero_sizes %}{% include sequence-art-url.html topic=article_sequence.slug key=page.slug size=size %} {{ size }}w{% unless forloop.last %}, {% endunless %}{% endfor %}" sizes="100vw"
+            {% endif %}
+            alt="" fetchpriority="high" decoding="async">
+        </div>
+      {% endif %}
+      {% if page.collection == "posts" %}
+        <div class="article-columns">
+          <div class="article-columns__rail" data-article-rail-slot></div>
+          <div class="article-columns__main">
+      {% endif %}
       {% if show_article_header %}
       <header{% if article_sequence %} class="sequence-article__header"{% endif %}>
         {% if article_sequence %}
-          {% capture hero_art %}{% include sequence-art-url.html topic=article_sequence.slug key=page.slug fallback=article_fallback %}{% endcapture %}
-          <div class="sequence-article__hero" aria-hidden="true">
-            <img class="sequence-article__art" data-sequence-hero src="{{ hero_art | strip }}" alt="" fetchpriority="high" decoding="async">
-          </div>
           <p class="sequence-article__topic"><a href="{{ '/sequences/' | relative_url }}#sequence-{{ article_sequence.slug }}">{{ article_sequence.title | escape }} sequence</a></p>
         {% endif %}
         {% if page.title %}<h1 id="page-title" class="page__title p-name" itemprop="headline">
@@ -99,6 +111,10 @@ layout: default
       </footer>
 
       {% include post_pagination.html %}
+      {% if page.collection == "posts" %}
+          </div>
+        </div>
+      {% endif %}
     </div>
 
     {% if jekyll.environment == 'production' and site.comments.provider and page.comments %}

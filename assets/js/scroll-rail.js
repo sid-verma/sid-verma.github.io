@@ -6,7 +6,8 @@ document.addEventListener('DOMContentLoaded', function () {
   if ((!home && !article) || !header) return;
 
   const progress = document.getElementById('reading-progress');
-  const desktop = window.matchMedia('(min-width: 1410px)');
+  const railSlot = article?.closest('.h-entry').querySelector('[data-article-rail-slot]');
+  const desktop = window.matchMedia(railSlot ? '(min-width: 1100px)' : '(min-width: 1410px)');
   const title = article && article.closest('.h-entry').querySelector('h1');
   const content = home || article;
   const nav = document.createElement('nav');
@@ -33,7 +34,7 @@ document.addEventListener('DOMContentLoaded', function () {
   track.className = 'scroll-rail__track';
   panel.append(label, track);
   nav.append(toggle, panel);
-  document.body.appendChild(nav);
+  (railSlot || document.body).appendChild(nav);
 
   let entries = [];
   let current = -1;
