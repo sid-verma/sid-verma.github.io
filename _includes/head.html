@@ -17,7 +17,7 @@
 </script>
 
 <!-- For all browsers -->
-{% if page.has_math %}
+{% if page.needs_katex_styles %}
   <link rel="stylesheet" href="{{ '/assets/vendor/katex/katex.min.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 {% endif %}
 <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}?v={{ site.time | date: '%s' }}">

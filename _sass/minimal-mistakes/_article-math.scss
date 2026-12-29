@@ -1,0 +1,26 @@
+// LaTeX records the actual box dimensions and depth in em units, so inline
+// glyphs follow the text baseline at any font size or browser zoom.
+.article-math {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.article-math__vector { overflow: visible; }
+
+.article-math-display {
+  display: block;
+  margin-block: 1.25em;
+  padding-block: .2em;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  font-size: 1.075em;
+  text-align: start;
+}
+
+.article-math-display__line {
+  display: block;
+  inline-size: max-content;
+  min-inline-size: 100%;
+  text-align: center;
+}
