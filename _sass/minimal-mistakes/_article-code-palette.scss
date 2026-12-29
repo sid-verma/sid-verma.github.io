@@ -1,0 +1,60 @@
+// Warm code surfaces and restrained accents inspired by Gruvbox. Each token
+// color is chosen against the local code surface in its own theme.
+.layout--article {
+  --code-bg: #f5eddf;
+  --code-bar: #ece1d0;
+  --code-ink: #3c3836;
+  --code-muted: #665c54;
+  --code-border: #cbbdaa;
+  --code-keyword: #9d0006;
+  --code-string: #526000;
+  --code-function: #854b19;
+  --code-constant: #7f3967;
+  --code-type: #285466;
+  --code-added-bg: #e3e7ca;
+  --code-removed-bg: #f6ddd3;
+  --code-line-bg: #eee2c9;
+
+  .page__content :is(.highlighter-rouge, figure.highlight, div.highlight, pre) {
+    background: var(--code-bg);
+    color: var(--code-ink);
+  }
+
+  .page__content pre code { background: transparent; }
+
+  .page__content .highlight {
+    span { color: inherit; background: transparent; }
+
+    :is(.c, .ch, .cd, .cm, .cp, .cpf, .c1, .cs, .gp) { color: var(--code-muted); }
+    :is(.k, .kd, .kn, .kp, .kr, .kv, .o, .ow) { color: var(--code-keyword); }
+    :is(.s, .sa, .sc, .dl, .sd, .s1, .s2, .sb, .se, .sh, .sr, .ss, .sx) { color: var(--code-string); }
+    :is(.na, .nd, .nf, .fm, .si) { color: var(--code-function); }
+    :is(.kc, .l, .ld, .m, .mb, .mf, .mh, .mi, .il, .mo, .no) { color: var(--code-constant); }
+    :is(.kt, .nb, .bp, .nc, .ne, .nn, .nt, .py, .vc, .vg, .vi, .vm) { color: var(--code-type); }
+
+    .hll { background: var(--code-line-bg); }
+    :is(.gh, .gu) { color: var(--code-function); font-weight: 650; }
+    .gi { color: var(--code-string); background: var(--code-added-bg); }
+    :is(.gd, .err) { color: var(--code-keyword); background: var(--code-removed-bg); }
+    .gr { color: var(--code-keyword); }
+  }
+
+  .page__content .rouge-gutter { border-color: var(--code-border); }
+  .page__content .rouge-gutter pre { color: var(--code-muted); }
+}
+
+html[data-theme="dark"] .layout--article {
+  --code-bg: #292622;
+  --code-bar: #37312b;
+  --code-ink: #ebdbb2;
+  --code-muted: #b4a48c;
+  --code-border: #645747;
+  --code-keyword: #f09a85;
+  --code-string: #c5c77d;
+  --code-function: #e9b66e;
+  --code-constant: #d5a4cb;
+  --code-type: #a9c0ac;
+  --code-added-bg: #353a29;
+  --code-removed-bg: #482f2b;
+  --code-line-bg: #40392d;
+}
