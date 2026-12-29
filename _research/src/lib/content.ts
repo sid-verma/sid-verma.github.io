@@ -1,0 +1,55 @@
+import { readFileSync } from 'node:fs';
+import { z } from 'astro/zod';
+
+const publicPath = z.string().regex(/^\/(?:[a-z0-9-]+\/)*$/);
+const postSchema = z.object({
+  id: z.string(), source: z.string(), path: publicPath, slug: z.string(),
+  title: z.string().min(1), date: z.string().datetime({ offset: true }),
+  layout: z.string(), hidden: z.boolean(),
+  tags: z.array(z.string()), categories: z.array(z.string()),
+  excerpt: z.string(), html: z.string(), minutes: z.number().int().positive(),
+  headings: z.array(z.object({ id: z.string(), text: z.string(), level: z.number().int() })),
+});
+const sequenceSchema = z.object({
+  slug: z.string(), title: z.string(), description: z.string(),
+  eyebrow: z.string(), panel: z.number().int(), accent: z.string(), posts: z.array(z.string()),
+});
+
+export const contentSchema = z.object({
+  version: z.literal(1),
+  posts: z.array(postSchema),
+  routes: z.array(z.object({ path: publicPath, ids: z.array(z.string()), title: z.string() })),
+  site: z.object({
+    title: z.string(), name: z.string(), description: z.string(),
+    author: z.object({ name: z.string() }).passthrough(), words_per_minute: z.number(),
+  }),
+  data: z.object({
+    navigation: z.object({ main: z.array(z.object({ title: z.string(), url: publicPath })) }),
+    sequences: z.array(sequenceSchema),
+    sequence_tile_art: z.record(z.string(), z.record(z.string(), z.array(z.number().positive()))),
+    about_resume: z.record(z.string(), z.unknown()),
+    deviations: z.array(z.object({ name: z.string(), tiles: z.array(z.object({
+      name: z.string(), url: publicPath, icon: z.string(), credit: z.string(), credit_url: z.string().url(),
+    })) })),
+  }),
+}).superRefine((content, context) => {
+  const paths = content.posts.map(post => post.path);
+  const slugs = new Set(content.posts.map(post => post.slug));
+  if (new Set(paths).size !== paths.length || slugs.size !== content.posts.length) {
+    context.addIssue({ code: 'custom', message: 'Post paths and slugs must be unique' });
+  }
+  for (const sequence of content.data.sequences) {
+    if (new Set(sequence.posts).size !== sequence.posts.length || sequence.posts.some(slug => !slugs.has(slug))) {
+      context.addIssue({ code: 'custom', message: `Invalid post membership in ${sequence.slug}` });
+    }
+  }
+});
+
+export const content = contentSchema.parse(JSON.parse(
+  readFileSync(new URL('../../.generated/content.json', import.meta.url), 'utf8'),
+));
+export type Post = z.infer<typeof postSchema>;
+export type Sequence = z.infer<typeof sequenceSchema>;
+export const posts = content.posts;
+export const postBySlug = new Map(posts.map(post => [post.slug, post]));
+export const sequences = content.data.sequences;

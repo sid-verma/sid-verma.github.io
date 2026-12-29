@@ -2,6 +2,8 @@
 
 This foundation implements the Astro and Svelte proposal from the [migration blueprint](../docs/migration/architecture.md). It has a plain reading page at `/` and a synthetic causal-inference experiment at `/fixtures/causal/`.
 
+The content adapter reads the existing source with the locked Ruby renderers and exports validated article bodies, metadata, heading fragments and route references to the ignored `.generated/` directory. Run `npm run prepare:content` followed by `npm run check:content` to verify all 51 articles and their 639 equations before changing page templates.
+
 Use a standard Node.js 24 installation with npm. Direct dependencies are pinned in this directory's lockfile.
 
 ```sh
