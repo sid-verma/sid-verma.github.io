@@ -25,7 +25,7 @@ def verify(dest):
     rules = [s.split('#', 1)[0].strip().lower() for s in robots.read_text().splitlines()] if robots.is_file() else []
     if [s for s in rules if s] != ['user-agent: *', 'disallow: /']:
         problems.append('robots.txt must disallow the entire site for every crawler, with no exceptions')
-    for name in ('feed.xml', 'sitemap.xml', 'sitemap.xml.gz', 'llms.txt', 'llms-full.txt', '_site', 'qa', 'script', 'agent-feature-development', 'BUILD_AND_AUDIT.md', 'Gemfile.lock'):
+    for name in ('feed.xml', 'sitemap.xml', 'sitemap.xml.gz', 'llms.txt', 'llms-full.txt', '_site', '_research', '_research-assets', 'fixtures', 'qa', 'script', 'agent-feature-development', 'BUILD_AND_AUDIT.md', 'Gemfile.lock'):
         if (dest / name).exists():
             problems.append(f'Unexpected public build output: {name}')
     files = sorted(dest.rglob('*.html'))

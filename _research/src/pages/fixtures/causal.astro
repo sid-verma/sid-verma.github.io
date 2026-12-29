@@ -1,0 +1,24 @@
+---
+import Reading from '../../layouts/Reading.astro';
+import Counterfactual from '../../components/Counterfactual.svelte';
+---
+<Reading title="What would have happened anyway?" description="Explore how a parallel-trends assumption changes a synthetic causal estimate.">
+  <article class="essay essay--wide">
+    <header class="essay-header">
+      <p class="eyebrow">Causal inference</p>
+      <h1>What would have<br class="desktop-break" /> happened anyway?</h1>
+      <p class="deck">An observed improvement is only half the story. The other half is the outcome we never get to observe.</p>
+    </header>
+    <div class="prose">
+      <p>Two groups are improving before an intervention. The treated group starts eight points higher. After the intervention, it pulls further ahead. How much of that extra improvement belongs to the intervention?</p>
+    </div>
+    <Counterfactual client:visible />
+    <div class="prose">
+      <h2 id="an-assumption-you-can-change">An assumption you can change</h2>
+      <p>The dashed line continues the treated group along the control group’s trend. Under that parallel-trends assumption, the final counterfactual is 66 points and the observed outcome is 78. The estimated effect is 12 points.</p>
+      <p>Moving the slider adds an assumed trend difference after the intervention. An extra point of growth per period lifts the final counterfactual to 69 and lowers the estimated effect to 9. The observations stay fixed.</p>
+      <p>Similar trends before an intervention help us judge an assumption. They do not establish how the unobserved outcome would have evolved afterward.</p>
+      <p class="editorial-note">Synthetic data for illustration. The slider explores sensitivity to an assumed trend. It does not estimate uncertainty or establish a causal effect.</p>
+    </div>
+  </article>
+</Reading>
