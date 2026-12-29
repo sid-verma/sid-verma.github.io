@@ -1,9 +1,4 @@
 .layout--article {
-  --code-bg: #f6f8fa;
-  --code-bar: #edf1f4;
-  --code-ink: #24292f;
-  --code-muted: #505b66;
-  --code-border: #d7dee4;
   --code-font: "JetBrains Mono", ui-monospace, monospace;
 
   .page__content > :is(.article-code, .highlighter-rouge, pre, figure, .article-figure) {
@@ -140,25 +135,4 @@
     align-content: center;
     cursor: pointer;
   }
-}
-
-html[data-theme="dark"] .layout--article {
-  --code-bg: #252a2e;
-  --code-bar: #2e343a;
-  --code-ink: #e8edf2;
-  --code-muted: #b5c0ca;
-  --code-border: #46515b;
-
-  .page__content :is(div.highlight, pre, pre code, figure.highlight) {
-    background: var(--code-bg);
-    color: var(--code-ink);
-  }
-
-  .page__content pre code { background: transparent; }
-  .highlight .w { background: transparent; color: var(--code-ink); }
-  .highlight :is(.c, .cm, .cp, .c1, .cs) { color: #abb5bf; }
-  .highlight :is(.k, .kd, .kn, .kp, .kr, .kt, .kv, .ow) { color: #ffac9d; }
-  .highlight :is(.s, .sa, .s1, .s2, .sb, .sd, .se, .sr, .ss) { color: #b9dfa9; }
-  .highlight :is(.m, .mf, .mi, .mo, .kc, .nb, .bp, .no) { color: #a5cbff; }
-  .highlight :is(.na, .nc, .nf, .fm, .nn) { color: #e1bcff; }
 }
