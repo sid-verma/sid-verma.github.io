@@ -12,8 +12,9 @@ class SiteAudit
   BUILT_SEARCH_BUDGET = 750_000
   HOME_IMAGE_BUDGET = 1_200_000
 
-  def initialize(root)
+  def initialize(root, destination = nil)
     @root = File.expand_path(root)
+    @destination = File.expand_path(destination || File.join(@root, "_site"))
     @errors = []
     @warnings = []
     @infos = []
@@ -89,7 +90,7 @@ class SiteAudit
 
   def audit_assets
     audit_size("assets/js/lunr/lunr-store.js", SOURCE_SEARCH_BUDGET, "source Lunr template")
-    audit_size("_site/assets/js/lunr/lunr-store.js", BUILT_SEARCH_BUDGET, "built Lunr search store")
+    audit_size(File.join(@destination, "assets/js/lunr/lunr-store.js"), BUILT_SEARCH_BUDGET, "built Lunr search store")
     audit_size("assets/images/home/renaissance-topic-sheet.jpg", HOME_IMAGE_BUDGET, "homepage atlas delivery image")
 
     dimensions = image_dimensions(path("assets/images/home/renaissance-topic-sheet.jpg"))
@@ -100,7 +101,7 @@ class SiteAudit
   end
 
   def audit_size(relative_path, budget, label)
-    file = path(relative_path)
+    file = File.expand_path(relative_path, @root)
     return @warnings << "#{relative_path}: missing #{label}" unless File.exist?(file)
 
     size = File.size(file)
@@ -170,7 +171,7 @@ class SiteAudit
   end
 
   def audit_built_internal_links
-    site_dir = path("_site")
+    site_dir = @destination
     return @warnings << "_site: missing built output; run jekyll build before full audit" unless Dir.exist?(site_dir)
 
     Find.find(site_dir) do |file|
@@ -196,7 +197,7 @@ class SiteAudit
     return if path_part.empty?
 
     target = if path_part.start_with?("/")
-      path("_site", path_part.sub(%r{\A/+}, ""))
+      File.join(@destination, path_part.sub(%r{\A/+}, ""))
     else
       File.expand_path(path_part, File.dirname(source_file))
     end
@@ -215,7 +216,7 @@ class SiteAudit
   # Read the compiled attribute, not the Liquid source: HTML compression can
   # remove whitespace delimiters without producing a build error.
   def audit_built_feed_tags
-    home = path("_site", "index.html")
+    home = File.join(@destination, "index.html")
     return unless File.exist?(home)
 
     expected = {}
@@ -265,4 +266,4 @@ class SiteAudit
   end
 end
 
-exit(SiteAudit.new(ARGV[0] || Dir.pwd).run ? 0 : 1)
+exit(SiteAudit.new(ARGV[0] || Dir.pwd, ARGV[1]).run ? 0 : 1)

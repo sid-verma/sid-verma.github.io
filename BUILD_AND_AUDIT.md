@@ -2,6 +2,8 @@
 
 This repo is a Jekyll site built on Minimal Mistakes with custom LessWrong-style includes, Sass, and client-side behavior.
 
+The [research site migration blueprint](docs/migration/architecture.md) covers the framework decision, public route baseline, local parity checks and proposed PR sequence.
+
 ## Local Commands
 
 Use Node.js 24 and install the pinned build dependencies with `npm ci` before running Jekyll.
