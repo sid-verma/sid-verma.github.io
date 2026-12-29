@@ -1,0 +1,28 @@
+---
+import '../styles/site.css';
+const { title, description } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex, nofollow, noimageindex, noai, noimageai" />
+    <meta name="referrer" content="no-referrer" />
+    <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'" />
+    <title>{title} · sidv.log</title>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href="/">sidv.log<span>my random walks</span></a>
+      <nav aria-label="Preview navigation">
+        <a href="/">Reading</a>
+        <a href="/fixtures/causal/">Interactive essay</a>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="site-footer"><span>Sid Verma</span><span>Machine learning · Causal inference · AI systems</span></footer>
+  </body>
+</html>

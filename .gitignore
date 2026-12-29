@@ -1,1 +1,6 @@
 /node_modules/
+/_research/node_modules/
+/_research/.astro/
+/_research/dist/
+/_research/test-results/
+/_research/playwright-report/
