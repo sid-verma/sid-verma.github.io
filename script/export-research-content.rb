@@ -9,6 +9,7 @@ require "jekyll"
 require "nokogiri"
 
 root = File.expand_path("..", __dir__)
+Dir.chdir(root)
 destination = File.expand_path(ARGV.fetch(0, "_research/.generated"), root)
 ENV["JEKYLL_ENV"] = "production"
 site = Jekyll::Site.new(Jekyll.configuration(
