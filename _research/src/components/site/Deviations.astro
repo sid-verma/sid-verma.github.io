@@ -1,0 +1,15 @@
+---
+import { content, type Post } from '../../lib/content';
+import { slugify } from '../../lib/presentation';
+interface Props { post: Post }
+const { post } = Astro.props;
+---
+<div id="main" role="main"><section class="archive deviations">
+  <header class="deviations__intro"><h1 class="page__title" id="page-title">{post.title}</h1><p>A place for curiosity to wander beyond the usual technical essays.</p></header>
+  {content.data.deviations.map(group => <section class="deviations__group" aria-labelledby={`deviations-${slugify(group.name)}`}>
+    <h2 id={`deviations-${slugify(group.name)}`}>{group.name}</h2>
+    <ul class="deviations__tiles" role="list">{group.tiles.map(tile => <li><a class="deviations__tile" href={tile.url}><img src={tile.icon} width="56" height="56" alt="" /><span>{tile.name}</span></a></li>)}</ul>
+  </section>)}
+  <details class="deviations__notes"><summary>How to play Trivia</summary><Fragment set:html={post.html} /></details>
+  <footer class="deviations__credits">{content.data.deviations.flatMap(group => group.tiles).map(tile => <a href={tile.credit_url}>{tile.credit}</a>)}</footer>
+</section></div>

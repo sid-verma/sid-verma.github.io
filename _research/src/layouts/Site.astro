@@ -1,0 +1,74 @@
+---
+import Header from '../components/site/Header.astro';
+import Search from '../components/site/Search.astro';
+import { content } from '../lib/content';
+import customStyles from '../../.generated/head.css?raw';
+import { createHash } from 'node:crypto';
+import compiledStyles from '../../.generated/public/assets/css/main.css?raw';
+interface Props {
+  title?: string;
+  description?: string;
+  layout?: string;
+  classes?: string;
+  article?: boolean;
+  date?: string;
+  redirect?: string;
+  math?: boolean;
+}
+const { title, description = content.site.description, layout = 'default', classes = '', article = false, date, redirect, math = false } = Astro.props;
+const canonical = new URL(redirect || Astro.url.pathname, Astro.site).href;
+const cssVersion = createHash('sha256').update(compiledStyles).digest('hex').slice(0, 12);
+---
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow, noimageindex, noai, noimageai" />
+    <meta name="referrer" content="no-referrer" />
+    <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'" />
+    <meta name="generator" content="Astro" />
+    <title>{title ? `${title} - ${content.site.title}` : content.site.title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={content.site.name} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content={content.site.title} />
+    <meta property="og:title" content={title || content.site.title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {date && <meta property="article:published_time" content={date} />}
+    {redirect && <meta http-equiv="refresh" content={`0;url=${redirect}`} />}
+    <link rel="stylesheet" href={`/assets/css/main.css?v=${cssVersion}`} />
+    {math && <link rel="stylesheet" href="/assets/vendor/katex-mdx/katex.min.css" />}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Libertinus+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+    <style is:inline set:html={customStyles} />
+    <script is:inline>
+      document.documentElement.classList.replace('no-js', 'js');
+      let theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      try {
+        const stored = localStorage.getItem('theme');
+        if (stored === 'dark' || stored === 'light') theme = stored;
+      } catch {}
+      document.documentElement.dataset.theme = theme;
+    </script>
+  </head>
+  <body class:list={[`layout--${layout}`, article && 'layout--article', classes]}>
+    <a class="skip-link screen-reader-text" href="#main">Skip to content</a>
+    <Header />
+    <div class="lw-shell"><div class="initial-content lw-main"><slot /></div></div>
+    <Search />
+    <div id="footer" class="page__footer">
+      <footer><div class="page__footer-copyright">&copy; {new Date().getUTCFullYear()} {content.site.name}. Powered by <a href="https://astro.build/" rel="nofollow">Astro</a>. <a href="/lab/causal/">Interactive notebook</a></div></footer>
+    </div>
+    <script>
+      import '../../../assets/js/custom.js';
+      import '../scripts/theme.js';
+      import '../scripts/search.js';
+    </script>
+  </body>
+</html>

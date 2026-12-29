@@ -1,0 +1,25 @@
+---
+import Reading from '../../src/layouts/Reading.astro';
+---
+<Reading title="A research notebook for the web" description="A foundation preview for interactive research essays.">
+  <article class="essay">
+    <header class="essay-header">
+      <p class="eyebrow">Research notebook</p>
+      <h1>Ideas are easier to understand when you can move them.</h1>
+      <p class="deck">Notes on machine learning, the assumptions behind our models, and the experiments that make them visible.</p>
+    </header>
+    <div class="prose">
+      <p>A curve can describe a prediction. An experiment lets us ask what would make that prediction change. This notebook brings the explanation and the experiment into the same place.</p>
+      <h2 id="start-with-a-question">Start with a question</h2>
+      <p>Suppose a product change lifts a metric. Some of that improvement might have happened anyway. Before we call the difference an effect, we need to describe the world in which the change never happened.</p>
+      <a class="essay-link" href="/fixtures/causal/">
+        <span class="eyebrow">An interactive example</span>
+        <strong>What would have happened anyway?</strong>
+        <span>Change a counterfactual trend and watch the estimated effect move. <span aria-hidden="true">↗</span></span>
+      </a>
+      <h2 id="keep-the-assumption-visible">Keep the assumption visible</h2>
+      <p>The chart, the numbers and the explanation should tell the same story. Each experiment includes its starting values and a readable account of what the controls change.</p>
+      <p class="editorial-note">This is a local foundation preview. The example uses synthetic data.</p>
+    </div>
+  </article>
+</Reading>

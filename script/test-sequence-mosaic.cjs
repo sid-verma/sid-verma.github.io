@@ -9,7 +9,7 @@ await page.goto(base+'/sequences/');
 const panels=page.locator('[data-mosaic]');assert.equal(await panels.count(),6);
 const decodeArt=panel=>panel.locator('[data-mosaic-art]').evaluateAll(images=>Promise.all(images.map(image=>image.decode())));
 assert.equal(await page.locator('[data-mosaic]:visible').count(),1,'only the selected mosaic is visible');
-assert.equal(await page.locator('h1').textContent(),'These are a few of my favorite things...');
+assert.equal(await page.locator('h1').textContent(),'A few enduring curiosities');
 const tabs=page.getByRole('tab');
 assert.deepEqual(await tabs.allTextContents(),['Causal Inference','Ranking & Retrieval','Ad Tech & Measurement','Agentic AI','ML Systems & Evaluation','Foundations']);
 for(let i=0;i<6;i++){

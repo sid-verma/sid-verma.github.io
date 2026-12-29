@@ -5,3 +5,5 @@
 /_research/test-results/
 /_research/playwright-report/
 /_research/.generated/
+/_research/dist-fixtures/
+/qa/

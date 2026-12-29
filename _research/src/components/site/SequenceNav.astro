@@ -1,0 +1,17 @@
+---
+import { postBySlug, type Post } from '../../lib/content';
+import { topicsFor } from '../../lib/presentation';
+interface Props { post: Post }
+const { post } = Astro.props;
+const topic = topicsFor(post).at(-1);
+const position = topic?.posts.indexOf(post.slug) ?? -1;
+const previous = topic && position > 0 ? postBySlug.get(topic.posts[position - 1]) : undefined;
+const next = topic ? postBySlug.get(topic.posts[position + 1]) : undefined;
+---
+{topic && <nav class="lw-sequence-nav" aria-label="Sequence navigation">
+  <div class="lw-sequence-nav__label">{topic.title} · {position + 1} / {topic.posts.length}</div>
+  <div class="lw-sequence-nav__links">
+    <span>{previous && <a href={previous.path}>Previous: {previous.title}</a>}</span>
+    <span>{next && <a href={next.path}>Next: {next.title}</a>}</span>
+  </div>
+</nav>}

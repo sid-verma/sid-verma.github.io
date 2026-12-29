@@ -1,0 +1,38 @@
+---
+import Site from '../layouts/Site.astro';
+import Article from '../components/site/Article.astro';
+import Sequences from '../components/site/Sequences.astro';
+import About from '../components/site/About.astro';
+import Contact from '../components/site/Contact.astro';
+import Categories from '../components/site/Categories.astro';
+import Deviations from '../components/site/Deviations.astro';
+import CausalNotebook from '../content/notebooks/causal.mdx';
+import { routes, type Route } from '../lib/routes';
+
+export function getStaticPaths() {
+  return routes().map(route => ({ params: { path: route.path.slice(1, -1) }, props: { route } }));
+}
+interface Props { route: Route }
+const { route } = Astro.props;
+const isArticle = route.kind === 'post' && route.post?.layout !== 'deviations';
+const layout = isArticle ? 'single' : route.kind === 'about' ? 'about-resume' : route.post?.layout === 'deviations' ? 'deviations' : 'default';
+const classes = route.kind === 'about' ? 'viewport-footer' : route.kind === 'contact' ? 'contact-page viewport-footer' : '';
+---
+<Site title={route.title} description={route.post?.excerpt} article={isArticle} date={route.post?.date} layout={layout} classes={classes} redirect={route.target} math={route.kind === 'lab'}>
+  {route.kind === 'post' && route.post && (route.post.layout === 'deviations' ? <Deviations post={route.post} /> : <Article post={route.post} />)}
+  {(route.kind === 'sequence' || route.kind === 'sequences') && <Sequences sequence={route.sequence} />}
+  {route.kind === 'about' && <About />}
+  {route.kind === 'contact' && <Contact />}
+  {route.kind === 'categories' && <Categories />}
+  {route.kind === 'alias' && <main id="main" class="research-alias"><h1>This article has moved</h1><p><a href={route.target}>Continue to the article →</a></p></main>}
+  {route.kind === 'lab' && <main id="main" class="research-lab"><CausalNotebook /></main>}
+</Site>
+<style>
+  .research-alias { padding: 4rem 1rem; }
+  .research-lab { max-width: 940px; margin: 1rem auto 4rem; --paper: var(--bg-primary); --ink: var(--text-primary); --muted: var(--text-secondary); --line: var(--border); --panel: var(--bg-secondary); --treated: #b35937; --control: #466c84; }
+  :global(html[data-theme="dark"]) .research-lab { --treated: #efac88; --control: #9fc4de; }
+  .research-lab :global(header), .research-lab :global(.page__content) { max-width: 720px; margin: auto; }
+  .research-lab :global(h1) { font: 400 clamp(2rem,5vw,3.8rem)/1.1 var(--editorial-serif); letter-spacing: -.035em; text-wrap: balance; }
+  .research-lab :global(.research-lab__topic) { color: var(--accent); font: 600 .7rem/1.5 var(--editorial-heading-sans); text-transform: uppercase; letter-spacing: .08em; }
+  .research-lab :global(.katex-display) { overflow-x: auto; overflow-y: hidden; padding-block: .3em; }
+</style>
