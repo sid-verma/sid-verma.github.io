@@ -23,6 +23,16 @@ jobs:
           cache: npm
           cache-dependency-path: _research/package-lock.json
       - run: npm ci
+      - name: Install the locked legacy math renderer
+        run: npm ci --ignore-scripts
+        working-directory: .
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4'
+          bundler-cache: true
+          working-directory: .
+      - run: npm run prepare:content
+      - run: npm run check:content
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm test
