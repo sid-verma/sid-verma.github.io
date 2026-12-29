@@ -61,8 +61,10 @@ fs.mkdirSync(out,{recursive:true});
   assert(Math.abs(geometry.lineHeight/geometry.fontSize-1.68)<.01);
   assert(geometry.paragraphMargin<=geometry.fontSize*1.15);
   assert.equal(geometry.align,'start');
-  assert.equal(geometry.width,680);
-  assert(Math.abs(geometry.leftGap-geometry.rightGap)<=1);
+  const desktopWidth=page.viewportSize().width;
+  assert(Math.abs(geometry.width-desktopWidth*.75)<=1);
+  assert(Math.abs(geometry.leftGap-desktopWidth*.20)<=1);
+  assert(Math.abs(geometry.rightGap-desktopWidth*.05)<=1);
   assert.equal(geometry.contentFloat,'none');
   await page.screenshot({path:path.join(out,'article-light-desktop.png')});
   results.push({test:'aligned article grid and paragraph rhythm',...geometry});
@@ -83,8 +85,8 @@ fs.mkdirSync(out,{recursive:true});
    }
    await page.goto(base+'/posts/causal-discovery/');
    const hero=await page.locator('[data-sequence-hero]').boundingBox();
-   assert(hero.x>=17 && hero.width>Math.min(width*.85,850));
-   assert((await page.locator('.page__content > p').first().boundingBox()).width>=Math.min(width*.8,680),`article content width ${width}`);
+   assert(Math.abs(hero.x)<=1 && Math.abs(hero.width-width)<=1);
+   assert((await page.locator('.page__content > p').first().boundingBox()).width>=width*.74,`article content width ${width}`);
    await page.goto(base+'/');
    await page.locator('[data-lw-post-row]').first().locator('[data-preview-toggle]').click();
    await preview.waitFor({state:'visible'});
@@ -94,6 +96,27 @@ fs.mkdirSync(out,{recursive:true});
    await page.keyboard.press('Escape');
    if(width===390)await page.screenshot({path:path.join(out,'home-light-mobile.png')});
    results.push({test:'responsive routes and tap preview',width,pass:true});
+  }
+  for (const width of [320,390,768,1099,1100,1512,1920]) {
+   await page.setViewportSize({width,height:900});
+   await page.goto(base+'/posts/randomized-control-trials-in-marketing/');
+   const edges = await page.evaluate(() => {
+    const bounds = selector => document.querySelector(selector).getBoundingClientRect();
+    const article = bounds('.page__content > p');
+    const code = bounds('.article-code');
+    const rule = bounds('.page__content > hr');
+    const hero = bounds('.sequence-article__hero');
+    const rail = bounds('.article-columns__rail');
+    return {article: [article.left,article.right], code:[code.left,code.right],
+      rule:[rule.left,rule.right], hero:[hero.left,hero.right],
+      railWidth:rail.width, overflow:document.documentElement.scrollWidth > innerWidth};
+   });
+   assert.deepEqual(edges.code,edges.article);
+   assert.deepEqual(edges.rule,edges.article);
+   assert.deepEqual(edges.hero,[0,width]);
+   assert.equal(edges.overflow,false);
+   if(width>=1100) assert(Math.abs(edges.railWidth-width*.2)<1);
+   assert.equal(await page.locator('[data-rail-toggle]').isVisible(),width<1100);
   }
   await page.emulateMedia({reducedMotion:'reduce'});
   assert.equal(await page.locator('.lw-icon-button').first().evaluate(e=>getComputedStyle(e).transitionDuration),'0s');

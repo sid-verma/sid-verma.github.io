@@ -1,4 +1,5 @@
 :root { --rail-width: 190px; }
+$article-columns-breakpoint: 1100px;
 
 .scroll-rail {
   position: fixed;
@@ -9,7 +10,6 @@
   font: .79rem/1.35 var(--editorial-heading-sans);
 }
 
-body.layout--article .scroll-rail { inline-size: 190px; }
 .scroll-rail[hidden], .scroll-rail__toggle { display: none; }
 .scroll-rail__panel { display: flex; flex-direction: column; max-block-size: 100%; }
 
@@ -67,8 +67,8 @@ body.layout--article .scroll-rail { inline-size: 190px; }
   html:has(.layout--article) { scroll-behavior: smooth; }
 }
 
-@media (max-width: 1409px) {
-  .scroll-rail, body.layout--article .scroll-rail {
+@mixin compact-scroll-rail {
+  .scroll-rail {
     inset: auto max(1rem, env(safe-area-inset-right)) max(.75rem, env(safe-area-inset-bottom)) auto;
     inline-size: auto;
   }
@@ -101,6 +101,25 @@ body.layout--article .scroll-rail { inline-size: 190px; }
   }
 
   .scroll-rail__checkpoint { min-block-size: 44px; }
+}
+
+@media (max-width: 1409px) {
+  body:not(.layout--article) { @include compact-scroll-rail; }
+}
+
+@media (max-width: ($article-columns-breakpoint - 1px)) {
+  .layout--article { @include compact-scroll-rail; }
+}
+
+@media (min-width: $article-columns-breakpoint) {
+  .layout--article .scroll-rail {
+    position: static;
+    inline-size: 100%;
+  }
+
+  .layout--article .scroll-rail__panel {
+    max-block-size: calc(100dvh - var(--lw-header-height) - 2.7rem);
+  }
 }
 
 @media print {

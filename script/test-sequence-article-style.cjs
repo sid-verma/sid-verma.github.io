@@ -40,7 +40,10 @@ const base=process.env.BLOG_URL||'http://127.0.0.1:4407';
   const hero=page.locator('[data-sequence-hero]');
   await hero.evaluate(img=>img.decode());
   const header=page.locator('.sequence-article__header');
-  assert((await header.boundingBox()).height>240);
+  const banner=await page.locator('.sequence-article__hero').boundingBox();
+  const heading=await header.boundingBox();
+  assert.equal(banner.width,page.viewportSize().width);
+  assert(banner.y+banner.height<heading.y);
   for(const theme of ['light','dark']){
    await page.locator('html').evaluate((e,t)=>e.dataset.theme=t,theme);
    await page.screenshot({path:path.join(out,`desktop-${theme}.png`)});
