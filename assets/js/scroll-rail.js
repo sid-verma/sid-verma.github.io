@@ -128,7 +128,10 @@ document.addEventListener('DOMContentLoaded', function () {
     contentStart = bounds.top + scrollY;
     contentEnd = bounds.bottom + scrollY;
     readingLength = Math.max(0, bounds.height - (innerHeight - headerHeight));
-    positions = entries.map(function (entry) { return entry.target.getBoundingClientRect().top + scrollY; });
+    positions = entries.map(function (entry) {
+      const rect = entry.target.getBoundingClientRect();
+      return rect.height > 0 ? rect.top + scrollY : Infinity;
+    });
     schedule();
   }
 
@@ -137,8 +140,12 @@ document.addEventListener('DOMContentLoaded', function () {
     const y = scrollY;
     const reading = y + headerHeight + 32;
     let next = 0;
-    while (next + 1 < positions.length && positions[next + 1] <= reading) next++;
-    if (entries.length && y + innerHeight >= document.documentElement.scrollHeight - 2) next = entries.length - 1;
+    positions.forEach(function (position, index) {
+      if (Number.isFinite(position) && position <= reading) next = index;
+    });
+    if (entries.length && y + innerHeight >= document.documentElement.scrollHeight - 2) {
+      positions.forEach(function (position, index) { if (Number.isFinite(position)) next = index; });
+    }
 
     if (entries.length && current !== next) {
       if (current >= 0) entries[current].link.removeAttribute('aria-current');

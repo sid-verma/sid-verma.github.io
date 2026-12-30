@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" role="img" aria-labelledby="title desc">
+<title id="title">A research agent follows an evidence trail</title><desc id="desc">A broad goal branches into questions; a useful result becomes a path to a primary source.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#6c716d" stroke-width="1.5"/></marker></defs>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}path,line,polyline,circle,rect,ellipse{vector-effect:non-scaling-stroke}text{fill:#292e2c}</style>
+<rect width="900" height="520" fill="#faf9f5"/>
+<text x="28" y="34" font-size="23" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="28" dy="0">A research agent follows an evidence trail</tspan></text>
+<text x="28" y="61" font-size="14" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="28" dy="0">A broad goal branches into questions; a useful result becomes a path to a primary source.</tspan></text>
+<text x="28" y="108" font-size="21" text-anchor="start" font-weight="700" style="fill:#292e2c"><tspan x="28" dy="0">a</tspan></text>
+<text x="55" y="108" font-size="18" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="55" dy="0">Decompose the goal</tspan></text>
+<text x="42" y="153" font-size="20" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="42" dy="0">Analyze competitors</tspan></text>
+<line x1="235" y1="147" x2="306" y2="147" stroke="#d9d8ce" stroke-width="1" marker-end="url(#arrow)"/>
+<circle cx="350" cy="136" r="16" fill="#e5edf0" stroke="#577c91"/>
+<text x="350" y="142" font-size="16" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="350" dy="0">1</tspan></text>
+<text x="380" y="131" font-size="19" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="380" dy="0">Who are they?</tspan></text>
+<text x="380" y="156" font-size="14" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="380" dy="0">Identify the market</tspan></text>
+<circle cx="350" cy="244" r="16" fill="#f2e5dd" stroke="#c1a153"/>
+<text x="350" y="250" font-size="16" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="350" dy="0">2</tspan></text>
+<text x="380" y="239" font-size="19" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="380" dy="0">Revenue?</tspan></text>
+<text x="380" y="264" font-size="14" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="380" dy="0">Find reported figures</tspan></text>
+<path d="M287 147 V244 H330" fill="none" stroke="#6c716d" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<circle cx="350" cy="352" r="16" fill="#f1ecd9" stroke="#738b72"/>
+<text x="350" y="358" font-size="16" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="350" dy="0">3</tspan></text>
+<text x="380" y="347" font-size="19" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="380" dy="0">Strategy?</tspan></text>
+<text x="380" y="372" font-size="14" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="380" dy="0">Compare explanations</tspan></text>
+<path d="M287 147 V352 H330" fill="none" stroke="#6c716d" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="570" y="108" font-size="21" text-anchor="start" font-weight="700" style="fill:#292e2c"><tspan x="570" dy="0">b</tspan></text>
+<text x="597" y="108" font-size="18" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="597" dy="0">Follow the source</tspan></text>
+<rect x="614" y="139" width="58" height="72" rx="0" fill="#faf9f5" stroke="#d9d8ce" stroke-width="1"/>
+<rect x="608" y="144" width="58" height="72" rx="0" fill="#faf9f5" stroke="#577c91" stroke-width="1"/>
+<line x1="618" y1="162" x2="654" y2="162" stroke="#577c91" stroke-width="1"/>
+<line x1="618" y1="172" x2="654" y2="172" stroke="#577c91" stroke-width="1"/>
+<line x1="618" y1="182" x2="654" y2="182" stroke="#577c91" stroke-width="1"/>
+<line x1="618" y1="192" x2="641" y2="192" stroke="#577c91" stroke-width="1"/>
+<text x="637.0" y="239" font-size="15" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="637.0" dy="0">Search result</tspan></text>
+<line x1="637" y1="246" x2="637" y2="289" stroke="#d9d8ce" stroke-width="1" marker-end="url(#arrow)"/>
+<rect x="614" y="305" width="58" height="72" rx="0" fill="#faf9f5" stroke="#d9d8ce" stroke-width="1"/>
+<rect x="608" y="310" width="58" height="72" rx="0" fill="#faf9f5" stroke="#bf775d" stroke-width="1"/>
+<line x1="618" y1="328" x2="654" y2="328" stroke="#bf775d" stroke-width="1"/>
+<line x1="618" y1="338" x2="654" y2="338" stroke="#bf775d" stroke-width="1"/>
+<line x1="618" y1="348" x2="654" y2="348" stroke="#bf775d" stroke-width="1"/>
+<line x1="618" y1="358" x2="641" y2="358" stroke="#bf775d" stroke-width="1"/>
+<text x="637.0" y="405" font-size="15" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="637.0" dy="0">Annual report</tspan></text>
+<text x="700" y="185" font-size="16" text-anchor="start" font-weight="400" style="fill:#292e2c"><tspan x="700" dy="0">Read Article 1</tspan></text>
+<text x="700" y="212" font-size="14" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="700" dy="0">Nike competitors</tspan></text>
+<text x="700" y="349" font-size="16" text-anchor="start" font-weight="400" style="fill:#292e2c"><tspan x="700" dy="0">Adidas annual report</tspan></text>
+<text x="700" y="375" font-size="14" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="700" dy="0">Primary-source evidence</tspan></text>
+<path d="M534 137 H580 V176 H602" fill="none" stroke="#577c91" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<line x1="28" y1="480" x2="872" y2="480" stroke="#d9d8ce" stroke-width="1"/>
+<text x="28" y="502" font-size="13" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="28" dy="0">The trail illustrates the first branch. Other questions continue with their own searches.</tspan></text>
+</svg>

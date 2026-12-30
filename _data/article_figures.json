@@ -1,0 +1,290 @@
+{
+  "mermaid:558b35fae30e1012": {
+    "kind": "mermaid",
+    "post": "musings-on-game-theory",
+    "path": "/assets/diagrams/editorial/musings-on-game-theory-1.svg",
+    "title": "A generalized second-price auction orders ads by rank",
+    "alt": "A generalized second-price auction orders ads by rank. Bids enter the quality-adjusted ranking process; the example then assigns a slot and payment.",
+    "caption": "Bids enter the quality-adjusted ranking process; the example then assigns a slot and payment.",
+    "height": 440
+  },
+  "mermaid:f94629e376b48724": {
+    "kind": "mermaid",
+    "post": "musings-on-game-theory",
+    "path": "/assets/diagrams/editorial/musings-on-game-theory-2.svg",
+    "title": "Generator and discriminator learn through opposing objectives",
+    "alt": "Generator and discriminator learn through opposing objectives. A generator turns noise into samples; a discriminator compares generated and real observations.",
+    "caption": "A generator turns noise into samples; a discriminator compares generated and real observations.",
+    "height": 490
+  },
+  "mermaid:e18ec6022f276c82": {
+    "kind": "mermaid",
+    "post": "overview-of-artificial-intelligence",
+    "path": "/assets/diagrams/editorial/overview-of-artificial-intelligence-1.svg",
+    "title": "Attention mixes values according to query–key similarity",
+    "alt": "Attention mixes values according to query–key similarity. A schematic transformer block links token embeddings to the next-token distribution.",
+    "caption": "A schematic transformer block links token embeddings to the next-token distribution.",
+    "height": 510
+  },
+  "mermaid:0453313992cddf93": {
+    "kind": "mermaid",
+    "post": "information-retrieval-key-concepts",
+    "path": "/assets/diagrams/editorial/information-retrieval-key-concepts-1.svg",
+    "title": "From a query to a small set of useful documents",
+    "alt": "From a query to a small set of useful documents. Text normalization and index lookup narrow the search before a neural model re-ranks candidates.",
+    "caption": "Text normalization and index lookup narrow the search before a neural model re-ranks candidates.",
+    "height": 460
+  },
+  "mermaid:9898551fdb349f66": {
+    "kind": "mermaid",
+    "post": "information-retrieval-key-concepts",
+    "path": "/assets/diagrams/editorial/information-retrieval-key-concepts-2.svg",
+    "title": "Two retrieval signals, one ranked result",
+    "alt": "Two retrieval signals, one ranked result. Sparse and dense search find different candidates before fusion and a more expensive re-ranker.",
+    "caption": "Sparse and dense search find different candidates before fusion and a more expensive re-ranker.",
+    "height": 430
+  },
+  "mermaid:de3f5c8bee20994a": {
+    "kind": "mermaid",
+    "post": "information-retrieval-key-concepts",
+    "path": "/assets/diagrams/editorial/information-retrieval-key-concepts-3.svg",
+    "title": "Retrieval connects an answer to its evidence",
+    "alt": "Retrieval connects an answer to its evidence. Index documents, retrieve relevant passages, then condition generation on the retrieved context.",
+    "caption": "Index documents, retrieve relevant passages, then condition generation on the retrieved context.",
+    "height": 490
+  },
+  "mermaid:64a5f0536c6a2367": {
+    "kind": "mermaid",
+    "post": "classical-machine-learning-algorithms",
+    "path": "/assets/diagrams/editorial/classical-machine-learning-algorithms-1.svg",
+    "title": "Choose a first model, then test the choice",
+    "alt": "Choose a first model, then test the choice. A starting heuristic for structured and unstructured data—not a substitute for evaluation.",
+    "caption": "A starting heuristic for structured and unstructured data—not a substitute for evaluation.",
+    "height": 480
+  },
+  "mermaid:8f0027c8ea0f7b80": {
+    "kind": "mermaid",
+    "post": "classical-machine-learning-algorithms",
+    "path": "/assets/diagrams/editorial/classical-machine-learning-algorithms-2.svg",
+    "title": "A linear score becomes a probability",
+    "alt": "A linear score becomes a probability. The sigmoid compresses any real-valued score into the interval from zero to one.",
+    "caption": "The sigmoid compresses any real-valued score into the interval from zero to one.",
+    "height": 430
+  },
+  "mermaid:231d1da22cc5b8f7": {
+    "kind": "mermaid",
+    "post": "classical-machine-learning-algorithms",
+    "path": "/assets/diagrams/editorial/classical-machine-learning-algorithms-3.svg",
+    "title": "The same observations can support very different fits",
+    "alt": "The same observations can support very different fits. Schematic fits to one dataset. Complexity changes what the model can represent.",
+    "caption": "Schematic fits to one dataset. Complexity changes what the model can represent.",
+    "height": 410
+  },
+  "mermaid:f2ef16fe7938ada8": {
+    "kind": "mermaid",
+    "post": "classical-machine-learning-algorithms",
+    "path": "/assets/diagrams/editorial/classical-machine-learning-algorithms-4.svg",
+    "title": "A decision tree partitions the feature space",
+    "alt": "A decision tree partitions the feature space. The path is a sequence of explicit conditions. These are the essay’s fictional rules.",
+    "caption": "The path is a sequence of explicit conditions. These are the essay’s fictional rules.",
+    "height": 450
+  },
+  "mermaid:b8dc27ce9870c573": {
+    "kind": "mermaid",
+    "post": "classical-machine-learning-algorithms",
+    "path": "/assets/diagrams/editorial/classical-machine-learning-algorithms-5.svg",
+    "title": "Distance-based models need comparable feature scales",
+    "alt": "Distance-based models need comparable feature scales. Transform features using training-set statistics, then apply the same transform to held-out data.",
+    "caption": "Transform features using training-set statistics, then apply the same transform to held-out data.",
+    "height": 430
+  },
+  "mermaid:9cc69cb4b20998a1": {
+    "kind": "mermaid",
+    "post": "statistical-learning-theory",
+    "path": "/assets/diagrams/editorial/statistical-learning-theory-1.svg",
+    "title": "Training error is an estimate of population risk",
+    "alt": "Training error is an estimate of population risk. A generalization bound connects what is observed to what remains unobserved.",
+    "caption": "A generalization bound connects what is observed to what remains unobserved.",
+    "height": 430
+  },
+  "mermaid:40bf50fae4640e9c": {
+    "kind": "mermaid",
+    "post": "statistical-learning-theory",
+    "path": "/assets/diagrams/editorial/statistical-learning-theory-2.svg",
+    "title": "The same observations can support very different fits",
+    "alt": "The same observations can support very different fits. Schematic fits to one dataset. Complexity changes what the model can represent.",
+    "caption": "Schematic fits to one dataset. Complexity changes what the model can represent.",
+    "height": 410
+  },
+  "mermaid:0990827ded9bbd83": {
+    "kind": "mermaid",
+    "post": "statistical-learning-theory",
+    "path": "/assets/diagrams/editorial/statistical-learning-theory-3.svg",
+    "title": "Three points can be shattered; an XOR labeling cannot",
+    "alt": "Three points can be shattered; an XOR labeling cannot. Affine linear decision boundaries in two dimensions have VC dimension three.",
+    "caption": "Affine linear decision boundaries in two dimensions have VC dimension three.",
+    "height": 420
+  },
+  "mermaid:17dc9e7f58cf222f": {
+    "kind": "mermaid",
+    "post": "statistical-learning-theory",
+    "path": "/assets/diagrams/editorial/statistical-learning-theory-4.svg",
+    "title": "Balance fit against the cost of model capacity",
+    "alt": "Balance fit against the cost of model capacity. Structural risk minimization compares nested hypothesis classes using an error bound.",
+    "caption": "Structural risk minimization compares nested hypothesis classes using an error bound.",
+    "height": 450
+  },
+  "mermaid:98ac02aeb71c8f7f": {
+    "kind": "mermaid",
+    "post": "statistical-learning-theory",
+    "path": "/assets/diagrams/editorial/statistical-learning-theory-5.svg",
+    "title": "Test error can descend again beyond interpolation",
+    "alt": "Test error can descend again beyond interpolation. A schematic double-descent curve separates classical capacity control from overparameterization.",
+    "caption": "A schematic double-descent curve separates classical capacity control from overparameterization.",
+    "height": 430
+  },
+  "mermaid:37305f3140b6be44": {
+    "kind": "mermaid",
+    "post": "introduction-to-recommender-systems",
+    "path": "/assets/diagrams/editorial/introduction-to-recommender-systems-1.svg",
+    "title": "Recommendations begin with a sparse interaction matrix",
+    "alt": "Recommendations begin with a sparse interaction matrix. Observed user–item ratings leave missing entries to estimate.",
+    "caption": "Observed user–item ratings leave missing entries to estimate.",
+    "height": 440
+  },
+  "mermaid:d4117656a94d182d": {
+    "kind": "mermaid",
+    "post": "introduction-to-recommender-systems",
+    "path": "/assets/diagrams/editorial/introduction-to-recommender-systems-2.svg",
+    "title": "Missing feedback has more than one explanation",
+    "alt": "Missing feedback has more than one explanation. Explicit ratings are direct but sparse; implicit events are abundant but harder to interpret.",
+    "caption": "Explicit ratings are direct but sparse; implicit events are abundant but harder to interpret.",
+    "height": 430
+  },
+  "mermaid:d56b7f990b00b099": {
+    "kind": "mermaid",
+    "post": "introduction-to-recommender-systems",
+    "path": "/assets/diagrams/editorial/introduction-to-recommender-systems-3.svg",
+    "title": "Retrieve broadly, then rank with richer information",
+    "alt": "Retrieve broadly, then rank with richer information. Two stages trade the cost of scoring against recall and precision.",
+    "caption": "Two stages trade the cost of scoring against recall and precision.",
+    "height": 450
+  },
+  "mermaid:3736ce5deaa5c7c9": {
+    "kind": "mermaid",
+    "post": "introduction-to-recommender-systems",
+    "path": "/assets/diagrams/editorial/introduction-to-recommender-systems-4.svg",
+    "title": "Two towers place users and items in one vector space",
+    "alt": "Two towers place users and items in one vector space. Independent encoders produce embeddings whose dot product supplies a relevance score.",
+    "caption": "Independent encoders produce embeddings whose dot product supplies a relevance score.",
+    "height": 490
+  },
+  "mermaid:7c571018d93ffc60": {
+    "kind": "mermaid",
+    "post": "gradient-boosting-machines",
+    "path": "/assets/diagrams/editorial/gradient-boosting-machines-1.svg",
+    "title": "Boosting evolves from reweighting to gradient fitting",
+    "alt": "Boosting evolves from reweighting to gradient fitting. The modern implementations share an additive-model idea while changing optimization and systems design.",
+    "caption": "The modern implementations share an additive-model idea while changing optimization and systems design.",
+    "height": 400
+  },
+  "mermaid:53d5e003a3119f03": {
+    "kind": "mermaid",
+    "post": "gradient-boosting-machines",
+    "path": "/assets/diagrams/editorial/gradient-boosting-machines-2.svg",
+    "title": "Organize columns, find splits, then regularize leaves",
+    "alt": "Organize columns, find splits, then regularize leaves. An illustrative view of the XGBoost training pipeline.",
+    "caption": "An illustrative view of the XGBoost training pipeline.",
+    "height": 450
+  },
+  "mermaid:1dec841842d8ce2f": {
+    "kind": "mermaid",
+    "post": "gradient-boosting-machines",
+    "path": "/assets/diagrams/editorial/gradient-boosting-machines-3.svg",
+    "title": "Trees can grow by depth or by the best available leaf",
+    "alt": "Trees can grow by depth or by the best available leaf. Growth strategy changes the shape and allocation of model capacity.",
+    "caption": "Growth strategy changes the shape and allocation of model capacity.",
+    "height": 470
+  },
+  "mermaid:8a83efdca5bdfe68": {
+    "kind": "mermaid",
+    "post": "gradient-boosting-machines",
+    "path": "/assets/diagrams/editorial/gradient-boosting-machines-4.svg",
+    "title": "Three groups of controls shape a boosting model",
+    "alt": "Three groups of controls shape a boosting model. Capacity, regularization and sampling influence the fit–generalization tradeoff.",
+    "caption": "Capacity, regularization and sampling influence the fit–generalization tradeoff.",
+    "height": 470
+  },
+  "mermaid:fc172a53f37a4aa6": {
+    "kind": "mermaid",
+    "post": "ab-testing-designs",
+    "path": "/assets/diagrams/editorial/ab-testing-designs-1.svg",
+    "title": "A switchback alternates treatment within the same unit",
+    "alt": "A switchback alternates treatment within the same unit. Short burn-in windows are excluded to reduce carryover after each switch.",
+    "caption": "Short burn-in windows are excluded to reduce carryover after each switch.",
+    "height": 380
+  },
+  "mermaid:525b46ddc5b90f7f": {
+    "kind": "mermaid",
+    "post": "deep-dive-into-ad-systems",
+    "path": "/assets/diagrams/editorial/deep-dive-into-ad-systems-1.svg",
+    "title": "An ad request narrows a large market to one impression",
+    "alt": "An ad request narrows a large market to one impression. The ad server coordinates retrieval, prediction and the auction before returning a creative.",
+    "caption": "The ad server coordinates retrieval, prediction and the auction before returning a creative.",
+    "height": 460
+  },
+  "mermaid:88b3d3571121f63d": {
+    "kind": "mermaid",
+    "post": "deep-research-agents",
+    "path": "/assets/diagrams/editorial/deep-research-agents-1.svg",
+    "title": "A research agent follows an evidence trail",
+    "alt": "A research agent follows an evidence trail. A broad goal branches into questions; a useful result becomes a path to a primary source.",
+    "caption": "A broad goal branches into questions; a useful result becomes a path to a primary source.",
+    "height": 520
+  },
+  "drawio:rag-architecture": {
+    "kind": "drawio",
+    "post": "rag-retrieval-augmented-generation",
+    "path": "/assets/diagrams/editorial/rag-architecture.svg",
+    "title": "Retrieval connects an answer to its evidence",
+    "alt": "Retrieval connects an answer to its evidence. Index documents, retrieve relevant passages, then condition generation on the retrieved context.",
+    "caption": "Index documents, retrieve relevant passages, then condition generation on the retrieved context.",
+    "height": 490
+  },
+  "drawio:ab-testing-workflow": {
+    "kind": "drawio",
+    "post": "ab-testing-statistics",
+    "path": "/assets/diagrams/editorial/ab-testing-workflow.svg",
+    "title": "Randomization turns a comparison into an experiment",
+    "alt": "Randomization turns a comparison into an experiment. Plan the sample size, assign units, collect outcomes, then report an effect with uncertainty.",
+    "caption": "Plan the sample size, assign units, collect outcomes, then report an effect with uncertainty.",
+    "height": 470
+  },
+  "drawio:ltv-components": {
+    "kind": "drawio",
+    "post": "lifetime-value-estimation",
+    "path": "/assets/diagrams/editorial/ltv-components.svg",
+    "title": "Lifetime value combines cash flow, retention and time",
+    "alt": "Lifetime value combines cash flow, retention and time. RFM scores summarize behavior; an LTV model estimates the value of future margins.",
+    "caption": "RFM scores summarize behavior; an LTV model estimates the value of future margins.",
+    "height": 480
+  },
+  "drawio:evaluation-metrics-decision-tree": {
+    "kind": "drawio",
+    "post": "evaluation-metrics-for-ranking",
+    "path": "/assets/diagrams/editorial/evaluation-metrics-decision-tree.svg",
+    "title": "Choose the ranking metric that matches the relevance question",
+    "alt": "Choose the ranking metric that matches the relevance question. The right measure depends on how many useful results exist and how relevance is judged.",
+    "caption": "The right measure depends on how many useful results exist and how relevance is judged.",
+    "height": 460
+  },
+  "drawio:agent-loop": {
+    "kind": "drawio",
+    "post": "agentic-ai",
+    "path": "/assets/diagrams/editorial/agent-loop.svg",
+    "title": "An agent closes the loop between reasoning and action",
+    "alt": "An agent closes the loop between reasoning and action. Observations inform a decision; tools produce a new state that can be observed again.",
+    "caption": "Observations inform a decision; tools produce a new state that can be observed again.",
+    "height": 490
+  }
+}

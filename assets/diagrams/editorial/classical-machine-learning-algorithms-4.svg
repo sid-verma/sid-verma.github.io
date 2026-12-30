@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 450" role="img" aria-labelledby="title desc">
+<title id="title">A decision tree partitions the feature space</title><desc id="desc">The path is a sequence of explicit conditions. These are the essay’s fictional rules.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#6c716d" stroke-width="1.5"/></marker></defs>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}path,line,polyline,circle,rect,ellipse{vector-effect:non-scaling-stroke}text{fill:#292e2c}</style>
+<rect width="900" height="450" fill="#faf9f5"/>
+<text x="28" y="34" font-size="23" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="28" dy="0">A decision tree partitions the feature space</tspan></text>
+<text x="28" y="61" font-size="14" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="28" dy="0">The path is a sequence of explicit conditions. These are the essay’s fictional rules.</tspan></text>
+<rect x="348" y="96" width="204" height="51" rx="4" fill="#f1ecd9" stroke="#c1a153" stroke-width="1"/>
+<text x="450" y="128" font-size="20" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="450" dy="0">Age &lt; 35?</tspan></text>
+<path d="M450 147 V173 H240 V207" fill="none" stroke="#6c716d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="345.0" y="166" font-size="14" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="345.0" dy="0">Yes</tspan></text>
+<rect x="114" y="210" width="252" height="48" rx="4" fill="#e5edf0" stroke="#577c91" stroke-width="1"/>
+<text x="240" y="240" font-size="18" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="240" dy="0">Income &lt; 50K?</tspan></text>
+<path d="M240 258 V283 H130 V322" fill="none" stroke="#6c716d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="130" y="306" font-size="14" text-anchor="middle" font-weight="400" style="fill:#6c716d"><tspan x="130" dy="0">Yes</tspan></text>
+<circle cx="130" cy="345" r="26" fill="#f2e5dd" stroke="#bf775d"/>
+<text x="130" y="389" font-size="18" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="130" dy="0">Deny</tspan></text>
+<path d="M240 258 V283 H350 V322" fill="none" stroke="#6c716d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="350" y="306" font-size="14" text-anchor="middle" font-weight="400" style="fill:#6c716d"><tspan x="350" dy="0">No</tspan></text>
+<circle cx="350" cy="345" r="26" fill="#e8ede3" stroke="#738b72"/>
+<text x="350" y="389" font-size="18" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="350" dy="0">Approve</tspan></text>
+<path d="M450 147 V173 H660 V207" fill="none" stroke="#6c716d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="555.0" y="166" font-size="14" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="555.0" dy="0">No</tspan></text>
+<rect x="534" y="210" width="252" height="48" rx="4" fill="#e5edf0" stroke="#577c91" stroke-width="1"/>
+<text x="660" y="240" font-size="18" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="660" dy="0">Credit score &lt; 650?</tspan></text>
+<path d="M660 258 V283 H550 V322" fill="none" stroke="#6c716d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="550" y="306" font-size="14" text-anchor="middle" font-weight="400" style="fill:#6c716d"><tspan x="550" dy="0">Yes</tspan></text>
+<circle cx="550" cy="345" r="26" fill="#f2e5dd" stroke="#bf775d"/>
+<text x="550" y="389" font-size="18" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="550" dy="0">Deny</tspan></text>
+<path d="M660 258 V283 H770 V322" fill="none" stroke="#6c716d" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="770" y="306" font-size="14" text-anchor="middle" font-weight="400" style="fill:#6c716d"><tspan x="770" dy="0">No</tspan></text>
+<circle cx="770" cy="345" r="26" fill="#e8ede3" stroke="#738b72"/>
+<text x="770" y="389" font-size="18" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="770" dy="0">Approve</tspan></text>
+<line x1="28" y1="410" x2="872" y2="410" stroke="#d9d8ce" stroke-width="1"/>
+<text x="28" y="432" font-size="13" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="28" dy="0">Educational example only. The diagram describes a toy classifier, not a lending policy.</tspan></text>
+</svg>

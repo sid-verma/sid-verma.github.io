@@ -3,6 +3,8 @@ import { content, posts, type Post } from '../../lib/content';
 import { artFor, formatDate, slugify, topicsFor } from '../../lib/presentation';
 import Tag from './Tag.astro';
 import SequenceNav from './SequenceNav.astro';
+import ArticleTools from './ArticleTools.astro';
+import ArticleSupplements from './ArticleSupplements.astro';
 interface Props { post: Post }
 const { post } = Astro.props;
 const topic = topicsFor(post)[0];
@@ -39,25 +41,29 @@ const next = posts[posts.indexOf(post) - 1];
             <SequenceNav post={post} />
           </header>
           <section class="page__content e-content" itemprop="text">
-            <Fragment set:html={post.html} />
+            <Fragment set:html={post.article.html} />
+            <ArticleSupplements sections={post.article.sections} />
             <SequenceNav post={post} />
           </section>
           <footer class="page__meta">
             <p class="page__taxonomy"><strong>Tags</strong> <span itemprop="keywords">{[...post.tags].sort().map(tag => <a href={`/?tag=${slugify(tag)}#recent-posts`} class="page__taxonomy-item p-category" rel="tag">{tag}</a>)}</span></p>
             <p class="page__taxonomy"><strong>Categories</strong> <span itemprop="keywords">{[...post.categories].sort().map(category => <a href={`/categories/#${slugify(category)}`} class="page__taxonomy-item p-category" rel="tag">{category}</a>)}</span></p>
-            <p class="page__date"><strong>Updated</strong> <time class="dt-published" datetime={post.date}>{formatDate(post.date, true)}</time></p>
+            <p class="page__date"><strong>Published on</strong> <time class="dt-published" datetime={post.date}>{formatDate(post.date, true)}</time></p>
           </footer>
           <nav class="pagination" aria-label="Adjacent posts">
             {previous ? <a href={previous.path} class="pagination--pager" title={previous.title}>Previous</a> : <span class="pagination--pager disabled">Previous</span>}
             {next ? <a href={next.path} class="pagination--pager" title={next.title}>Next</a> : <span class="pagination--pager disabled">Next</span>}
           </nav>
         </div>
+        <ArticleTools post={post} />
       </div>
     </div>
   </article>
 </div>
 <script>
   import '../../../../assets/js/scroll-rail.js';
+  import '../../scripts/article-tools.js';
+  import '../../scripts/figure-viewer.js';
   for (const heading of document.querySelectorAll('.page__content :is(h1,h2,h3,h4,h5,h6)[id]')) {
     const link = document.createElement('a');
     link.className = 'header-link';

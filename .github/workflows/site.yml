@@ -61,6 +61,7 @@ jobs:
           JEKYLL_ENV: production
       - name: Verify math, publication policy, routes and internal links
         run: |
+          python3 script/render-editorial-figures.py --check
           python3 script/test-article-math.py _research/dist
           python3 script/test-publish-privacy.py _research/dist
           python3 script/test-migration-routes.py _research/dist

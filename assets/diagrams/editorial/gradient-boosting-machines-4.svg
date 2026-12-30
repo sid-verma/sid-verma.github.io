@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" role="img" aria-labelledby="title desc">
+<title id="title">Three groups of controls shape a boosting model</title><desc id="desc">Capacity, regularization and sampling influence the fit–generalization tradeoff.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#6c716d" stroke-width="1.5"/></marker></defs>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}path,line,polyline,circle,rect,ellipse{vector-effect:non-scaling-stroke}text{fill:#292e2c}</style>
+<rect width="900" height="470" fill="#faf9f5"/>
+<text x="28" y="34" font-size="23" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="28" dy="0">Three groups of controls shape a boosting model</tspan></text>
+<text x="28" y="61" font-size="14" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="28" dy="0">Capacity, regularization and sampling influence the fit–generalization tradeoff.</tspan></text>
+<text x="28" y="105" font-size="21" text-anchor="start" font-weight="700" style="fill:#292e2c"><tspan x="28" dy="0">a</tspan></text>
+<text x="55" y="105" font-size="18" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="55" dy="0">Capacity</tspan></text>
+<text x="322" y="105" font-size="21" text-anchor="start" font-weight="700" style="fill:#292e2c"><tspan x="322" dy="0">b</tspan></text>
+<text x="349" y="105" font-size="18" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="349" dy="0">Regularization</tspan></text>
+<text x="615" y="105" font-size="21" text-anchor="start" font-weight="700" style="fill:#292e2c"><tspan x="615" dy="0">c</tspan></text>
+<text x="642" y="105" font-size="18" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="642" dy="0">Sampling</tspan></text>
+<line x1="154" y1="145" x2="112" y2="190" stroke="#577c91" stroke-width="1.4"/>
+<line x1="154" y1="145" x2="196" y2="190" stroke="#577c91" stroke-width="1.4"/>
+<circle cx="154" cy="145" r="7" fill="#577c91" stroke="none"/>
+<circle cx="112" cy="190" r="7" fill="#577c91" stroke="#577c91"/>
+<line x1="112" y1="190" x2="91" y2="235" stroke="#577c91" stroke-width="1.4"/>
+<circle cx="91" cy="235" r="6" fill="#faf9f5" stroke="#577c91"/>
+<line x1="112" y1="190" x2="133" y2="235" stroke="#577c91" stroke-width="1.4"/>
+<circle cx="133" cy="235" r="6" fill="#faf9f5" stroke="#577c91"/>
+<circle cx="196" cy="190" r="7" fill="#577c91" stroke="#577c91"/>
+<line x1="196" y1="190" x2="175" y2="235" stroke="#577c91" stroke-width="1.4"/>
+<circle cx="175" cy="235" r="6" fill="#faf9f5" stroke="#577c91"/>
+<line x1="196" y1="190" x2="217" y2="235" stroke="#577c91" stroke-width="1.4"/>
+<circle cx="217" cy="235" r="6" fill="#faf9f5" stroke="#577c91"/>
+<text x="46" y="291" font-size="16" text-anchor="start" font-weight="400" style="fill:#292e2c"><tspan x="46" dy="0">max_depth · num_leaves</tspan></text>
+<text x="46" y="320" font-size="16" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="46" dy="0">n_estimators</tspan></text>
+<rect x="354" y="152" width="23" height="83" rx="0" fill="#bf775d" stroke="none" stroke-width="1"/>
+<rect x="393" y="173" width="23" height="62" rx="0" fill="#bf775d" stroke="none" stroke-width="1"/>
+<rect x="432" y="194" width="23" height="41" rx="0" fill="#bf775d" stroke="none" stroke-width="1"/>
+<rect x="471" y="210" width="23" height="25" rx="0" fill="#bf775d" stroke="none" stroke-width="1"/>
+<text x="335" y="291" font-size="16" text-anchor="start" font-weight="400" style="fill:#292e2c"><tspan x="335" dy="0">learning_rate · L1 · L2</tspan></text>
+<text x="335" y="320" font-size="16" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="335" dy="0">min_child_weight</tspan></text>
+<circle cx="650" cy="160" r="5" fill="#d9d8ce" stroke="none"/>
+<circle cx="679" cy="160" r="5" fill="#738b72" stroke="none"/>
+<circle cx="708" cy="160" r="5" fill="#738b72" stroke="none"/>
+<circle cx="737" cy="160" r="5" fill="#d9d8ce" stroke="none"/>
+<circle cx="766" cy="160" r="5" fill="#738b72" stroke="none"/>
+<circle cx="795" cy="160" r="5" fill="#738b72" stroke="none"/>
+<circle cx="650" cy="182" r="5" fill="#d9d8ce" stroke="none"/>
+<circle cx="679" cy="182" r="5" fill="#738b72" stroke="none"/>
+<circle cx="708" cy="182" r="5" fill="#738b72" stroke="none"/>
+<circle cx="737" cy="182" r="5" fill="#d9d8ce" stroke="none"/>
+<circle cx="766" cy="182" r="5" fill="#738b72" stroke="none"/>
+<circle cx="795" cy="182" r="5" fill="#738b72" stroke="none"/>
+<circle cx="650" cy="204" r="5" fill="#d9d8ce" stroke="none"/>
+<circle cx="679" cy="204" r="5" fill="#738b72" stroke="none"/>
+<circle cx="708" cy="204" r="5" fill="#738b72" stroke="none"/>
+<circle cx="737" cy="204" r="5" fill="#d9d8ce" stroke="none"/>
+<circle cx="766" cy="204" r="5" fill="#738b72" stroke="none"/>
+<circle cx="795" cy="204" r="5" fill="#738b72" stroke="none"/>
+<circle cx="650" cy="226" r="5" fill="#d9d8ce" stroke="none"/>
+<circle cx="679" cy="226" r="5" fill="#738b72" stroke="none"/>
+<circle cx="708" cy="226" r="5" fill="#738b72" stroke="none"/>
+<circle cx="737" cy="226" r="5" fill="#d9d8ce" stroke="none"/>
+<circle cx="766" cy="226" r="5" fill="#738b72" stroke="none"/>
+<circle cx="795" cy="226" r="5" fill="#738b72" stroke="none"/>
+<circle cx="650" cy="248" r="5" fill="#d9d8ce" stroke="none"/>
+<circle cx="679" cy="248" r="5" fill="#738b72" stroke="none"/>
+<circle cx="708" cy="248" r="5" fill="#738b72" stroke="none"/>
+<circle cx="737" cy="248" r="5" fill="#d9d8ce" stroke="none"/>
+<circle cx="766" cy="248" r="5" fill="#738b72" stroke="none"/>
+<circle cx="795" cy="248" r="5" fill="#738b72" stroke="none"/>
+<text x="633" y="291" font-size="15" text-anchor="start" font-weight="400" style="fill:#292e2c"><tspan x="633" dy="0">subsample · colsample_bytree</tspan></text>
+<text x="633" y="320" font-size="16" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="633" dy="0">Rows and feature columns</tspan></text>
+<line x1="75" y1="365" x2="827" y2="365" stroke="#d9d8ce" stroke-width="1"/>
+<text x="450" y="404" font-size="20" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="450" dy="0">Bias ← model complexity → variance</tspan></text>
+<line x1="28" y1="430" x2="872" y2="430" stroke="#d9d8ce" stroke-width="1"/>
+<text x="28" y="452" font-size="13" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="28" dy="0">Tune these controls together and assess the result with held-out data.</tspan></text>
+</svg>

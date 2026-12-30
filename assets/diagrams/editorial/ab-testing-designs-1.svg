@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 380" role="img" aria-labelledby="title desc">
+<title id="title">A switchback alternates treatment within the same unit</title><desc id="desc">Short burn-in windows are excluded to reduce carryover after each switch.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#6c716d" stroke-width="1.5"/></marker></defs>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}path,line,polyline,circle,rect,ellipse{vector-effect:non-scaling-stroke}text{fill:#292e2c}</style>
+<rect width="900" height="380" fill="#faf9f5"/>
+<text x="28" y="34" font-size="23" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="28" dy="0">A switchback alternates treatment within the same unit</tspan></text>
+<text x="28" y="61" font-size="14" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="28" dy="0">Short burn-in windows are excluded to reduce carryover after each switch.</tspan></text>
+<text x="30" y="148" font-size="21" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="30" dy="0">City A</tspan></text>
+<rect x="140" y="116" width="210" height="84" rx="0" fill="#577c91" stroke="#faf9f5" stroke-width="1"/>
+<text x="245.0" y="165" font-size="17" text-anchor="middle" font-weight="400" style="fill:#faf9f5"><tspan x="245.0" dy="0">Treatment A</tspan></text>
+<rect x="350" y="116" width="26" height="84" rx="0" fill="#d9d8ce" stroke="#faf9f5" stroke-width="1"/>
+<rect x="376" y="116" width="210" height="84" rx="0" fill="#bf775d" stroke="#faf9f5" stroke-width="1"/>
+<text x="481.0" y="165" font-size="17" text-anchor="middle" font-weight="400" style="fill:#faf9f5"><tspan x="481.0" dy="0">Control B</tspan></text>
+<rect x="586" y="116" width="26" height="84" rx="0" fill="#d9d8ce" stroke="#faf9f5" stroke-width="1"/>
+<rect x="612" y="116" width="210" height="84" rx="0" fill="#577c91" stroke="#faf9f5" stroke-width="1"/>
+<text x="717.0" y="165" font-size="17" text-anchor="middle" font-weight="400" style="fill:#faf9f5"><tspan x="717.0" dy="0">Treatment A</tspan></text>
+<line x1="140" y1="206" x2="140" y2="219" stroke="#6c716d" stroke-width="1"/>
+<text x="140" y="243" font-size="14" text-anchor="middle" font-weight="400" style="fill:#6c716d"><tspan x="140" dy="0">08:00</tspan></text>
+<line x1="350" y1="206" x2="350" y2="219" stroke="#6c716d" stroke-width="1"/>
+<text x="350" y="271" font-size="14" text-anchor="middle" font-weight="400" style="fill:#6c716d"><tspan x="350" dy="0">10:00</tspan></text>
+<line x1="376" y1="206" x2="376" y2="219" stroke="#6c716d" stroke-width="1"/>
+<text x="376" y="243" font-size="14" text-anchor="middle" font-weight="400" style="fill:#6c716d"><tspan x="376" dy="0">10:15</tspan></text>
+<line x1="586" y1="206" x2="586" y2="219" stroke="#6c716d" stroke-width="1"/>
+<text x="586" y="271" font-size="14" text-anchor="middle" font-weight="400" style="fill:#6c716d"><tspan x="586" dy="0">12:15</tspan></text>
+<line x1="612" y1="206" x2="612" y2="219" stroke="#6c716d" stroke-width="1"/>
+<text x="612" y="243" font-size="14" text-anchor="middle" font-weight="400" style="fill:#6c716d"><tspan x="612" dy="0">12:30</tspan></text>
+<line x1="822" y1="206" x2="822" y2="219" stroke="#6c716d" stroke-width="1"/>
+<text x="822" y="243" font-size="14" text-anchor="middle" font-weight="400" style="fill:#6c716d"><tspan x="822" dy="0">14:30</tspan></text>
+<text x="450" y="317" font-size="17" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="450" dy="0">15-minute burn-in windows</tspan></text>
+<path d="M356 309 V286" fill="none" stroke="#6c716d" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M598 309 V286" fill="none" stroke="#6c716d" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<line x1="28" y1="340" x2="872" y2="340" stroke="#d9d8ce" stroke-width="1"/>
+<text x="28" y="362" font-size="13" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="28" dy="0">Illustrative sequential schedule. The same city experiences both conditions at different times.</tspan></text>
+</svg>

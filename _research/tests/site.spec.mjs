@@ -1,9 +1,146 @@
 import { test, expect } from '@playwright/test';
 import { gzipSync } from 'node:zlib';
 import { content } from '../src/lib/content.ts';
+import figureManifest from '../../_data/article_figures.json' with { type: 'json' };
 
 test.beforeEach(async ({ page }) => {
   await page.route('**/*', route => route.request().url().startsWith('http://127.0.0.1:4330') ? route.continue() : route.abort());
+});
+
+test('site migration editorial template preserves the measured hierarchy and all figure replacements', async ({ page, request }) => {
+  test.setTimeout(120000);
+  const essays = content.posts.filter(post => post.layout !== 'deviations');
+  let figureCount = 0;
+  await page.setViewportSize({ width: 1512, height: 1000 });
+  for (const post of essays) {
+    await page.goto(post.path, { waitUntil: 'domcontentloaded' });
+    const geometry = await page.locator('.page__content').evaluate(element => ({ width: element.getBoundingClientRect().width, size: getComputedStyle(element).fontSize }));
+    expect(geometry.width).toBeCloseTo(716, 0);
+    expect(geometry.size).toBe('18px');
+    await expect(page.getByRole('button', { name: 'Cite this essay', exact: true })).toBeVisible();
+    await expect(page.locator('.article-tools time')).toHaveAttribute('datetime', post.date);
+    const figures = page.locator('[data-article-figure]');
+    figureCount += await figures.count();
+    for (const figure of await figures.all()) {
+      const image = figure.locator('img');
+      await image.scrollIntoViewIfNeeded();
+      await expect(image).toHaveJSProperty('complete', true);
+      expect(await image.evaluate(element => element.naturalWidth)).toBeGreaterThan(0);
+      await expect(image).toHaveAttribute('src', /\/assets\/diagrams\/editorial\/.*\.svg$/);
+      const centers = await figure.evaluate(element => {
+        const frame = element.getBoundingClientRect();
+        const art = element.querySelector('img').getBoundingClientRect();
+        return Math.abs(frame.left + frame.width / 2 - art.left - art.width / 2);
+      });
+      expect(centers).toBeLessThan(1);
+      await expect(figure.locator('figcaption .figure-number')).toBeVisible();
+    }
+    await expect(page.locator('.page__content iframe')).toHaveCount(0);
+  }
+  expect(figureCount).toBe(Object.keys(figureManifest).length);
+  for (const figure of Object.values(figureManifest)) {
+    const response = await request.get(figure.path);
+    expect(response.status()).toBe(200);
+    const source = await response.text();
+    expect(source).toContain('<svg');
+    expect(source).toContain('<title');
+    expect(source).not.toContain('<foreignObject');
+    expect(source).not.toContain('<script');
+    await page.goto(figure.path);
+    const clipped = await page.locator('svg').evaluate(svg => {
+      const bounds = svg.viewBox.baseVal;
+      return [...svg.querySelectorAll('text')].filter(text => {
+        const box = text.getBBox();
+        return box.x < 0 || box.y < 0 || box.x + box.width > bounds.width || box.y + box.height > bounds.height;
+      }).map(text => text.textContent);
+    });
+    expect(clipped, figure.path).toEqual([]);
+  }
+});
+
+test('site migration editorial citations support copying, download and blocked clipboard access', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: async text => { window.__citationCopy = text; } } });
+  });
+  await page.goto('/posts/deep-research-agents/');
+  await expect(page.locator('[data-scroll-rail] [aria-current]')).toHaveAttribute('href', '#page-title');
+  const opener = page.getByRole('button', { name: 'Cite this essay', exact: true });
+  await opener.click();
+  const dialog = page.getByRole('dialog', { name: 'Cite this essay', exact: true });
+  await expect(dialog).toBeVisible();
+  await dialog.getByRole('button', { name: 'Copy BibTeX', exact: true }).click();
+  expect(await page.evaluate(() => window.__citationCopy)).toContain('year = {2025}');
+  expect(await page.evaluate(() => window.__citationCopy)).toContain('https://sid-verma.github.io/posts/deep-research-agents/');
+  await expect(dialog.getByRole('status')).toHaveText('Copied to clipboard.');
+  const download = dialog.getByRole('link', { name: 'Download .bib file ↓' });
+  expect(decodeURIComponent(await download.getAttribute('href'))).toContain('@misc{verma2025deepresearchagents');
+  await page.keyboard.press('Escape');
+  await expect(opener).toBeFocused();
+  await page.getByRole('button', { name: 'Copy article link' }).click();
+  expect(await page.evaluate(() => window.__citationCopy)).toBe('https://sid-verma.github.io/posts/deep-research-agents/');
+  await expect(page.getByRole('link', { name: 'Share on LinkedIn' })).toHaveAttribute('href', /url=https%3A%2F%2Fsid-verma.github.io/);
+  await opener.click();
+  await page.evaluate(() => { navigator.clipboard.writeText = async () => { throw new Error('Clipboard blocked'); }; });
+  await dialog.getByRole('button', { name: 'Copy citation', exact: true }).click();
+  await expect(dialog.getByRole('status')).toHaveText('Select and copy the highlighted citation.');
+  await expect(dialog.getByRole('textbox', { name: 'Plain text citation' })).toBeFocused();
+});
+
+test('site migration editorial figures zoom, pan, navigate and restore keyboard focus', async ({ page }) => {
+  await page.goto('/posts/statistical-learning-theory/');
+  const figure = page.locator('[data-article-figure] a').first();
+  await figure.click();
+  const dialog = page.getByRole('dialog', { name: 'Enlarged article figure' });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.locator('[data-figure-counter]')).toHaveText('1 / 5');
+  const fits = () => dialog.locator('.figure-viewer__viewport').evaluate(element => element.scrollHeight <= element.clientHeight + 2 && element.scrollWidth <= element.clientWidth + 2);
+  expect(await fits()).toBe(true);
+  await dialog.getByRole('button', { name: 'Zoom in', exact: true }).click();
+  await expect(dialog.locator('[data-zoom-level]')).toHaveText('150%');
+  expect(await dialog.locator('.figure-viewer__viewport').evaluate(element => element.scrollWidth > element.clientWidth || element.scrollHeight > element.clientHeight)).toBe(true);
+  await dialog.getByRole('button', { name: 'Fit', exact: true }).click();
+  expect(await fits()).toBe(true);
+  await dialog.getByRole('button', { name: 'Next figure' }).click();
+  await expect(dialog.locator('[data-figure-counter]')).toHaveText('2 / 5');
+  await expect(dialog.getByRole('img')).toHaveAttribute('src', /statistical-learning-theory-2\.svg$/);
+  await page.keyboard.press('Escape');
+  await expect(figure).toBeFocused();
+  for (const width of [320, 390, 768, 1100, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    await figure.click();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+    const box = await dialog.boundingBox();
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(width + 1);
+    await dialog.getByRole('button', { name: 'Close figure' }).click();
+  }
+});
+
+test('site migration editorial disclosures retain fragment navigation and work without JavaScript', async ({ page, browser }) => {
+  const post = content.posts.find(item => item.slug === 'classical-machine-learning-algorithms');
+  const references = post.article.sections.find(section => section.kind === 'references');
+  await page.goto(post.path + '#' + references.id);
+  await expect(page.locator('.article-disclosure')).toHaveJSProperty('open', true);
+  await expect(page.locator('#' + references.id)).toBeVisible();
+  await page.goto('/posts/deep-research-agents/');
+  await page.locator('.article-disclosure > summary').click();
+  const question = page.locator('.article-question').first();
+  await question.locator('summary').click();
+  await expect(question.locator('div')).toBeVisible();
+  await page.goto('/posts/deep-research-agents/#article-questions-1');
+  await expect(page.locator('.article-question').first()).toHaveJSProperty('open', true);
+  const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 320, height: 900 } });
+  const noJs = await context.newPage();
+  await noJs.route('**/*', route => route.request().url().startsWith('http://127.0.0.1:4330') ? route.continue() : route.abort());
+  await noJs.goto(post.path);
+  await noJs.locator('.article-disclosure > summary').click();
+  await expect(noJs.locator('.article-disclosure__body')).toBeVisible();
+  await noJs.locator('[data-citation-fallback] > summary').click();
+  await expect(noJs.getByRole('textbox', { name: 'BibTeX citation' })).toBeVisible();
+  expect(await noJs.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  const link = noJs.locator('[data-article-figure] a').first();
+  await expect(link).toHaveAttribute('href', /\.svg$/);
+  await context.close();
 });
 
 test('site migration keeps home filters, history, search and theme usable', async ({ page }) => {

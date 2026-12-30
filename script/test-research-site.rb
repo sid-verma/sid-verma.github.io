@@ -38,13 +38,21 @@ snapshot.fetch("posts").each do |post|
     next
   end
   actual = body.dup
-  actual.element_children.each do |child|
-    child.remove if child.name == "summary" || child["class"].to_s.split.include?("lw-sequence-nav")
-  end
+  actual.css(".lw-sequence-nav, .article-question").remove
   expected = Nokogiri::HTML5.fragment(post.fetch("html"))
   normalize = ->(html) { html.gsub(/\s+/, " ").strip }
-  if normalize.call(actual.inner_html) != normalize.call(expected.to_html)
-    errors << "#{post['path']} changed the rendered article body"
+  # Bibliographies may move into details and figures may be redrawn. Every
+  # other original content block must survive byte-for-byte after HTML parsing.
+  actual_html = normalize.call(actual.inner_html)
+  preserved = expected.element_children.reject do |child|
+    child.name == "figure" ||
+      (child.name.match?(/\Ah[23]\z/) && child.text.match?(/\AReferences\b/i)) ||
+      (child.name == "p" && child.text.strip.match?(/\AFurther Reading:?\z/i))
+  end
+  preserved.group_by { |child| normalize.call(child.to_html) }.each do |block, originals|
+    if actual_html.scan(Regexp.new(Regexp.escape(block))).length < originals.length
+      errors << "#{post['path']} lost or changed article block: #{originals.first.text[0, 90]}"
+    end
   end
 end
 
@@ -82,4 +90,4 @@ if errors.any?
   warn errors.uniq.join("\n")
   abort "Research site parity failed with #{errors.uniq.length} errors."
 end
-puts "Verified #{snapshot['posts'].length} unchanged article bodies, #{snapshot['routes'].length} reference routes and fragments, and local URLs in #{documents.length} Astro/static HTML pages."
+puts "Verified original prose, code, tables and equations in #{snapshot['posts'].length} articles, #{snapshot['routes'].length} reference routes/fragments, and local URLs in #{documents.length} HTML pages."

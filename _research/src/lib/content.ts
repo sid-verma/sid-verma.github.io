@@ -8,6 +8,14 @@ const postSchema = z.object({
   layout: z.string(), hidden: z.boolean(),
   tags: z.array(z.string()), categories: z.array(z.string()),
   excerpt: z.string(), html: z.string(), minutes: z.number().int().positive(),
+  article: z.object({
+    html: z.string(),
+    sections: z.array(z.object({
+      kind: z.enum(['references', 'evidence', 'questions']), title: z.string(), id: z.string(),
+      count: z.number().int().nonnegative(), html: z.string().optional(),
+      items: z.array(z.object({ title: z.string(), html: z.string() })).optional(),
+    })),
+  }),
   headings: z.array(z.object({ id: z.string(), text: z.string(), level: z.number().int() })),
 });
 const sequenceSchema = z.object({

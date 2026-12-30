@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 420" role="img" aria-labelledby="title desc">
+<title id="title">Three points can be shattered; an XOR labeling cannot</title><desc id="desc">Affine linear decision boundaries in two dimensions have VC dimension three.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#6c716d" stroke-width="1.5"/></marker></defs>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}path,line,polyline,circle,rect,ellipse{vector-effect:non-scaling-stroke}text{fill:#292e2c}</style>
+<rect width="900" height="420" fill="#faf9f5"/>
+<text x="28" y="34" font-size="23" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="28" dy="0">Three points can be shattered; an XOR labeling cannot</tspan></text>
+<text x="28" y="61" font-size="14" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="28" dy="0">Affine linear decision boundaries in two dimensions have VC dimension three.</tspan></text>
+<text x="28" y="108" font-size="21" text-anchor="start" font-weight="700" style="fill:#292e2c"><tspan x="28" dy="0">a</tspan></text>
+<text x="55" y="108" font-size="18" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="55" dy="0">All eight labelings of three non-collinear points</tspan></text>
+<circle cx="55" cy="199" r="6" fill="#bf775d" stroke="none"/>
+<circle cx="85" cy="153" r="6" fill="#bf775d" stroke="none"/>
+<circle cx="115" cy="199" r="6" fill="#bf775d" stroke="none"/>
+<circle cx="154" cy="199" r="6" fill="#577c91" stroke="none"/>
+<circle cx="184" cy="153" r="6" fill="#bf775d" stroke="none"/>
+<circle cx="214" cy="199" r="6" fill="#bf775d" stroke="none"/>
+<circle cx="253" cy="199" r="6" fill="#bf775d" stroke="none"/>
+<circle cx="283" cy="153" r="6" fill="#577c91" stroke="none"/>
+<circle cx="313" cy="199" r="6" fill="#bf775d" stroke="none"/>
+<circle cx="352" cy="199" r="6" fill="#577c91" stroke="none"/>
+<circle cx="382" cy="153" r="6" fill="#577c91" stroke="none"/>
+<circle cx="412" cy="199" r="6" fill="#bf775d" stroke="none"/>
+<circle cx="55" cy="298" r="6" fill="#bf775d" stroke="none"/>
+<circle cx="85" cy="252" r="6" fill="#bf775d" stroke="none"/>
+<circle cx="115" cy="298" r="6" fill="#577c91" stroke="none"/>
+<circle cx="154" cy="298" r="6" fill="#577c91" stroke="none"/>
+<circle cx="184" cy="252" r="6" fill="#bf775d" stroke="none"/>
+<circle cx="214" cy="298" r="6" fill="#577c91" stroke="none"/>
+<circle cx="253" cy="298" r="6" fill="#bf775d" stroke="none"/>
+<circle cx="283" cy="252" r="6" fill="#577c91" stroke="none"/>
+<circle cx="313" cy="298" r="6" fill="#577c91" stroke="none"/>
+<circle cx="352" cy="298" r="6" fill="#577c91" stroke="none"/>
+<circle cx="382" cy="252" r="6" fill="#577c91" stroke="none"/>
+<circle cx="412" cy="298" r="6" fill="#577c91" stroke="none"/>
+<text x="247" y="371" font-size="18" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="247" dy="0">2³ = 8 labelings</tspan></text>
+<text x="515" y="108" font-size="21" text-anchor="start" font-weight="700" style="fill:#292e2c"><tspan x="515" dy="0">b</tspan></text>
+<text x="542" y="108" font-size="18" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="542" dy="0">A counterexample with four points</tspan></text>
+<circle cx="598" cy="175" r="10" fill="#577c91" stroke="none"/>
+<circle cx="740" cy="175" r="10" fill="#bf775d" stroke="none"/>
+<circle cx="598" cy="300" r="10" fill="#bf775d" stroke="none"/>
+<circle cx="740" cy="300" r="10" fill="#577c91" stroke="none"/>
+<line x1="610" y1="185" x2="727" y2="290" stroke="#577c91" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="610" y1="290" x2="727" y2="185" stroke="#bf775d" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="669" y="350" font-size="17" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="669" dy="0">No single line separates XOR</tspan></text>
+<line x1="28" y1="380" x2="872" y2="380" stroke="#d9d8ce" stroke-width="1"/>
+<text x="28" y="402" font-size="13" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="28" dy="0">Shattering requires every labeling to be representable, not merely one convenient labeling.</tspan></text>
+</svg>

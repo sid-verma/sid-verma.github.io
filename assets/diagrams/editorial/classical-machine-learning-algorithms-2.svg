@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" role="img" aria-labelledby="title desc">
+<title id="title">A linear score becomes a probability</title><desc id="desc">The sigmoid compresses any real-valued score into the interval from zero to one.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#6c716d" stroke-width="1.5"/></marker></defs>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}path,line,polyline,circle,rect,ellipse{vector-effect:non-scaling-stroke}text{fill:#292e2c}</style>
+<rect width="900" height="430" fill="#faf9f5"/>
+<text x="28" y="34" font-size="23" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="28" dy="0">A linear score becomes a probability</tspan></text>
+<text x="28" y="61" font-size="14" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="28" dy="0">The sigmoid compresses any real-valued score into the interval from zero to one.</tspan></text>
+<text x="28" y="105" font-size="21" text-anchor="start" font-weight="700" style="fill:#292e2c"><tspan x="28" dy="0">a</tspan></text>
+<text x="55" y="105" font-size="18" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="55" dy="0">Compute the score</tspan></text>
+<rect x="55" y="148" width="25" height="25" fill="#577c91" opacity="0.18"/>
+<rect x="55" y="176" width="25" height="25" fill="#577c91" opacity="1"/>
+<rect x="55" y="204" width="25" height="25" fill="#577c91" opacity="0.72"/>
+<rect x="55" y="232" width="25" height="25" fill="#577c91" opacity="0.4"/>
+<text x="120" y="204" font-size="23" text-anchor="start" font-weight="400" style="fill:#292e2c"><tspan x="120" dy="0">wᵀx + b = z</tspan></text>
+<line x1="282" y1="197" x2="356" y2="197" stroke="#d9d8ce" stroke-width="1" marker-end="url(#arrow)"/>
+<text x="385" y="105" font-size="21" text-anchor="start" font-weight="700" style="fill:#292e2c"><tspan x="385" dy="0">b</tspan></text>
+<text x="412" y="105" font-size="18" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="412" dy="0">Apply the sigmoid</tspan></text>
+<line x1="405" y1="299" x2="647" y2="299" stroke="#6c716d" stroke-width="1"/>
+<line x1="405" y1="299" x2="405" y2="136" stroke="#6c716d" stroke-width="1"/>
+<line x1="405" y1="218" x2="647" y2="218" stroke="#d9d8ce" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="395" y="223" font-size="14" text-anchor="end" font-weight="400" style="fill:#6c716d"><tspan x="395" dy="0">0.5</tspan></text>
+<text x="395" y="144" font-size="14" text-anchor="end" font-weight="400" style="fill:#6c716d"><tspan x="395" dy="0">1</tspan></text>
+<path d="M415.0 290.0 L417.2 289.9 L419.4 289.8 L421.6 289.7 L423.8 289.5 L426.0 289.4 L428.2 289.2 L430.4 289.0 L432.6 288.8 L434.8 288.6 L437.0 288.3 L439.2 288.1 L441.4 287.8 L443.6 287.4 L445.8 287.1 L448.0 286.7 L450.2 286.2 L452.4 285.7 L454.6 285.2 L456.8 284.6 L459.0 284.0 L461.2 283.3 L463.4 282.5 L465.6 281.7 L467.8 280.8 L470.0 279.8 L472.2 278.7 L474.4 277.5 L476.6 276.2 L478.8 274.9 L481.0 273.4 L483.2 271.7 L485.4 270.0 L487.6 268.1 L489.8 266.1 L492.0 264.0 L494.2 261.7 L496.4 259.3 L498.6 256.7 L500.8 254.0 L503.0 251.2 L505.2 248.2 L507.4 245.1 L509.6 241.9 L511.8 238.6 L514.0 235.1 L516.2 231.6 L518.4 228.0 L520.6 224.4 L522.8 220.7 L525.0 217.0 L527.2 213.3 L529.4 209.6 L531.6 206.0 L533.8 202.4 L536.0 198.9 L538.2 195.4 L540.4 192.1 L542.6 188.9 L544.8 185.8 L547.0 182.8 L549.2 180.0 L551.4 177.3 L553.6 174.7 L555.8 172.3 L558.0 170.0 L560.2 167.9 L562.4 165.9 L564.6 164.0 L566.8 162.3 L569.0 160.6 L571.2 159.1 L573.4 157.8 L575.6 156.5 L577.8 155.3 L580.0 154.2 L582.2 153.2 L584.4 152.3 L586.6 151.5 L588.8 150.7 L591.0 150.0 L593.2 149.4 L595.4 148.8 L597.6 148.3 L599.8 147.8 L602.0 147.3 L604.2 146.9 L606.4 146.6 L608.6 146.2 L610.8 145.9 L613.0 145.7 L615.2 145.4 L617.4 145.2 L619.6 145.0 L621.8 144.8 L624.0 144.6 L626.2 144.5 L628.4 144.3 L630.6 144.2 L632.8 144.1 L635.0 144.0" fill="none" stroke="#577c91" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="525" y="331" font-size="18" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="525" dy="0">σ(z) = 1 / (1 + e⁻ᶻ)</tspan></text>
+<text x="694" y="105" font-size="21" text-anchor="start" font-weight="700" style="fill:#292e2c"><tspan x="694" dy="0">c</tspan></text>
+<text x="721" y="105" font-size="18" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="721" dy="0">Classify</tspan></text>
+<text x="705" y="182" font-size="20" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="705" dy="0">P(y = 1)</tspan></text>
+<text x="705" y="218" font-size="17" text-anchor="start" font-weight="400" style="fill:#738b72"><tspan x="705" dy="0">&gt; 0.5 → class 1</tspan></text>
+<text x="705" y="250" font-size="17" text-anchor="start" font-weight="400" style="fill:#bf775d"><tspan x="705" dy="0">≤ 0.5 → class 0</tspan></text>
+<line x1="28" y1="390" x2="872" y2="390" stroke="#d9d8ce" stroke-width="1"/>
+<text x="28" y="412" font-size="13" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="28" dy="0">The 0.5 decision rule is the example threshold; applications may choose a different operating point.</tspan></text>
+</svg>
