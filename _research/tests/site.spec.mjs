@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { gzipSync } from 'node:zlib';
+import { createHash } from 'node:crypto';
 import { content } from '../src/lib/content.ts';
 import figureManifest from '../../_data/article_figures.json' with { type: 'json' };
 
@@ -28,7 +29,11 @@ test('site migration share previews are crawler-readable, correctly sized and ma
     }, await response.text());
     const canonical = `https://sid-verma.github.io${post.path}`;
     expect(metadata.canonical).toBe(canonical);
-    expect(new URL(metadata.share).searchParams.get('url')).toBe(canonical);
+    const sharedArticle = new URL(new URL(metadata.share).searchParams.get('url'));
+    expect(sharedArticle.origin + sharedArticle.pathname).toBe(canonical);
+    expect([...sharedArticle.searchParams.keys()]).toEqual(['share']);
+    expect(metadata.plainCitation).toContain(canonical);
+    expect(metadata.plainCitation).not.toContain('?share=');
     expect(metadata.meta['og:url']).toBe(canonical);
     expect(metadata.meta['og:title']).toBe(post.title);
     expect(metadata.meta.citation_author).toBe('Siddharth Verma');
@@ -49,6 +54,7 @@ test('site migration share previews are crawler-readable, correctly sized and ma
     expect(image.status()).toBe(200);
     expect(image.headers()['content-type']).toContain('image/png');
     const body = await image.body();
+    expect(sharedArticle.searchParams.get('share')).toBe(createHash('sha256').update(body).digest('hex').slice(0, 12));
     expect(body.subarray(0, 8).toString('hex')).toBe('89504e470d0a1a0a');
     expect(body.readUInt32BE(16)).toBe(1200);
     expect(body.readUInt32BE(20)).toBe(630);

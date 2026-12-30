@@ -72,7 +72,7 @@ export async function buildShareCards(content, publicDir, generated) {
     const hash = createHash('sha256').update(image).digest('hex').slice(0, 12);
     const filename = `${post.slug}-${hash}.png`;
     writeFileSync(path.join(output, filename), image);
-    manifest[post.path] = { path: `/assets/images/social/${filename}`, alt: `${post.title} — ${content.site.author.name}` };
+    manifest[post.path] = { path: `/assets/images/social/${filename}`, alt: `${post.title} — ${content.site.author.name}`, version: hash };
   }
   writeFileSync(path.join(generated, 'share-cards.json'), JSON.stringify(manifest, null, 2) + '\n');
   console.log(`Rendered ${Object.keys(manifest).length} article share images (1200 × 630 PNG).`);
