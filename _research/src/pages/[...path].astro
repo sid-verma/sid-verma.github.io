@@ -18,7 +18,7 @@ const isArticle = route.kind === 'post' && route.post?.layout !== 'deviations';
 const layout = isArticle ? 'single' : route.kind === 'about' ? 'about-resume' : route.post?.layout === 'deviations' ? 'deviations' : 'default';
 const classes = route.kind === 'about' ? 'viewport-footer' : route.kind === 'contact' ? 'contact-page viewport-footer' : '';
 ---
-<Site title={route.title} description={route.post?.excerpt} article={isArticle} date={route.post?.date} layout={layout} classes={classes} redirect={route.target} math={route.kind === 'lab'}>
+<Site title={route.title} description={route.post?.description} article={isArticle} date={route.post?.date} layout={layout} classes={classes} redirect={route.target} math={route.kind === 'lab'}>
   {route.kind === 'post' && route.post && (route.post.layout === 'deviations' ? <Deviations post={route.post} /> : <Article post={route.post} />)}
   {(route.kind === 'sequence' || route.kind === 'sequences') && <Sequences sequence={route.sequence} />}
   {route.kind === 'about' && <About />}

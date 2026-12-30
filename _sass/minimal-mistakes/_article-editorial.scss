@@ -34,6 +34,11 @@
   .article-tools__socials :is(a, button):hover { background: var(--lw-bg-hover); border-color: var(--text-secondary); }
   .article-tools__status { overflow-wrap: anywhere; min-block-size: 1em; color: var(--text-secondary); font: 12px/1.5 var(--editorial-heading-sans); }
   .article-tools [hidden] { display: none; }
+  .article-share-preview summary { cursor: pointer; padding-block: 4px; font: 13px/1.5 var(--editorial-heading-sans); }
+  .article-share-preview img { display: block; inline-size: 100%; block-size: auto; margin-block-start: 12px; border: 1px solid var(--border); }
+  .article-tools .article-share-preview p { font: 13px/1.5 var(--editorial-heading-sans); text-align: start; overflow-wrap: anywhere; }
+  .article-tools .article-share-preview__domain { color: var(--text-secondary); font-size: 11px; }
+  .article-tools .article-share-preview__title { font-weight: 600; }
   .article-citation summary { cursor: pointer; padding-block: 12px; font: 13px/1.5 var(--code-font); }
   .article-citation textarea { inline-size: 100%; font: 12px/1.5 var(--code-font); }
   .article-citation h3 { font: 13px var(--editorial-heading-sans); }

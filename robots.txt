@@ -1,3 +1,10 @@
-# Crawling is not permitted for any automated client, including AI crawlers.
+# Only LinkedIn's link-preview crawler may fetch public essays and share images.
+# This exception supports reader-initiated sharing; other paths remain excluded.
+User-agent: LinkedInBot
+Allow: /posts/
+Allow: /assets/images/social/
+Disallow: /
+
+# All other automated clients, including AI and search crawlers, remain excluded.
 User-agent: *
 Disallow: /

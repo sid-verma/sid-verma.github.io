@@ -2,11 +2,13 @@
 import type { Post } from '../../lib/content';
 import { citationFor } from '../../lib/citation';
 import { formatDate } from '../../lib/presentation';
+import { shareCardFor, shareDescription } from '../../lib/sharing';
 interface Props { post: Post }
 const { post } = Astro.props;
 const citation = citationFor(post);
 const encodedUrl = encodeURIComponent(citation.url);
 const encodedTitle = encodeURIComponent(post.title);
+const shareCard = shareCardFor(post.path);
 ---
 <aside class="article-tools" aria-label="Article details" data-article-tools>
   <section aria-labelledby="article-cite-label">
@@ -34,6 +36,15 @@ const encodedTitle = encodeURIComponent(post.title);
       <button type="button" aria-label="Copy article link" title="Copy article link" data-copy-link={citation.url} hidden><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m10 13 4-4m-6 7-1 1a4 4 0 0 1-6-6l4-4a4 4 0 0 1 6 0m2-2 1-1a4 4 0 0 1 6 6l-4 4a4 4 0 0 1-6 0" /></svg></button>
     </div>
     <p class="article-tools__status" role="status" data-tools-status></p>
+    {shareCard && <details class="article-share-preview">
+      <summary>Preview link card</summary>
+      <a href={shareCard.path} target="_blank" rel="noopener noreferrer" aria-label={`View full-size share image for ${post.title}`}>
+        <img src={shareCard.path} width="1200" height="630" alt={shareCard.alt} loading="lazy" decoding="async" />
+      </a>
+      <p class="article-share-preview__domain">sid-verma.github.io</p>
+      <p class="article-share-preview__title">{post.title}</p>
+      <p>{shareDescription(post.description)}</p>
+    </details>}
   </section>
   <section aria-labelledby="article-published-label">
     <h2 id="article-published-label">Published on</h2>

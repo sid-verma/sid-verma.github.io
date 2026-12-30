@@ -34,7 +34,7 @@ def document_record(document)
     "title" => document.data.fetch("title"), "date" => document.date.iso8601,
     "layout" => document.data["layout"], "hidden" => document.data["hidden"] == true,
     "tags" => Array(document.data["tags"]), "categories" => Array(document.data["categories"]),
-    "excerpt" => excerpt, "html" => html,
+    "excerpt" => excerpt, "description" => plain_text(document.data["description"] || excerpt), "html" => html,
     "article" => ArticlePresentation.prepare(html, document.data["slug"], document.site),
     "minutes" => [plain_text(html).split.size / 200, 1].max,
     "headings" => fragment.css("h1[id],h2[id],h3[id],h4[id],h5[id],h6[id]").map do |heading|

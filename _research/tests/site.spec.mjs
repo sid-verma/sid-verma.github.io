@@ -7,6 +7,65 @@ test.beforeEach(async ({ page }) => {
   await page.route('**/*', route => route.request().url().startsWith('http://127.0.0.1:4330') ? route.continue() : route.abort());
 });
 
+test('site migration share previews are crawler-readable, correctly sized and matched to each essay', async ({ page, request }) => {
+  test.setTimeout(120000);
+  const images = new Set();
+  for (const post of content.posts.filter(post => post.layout !== 'deviations')) {
+    const response = await request.get(post.path, { headers: { 'User-Agent': 'LinkedInBot/1.0' } });
+    expect(response.status()).toBe(200);
+    const metadata = await page.evaluate(html => {
+      const document = new DOMParser().parseFromString(html, 'text/html');
+      const meta = Object.fromEntries([...document.head.querySelectorAll('meta[property], meta[name]')].map(tag => [tag.getAttribute('property') || tag.getAttribute('name'), tag.getAttribute('content')]));
+      return {
+        meta, canonical: document.querySelector('link[rel="canonical"]').href,
+        share: document.querySelector('[aria-label="Share on LinkedIn"]').href,
+        image: document.querySelector('.article-share-preview img').getAttribute('src'),
+        footer: document.querySelector('footer .page__footer-copyright').textContent,
+        footerLinks: document.querySelectorAll('footer .page__footer-copyright a').length,
+      };
+    }, await response.text());
+    const canonical = `https://sid-verma.github.io${post.path}`;
+    expect(metadata.canonical).toBe(canonical);
+    expect(new URL(metadata.share).searchParams.get('url')).toBe(canonical);
+    expect(metadata.meta['og:url']).toBe(canonical);
+    expect(metadata.meta['og:title']).toBe(post.title);
+    expect(metadata.meta['og:description'].length).toBeGreaterThan(0);
+    expect(metadata.meta['og:description'].length).toBeLessThanOrEqual(200);
+    expect(metadata.meta['og:description']).not.toMatch(/<[^>]+>|\n/);
+    expect(metadata.meta['og:image']).toBe(`https://sid-verma.github.io${metadata.image}`);
+    expect(metadata.meta['og:image:secure_url']).toBe(metadata.meta['og:image']);
+    expect(metadata.meta['og:image:type']).toBe('image/png');
+    expect(metadata.meta['og:image:width']).toBe('1200');
+    expect(metadata.meta['og:image:height']).toBe('630');
+    expect(metadata.meta['og:image:alt']).toContain(post.title);
+    expect(metadata.meta['twitter:card']).toBe('summary_large_image');
+    expect(metadata.meta['twitter:image']).toBe(metadata.meta['og:image']);
+    const image = await request.get(metadata.image, { headers: { 'User-Agent': 'LinkedInBot/1.0' } });
+    expect(image.status()).toBe(200);
+    expect(image.headers()['content-type']).toContain('image/png');
+    const body = await image.body();
+    expect(body.subarray(0, 8).toString('hex')).toBe('89504e470d0a1a0a');
+    expect(body.readUInt32BE(16)).toBe(1200);
+    expect(body.readUInt32BE(20)).toBe(630);
+    expect(body.length).toBeLessThan(5_000_000);
+    images.add(metadata.image);
+    expect(metadata.footer).toBe('© 2027 Siddharth Verma.');
+    expect(metadata.footerLinks).toBe(0);
+  }
+  expect(images.size).toBe(50);
+  await page.goto('/posts/deep-research-agents/');
+  await expect(page.locator('meta[property="og:description"]')).toHaveAttribute('content', /plan searches, follow sources/);
+  await page.setViewportSize({ width: 1512, height: 1000 });
+  await page.getByText('Preview link card', { exact: true }).click();
+  const preview = page.locator('.article-share-preview img');
+  await expect(preview).toBeVisible();
+  await expect(preview).toHaveJSProperty('naturalWidth', 1200);
+  const bounds = await preview.boundingBox();
+  expect(bounds.width / bounds.height).toBeCloseTo(1200 / 630, 1);
+  await expect(page.locator('.article-share-preview__title')).toHaveText('Deep Research Agents: Automating Literature Review and Synthesis');
+  expect(await page.locator('.article-share-preview__title').evaluate(element => getComputedStyle(element).textAlign)).toBe('start');
+});
+
 test('site migration editorial template preserves the measured hierarchy and all figure replacements', async ({ page, request }) => {
   test.setTimeout(120000);
   const essays = content.posts.filter(post => post.layout !== 'deviations');
