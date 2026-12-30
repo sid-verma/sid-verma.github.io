@@ -233,14 +233,14 @@
     "caption": "The ad server coordinates retrieval, prediction and the auction before returning a creative.",
     "height": 460
   },
-  "mermaid:88b3d3571121f63d": {
+  "mermaid:f568ca5cf92b4cce": {
     "kind": "mermaid",
     "post": "deep-research-agents",
     "path": "/assets/diagrams/editorial/deep-research-agents-1.svg",
-    "title": "A research agent follows an evidence trail",
-    "alt": "A research agent follows an evidence trail. A broad goal branches into questions; a useful result becomes a path to a primary source.",
-    "caption": "A broad goal branches into questions; a useful result becomes a path to a primary source.",
-    "height": 520
+    "title": "Inside a deep research agent",
+    "alt": "Inside a deep research agent. A controller coordinates tools, stores the evidence and returns to open questions.",
+    "caption": "A controller coordinates tools, stores the evidence and returns to open questions.",
+    "height": 670
   },
   "drawio:rag-architecture": {
     "kind": "drawio",

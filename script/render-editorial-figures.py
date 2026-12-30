@@ -168,28 +168,48 @@ def bias(title='The same observations can support very different fits'):
 
 def compose(kind):
     if kind == 'research':
-        d = Drawing('A research agent follows an evidence trail', 'A broad goal branches into questions; a useful result becomes a path to a primary source.', 520)
-        d.panel(28, 108, 'a', 'Decompose the goal')
-        d.text(42, 153, 'Analyze competitors', 20, weight=600)
-        d.line(235, 147, 306, 147, arrow=True)
-        for i, (title, sub) in enumerate([('Who are they?', 'Identify the market'), ('Revenue?', 'Find reported figures'), ('Strategy?', 'Compare explanations')]):
-            y = 117 + i*108
-            d.circle(350, y+19, 16, PALE[i], [BLUE,GOLD,GREEN][i])
-            d.text(350, y+25, str(i+1), 16, anchor='middle')
-            d.text(380, y+14, title, 19, weight=600)
-            d.text(380, y+39, sub, 14, color=MUTED)
-            if i:
-                d.path(f'M287 147 V{y+19} H330', MUTED, 1, arrow=True)
-        d.panel(570, 108, 'b', 'Follow the source')
-        d.doc(608, 144, BLUE, label='Search result')
-        d.line(637, 246, 637, 289, arrow=True)
-        d.doc(608, 310, CORAL, label='Annual report')
-        d.text(700, 185, 'Read Article 1', 16)
-        d.text(700, 212, 'Nike competitors', 14, color=MUTED)
-        d.text(700, 349, 'Adidas annual report', 16)
-        d.text(700, 375, 'Primary-source evidence', 14, color=MUTED)
-        d.path('M534 137 H580 V176 H602', BLUE, 1.5, arrow=True)
-        d.note('The trail illustrates the first branch. Other questions continue with their own searches.')
+        d = Drawing(
+            'Inside a deep research agent',
+            'A controller coordinates tools, stores the evidence and returns to open questions.',
+            670,
+        )
+        d.rect(230, 88, 440, 76, PALE[2], GOLD, 5)
+        d.text(450, 117, 'Research brief and planner', 22, anchor='middle', weight=600)
+        d.text(450, 144, 'Scope · open questions · evidence requirements · budget', 15, anchor='middle')
+        d.line(450, 164, 450, 187, MUTED, 1.5)
+        d.line(155, 187, 745, 187, MUTED, 1.5)
+        for x in (155, 450, 745):
+            d.line(x, 187, x, 211, MUTED, 1.5, arrow=True)
+        for x, title, lines, fill, color in [
+            (28, 'Discover', 'Web and scholarly indexes\nCitation trails · deduplication', PALE[0], BLUE),
+            (323, 'Read', 'Full text · tables · figures\nSource versions and locators', PALE[2], GOLD),
+            (618, 'Execute', 'Data · code · simulations\nVersioned inputs and outputs', PALE[3], GREEN),
+        ]:
+            d.rect(x, 216, 254, 102, fill, color, 5)
+            d.text(x+16, 244, title, 20, weight=600)
+            d.text(x+16, 270, lines, 15)
+            d.line(x+127, 318, x+127, 344, color, 1.5, arrow=True)
+        d.rect(80, 350, 740, 129, PAPER, BLUE, 5)
+        d.text(450, 380, 'Shared evidence ledger', 22, anchor='middle', weight=600)
+        d.line(106, 397, 794, 397, LINE)
+        for x, label, detail in [
+            (112, 'Sources', 'Excerpts and page IDs'),
+            (285, 'Claims', 'Support and conflict'),
+            (458, 'Runs', 'Parameters and artifacts'),
+            (631, 'Gaps', 'Open questions and decisions'),
+        ]:
+            d.text(x, 426, label, 17, weight=600)
+            d.text(x, 450, detail, 13, color=MUTED)
+        d.line(306, 479, 306, 515, MUTED, 1.5, arrow=True)
+        d.rect(115, 521, 360, 76, PALE[1], CORAL, 5)
+        d.text(135, 550, 'Verify', 20, weight=600)
+        d.text(135, 577, 'Check support · recompute · seek review', 15)
+        d.line(475, 559, 530, 559, MUTED, 1.5, arrow=True)
+        d.rect(536, 521, 284, 76, PALE[3], GREEN, 5)
+        d.text(556, 550, 'Synthesize and report', 19, weight=600)
+        d.text(556, 577, 'Cited findings and stated limits', 15)
+        d.path('M115 559 H18 V128 H225', CORAL, 1.5, dash=True, arrow=True)
+        d.note('The dashed path returns unresolved questions to the planner while the budget permits.')
     elif kind in ('rag', 'rag-drawio'):
         return rag()
     elif kind == 'hybrid':
