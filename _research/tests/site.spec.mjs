@@ -47,6 +47,9 @@ test('site migration share previews are crawler-readable, correctly sized and ma
     expect(body.subarray(0, 8).toString('hex')).toBe('89504e470d0a1a0a');
     expect(body.readUInt32BE(16)).toBe(1200);
     expect(body.readUInt32BE(20)).toBe(630);
+    expect(body[24]).toBe(8); // Eight-bit palette, with no full-frame alpha channel.
+    expect(body[25]).toBe(3);
+    expect(metadata.meta.robots).toContain('max-image-preview:large');
     expect(body.length).toBeLessThan(5_000_000);
     images.add(metadata.image);
     expect(metadata.footer).toBe('© 2027 Siddharth Verma.');

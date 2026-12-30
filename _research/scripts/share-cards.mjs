@@ -64,7 +64,10 @@ export async function buildShareCards(content, publicDir, generated) {
         { input: author.data, left: 64, top: 547 },
         { input: published.data, left: 64, top: 585 },
         { input: domain.data, left: 1136 - domain.info.width, top: 554 },
-      ]).png().toBuffer();
+      ])
+      // An opaque, indexed PNG avoids a redundant alpha channel and keeps the
+      // artwork small enough for preview fetches without shrinking its pixels.
+      .removeAlpha().png({ palette: true, quality: 100, colours: 256, compressionLevel: 9, dither: 1 }).toBuffer();
     if (image.length > 5_000_000) throw new Error(`Share image exceeds LinkedIn's size limit: ${post.slug}`);
     const hash = createHash('sha256').update(image).digest('hex').slice(0, 12);
     const filename = `${post.slug}-${hash}.png`;
