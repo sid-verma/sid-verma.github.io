@@ -7,7 +7,7 @@ const postSchema = z.object({
   title: z.string().min(1), date: z.iso.datetime({ offset: true }),
   layout: z.string(), hidden: z.boolean(),
   tags: z.array(z.string()), categories: z.array(z.string()),
-  excerpt: z.string(), html: z.string(), minutes: z.number().int().positive(),
+  excerpt: z.string(), description: z.string(), html: z.string(), minutes: z.number().int().positive(),
   article: z.object({
     html: z.string(),
     sections: z.array(z.object({

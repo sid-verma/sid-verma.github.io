@@ -1,5 +1,6 @@
 ---
 title: "Deep Research Agents: Automating Literature Review and Synthesis"
+description: "How autonomous research agents plan searches, follow sources, and synthesize cited reports, balancing breadth, depth, and the limits of retrieval-augmented generation."
 date: 2025-12-01
 categories:
   - Artificial Intelligence
