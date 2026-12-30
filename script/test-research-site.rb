@@ -32,7 +32,7 @@ snapshot.fetch("posts").each do |post|
   page = documents[file]
   next unless page
 
-  body = page.at_css(post["layout"] == "deviations" ? ".deviations__notes" : ".page__content")
+  body = page.at_css(post["layout"] == "deviations" ? ".deviations__notes .garden-guide__content" : ".page__content")
   unless body
     errors << "#{post['path']} is missing its article body"
     next
