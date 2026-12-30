@@ -1,0 +1,62 @@
+<main id="main" class="deviations-stage">
+  <div class="deviations-frame"><slot /></div>
+</main>
+
+<style>
+  :global(.layout--deviations .lw-shell) {
+    inline-size: 100%;
+    max-inline-size: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .deviations-stage {
+    --deviations-paper: #ebd9b9;
+    --deviations-wash: rgb(242 228 204 / .88);
+    --deviations-ink: #241b12;
+    --deviations-rule: #282015;
+    --deviations-cell: rgb(255 243 217 / .09);
+    --deviations-tile: #f0dfbe;
+    --deviations-hover: #16130f;
+    --deviations-light: #fff0d4;
+    --deviations-link: #653a22;
+    --deviations-wallpaper: url('/assets/images/deviations/sepia-wallpaper.webp');
+    --deviations-serif: Georgia, serif;
+    --deviations-mono: 'JetBrains Mono', monospace;
+
+    min-block-size: calc(100svh - var(--lw-header-height, 4rem));
+    padding: 38px 24px 48px;
+    color: var(--deviations-ink);
+    background:
+      linear-gradient(var(--deviations-wash), var(--deviations-wash)),
+      var(--deviations-wallpaper) center / cover no-repeat,
+      var(--deviations-paper);
+  }
+
+  :global(html[data-theme='dark']) .deviations-stage {
+    --deviations-paper: #34271c;
+    --deviations-wash: rgb(39 29 22 / .83);
+    --deviations-ink: #f5e6cc;
+    --deviations-rule: #a1805f;
+    --deviations-cell: rgb(255 243 217 / .035);
+    --deviations-tile: #e1c99f;
+    --deviations-link: #f0c180;
+  }
+
+  .deviations-frame { max-inline-size: 1120px; margin-inline: auto; }
+
+  .deviations-frame :global(.deviations-title) {
+    margin: 0 0 28px;
+    color: inherit;
+    font: 400 clamp(2.75rem, 6vw, 4.4rem)/1.03 var(--deviations-serif);
+    letter-spacing: -.045em;
+  }
+
+  @media (max-width: 720px) {
+    .deviations-stage { padding: 28px 16px 40px; }
+  }
+
+  @media (max-width: 600px) {
+    .deviations-stage { --deviations-wallpaper: url('/assets/images/deviations/sepia-wallpaper-small.webp'); }
+  }
+</style>

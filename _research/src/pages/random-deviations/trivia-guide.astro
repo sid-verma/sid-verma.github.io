@@ -1,0 +1,63 @@
+---
+import Site from '../../layouts/Site.astro';
+import DeviationsStage from '../../components/site/DeviationsStage.astro';
+---
+
+<Site title="Trivia" description="How I got into quizzing, and how to host a game of Trivia." layout="deviations">
+  <DeviationsStage>
+    <div class="trivia-guide">
+      <a class="back" href="/random-deviations/">← Random Deviations</a>
+      <h1 id="page-title" class="deviations-title">Trivia</h1>
+      <p>In undergrad, a lot of my friends were into quizzing. A question could be a whole paragraph, with a cryptic clue about music, entertainment, literature, or the arts (M.E.L.A.) tucked somewhere inside it. I loved watching my friends piece together an answer from what they knew and what they could deduce. I find myself getting into quizzing again and started to play along in every quiz episode from <a href="https://www.youtube.com/@KumarVarunOfficial">Kumar Varun</a>. Since the pandemic, puzzling through the questions with my partner has become one of my favorite ways to spend an evening. It made me wonder what it would take for anyone to become a quizmaster and put on a little game show for their friends and family.</p>
+      <p>That’s why I built Trivia. Choose a host, set up your teams, and take turns picking questions worth 10 to 50 points. The host reveals each answer when the teams are ready and awards the points. This is the first version, and if you’ve stumbled across it, I’d love for you to give it a go and tell me what worked, what got in the way, and what would make you want to play again.</p>
+      <div class="action"><a class="play" href="/random-deviations/trivia/">Play Trivia</a></div>
+    </div>
+  </DeviationsStage>
+</Site>
+
+<style>
+  .trivia-guide { max-inline-size: 750px; margin-inline: auto; }
+
+  .back {
+    display: inline-block;
+    margin-block-end: 17px;
+    color: var(--deviations-ink);
+    font: 400 .875rem/1.5 var(--deviations-mono);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .trivia-guide p {
+    max-inline-size: 56ch;
+    margin: 0;
+    color: inherit;
+    font: 400 clamp(1.1rem, 2.3vw, 1.28rem)/1.65 var(--deviations-serif);
+    text-align: justify;
+    hyphens: auto;
+  }
+
+  .trivia-guide p + p { margin-block-start: 1em; }
+
+  .trivia-guide p a {
+    color: var(--deviations-link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .action { display: grid; place-items: center; margin-block-start: 34px; }
+
+  .play {
+    padding: 12px 34px;
+    border: 1px solid var(--deviations-ink);
+    color: var(--deviations-paper);
+    background: var(--deviations-ink);
+    text-decoration: none;
+    font: 700 .875rem/1.55 var(--deviations-mono);
+  }
+
+  .play:is(:hover, :focus-visible) {
+    color: var(--deviations-ink);
+    background: var(--deviations-paper);
+  }
+</style>

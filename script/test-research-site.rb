@@ -27,12 +27,13 @@ snapshot.fetch("routes").each do |route|
   errors << "#{route['path']} lost fragments #{missing.join(', ')}" unless missing.empty?
 end
 
-snapshot.fetch("posts").each do |post|
+articles = snapshot.fetch("posts").reject { |post| post["layout"] == "deviations" }
+articles.each do |post|
   file = File.join(destination, post.fetch("path"), "index.html")
   page = documents[file]
   next unless page
 
-  body = page.at_css(post["layout"] == "deviations" ? ".deviations__notes .garden-guide__content" : ".page__content")
+  body = page.at_css(".page__content")
   unless body
     errors << "#{post['path']} is missing its article body"
     next
@@ -90,4 +91,4 @@ if errors.any?
   warn errors.uniq.join("\n")
   abort "Research site parity failed with #{errors.uniq.length} errors."
 end
-puts "Verified original prose, code, tables and equations in #{snapshot['posts'].length} articles, #{snapshot['routes'].length} reference routes/fragments, and local URLs in #{documents.length} HTML pages."
+puts "Verified original prose, code, tables and equations in #{articles.length} articles, #{snapshot['routes'].length} reference routes/fragments, and local URLs in #{documents.length} HTML pages."

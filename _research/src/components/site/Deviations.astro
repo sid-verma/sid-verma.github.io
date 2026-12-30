@@ -1,354 +1,89 @@
 ---
-import { content, type Post } from '../../lib/content';
-import { slugify } from '../../lib/presentation';
+import type { Post } from '../../lib/content';
+import DeviationsStage from './DeviationsStage.astro';
 
 interface Props { post: Post }
 const { post } = Astro.props;
-const groups = content.data.deviations;
-const triviaPath = '/random-deviations/trivia/';
+const emptyCells = Array.from({ length: 14 });
 ---
 
-<main id="main" class="deviation-garden">
-  <div class="garden-frame">
-    <header class="garden-intro">
-      <h1 id="page-title">{post.title}</h1>
-      <p>A place for curiosity to wander beyond the usual technical essays.</p>
-    </header>
-
-    {groups.map(group => {
-      const groupId = `deviations-${slugify(group.name)}`;
-      const hasGuide = group.tiles.some(tile => tile.url === triviaPath);
-      return (
-        <section class="garden-collection" aria-labelledby={groupId}>
-          <h2 id={groupId}>{group.name}</h2>
-          <div class:list={['garden-grid', { 'garden-grid--with-guide': hasGuide }]}>
-            <ul class="garden-games" role="list">
-              {group.tiles.map(tile => {
-                const isTrivia = tile.url === triviaPath;
-                const titleId = `${groupId}-${slugify(tile.name)}`;
-                return (
-                  <li>
-                    <a class="garden-card garden-card--launch" href={tile.url} aria-labelledby={titleId}
-                      aria-describedby={isTrivia ? `${titleId}-description` : undefined}>
-                      <div class="garden-card__art">
-                        {isTrivia
-                          ? <img src="/assets/images/deviations/trivia-engraving.webp" width="768" height="512" alt="" />
-                          : <img src={tile.icon} width="56" height="56" alt="" />}
-                      </div>
-                      <div class="garden-card__body">
-                        <h3 id={titleId}>{tile.name}</h3>
-                        {isTrivia && <p id={`${titleId}-description`}>{post.excerpt}</p>}
-                        <span class="garden-card__action">
-                          {isTrivia && <img class="garden-card__icon" src={tile.icon} width="17" height="17" alt="" />}
-                          {isTrivia ? 'Play trivia' : 'Open'} <span class="garden-card__arrow" aria-hidden="true">↗</span>
-                        </span>
-                      </div>
-                    </a>
-                  </li>
-                );
-              })}
-            </ul>
-
-            {hasGuide && (
-              <details class="garden-card garden-guide deviations__notes">
-                <summary aria-labelledby="trivia-guide-title">
-                  <span class="garden-guide__top">
-                    <span id="trivia-guide-title">How to play Trivia</span>
-                    <span class="garden-guide__toggle" aria-hidden="true"></span>
-                  </span>
-                  <span class="garden-guide__deck">Gather a few friends and set up your teams.</span>
-                  <span class="garden-guide__steps">
-                    <span>Choose a category</span>
-                    <span>Pick a question from 10 to 50 points</span>
-                    <span>Reveal the answer when the teams are ready</span>
-                  </span>
-                </summary>
-                <div class="garden-guide__content"><Fragment set:html={post.html} /></div>
-              </details>
-            )}
-          </div>
-        </section>
-      );
-    })}
-
-    <footer class="garden-credits">
-      {groups.flatMap(group => group.tiles).map(tile => <a href={tile.credit_url}>{tile.credit}</a>)}
-    </footer>
+<DeviationsStage>
+  <h1 id="page-title" class="deviations-title">{post.title}</h1>
+  <div id="deviations-games" class="deviations-grid">
+    <a class="deviations-cell trivia-tile" href="/random-deviations/trivia-guide/">
+      <img src="/assets/images/deviations/trivia-engraving.webp" width="768" height="512" alt="" />
+      <span>Trivia</span>
+    </a>
+    {emptyCells.map(() => <div class="deviations-cell" aria-hidden="true"></div>)}
   </div>
-</main>
+</DeviationsStage>
 
 <style>
-  :global(.layout--deviations .lw-shell) {
-    inline-size: 100%;
-    max-inline-size: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  .deviation-garden {
-    --garden-backdrop: #e4cda3;
-    --garden-veil: rgb(248 232 207 / .83);
-    --garden-wash: rgb(243 224 190 / .48);
-    --garden-wallpaper: url('/assets/images/deviations/sepia-wallpaper.webp');
-    --garden-ink: #33251a;
-    --garden-muted: #64503d;
-    --garden-card: #fbf3e3;
-    --garden-plate: #ead7b4;
-    --garden-rule: #a58b66;
-    --garden-accent: #815026;
-    --garden-shadow: rgb(60 34 15 / .14);
-    --garden-ui: var(--editorial-heading-sans, system-ui, sans-serif);
-
-    min-block-size: calc(100svh - var(--lw-header-height, 4rem));
-    overflow: clip;
-    color: var(--garden-ink);
-    background:
-      linear-gradient(var(--garden-veil), var(--garden-wash) 58%),
-      var(--garden-wallpaper) center top / cover no-repeat,
-      var(--garden-backdrop);
-  }
-
-  :global(html[data-theme='dark']) .deviation-garden {
-    --garden-backdrop: #34271c;
-    --garden-veil: rgb(39 29 22 / .9);
-    --garden-wash: rgb(39 29 22 / .77);
-    --garden-ink: #f5e6cc;
-    --garden-muted: #d1b998;
-    --garden-card: #382d24;
-    --garden-plate: #af8e61;
-    --garden-rule: #8a7259;
-    --garden-accent: #f0c180;
-    --garden-shadow: rgb(13 8 4 / .3);
-  }
-
-  .garden-frame {
-    inline-size: min(100%, 1160px);
-    margin-inline: auto;
-    padding: clamp(2.6rem, 6.5vw, 5.8rem) clamp(1rem, 4vw, 2.2rem) 1.35rem;
-  }
-
-  .garden-intro { margin-block-end: clamp(2rem, 5vw, 3.5rem); }
-
-  .garden-intro h1 {
-    max-inline-size: 16ch;
-    margin: 0;
-    font: 400 clamp(2.55rem, 7.6vw, 5.6rem)/.99 var(--editorial-serif, Georgia, serif);
-    letter-spacing: -.046em;
-    text-wrap: balance;
-  }
-
-  .garden-intro p {
-    max-inline-size: 44ch;
-    margin: .9rem 0 0;
-    color: var(--garden-ink);
-    font: 400 clamp(1rem, 1.8vw, 1.25rem)/1.42 var(--editorial-serif, Georgia, serif);
-    text-align: start;
-    hyphens: none;
-  }
-
-  .garden-collection + .garden-collection { margin-block-start: 2rem; }
-
-  .garden-collection h2 {
-    display: flex;
-    align-items: center;
-    gap: .8rem;
-    margin: 0 0 .65rem;
-    color: var(--garden-ink);
-    font: 700 .74rem/1.2 'JetBrains Mono', monospace;
-    letter-spacing: .14em;
-    text-transform: uppercase;
-  }
-
-  .garden-collection h2::after { content: ''; flex: 1; border-block-start: 1px solid var(--garden-rule); }
-
-  .garden-grid, .garden-games {
+  .deviations-grid {
     display: grid;
-    gap: .7rem;
-    min-inline-size: 0;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    border-block-start: 1px solid var(--deviations-rule);
+    border-inline-start: 1px solid var(--deviations-rule);
   }
 
-  .garden-games {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
-    margin: 0;
-    padding: 0;
-    list-style: none;
+  .deviations-cell {
+    aspect-ratio: 1.16;
+    border-inline-end: 1px solid var(--deviations-rule);
+    border-block-end: 1px solid var(--deviations-rule);
+    background: var(--deviations-cell);
   }
 
-  .garden-games li { display: grid; min-inline-size: 0; margin: 0; }
-
-  .garden-card {
-    min-inline-size: 0;
-    color: var(--garden-ink);
-    background: var(--garden-card);
-    border: 1px solid var(--garden-rule);
-    border-radius: 3px;
-    box-shadow: 0 5px 16px var(--garden-shadow);
-  }
-
-  .garden-card--launch {
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    text-align: start;
-  }
-
-  .garden-card__art {
+  .trivia-tile {
     display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
     place-items: center;
-    min-block-size: clamp(8.4rem, 16vw, 12rem);
-    padding: .6rem;
-    overflow: hidden;
-    background: radial-gradient(ellipse at center, rgb(255 248 228 / .45), transparent 72%), var(--garden-plate);
-    border-block-end: 1px solid var(--garden-rule);
+    gap: 2px;
+    padding: 12px 8px;
+    color: #241b12;
+    background: var(--deviations-tile);
+    text-decoration: none;
+    font: 700 .875rem/1.2 var(--deviations-mono);
   }
 
-  .garden-card__art img {
+  .trivia-tile img {
     display: block;
-    inline-size: auto;
-    block-size: clamp(7.2rem, 14vw, 10.6rem);
-    max-inline-size: 100%;
+    inline-size: min(72%, 145px);
+    block-size: auto;
+    max-block-size: 100%;
     object-fit: contain;
-    filter: drop-shadow(0 5px 6px rgb(64 36 16 / .15));
+    filter: grayscale(1) sepia(.9) saturate(2.1) hue-rotate(-17deg) brightness(.68);
   }
 
-  .garden-card__body {
-    display: grid;
-    flex: 1;
-    grid-template-rows: auto 1fr auto;
-    align-content: start;
-    padding: .95rem clamp(.85rem, 2vw, 1.35rem) 1rem;
+  .trivia-tile:is(:focus-visible, :active) {
+    color: var(--deviations-light);
+    background: var(--deviations-hover);
   }
 
-  .garden-card__body h3 {
-    margin: 0;
-    font: 400 clamp(1.7rem, 3.4vw, 2.4rem)/1.04 var(--editorial-serif, Georgia, serif);
+  .trivia-tile:is(:focus-visible, :active) img {
+    filter: grayscale(1) brightness(.28) invert(1) sepia(.28);
   }
 
-  .garden-card__body p {
-    margin: .38rem 0 .9rem;
-    color: var(--garden-muted);
-    font: 400 .92rem/1.42 var(--garden-ui);
-    text-align: start;
-    hyphens: none;
+  .trivia-tile:focus-visible {
+    outline: 2px solid var(--deviations-light);
+    outline-offset: -4px;
   }
 
-  .garden-card__action {
-    display: flex;
-    align-items: center;
-    gap: .43rem;
-    grid-row: 3;
-    min-block-size: 2rem;
-    padding-block-start: .55rem;
-    border-block-start: 1px solid var(--garden-rule);
-    color: var(--garden-accent);
-    font: 700 .8rem/1.25 var(--garden-ui);
-  }
-
-  .garden-card__icon { opacity: .75; }
-  :global(html[data-theme='dark']) .garden-card__icon { filter: invert(1) sepia(.4); }
-
-  .garden-card__arrow { margin-inline-start: auto; font-size: 1.05rem; }
-
-  .garden-guide.deviations__notes { margin: 0; }
-
-  .garden-guide summary {
-    display: grid;
-    align-content: center;
-    gap: .65rem;
-    box-sizing: border-box;
-    inline-size: 100%;
-    max-inline-size: none;
-    padding: clamp(1rem, 2.35vw, 1.65rem);
-    color: var(--garden-ink);
-    text-align: start;
-    cursor: pointer;
-  }
-
-  .garden-guide summary::-webkit-details-marker { display: none; }
-
-  .garden-guide__top { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
-  #trivia-guide-title { font: 400 clamp(1.45rem, 2.5vw, 2rem)/1.04 var(--editorial-serif, Georgia, serif); }
-
-  .garden-guide__toggle {
-    position: relative;
-    flex: 0 0 1.6rem;
-    block-size: 1.6rem;
-    border: 1px solid var(--garden-rule);
-    border-radius: 50%;
-    color: var(--garden-accent);
-  }
-
-  .garden-guide__toggle::before, .garden-guide__toggle::after {
-    content: '';
-    position: absolute;
-    inset: 50% auto auto 50%;
-    inline-size: .54rem;
-    border-block-start: 1px solid currentColor;
-    transform: translate(-50%, -50%);
-  }
-
-  .garden-guide__toggle::after { transform: translate(-50%, -50%) rotate(90deg); }
-  .garden-guide[open] .garden-guide__toggle::after { transform: translate(-50%, -50%); }
-
-  .garden-guide__deck, .garden-guide__steps, .garden-guide__content {
-    font: 400 .9rem/1.45 var(--garden-ui);
-    color: var(--garden-muted);
-  }
-
-  .garden-guide__steps { display: grid; gap: 0; margin-block-start: .35rem; }
-  .garden-guide__steps span { padding-block: .49rem; border-block-start: 1px solid var(--garden-rule); }
-  .garden-guide__steps span::before { content: '·'; margin-inline-end: .4rem; color: var(--garden-accent); }
-  .garden-guide[open] .garden-guide__steps { display: none; }
-
-  .garden-guide__content {
-    margin-inline: clamp(1rem, 2.35vw, 1.65rem);
-    padding-block: .75rem 1rem;
-    border-block-start: 1px solid var(--garden-rule);
-  }
-
-  .garden-guide__content :global(p) { margin: 0 0 .65rem; text-align: start; }
-  .garden-guide__content :global(p:last-child) { margin-block-end: 0; }
-
-  .garden-credits { margin-block-start: 1rem; font: 600 .72rem/1.45 var(--garden-ui); }
-  .garden-credits a { display: inline-block; color: var(--garden-ink); }
-  .garden-credits a + a { margin-inline-start: 1rem; }
-
-  .garden-card--launch:focus-visible, .garden-guide summary:focus-visible {
-    outline: 2px solid var(--garden-accent) !important;
-    outline-offset: 3px;
-  }
-
-  @media (min-width: 740px) {
-    .garden-grid--with-guide { grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); align-items: stretch; }
-    .garden-grid:has(.garden-guide[open]) { align-items: start; }
-    .garden-guide:not([open]) summary { block-size: 100%; }
-  }
-
-  @media (max-width: 600px) {
-    .deviation-garden { --garden-wallpaper: url('/assets/images/deviations/sepia-wallpaper-small.webp'); }
-    .garden-guide__steps span { padding-block: .38rem; }
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    .garden-frame { animation: garden-arrive 380ms ease-out both; }
-    .garden-card--launch, .garden-card__art img, .garden-card__arrow, .garden-guide__toggle::after {
-      transition: transform 260ms cubic-bezier(.22, .61, .36, 1), box-shadow 260ms ease;
+  @media (hover: hover) {
+    .trivia-tile:hover {
+      color: var(--deviations-light);
+      background: var(--deviations-hover);
     }
-    .garden-card--launch:focus-visible .garden-card__art img { transform: translateY(-.2rem) scale(1.05); }
-    .garden-card--launch:focus-visible .garden-card__arrow { transform: translate(.1rem, -.1rem); }
-    .garden-guide[open] .garden-guide__content { animation: garden-arrive 220ms ease-out both; }
-    .garden-card--launch:active { transform: scale(.99); }
+
+    .trivia-tile:hover img {
+      filter: grayscale(1) brightness(.28) invert(1) sepia(.28);
+    }
   }
 
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .garden-card--launch:hover { transform: translateY(-.15rem); box-shadow: 0 8px 21px var(--garden-shadow); }
-    .garden-card--launch:hover .garden-card__art img { transform: translateY(-.2rem) scale(1.05); }
-    .garden-card--launch:hover .garden-card__arrow { transform: translate(.1rem, -.1rem); }
-    .garden-card--launch:active { transform: scale(.99); }
+  @media (max-width: 720px) {
+    .deviations-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   }
 
-  @keyframes garden-arrive {
-    from { opacity: .75; transform: translateY(.35rem); }
-    to { opacity: 1; transform: translateY(0); }
+  @media (max-width: 360px) {
+    .deviations-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 </style>

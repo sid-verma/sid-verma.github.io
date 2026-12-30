@@ -200,7 +200,15 @@ test('site migration keeps all primary pages available without JavaScript', asyn
   await page.goto('/contact/');
   await expect(page.getByRole('link', { name: 'Book a 30-minute chat' })).toHaveAttribute('href', 'https://app.cal.com/siddharth-verma-h0gllg/30m');
   await page.goto('/random-deviations/');
-  await expect(page.getByRole('link', { name: 'Trivia', exact: true })).toHaveAttribute('href', '/random-deviations/trivia/');
+  await expect(page.locator('.deviations-cell')).toHaveCount(15);
+  await expect(page.locator('.deviations-cell[aria-hidden="true"]')).toHaveCount(14);
+  await page.getByRole('link', { name: 'Trivia', exact: true }).click();
+  await expect(page).toHaveURL(/\/random-deviations\/trivia-guide\/$/);
+  await expect(page.locator('.trivia-guide p')).toHaveCount(2);
+  await expect(page.locator('.trivia-guide p').first()).toHaveCSS('text-align', 'justify');
+  await expect(page.getByRole('link', { name: 'Kumar Varun', exact: true })).toHaveAttribute('href', 'https://www.youtube.com/@KumarVarunOfficial');
+  await expect(page.getByRole('link', { name: 'Play Trivia', exact: true })).toHaveAttribute('href', '/random-deviations/trivia/');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   await context.close();
 });
 
