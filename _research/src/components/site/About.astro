@@ -15,7 +15,7 @@ const sections = ['Intro', 'Experience', 'Research', 'Education', 'Interests'];
     <h1><span data-about-headline="intro">Hi! I'm <a class="about-resume__sid" href="https://www.linkedin.com/in/sidv1993/">Sid</a>. <span aria-hidden="true">👋</span></span>{Object.entries(resume.headings).map(([key, heading]) => <span data-about-headline={key} hidden>I'm <strong>{heading.replace("I'm ", '')}</strong></span>)}</h1>
   </header>
   <div class="about-resume__masthead">
-    {resume.portrait && <img class="about-resume__portrait" src={resume.portrait} alt="Portrait of Sid Verma" width="240" height="240" />}
+    {resume.portrait && <img class="about-resume__portrait" src={resume.portrait} alt="Portrait of Siddharth Verma" width="240" height="240" />}
     <nav class="about-resume__nav" aria-label="About sections" data-about-nav>{sections.map(label => <a id={`about-tab-${label.toLowerCase()}`} href={`#${label.toLowerCase()}`} aria-controls={label.toLowerCase()}>{label}</a>)}</nav>
   </div>
   <div class="about-resume__stage">{sections.map(label => {

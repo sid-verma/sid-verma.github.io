@@ -10,11 +10,19 @@ class Policy(HTMLParser):
         super().__init__()
         self.robots = set()
         self.feeds = []
+        self.social_image = False
+        self.image_bots = set()
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if tag == 'meta' and (attrs.get('name') or '').lower() == 'robots':
             self.robots.update(v.strip().lower() for v in (attrs.get('content') or '').split(','))
+        if tag == 'meta' and attrs.get('property') == 'og:image':
+            self.social_image = '/assets/images/social/' in (attrs.get('content') or '')
+        if tag == 'meta' and (attrs.get('name') or '').lower() in ('googlebot', 'bingbot'):
+            rules = {v.strip().lower() for v in (attrs.get('content') or '').split(',')}
+            if {'noindex', 'nofollow', 'noimageindex'}.issubset(rules):
+                self.image_bots.add(attrs['name'].lower())
         if tag == 'link' and attrs.get('type') == 'application/atom+xml':
             self.feeds.append(attrs.get('href'))
 
@@ -41,7 +49,11 @@ def verify(dest):
     for file in files:
         page = Policy()
         page.feed(file.read_text(encoding='utf-8'))
-        if not {'noindex', 'nofollow', 'noimageindex', 'noai', 'noimageai'}.issubset(page.robots) or page.feeds:
+        required = {'noindex', 'nofollow', 'noai', 'noimageai'}
+        if 'noimageindex' not in page.robots:
+            if not page.social_image or page.image_bots != {'googlebot', 'bingbot'} or 'max-image-preview:large' not in page.robots:
+                problems.append(f'Unscoped image-preview policy on {file.relative_to(dest)}')
+        if not required.issubset(page.robots) or page.feeds:
             problems.append(f'Missing robots restrictions or unexpected feed on {file.relative_to(dest)}')
     return files, problems
 

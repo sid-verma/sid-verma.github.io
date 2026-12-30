@@ -27,7 +27,11 @@ const cssVersion = createHash('sha256').update(compiledStyles).digest('hex').sli
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content={shareCard ? 'noindex, nofollow, noimageindex, noai, noimageai, max-image-preview:large' : 'noindex, nofollow, noimageindex, noai, noimageai'} />
+    <meta name="robots" content={shareCard ? 'noindex, nofollow, noai, noimageai, max-image-preview:large' : 'noindex, nofollow, noimageindex, noai, noimageai'} />
+    {shareCard && <>
+      <meta name="googlebot" content="noindex, nofollow, noimageindex" />
+      <meta name="bingbot" content="noindex, nofollow, noimageindex" />
+    </>}
     <meta name="referrer" content="no-referrer" />
     <meta http-equiv="Content-Security-Policy" content="base-uri 'self'; object-src 'none'" />
     <meta name="generator" content="Astro" />
