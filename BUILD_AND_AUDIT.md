@@ -1,76 +1,62 @@
-# Build And Audit Guide
+# Build and audit the research site
 
-This repo is a Jekyll site built on Minimal Mistakes with custom LessWrong-style includes, Sass, and client-side behavior.
+Astro owns the public pages, routing, metadata and browser bundles. MDX supports new interactive notebooks, Svelte supplies figure controls, and the locked Ruby converter preserves the existing Markdown, Liquid, draw.io and LaTeX pipeline.
 
-The [research site migration blueprint](docs/migration/architecture.md) covers the framework decision, public route baseline, local parity checks and proposed PR sequence.
+## Local workflow
 
-## Local Commands
+Use Node.js 24 and the Ruby version supported by the lockfile. On this machine, Homebrew Ruby supplies the required Bundler.
 
-Use Node.js 24 and install the pinned build dependencies with `npm ci` before running Jekyll.
-
-Use the Homebrew Ruby on this machine; the system Ruby is too old for the lockfile's Bundler version.
-
-```bash
-/opt/homebrew/opt/ruby/bin/bundle exec jekyll build
-/opt/homebrew/opt/ruby/bin/ruby script/site_audit.rb
-/opt/homebrew/opt/ruby/bin/bundle exec jekyll serve --host 127.0.0.1 --port 4000
+```sh
+npm ci --ignore-scripts
+bundle install
+npm --prefix _research ci
+npm run build
+npm run check
+npm run preview -- --host 127.0.0.1
 ```
 
-The audit checks:
+Astro writes the release to `_research/dist/`. The ignored `_research/.generated/` directory holds the reference Jekyll artifact, source metadata and the asset allowlist input. The reference build runs first, followed by schema validation, asset preparation and Astro rendering.
 
-- home collection, sequence, and spotlight slugs resolve to real posts
-- each `_data/sequences.yml` entry has a matching `_sequences/*.md` page
-- the built Lunr store and homepage atlas delivery asset stay within budget
-- parked Sass enhancement partials remain intentional
-- built HTML internal links resolve inside `_site`
+Edit existing essays in `_posts/`, sequence/profile data in `_data/`, page components in `_research/src/components/site/` and new notebooks in `_research/src/content/notebooks/`. Rebuild after changing legacy sources or Sass. Native Astro and MDX files support the development server started with `npm run dev`.
 
-## Delivery Policy
+## Release checks
 
-- GitHub Pages must use **Settings → Pages → Source → GitHub Actions**. The
-  workflow in `.github/workflows/site.yml` builds using the locked Ruby gems,
-  including `jekyll-drawio`. The legacy branch-based Pages builder rejects
-  the custom `drawio` Liquid tag and cannot deploy this source tree.
-- Pull requests run the same build without deploying. Only `main` deploys.
-- Curated-data audit failures for unpublished posts must be resolved before
-  declaring the full content audit clean; a successful build alone is insufficient.
+```sh
+bundle exec ruby script/test-research-site.rb
+bundle exec ruby script/site_audit.rb . _research/dist
+python3 script/test-migration-routes.py _research/dist
+python3 script/test-article-math.py _research/dist
+python3 script/test-publish-privacy.py _research/dist
+npm --prefix _research exec playwright install chromium
+npm run test:site
+npm --prefix _research run build:fixtures
+npm --prefix _research test
+```
 
-- `assets/js/custom.js` is loaded through `_config.yml` `after_footer_scripts`.
-- `particles.js` is lazy-loaded by `assets/js/custom.js` only when a `#particles-js` container exists.
-- `_site/` is treated as generated deployment output in the current worktree; rebuild it after source changes if committed output is expected.
-- The PNG atlas remains as source artwork. The delivered homepage atlas is `assets/images/home/renaissance-topic-sheet.jpg`.
+The checks compare rendered article bodies, heading fragments, equation annotations, SVG symbols and internal asset links. They verify original routes, curated data, home filter tags, excerpt index size and publication exclusions. Browser suites cover all research articles and the primary pages, search/filter history, theme preferences, mobile navigation, the interactive notebook and JavaScript-disabled reading.
 
-## Known Non-Blocking Build Noise
+Existing visual and trivia scripts accept `BLOG_URL` and `QUIZ_URL`. Use `REA_ENTRY` pointing to `_research/package.json` for scripts that locate Playwright through `createRequire`, and `CHROME_PATH` for the new suites when using installed Chrome. The standalone game retains `curiosity-club-v1` and its original path.
 
-The site currently builds with Sass deprecation warnings from the Minimal Mistakes/vendor Sass stack. They do not block the build, but they are the next modernization track if the project moves toward Dart Sass 3 compatibility.
+## Deployment and rollback
 
+GitHub Pages uses GitHub Actions. Pull requests build and test without deploying. A successful main-branch build publishes `_research/dist/`. The fixture workflow builds a separate `dist-fixtures/` directory.
+
+The manual **Build and deploy research site** workflow has a `renderer` choice. Select `jekyll` on `main` to build and publish the retained Jekyll layouts. Select `astro` to restore the Astro renderer. Both paths run the math, route, link and publication checks before uploading the artifact. A normal push to main selects Astro.
+
+The tag `pre-astro-cutover-20261229` records the verified Jekyll source at commit `57859dd`. It provides a source reference for reconstructing the earlier release. The retained `_site/` directory is historical generated output. CI builds from source into a clean destination.
 
 ## Article math
 
-All posts use [Kramdown math delimiters](https://kramdown.gettalong.org/syntax.html#math-blocks).
-Use `$$x_i$$` for inline TeX. For display math, put the expression on a line
-by itself with a blank line on either side. Use `\mid` for a conditioning bar
-and `\lvert … \rvert` for absolute values or cardinality so Markdown never
-mistakes mathematical bars for table separators. Use regular dollar signs
-with prices, for example `$10`, and write `\$` for a dollar sign inside TeX.
+Legacy posts keep Kramdown's double-dollar delimiters for inline and display TeX. The Ruby converter uses local Tectonic/Computer Modern SVG sprites for visible equations and KaTeX for MathML. After changing legacy formulas, regenerate the vectors with Tectonic and Python 3.10+ with `pymupdf==1.26.7`.
 
-[Terence Tao’s blog](https://terrytao.wordpress.com/category/expository/tricks/)
-delivers equations as pre-rendered WordPress LaTeX images. This site uses the
-same approach with local SVG vectors typeset with [Tectonic](https://tectonic-typesetting.github.io/en-US/)
-and Computer Modern. Each post loads a single sprite. At build time,
-[KaTeX](https://katex.org/docs/api) supplies the MathML for assistive technology.
-It also supplies a local visual preview for any formula awaiting regeneration.
-
-After editing a formula, build the site and refresh the sprites. The generator
-requires Tectonic and Python 3.10+ with `pymupdf==1.26.7`.
-
-```bash
+```sh
 bundle exec jekyll build
 python3 script/render-article-math-vectors.py _site
 bundle exec jekyll build
 python3 script/test-article-math.py _site
+npm run build
 ```
 
-Commit the changed sprites in `assets/math` and the metrics in
-`_data/article_math_vectors.json` alongside the source edits. CI checks that
-every source expression has matching MathML and a published SVG symbol.
-Unsupported syntax fails the build with the post filename and expression.
+Commit the updated sprites in `assets/math/` and metrics in `_data/article_math_vectors.json`. New MDX notebooks use remark-math and build-time KaTeX with local version-matched styles/fonts. The example notebook uses single-dollar inline math and double-dollar display blocks.
+
+The compatibility Sass build emits deprecation warnings from the retained theme/vendor stack. Astro type checking and the build currently pass. The [architecture blueprint](docs/migration/architecture.md) describes the remaining optional service and compute integrations.

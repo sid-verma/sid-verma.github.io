@@ -1,3 +1,9 @@
+# sidv.log
+
+The research site uses Astro, MDX and Svelte. Start with the [build and audit guide](BUILD_AND_AUDIT.md) and [authoring instructions](_research/README.md). The [architecture blueprint](docs/migration/architecture.md) records the migration and future integrations.
+
+The original theme documentation below remains a reference for the retained Sass and legacy content converter.
+
 # [Minimal Mistakes Jekyll theme](https://mmistakes.github.io/minimal-mistakes/)
 
 [![LICENSE](https://img.shields.io/badge/license-MIT-lightgrey.svg)](https://raw.githubusercontent.com/mmistakes/minimal-mistakes/master/LICENSE)
