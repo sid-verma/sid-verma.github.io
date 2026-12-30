@@ -19,7 +19,7 @@ locale                   : "en-US"
 title                    : "sidv.log"
 title_separator          : "-"
 subtitle                 : "my random walks"
-name                     : "Sid Verma"
+name                     : "Siddharth Verma"
 description              : "Deep dives into machine learning, causal inference, ad tech, and AI systems."
 url                      : # the base hostname & protocol for your site e.g. "https://mmistakes.github.io"
 baseurl                  : # the subpath of your site, e.g. "/blog"
@@ -102,7 +102,7 @@ analytics:
 
 # Site Author
 author:
-  name             : "Sid Verma"
+  name             : "Siddharth Verma"
   avatar           : # path of avatar image, e.g. "/assets/images/bio-photo.jpg"
   bio              : "ML Engineer · Causal Inference · Ad Tech · AI Systems"
   location         : # "Location"

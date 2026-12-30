@@ -8,7 +8,7 @@ layout: default
     <h1><span data-about-headline="intro">Hi! I'm <a class="about-resume__sid" href="https://www.linkedin.com/in/sidv1993/">Sid</a>. <span aria-hidden="true">👋</span></span>{% for item in resume.headings %}<span data-about-headline="{{ item[0] }}" hidden>I'm <strong>{{ item[1] | remove_first: "I'm " | escape }}</strong></span>{% endfor %}</h1>
   </header>
   <div class="about-resume__masthead">
-    {% if resume.portrait %}<img class="about-resume__portrait" src="{{ resume.portrait | relative_url }}" alt="Portrait of Sid Verma" width="240" height="240">{% endif %}
+    {% if resume.portrait %}<img class="about-resume__portrait" src="{{ resume.portrait | relative_url }}" alt="Portrait of Siddharth Verma" width="240" height="240">{% endif %}
     <nav class="about-resume__nav" aria-label="About sections" data-about-nav>
       {% for label in sections %}{% assign key = label | downcase %}
         <a id="about-tab-{{ key }}" href="#{{ key }}" aria-controls="{{ key }}">{{ label }}</a>

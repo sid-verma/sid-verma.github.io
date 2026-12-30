@@ -4,6 +4,8 @@ The root robots.txt disallows all paths for compliant crawlers, with one explici
 
 The public build deliberately omits RSS, the sitemap, full-text search copies, internal notes, test scripts, QA captures, and old generated output. Search still uses post excerpts. The CI artifact check is an output check, not a scanner for personal information in essays or images. The limited HTML CSP restricts base URLs and plug-in objects; it is not a complete script allowlist or a substitute for host headers. `no-referrer` keeps Site URLs out of ordinary outbound referrers.
 
+Article pages with a share image request `max-image-preview:large` and omit generic `noimageindex`, so the preview fetch permission is not contradicted by a blanket image restriction. They retain `noindex`, `nofollow`, `noai` and `noimageai`, and separately name Googlebot and Bingbot with `noindex, nofollow, noimageindex`. Other pages retain generic `noimageindex`. The robots.txt exception remains limited to LinkedInBot; it does not allow search crawlers. CI checks that this page-level exception is present only with a generated social image and the search-bot restrictions.
+
 ## Before implementing active enforcement
 
 - Confirm which hostnames, CDN endpoints, public repositories and artifact links expose the same material. The current Pages workflow serves a public static artifact. Repository contents, history, forks and mirrors are outside the site's robots policy. Do not put restricted data in public source, assets, HTML, metadata or generated indexes; do not treat Base64 or client-side checks as protection.

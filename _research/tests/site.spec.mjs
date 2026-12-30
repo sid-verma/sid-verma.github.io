@@ -22,6 +22,8 @@ test('site migration share previews are crawler-readable, correctly sized and ma
         image: document.querySelector('.article-share-preview img').getAttribute('src'),
         footer: document.querySelector('footer .page__footer-copyright').textContent,
         footerLinks: document.querySelectorAll('footer .page__footer-copyright a').length,
+        plainCitation: document.querySelector('[data-citation-text]').value,
+        bibtex: document.querySelector('[data-citation-bibtex]').value,
       };
     }, await response.text());
     const canonical = `https://sid-verma.github.io${post.path}`;
@@ -29,6 +31,9 @@ test('site migration share previews are crawler-readable, correctly sized and ma
     expect(new URL(metadata.share).searchParams.get('url')).toBe(canonical);
     expect(metadata.meta['og:url']).toBe(canonical);
     expect(metadata.meta['og:title']).toBe(post.title);
+    expect(metadata.meta.citation_author).toBe('Siddharth Verma');
+    expect(metadata.plainCitation).toMatch(/^Siddharth Verma \(\d{4}\)/);
+    expect(metadata.bibtex).toContain('author = {Siddharth Verma}');
     expect(metadata.meta['og:description'].length).toBeGreaterThan(0);
     expect(metadata.meta['og:description'].length).toBeLessThanOrEqual(200);
     expect(metadata.meta['og:description']).not.toMatch(/<[^>]+>|\n/);
@@ -50,6 +55,9 @@ test('site migration share previews are crawler-readable, correctly sized and ma
     expect(body[24]).toBe(8); // Eight-bit palette, with no full-frame alpha channel.
     expect(body[25]).toBe(3);
     expect(metadata.meta.robots).toContain('max-image-preview:large');
+    expect(metadata.meta.robots).not.toContain('noimageindex');
+    expect(metadata.meta.googlebot).toContain('noimageindex');
+    expect(metadata.meta.bingbot).toContain('noimageindex');
     expect(body.length).toBeLessThan(5_000_000);
     images.add(metadata.image);
     expect(metadata.footer).toBe('© 2027 Siddharth Verma.');
