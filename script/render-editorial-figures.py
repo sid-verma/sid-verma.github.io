@@ -210,6 +210,77 @@ def compose(kind):
         d.text(556, 577, 'Cited findings and stated limits', 15)
         d.path('M115 559 H18 V128 H225', CORAL, 1.5, dash=True, arrow=True)
         d.note('The dashed path returns unresolved questions to the planner while the budget permits.')
+    elif kind == 'research-provenance':
+        d = Drawing(
+            'An evidence ledger connects claims to their origins',
+            'Evidence can support a claim, challenge it, or fall outside the comparison.',
+            570,
+        )
+        columns = [
+            (28, BLUE, PALE[0], 'Paper A', 'Journal version · DOI', 'E1 · Published result',
+             'Table 3, p. 8 · split S', 'Supports'),
+            (325, CORAL, PALE[1], 'Analysis run R17', 'Code and dataset versions', 'E2 · Reproduced result',
+             'Metric artifact · split S', 'Challenges'),
+            (622, GOLD, PALE[2], 'Paper B', 'Alternative evaluation', 'E3 · Related result',
+             'Same metric · different split', 'Excluded'),
+        ]
+        for x, color, fill, source, locator, evidence, detail, relation in columns:
+            center = x + 124
+            d.rect(x, 94, 248, 70, PAPER, color, 5)
+            d.text(x + 15, 123, source, 20, weight=600)
+            d.text(x + 15, 146, locator, 15)
+            d.line(center, 164, center, 190, color, 1.5, arrow=True)
+            d.rect(x, 196, 248, 77, fill, color, 5)
+            d.text(x + 15, 225, evidence, 18, weight=600)
+            d.text(x + 15, 251, detail, 15)
+            d.text(center, 300, relation, 15, color=color, anchor='middle', weight=600)
+        d.path('M152 311 V330 H376 V350', BLUE, 1.5, arrow=True)
+        d.line(449, 311, 449, 350, CORAL, 1.5, arrow=True)
+        d.path('M746 311 V330 H530 V350', GOLD, 1.5, dash=True, arrow=True)
+        d.rect(135, 356, 630, 68, PAPER, BLUE, 5)
+        d.text(450, 382, 'C1 · Reranking improved nDCG@10 on split S', 20, anchor='middle', weight=600)
+        d.text(450, 407, 'Status: mixed evidence', 16, anchor='middle')
+        d.line(450, 424, 450, 451, MUTED, 1.5, arrow=True)
+        d.rect(135, 457, 630, 48, PALE[3], GREEN, 5)
+        d.text(450, 487, 'Report · show E1 and E2 and state the unresolved discrepancy', 17, anchor='middle')
+        d.note('Illustrative records. E3 is retained in the ledger and excluded from the claim comparison.')
+    elif kind == 'research-experiment':
+        d = Drawing(
+            'An experiment has separate execution and verification stages',
+            'A reranker benchmark from a pinned specification to an independently checked run.',
+            650,
+        )
+        d.rect(147, 86, 606, 64, PALE[2], GOLD, 5)
+        d.text(450, 112, 'Experiment specification', 21, anchor='middle', weight=600)
+        d.text(450, 135, 'Fix candidate pool, split, relevance labels and nDCG@10', 15, anchor='middle')
+        d.line(450, 150, 450, 174, MUTED, 1.5, arrow=True)
+        d.rect(147, 180, 606, 60, PAPER, BLUE, 5)
+        d.text(450, 205, 'Run controller', 19, anchor='middle', weight=600)
+        d.text(450, 227, 'Pin code and data · enforce access and compute limits', 15, anchor='middle')
+        d.path('M450 240 V256 H273 V273', BLUE, 1.5, arrow=True)
+        d.path('M450 256 H627 V273', BLUE, 1.5, arrow=True)
+        for x, label, detail in [
+            (123, 'Run baseline', 'Score the original ranking'),
+            (477, 'Run candidate', 'Score the reranked list'),
+        ]:
+            d.rect(x, 279, 300, 60, PALE[0], BLUE, 5)
+            d.text(x + 150, 303, label, 18, anchor='middle', weight=600)
+            d.text(x + 150, 326, detail, 14, anchor='middle')
+        d.path('M273 339 V353 H450 V371 M627 339 V353 H450', MUTED, 1.5)
+        d.line(450, 353, 450, 371, MUTED, 1.5, arrow=True)
+        d.rect(147, 377, 606, 54, PAPER, BLUE, 5)
+        d.text(450, 410, 'Artifact store · metrics, logs and run IDs', 18, anchor='middle', weight=600)
+        d.line(450, 431, 450, 452, MUTED, 1.5, arrow=True)
+        d.rect(147, 458, 606, 52, PALE[1], CORAL, 5)
+        d.text(450, 491, 'Independent verifier · compare inputs and reproduce the scores', 17, anchor='middle', weight=600)
+        d.path('M450 510 V523 H273 V540', GREEN, 1.5, arrow=True)
+        d.path('M450 523 H627 V540', CORAL, 1.5, arrow=True)
+        d.rect(123, 546, 300, 48, PALE[3], GREEN, 5)
+        d.text(273, 575, 'Pass · record measured result', 16, anchor='middle', weight=600)
+        d.rect(477, 546, 300, 48, PALE[1], CORAL, 5)
+        d.text(627, 575, 'Fail · log and revisit the gap', 16, anchor='middle', weight=600)
+        d.path('M777 570 H860 V118 H759', CORAL, 1.5, dash=True, arrow=True)
+        d.note('A verified comparison may favor either ranking. A failed check sends the question back for investigation.')
     elif kind in ('rag', 'rag-drawio'):
         return rag()
     elif kind == 'hybrid':
@@ -674,7 +745,7 @@ DESIGNS = {
     'gradient-boosting-machines': ['history', 'xgboost', 'growth', 'controls'],
     'ab-testing-designs': ['switchback'],
     'deep-dive-into-ad-systems': ['ads'],
-    'deep-research-agents': ['research'],
+    'deep-research-agents': ['research', 'research-provenance', 'research-experiment'],
 }
 DRAWIO = {
     'rag-architecture': ('rag-retrieval-augmented-generation', 'rag-drawio'),

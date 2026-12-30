@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 650" role="img" aria-labelledby="title desc">
+<title id="title">An experiment has separate execution and verification stages</title><desc id="desc">A reranker benchmark from a pinned specification to an independently checked run.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#6c716d" stroke-width="1.5"/></marker></defs>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}path,line,polyline,circle,rect,ellipse{vector-effect:non-scaling-stroke}text{fill:#292e2c}</style>
+<rect width="900" height="650" fill="#faf9f5"/>
+<text x="28" y="34" font-size="23" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="28" dy="0">An experiment has separate execution and verification stages</tspan></text>
+<text x="28" y="61" font-size="14" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="28" dy="0">A reranker benchmark from a pinned specification to an independently checked run.</tspan></text>
+<rect x="147" y="86" width="606" height="64" rx="5" fill="#f1ecd9" stroke="#c1a153" stroke-width="1"/>
+<text x="450" y="112" font-size="21" text-anchor="middle" font-weight="600" style="fill:#292e2c"><tspan x="450" dy="0">Experiment specification</tspan></text>
+<text x="450" y="135" font-size="15" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="450" dy="0">Fix candidate pool, split, relevance labels and nDCG@10</tspan></text>
+<line x1="450" y1="150" x2="450" y2="174" stroke="#6c716d" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="147" y="180" width="606" height="60" rx="5" fill="#faf9f5" stroke="#577c91" stroke-width="1"/>
+<text x="450" y="205" font-size="19" text-anchor="middle" font-weight="600" style="fill:#292e2c"><tspan x="450" dy="0">Run controller</tspan></text>
+<text x="450" y="227" font-size="15" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="450" dy="0">Pin code and data · enforce access and compute limits</tspan></text>
+<path d="M450 240 V256 H273 V273" fill="none" stroke="#577c91" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M450 256 H627 V273" fill="none" stroke="#577c91" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="123" y="279" width="300" height="60" rx="5" fill="#e5edf0" stroke="#577c91" stroke-width="1"/>
+<text x="273" y="303" font-size="18" text-anchor="middle" font-weight="600" style="fill:#292e2c"><tspan x="273" dy="0">Run baseline</tspan></text>
+<text x="273" y="326" font-size="14" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="273" dy="0">Score the original ranking</tspan></text>
+<rect x="477" y="279" width="300" height="60" rx="5" fill="#e5edf0" stroke="#577c91" stroke-width="1"/>
+<text x="627" y="303" font-size="18" text-anchor="middle" font-weight="600" style="fill:#292e2c"><tspan x="627" dy="0">Run candidate</tspan></text>
+<text x="627" y="326" font-size="14" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="627" dy="0">Score the reranked list</tspan></text>
+<path d="M273 339 V353 H450 V371 M627 339 V353 H450" fill="none" stroke="#6c716d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="450" y1="353" x2="450" y2="371" stroke="#6c716d" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="147" y="377" width="606" height="54" rx="5" fill="#faf9f5" stroke="#577c91" stroke-width="1"/>
+<text x="450" y="410" font-size="18" text-anchor="middle" font-weight="600" style="fill:#292e2c"><tspan x="450" dy="0">Artifact store · metrics, logs and run IDs</tspan></text>
+<line x1="450" y1="431" x2="450" y2="452" stroke="#6c716d" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="147" y="458" width="606" height="52" rx="5" fill="#f2e5dd" stroke="#bf775d" stroke-width="1"/>
+<text x="450" y="491" font-size="17" text-anchor="middle" font-weight="600" style="fill:#292e2c"><tspan x="450" dy="0">Independent verifier · compare inputs and reproduce the scores</tspan></text>
+<path d="M450 510 V523 H273 V540" fill="none" stroke="#738b72" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M450 523 H627 V540" fill="none" stroke="#bf775d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="123" y="546" width="300" height="48" rx="5" fill="#e8ede3" stroke="#738b72" stroke-width="1"/>
+<text x="273" y="575" font-size="16" text-anchor="middle" font-weight="600" style="fill:#292e2c"><tspan x="273" dy="0">Pass · record measured result</tspan></text>
+<rect x="477" y="546" width="300" height="48" rx="5" fill="#f2e5dd" stroke="#bf775d" stroke-width="1"/>
+<text x="627" y="575" font-size="16" text-anchor="middle" font-weight="600" style="fill:#292e2c"><tspan x="627" dy="0">Fail · log and revisit the gap</tspan></text>
+<path d="M777 570 H860 V118 H759" fill="none" stroke="#bf775d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<line x1="28" y1="610" x2="872" y2="610" stroke="#d9d8ce" stroke-width="1"/>
+<text x="28" y="632" font-size="13" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="28" dy="0">A verified comparison may favor either ranking. A failed check sends the question back for investigation.</tspan></text>
+</svg>

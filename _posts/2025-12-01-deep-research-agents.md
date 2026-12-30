@@ -28,11 +28,6 @@ In 1955, John McCarthy, Marvin Minsky, Nathaniel Rochester, and Claude Shannon p
 
 Herbert Simon and colleagues turned part of the idea into a computational research program. The BACON systems described by Pat Langley, Simon, Gary Bradshaw, and Jan Żytkow could search for regularities in data and recover empirical laws. The choice of variables and the data supplied to the program did much of the work. In 2009, Ross King and collaborators reported that the robot scientist Adam could formulate hypotheses about genes and enzymes in baker’s yeast, use laboratory robotics to test them, and interpret the measurements. The scientists still set the domain and built the experimental system. What Adam added was a way to close the loop from a hypothesis to a new observation. [Scientific Discovery, MIT Press](https://mitpress.mit.edu/9780262620529/scientific-discovery/) · [The Automation of Science](https://doi.org/10.1126/science.1165620)
 
-<figure>
-  <img src="/assets/images/research-agents/discovery-history.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="An engraved scientific workbench with early notebooks, punched cards, a symbolic computer, automated lab equipment, a protein ribbon and mathematical drawings.">
-  <figcaption>An illustration of three ways to automate parts of discovery: search for regularities, run experiments, and make predictions that can be checked against new evidence.</figcaption>
-</figure>
-
 In August 2026 Jeff Dean, Sanjay Ghemawat, Quoc Le, and Oriol Vinyals founded **Discovery Loop**, a public benefit corporation. Their initial focus is machine-learning research and engineering. The company wants agents to propose changes, implement and run experiments, and use the measurements to choose the next round. Dean later reported more than 5,000 automated improvement loops across models, infrastructure, and other internal problems. That is a measure of activity, with scientific impact to be judged from results. The bet is familiar from Dean and Ghemawat’s infrastructure work: once the units of work can be run and measured at scale, the cost of trying another idea falls. [Discovery Loop’s launch](https://www.discoveryloop.com/blog/announcing-discovery-loop/) · [Discovery Loop’s seed update](https://www.discoveryloop.com/blog/our-seed-round/)
 
 The **Allen Institute for AI (Ai2)** is building a different part of the stack. Asta helps scientists find papers, synthesize reports, and analyze data. PaperFinder reformulates queries and follows citation links, and ScholarQA compares multiple papers against the same questions. FutureHouse and Edison Scientific couple literature work to executable analysis in Kosmos. In China, Deep Principle’s MIRA describes coordinating literature and internal data, cloud simulations, and an automated materials laboratory. An index and an experimental facility impose very different constraints. A failed search query can be retried immediately. A physical run has a cost, consumes time on an instrument, and may return a measurement requiring calibration. [Ai2 Asta](https://allenai.org/blog/asta) · [Edison’s Kosmos engineering account](https://advances.edisonscientific.com/research/how-we-built-kosmos/) · [Deep Principle’s MIRA report](https://sciclaw.cn/blog/mira-towards-a-general-ai-scientist)
@@ -112,10 +107,18 @@ A model’s context is useful working memory. The evidence ledger is what lets a
 
 Different public systems implement related ideas. Anthropic describes external memory and passing artifact references between agents. Kosmos describes shared structured state for coordinating literature and analysis agents. The point is to pass the evidence, or a durable reference to it, at handoff. A one-line worker summary can be a useful index into the record. It is a poor substitute for the record when a later worker has to check the qualifiers in a result. [Anthropic’s research system](https://www.anthropic.com/research/multi-agent-research-system) · [How Edison built Kosmos](https://advances.edisonscientific.com/research/how-we-built-kosmos/)
 
-<figure>
-  <img src="/assets/images/research-agents/evidence-workbench.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="An engraved research workspace organized around a planning map, a source archive, a computation bench, a shared evidence ledger and a finished report.">
-  <figcaption>The agent’s workspace has several kinds of evidence: paper excerpts, data and code from analysis runs, and records of discrepancies that send the investigation back to the plan.</figcaption>
-</figure>
+```mermaid
+flowchart TD
+    accTitle: An evidence ledger connects claims to their origins
+    accDescr: A published paper and a versioned analysis run each produce a referenceable evidence record. Comparable evidence can support or challenge the claim. A different test split stays out of the comparison.
+    paper["Paper A · journal version"] --> passage["Evidence E1 · Table 3, p. 8"]
+    run["Run R17 · code, dataset and split"] --> metric["Evidence E2 · nDCG@10 artifact"]
+    other["Paper B · different test split"] --> exclusion["Evidence E3 · recorded as incomparable"]
+    passage -->|supports| claim["C1 · Reranking improved nDCG@10 on split S"]
+    metric -->|challenges| claim
+    exclusion -.-> claim
+    claim --> report["Report · mixed evidence; discrepancy unresolved"]
+```
 
 <span id="chapter-iii-citation-and-verification"></span>
 
@@ -124,6 +127,29 @@ Different public systems implement related ideas. Anthropic describes external m
 A computation step needs a bounded environment with explicit data access, compute limits, and saved outputs. For a benchmark reproduction I would pin the dataset and split, check the reported metric against known examples, and rerun the same baseline through the same evaluation code. If the tools include a simulator or instrument, the run record also needs a model or equipment version, calibration information, and a check against appropriate controls. Google’s Co-Scientist uses specialized agents to generate and critique hypotheses, group near-duplicates, rank candidates in pairwise comparisons, and evolve promising ideas. Its tournament allocates attention among candidates. Experimental follow-up and expert assessment provide separate evidence about which ideas hold up. AlphaEvolve can put a more direct check inside the loop because a candidate program can be tested for correctness and scored against the specified objective. [Co-Scientist in Nature](https://www.nature.com/articles/s41586-026-10644-y) · [AlphaEvolve](https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/)
 
 Verification begins with simple, different questions. Does the source exist? Does the cited passage support the sentence with the same population, conditions, and direction of effect? Do apparently independent citations draw on the same dataset? Can another run reproduce the reported number? In formal mathematics, a proof assistant can check a proof against a formal statement and its assumptions. Mathematicians still need to establish that the statement captures the intended conjecture, as well as understand the argument and assess its significance. Anthropic’s account of formalization errors gives concrete examples of why this distinction matters. [Formalizing mathematics with AI](https://www.anthropic.com/research/tools-for-a-golden-library)
+
+```mermaid
+flowchart TD
+    accTitle: An experiment has separate execution and verification stages
+    accDescr: An experiment spec pins the inputs and the acceptance rule. A runner saves outputs and logs. A verifier checks comparability and reproduces the result before updating the evidence ledger.
+    spec["Spec · baseline, candidate, split, metric"]
+    control["Run controller · allocate budget and isolate access"]
+    baseline["Run baseline"]
+    candidate["Run candidate"]
+    artifacts["Versioned metrics, logs and run IDs"]
+    verify{"Independent check · same inputs and reproducible?"}
+    accepted["Comparable · record measured result"]
+    unresolved["Mismatch or failed rerun · record the gap"]
+    spec --> control
+    control --> baseline
+    control --> candidate
+    baseline --> artifacts
+    candidate --> artifacts
+    artifacts --> verify
+    verify -->|Pass| accepted
+    verify -->|Fail| unresolved
+    unresolved -.-> spec
+```
 
 <span id="chapter-iv-building-a-toy-research-agent"></span>
 

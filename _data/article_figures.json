@@ -242,6 +242,24 @@
     "caption": "A controller coordinates tools, stores the evidence and returns to open questions.",
     "height": 670
   },
+  "mermaid:d342a10bdbebf789": {
+    "kind": "mermaid",
+    "post": "deep-research-agents",
+    "path": "/assets/diagrams/editorial/deep-research-agents-2.svg",
+    "title": "An evidence ledger connects claims to their origins",
+    "alt": "An evidence ledger connects claims to their origins. Evidence can support a claim, challenge it, or fall outside the comparison.",
+    "caption": "Evidence can support a claim, challenge it, or fall outside the comparison.",
+    "height": 570
+  },
+  "mermaid:52687901dbbce05c": {
+    "kind": "mermaid",
+    "post": "deep-research-agents",
+    "path": "/assets/diagrams/editorial/deep-research-agents-3.svg",
+    "title": "An experiment has separate execution and verification stages",
+    "alt": "An experiment has separate execution and verification stages. A reranker benchmark from a pinned specification to an independently checked run.",
+    "caption": "A reranker benchmark from a pinned specification to an independently checked run.",
+    "height": 650
+  },
   "drawio:rag-architecture": {
     "kind": "drawio",
     "post": "rag-retrieval-augmented-generation",
