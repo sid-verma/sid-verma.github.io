@@ -1,10 +1,19 @@
-name: Build and deploy blog
+name: Build and deploy research site
 
 on:
   pull_request:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      renderer:
+        description: Renderer to deploy
+        type: choice
+        required: true
+        default: astro
+        options:
+          - astro
+          - jekyll
 
 permissions:
   contents: read
@@ -12,37 +21,60 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      SITE_RENDERER: ${{ inputs.renderer || 'astro' }}
+      ASTRO_TELEMETRY_DISABLED: '1'
     steps:
       - uses: actions/checkout@v4
-      - name: Check trivia balancing policy
-        run: node script/test-trivia-balance.cjs
-      - name: Check split scoring
-        run: node script/test-trivia-scoring.cjs
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
           cache: npm
-      - name: Install the math renderer
+          cache-dependency-path: |
+            package-lock.json
+            _research/package-lock.json
+      - name: Install the locked legacy math renderer
         run: npm ci --ignore-scripts
+      - name: Install the locked Astro toolchain
+        if: env.SITE_RENDERER == 'astro'
+        run: npm --prefix _research ci
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: '3.4'
           bundler-cache: true
-      - name: Build with the repository dependencies (including drawio)
-        run: bundle exec jekyll build --trace --destination "$RUNNER_TEMP/pages-site"
+      - name: Check trivia balancing and scoring
+        run: |
+          node script/test-trivia-balance.cjs
+          node script/test-trivia-scoring.cjs
+      - name: Build the Astro site
+        if: env.SITE_RENDERER == 'astro'
+        run: npm run build
+      - name: Check Astro types and article parity
+        if: env.SITE_RENDERER == 'astro'
+        run: |
+          npm run check
+          bundle exec ruby script/test-research-site.rb
+      - name: Build the Jekyll rollback artifact
+        if: env.SITE_RENDERER == 'jekyll'
+        run: bundle exec jekyll build --trace --destination _research/dist
         env:
           JEKYLL_ENV: production
-      - name: Verify rendered article math
-        run: python3 script/test-article-math.py "$RUNNER_TEMP/pages-site"
-      - name: Verify publication privacy policy
-        run: python3 script/test-publish-privacy.py "$RUNNER_TEMP/pages-site"
-      - name: Verify pre-migration public routes
-        run: python3 script/test-migration-routes.py "$RUNNER_TEMP/pages-site"
-      - name: Audit internal links, feed tags and curated data
-        run: bundle exec ruby script/site_audit.rb . "$RUNNER_TEMP/pages-site"
+      - name: Verify math, publication policy, routes and internal links
+        run: |
+          python3 script/test-article-math.py _research/dist
+          python3 script/test-publish-privacy.py _research/dist
+          python3 script/test-migration-routes.py _research/dist
+          bundle exec ruby script/site_audit.rb . _research/dist
+      - name: Install Chromium
+        if: env.SITE_RENDERER == 'astro'
+        working-directory: _research
+        run: npx playwright install --with-deps chromium
+      - name: Exercise the full site in Chromium
+        if: env.SITE_RENDERER == 'astro'
+        run: npm --prefix _research run test:site
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: ${{ runner.temp }}/pages-site
+          path: _research/dist
 
   deploy:
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'

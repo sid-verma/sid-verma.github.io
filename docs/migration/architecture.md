@@ -121,3 +121,14 @@ node script/test-trivia-scoring.cjs
 **Interaction and accessibility.** Run the existing route-specific tests against an HTTP-served build. Check widths of 320, 390, 768 and 1440 px, both themes, 200% zoom, keyboard, touch, print, reduced motion, reader focus, and a browser without JS or GPU. Include a screen-reader pass on a chart and an equation. Test direct hash navigation after fonts load, long axis labels, clipboard failure and horizontal scrolling confined to code or figures. Screenshot diffs need human review where a design change is intentional.
 
 **Release and upgrades.** Keep PR checks read-only. Use clean installs, exact direct dependencies, a lockfile per toolchain and a supported Node LTS. Group framework/integration upgrades together. Rebuild representative fixtures and compare output sizes, browser traces and public paths before accepting a new major. Keep dynamic services independently deployable with versioned endpoints. A failed upstream refresh retains the last valid snapshot. A bad site release is recoverable by redeploying the previous approved commit through the Pages workflow. Rehearse that rebuild and check homepage, article, math sprite, sequence, contact and saved trivia state before cutover.
+
+
+## Implementation record
+
+The foundations shipped through PRs [#100](https://github.com/sid-verma/sid-verma.github.io/pull/100) and [#101](https://github.com/sid-verma/sid-verma.github.io/pull/101). The validated content bridge shipped in [#102](https://github.com/sid-verma/sid-verma.github.io/pull/102). Native Astro templates, MDX/Svelte authoring and full-site comparisons shipped in [#103](https://github.com/sid-verma/sid-verma.github.io/pull/103).
+
+Astro renders every existing publication page and 51 historical HTML aliases. The standalone game is copied byte-for-byte. The published article bodies and their 639 equations retain the locked Ruby converter, existing vector assets and shared Sass. New MDX notebook math uses build-time KaTeX and matching local styles. The causal notebook supplies an original interactive research example at `/lab/causal/`.
+
+The deployment cutover selects the Astro artifact after type, article, route, policy and browser checks. The workflow supports a manual Jekyll renderer for rollback, with source reference tag `pre-astro-cutover-20261229`. Build and authoring commands are documented in `BUILD_AND_AUDIT.md` and `_research/README.md`.
+
+The optional notebook/data-service and external-integration stages apply when a specific dataset, provider or model is selected. Quarto execution, large-data SQL, Rust/WASM acceleration, Go services, hosted AI, live feeds and giscus each retain the activation criteria described above.
