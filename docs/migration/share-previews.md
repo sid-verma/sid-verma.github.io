@@ -12,4 +12,10 @@ For a more useful description than an opening quotation, add `description: "A co
 
 The precise LinkedInBot exception and retained restrictions are documented in [publication policy](../publication-privacy.md) and checked in CI. To re-scrape an older URL after deployment, use [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/). Refreshes apply to future shares; LinkedIn says previews on existing published posts do not change.
 
+## Resolution verification
+
+Checking the source file dimensions is insufficient. A production audit found LinkedIn displaying a 160 × 84 derivative at 520 × 270 even though the source PNG was 1200 × 630; the Claude Conjectures reference used a 1200-pixel derivative in the same Inspector. Inspect the actual preview image's `naturalWidth` and rendered width after a fresh scrape, and check sharpness visually. A thumbnail stretched beyond its intrinsic size fails this check. A thumbnail merely appearing in the composer is not proof of a sharp large preview.
+
+The export uses an opaque indexed PNG with a 256-color palette, high-quality quantization and dithering, retaining 1200 × 630 pixels while reducing transfer size. The Deep Research Agents source drops from 641,976 to 145,983 bytes in the local build. Articles explicitly request `max-image-preview:large` while retaining `noindex`, `nofollow`, `noimageindex`, `noai`, `noimageai` and the existing crawler exclusion. New image content produces a new URL rather than overwriting LinkedIn's previously cached image.
+
 References: [LinkedIn sharing requirements](https://www.linkedin.com/help/linkedin/answer/a521928), [LinkedIn preview caching](https://www.linkedin.com/help/linkedin/answer/a6269011).
