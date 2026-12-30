@@ -3,7 +3,7 @@ import Site from '../../layouts/Site.astro';
 import DeviationsStage from '../../components/site/DeviationsStage.astro';
 ---
 
-<Site title="Trivia" description="How I got into quizzing, and how to host a game of Trivia." layout="deviations">
+<Site title="Trivia" description="How I got into quizzing, and how to host a game of Trivia." layout="deviations" classes="viewport-footer trivia-guide-page">
   <DeviationsStage>
     <div class="trivia-guide">
       <a class="back" href="/random-deviations/">← Random Deviations</a>
@@ -16,11 +16,37 @@ import DeviationsStage from '../../components/site/DeviationsStage.astro';
 </Site>
 
 <style>
-  .trivia-guide { max-inline-size: 750px; margin-inline: auto; }
+  :global(.trivia-guide-page :is(.lw-shell, .lw-main)) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  :global(.trivia-guide-page .lw-main),
+  :global(.trivia-guide-page .lw-main #main) {
+    flex: 1 0 auto;
+  }
+
+  :global(.trivia-guide-page .lw-main #main) {
+    width: auto;
+    min-block-size: 0;
+    padding: clamp(18px, 4vh, 32px) clamp(16px, 3vw, 32px);
+  }
+
+  :global(.trivia-guide-page .page__footer footer) {
+    margin-block-start: 0;
+    padding-block: 12px;
+  }
+
+  .trivia-guide { max-inline-size: 1060px; margin-inline: auto; }
+
+  .trivia-guide .deviations-title {
+    margin-block-end: 18px;
+    font-size: clamp(36px, 5vw, 60px);
+  }
 
   .back {
     display: inline-block;
-    margin-block-end: 17px;
+    margin-block-end: 12px;
     color: var(--deviations-ink);
     font: 400 .875rem/1.5 var(--deviations-mono);
     text-decoration: underline;
@@ -29,10 +55,9 @@ import DeviationsStage from '../../components/site/DeviationsStage.astro';
   }
 
   .trivia-guide p {
-    max-inline-size: 56ch;
     margin: 0;
     color: inherit;
-    font: 400 clamp(1.1rem, 2.3vw, 1.28rem)/1.65 var(--deviations-serif);
+    font: 400 clamp(17px, 1.65vw, 21px)/1.55 var(--deviations-serif);
     text-align: justify;
     hyphens: auto;
   }
@@ -45,7 +70,7 @@ import DeviationsStage from '../../components/site/DeviationsStage.astro';
     text-underline-offset: 3px;
   }
 
-  .action { display: grid; place-items: center; margin-block-start: 34px; }
+  .action { display: grid; place-items: center; margin-block-start: 22px; }
 
   .play {
     padding: 12px 34px;
@@ -54,6 +79,22 @@ import DeviationsStage from '../../components/site/DeviationsStage.astro';
     background: var(--deviations-ink);
     text-decoration: none;
     font: 700 .875rem/1.55 var(--deviations-mono);
+  }
+
+  @media (min-width: 721px) and (max-height: 720px) {
+    :global(.trivia-guide-page .lw-main #main) { padding-block: 14px 25px; }
+    .trivia-guide .deviations-title { font-size: 44px; margin-block-end: 12px; }
+    .trivia-guide p { font-size: clamp(17px, 1.4vw, 18px); line-height: 1.45; }
+    .back { margin-block-end: 8px; }
+    .action { margin-block-start: 16px; }
+  }
+
+  @media (max-width: 480px) {
+    :global(.trivia-guide-page .lw-main #main) { padding-block: 14px 18px; }
+    .trivia-guide .deviations-title { margin-block-end: 12px; }
+    .trivia-guide p { font-size: 16px; line-height: 1.45; }
+    .back { margin-block-end: 8px; }
+    .action { margin-block-start: 16px; }
   }
 
   .play:is(:hover, :focus-visible) {
