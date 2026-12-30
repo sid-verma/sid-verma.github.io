@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" role="img" aria-labelledby="title desc">
+<title id="title">Training error is an estimate of population risk</title><desc id="desc">A generalization bound connects what is observed to what remains unobserved.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#6c716d" stroke-width="1.5"/></marker></defs>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}path,line,polyline,circle,rect,ellipse{vector-effect:non-scaling-stroke}text{fill:#292e2c}</style>
+<rect width="900" height="430" fill="#faf9f5"/>
+<text x="28" y="34" font-size="23" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="28" dy="0">Training error is an estimate of population risk</tspan></text>
+<text x="28" y="61" font-size="14" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="28" dy="0">A generalization bound connects what is observed to what remains unobserved.</tspan></text>
+<text x="28" y="110" font-size="21" text-anchor="start" font-weight="700" style="fill:#292e2c"><tspan x="28" dy="0">a</tspan></text>
+<text x="55" y="110" font-size="18" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="55" dy="0">Population · D</tspan></text>
+<circle cx="56" cy="159" r="3" fill="#bf775d" stroke="none"/>
+<circle cx="82" cy="159" r="4" fill="#577c91" stroke="none"/>
+<circle cx="108" cy="159" r="5" fill="#577c91" stroke="none"/>
+<circle cx="134" cy="159" r="3" fill="#577c91" stroke="none"/>
+<circle cx="160" cy="159" r="4" fill="#bf775d" stroke="none"/>
+<circle cx="186" cy="159" r="5" fill="#577c91" stroke="none"/>
+<circle cx="212" cy="159" r="3" fill="#577c91" stroke="none"/>
+<circle cx="56" cy="184" r="4" fill="#577c91" stroke="none"/>
+<circle cx="82" cy="184" r="5" fill="#bf775d" stroke="none"/>
+<circle cx="108" cy="184" r="3" fill="#577c91" stroke="none"/>
+<circle cx="134" cy="184" r="4" fill="#577c91" stroke="none"/>
+<circle cx="160" cy="184" r="5" fill="#577c91" stroke="none"/>
+<circle cx="186" cy="184" r="3" fill="#bf775d" stroke="none"/>
+<circle cx="212" cy="184" r="4" fill="#577c91" stroke="none"/>
+<circle cx="56" cy="209" r="5" fill="#577c91" stroke="none"/>
+<circle cx="82" cy="209" r="3" fill="#577c91" stroke="none"/>
+<circle cx="108" cy="209" r="4" fill="#bf775d" stroke="none"/>
+<circle cx="134" cy="209" r="5" fill="#577c91" stroke="none"/>
+<circle cx="160" cy="209" r="3" fill="#577c91" stroke="none"/>
+<circle cx="186" cy="209" r="4" fill="#577c91" stroke="none"/>
+<circle cx="212" cy="209" r="5" fill="#bf775d" stroke="none"/>
+<circle cx="56" cy="234" r="3" fill="#577c91" stroke="none"/>
+<circle cx="82" cy="234" r="4" fill="#577c91" stroke="none"/>
+<circle cx="108" cy="234" r="5" fill="#577c91" stroke="none"/>
+<circle cx="134" cy="234" r="3" fill="#bf775d" stroke="none"/>
+<circle cx="160" cy="234" r="4" fill="#577c91" stroke="none"/>
+<circle cx="186" cy="234" r="5" fill="#577c91" stroke="none"/>
+<circle cx="212" cy="234" r="3" fill="#577c91" stroke="none"/>
+<circle cx="56" cy="259" r="4" fill="#bf775d" stroke="none"/>
+<circle cx="82" cy="259" r="5" fill="#577c91" stroke="none"/>
+<circle cx="108" cy="259" r="3" fill="#577c91" stroke="none"/>
+<circle cx="134" cy="259" r="4" fill="#577c91" stroke="none"/>
+<circle cx="160" cy="259" r="5" fill="#bf775d" stroke="none"/>
+<circle cx="186" cy="259" r="3" fill="#577c91" stroke="none"/>
+<circle cx="212" cy="259" r="4" fill="#577c91" stroke="none"/>
+<circle cx="56" cy="284" r="5" fill="#577c91" stroke="none"/>
+<circle cx="82" cy="284" r="3" fill="#bf775d" stroke="none"/>
+<circle cx="108" cy="284" r="4" fill="#577c91" stroke="none"/>
+<circle cx="134" cy="284" r="5" fill="#577c91" stroke="none"/>
+<circle cx="160" cy="284" r="3" fill="#577c91" stroke="none"/>
+<circle cx="186" cy="284" r="4" fill="#bf775d" stroke="none"/>
+<circle cx="212" cy="284" r="5" fill="#577c91" stroke="none"/>
+<text x="135" y="344" font-size="19" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="135" dy="0">True risk R(h)</tspan></text>
+<line x1="268" y1="232" x2="347" y2="232" stroke="#d9d8ce" stroke-width="1" marker-end="url(#arrow)"/>
+<text x="309" y="213" font-size="14" text-anchor="middle" font-weight="400" style="fill:#6c716d"><tspan x="309" dy="0">sample</tspan></text>
+<text x="374" y="110" font-size="21" text-anchor="start" font-weight="700" style="fill:#292e2c"><tspan x="374" dy="0">b</tspan></text>
+<text x="401" y="110" font-size="18" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="401" dy="0">Training set</tspan></text>
+<circle cx="400" cy="178" r="5" fill="#577c91" stroke="none"/>
+<circle cx="433" cy="178" r="5" fill="#577c91" stroke="none"/>
+<circle cx="466" cy="178" r="5" fill="#577c91" stroke="none"/>
+<circle cx="499" cy="178" r="5" fill="#577c91" stroke="none"/>
+<circle cx="400" cy="213" r="5" fill="#577c91" stroke="none"/>
+<circle cx="433" cy="213" r="5" fill="#577c91" stroke="none"/>
+<circle cx="466" cy="213" r="5" fill="#577c91" stroke="none"/>
+<circle cx="499" cy="213" r="5" fill="#577c91" stroke="none"/>
+<circle cx="400" cy="248" r="5" fill="#577c91" stroke="none"/>
+<circle cx="433" cy="248" r="5" fill="#577c91" stroke="none"/>
+<text x="453" y="344" font-size="19" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="453" dy="0">Empirical risk R̂(h)</tspan></text>
+<line x1="565" y1="232" x2="632" y2="232" stroke="#d9d8ce" stroke-width="1" marker-end="url(#arrow)"/>
+<text x="651" y="110" font-size="21" text-anchor="start" font-weight="700" style="fill:#292e2c"><tspan x="651" dy="0">c</tspan></text>
+<text x="678" y="110" font-size="18" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="678" dy="0">Uncertainty</tspan></text>
+<text x="653" y="221" font-size="23" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="653" dy="0">R(h) ≤ R̂(h) + ε</tspan></text>
+<text x="653" y="262" font-size="16" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="653" dy="0">ε accounts for the gap</tspan></text>
+<line x1="28" y1="390" x2="872" y2="390" stroke="#d9d8ce" stroke-width="1"/>
+<text x="28" y="412" font-size="13" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="28" dy="0">Schematic bound. The error term and probability guarantee depend on the hypothesis class and assumptions.</tspan></text>
+</svg>

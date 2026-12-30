@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" role="img" aria-labelledby="title desc">
+<title id="title">Distance-based models need comparable feature scales</title><desc id="desc">Transform features using training-set statistics, then apply the same transform to held-out data.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#6c716d" stroke-width="1.5"/></marker></defs>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}path,line,polyline,circle,rect,ellipse{vector-effect:non-scaling-stroke}text{fill:#292e2c}</style>
+<rect width="900" height="430" fill="#faf9f5"/>
+<text x="28" y="34" font-size="23" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="28" dy="0">Distance-based models need comparable feature scales</tspan></text>
+<text x="28" y="61" font-size="14" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="28" dy="0">Transform features using training-set statistics, then apply the same transform to held-out data.</tspan></text>
+<text x="30" y="108" font-size="21" text-anchor="start" font-weight="700" style="fill:#292e2c"><tspan x="30" dy="0">a</tspan></text>
+<text x="57" y="108" font-size="18" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="57" dy="0">Scale-sensitive models</tspan></text>
+<line x1="55" y1="285" x2="210" y2="285" stroke="#6c716d" stroke-width="1"/>
+<line x1="55" y1="285" x2="55" y2="145" stroke="#6c716d" stroke-width="1"/>
+<circle cx="78" cy="210.0" r="4" fill="#bf775d" stroke="none"/>
+<circle cx="89" cy="223.46353575692635" r="4" fill="#bf775d" stroke="none"/>
+<circle cx="100" cy="224.5487588292109" r="4" fill="#bf775d" stroke="none"/>
+<circle cx="111" cy="212.25792012895786" r="4" fill="#bf775d" stroke="none"/>
+<circle cx="122" cy="197.89116007507315" r="4" fill="#bf775d" stroke="none"/>
+<circle cx="133" cy="194.6572116053898" r="4" fill="#bf775d" stroke="none"/>
+<circle cx="144" cy="205.5293520288172" r="4" fill="#bf775d" stroke="none"/>
+<circle cx="155" cy="220.5117855795006" r="4" fill="#bf775d" stroke="none"/>
+<circle cx="166" cy="225.82973194597412" r="4" fill="#bf775d" stroke="none"/>
+<circle cx="177" cy="216.59389576386812" r="4" fill="#bf775d" stroke="none"/>
+<text x="130" y="313" font-size="15" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="130" dy="0">Rescale each feature</tspan></text>
+<text x="250" y="177" font-size="17" text-anchor="start" font-weight="400" style="fill:#292e2c"><tspan x="250" dy="0">Logistic regression</tspan><tspan x="250" dy="22.950000000000003">SVM</tspan><tspan x="250" dy="22.950000000000003">k-nearest neighbors</tspan><tspan x="250" dy="22.950000000000003">Neural networks</tspan></text>
+<text x="480" y="108" font-size="21" text-anchor="start" font-weight="700" style="fill:#292e2c"><tspan x="480" dy="0">b</tspan></text>
+<text x="507" y="108" font-size="18" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="507" dy="0">Tree-based models</tspan></text>
+<line x1="575" y1="160" x2="533" y2="205" stroke="#738b72" stroke-width="1.4"/>
+<line x1="575" y1="160" x2="617" y2="205" stroke="#738b72" stroke-width="1.4"/>
+<circle cx="575" cy="160" r="7" fill="#738b72" stroke="none"/>
+<circle cx="533" cy="205" r="7" fill="#738b72" stroke="#738b72"/>
+<line x1="533" y1="205" x2="512" y2="250" stroke="#738b72" stroke-width="1.4"/>
+<circle cx="512" cy="250" r="6" fill="#faf9f5" stroke="#738b72"/>
+<line x1="533" y1="205" x2="554" y2="250" stroke="#738b72" stroke-width="1.4"/>
+<circle cx="554" cy="250" r="6" fill="#faf9f5" stroke="#738b72"/>
+<circle cx="617" cy="205" r="7" fill="#738b72" stroke="#738b72"/>
+<line x1="617" y1="205" x2="596" y2="250" stroke="#738b72" stroke-width="1.4"/>
+<circle cx="596" cy="250" r="6" fill="#faf9f5" stroke="#738b72"/>
+<line x1="617" y1="205" x2="638" y2="250" stroke="#738b72" stroke-width="1.4"/>
+<circle cx="638" cy="250" r="6" fill="#faf9f5" stroke="#738b72"/>
+<text x="700" y="177" font-size="17" text-anchor="start" font-weight="400" style="fill:#292e2c"><tspan x="700" dy="0">Decision trees</tspan><tspan x="700" dy="22.950000000000003">Random forests</tspan><tspan x="700" dy="22.950000000000003">XGBoost / LightGBM</tspan><tspan x="700" dy="22.950000000000003">CatBoost</tspan></text>
+<line x1="28" y1="390" x2="872" y2="390" stroke="#d9d8ce" stroke-width="1"/>
+<text x="28" y="412" font-size="13" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="28" dy="0">Tree split order is preserved by monotonic rescaling. Distances and optimization geometry can change.</tspan></text>
+</svg>

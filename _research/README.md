@@ -23,6 +23,8 @@ The build generates an ignored `.generated/` directory with the reference Jekyll
 
 ## Authoring
 
+The [article template and illustration guide](../docs/design/article-template.md) covers typography, citations, original SVG figures and per-essay evidence, questions and references.
+
 Keep legacy articles in `_posts/` and collection/profile data in `_data/`. The locked Ruby converter supplies their existing Kramdown, Liquid, draw.io and LaTeX behavior. Astro owns their page templates and public paths. Rebuild after editing legacy content or shared Sass.
 
 New interactive notebooks can use MDX under `src/content/notebooks/`. The causal notebook demonstrates a local Svelte component with a server-rendered figure, exact values and visibility-triggered hydration. Use single-dollar delimiters for inline LaTeX and double-dollar blocks for display equations. KaTeX renders them during the build with MathML and matching local styles and fonts. Add a typed route in `src/lib/routes.ts` and its component import in `src/pages/[...path].astro` to publish another notebook. Native Astro and MDX edits support the usual Astro development server.

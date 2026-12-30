@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" role="img" aria-labelledby="title desc">
+<title id="title">Boosting evolves from reweighting to gradient fitting</title><desc id="desc">The modern implementations share an additive-model idea while changing optimization and systems design.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#6c716d" stroke-width="1.5"/></marker></defs>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}path,line,polyline,circle,rect,ellipse{vector-effect:non-scaling-stroke}text{fill:#292e2c}</style>
+<rect width="900" height="400" fill="#faf9f5"/>
+<text x="28" y="34" font-size="23" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="28" dy="0">Boosting evolves from reweighting to gradient fitting</tspan></text>
+<text x="28" y="61" font-size="14" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="28" dy="0">The modern implementations share an additive-model idea while changing optimization and systems design.</tspan></text>
+<line x1="81" y1="179" x2="818" y2="179" stroke="#6c716d" stroke-width="2"/>
+<circle cx="100" cy="179" r="9" fill="#bf775d" stroke="none"/>
+<text x="100" y="131" font-size="19" text-anchor="middle" font-weight="600" style="fill:#292e2c"><tspan x="100" dy="0">1995 · AdaBoost</tspan></text>
+<text x="100" y="229" font-size="15" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="100" dy="0">Reweight misclassified</tspan><tspan x="100" dy="20.25">examples</tspan></text>
+<circle cx="388" cy="179" r="9" fill="#c1a153" stroke="none"/>
+<text x="388" y="131" font-size="19" text-anchor="middle" font-weight="600" style="fill:#292e2c"><tspan x="388" dy="0">1999 · Gradient boosting</tspan></text>
+<text x="388" y="229" font-size="15" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="388" dy="0">Fit gradients of a chosen</tspan><tspan x="388" dy="20.25">loss</tspan></text>
+<circle cx="745" cy="179" r="9" fill="#738b72" stroke="none"/>
+<text x="685" y="131" font-size="19" text-anchor="middle" font-weight="600" style="fill:#292e2c"><tspan x="685" dy="0">Modern implementations</tspan></text>
+<text x="685" y="229" font-size="15" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="685" dy="0">XGBoost · LightGBM ·</tspan><tspan x="685" dy="20.25">CatBoost</tspan></text>
+<text x="100" y="301" font-size="16" text-anchor="middle" font-weight="400" style="fill:#6c716d"><tspan x="100" dy="0">Classification</tspan></text>
+<text x="388" y="301" font-size="16" text-anchor="middle" font-weight="400" style="fill:#6c716d"><tspan x="388" dy="0">Differentiable objectives</tspan></text>
+<text x="685" y="301" font-size="16" text-anchor="middle" font-weight="400" style="fill:#6c716d"><tspan x="685" dy="0">2014 · 2017 · 2017</tspan></text>
+<line x1="28" y1="360" x2="872" y2="360" stroke="#d9d8ce" stroke-width="1"/>
+<text x="28" y="382" font-size="13" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="28" dy="0">Dates and model families follow the historical examples discussed in the essay.</tspan></text>
+</svg>

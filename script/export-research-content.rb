@@ -7,6 +7,8 @@ require "fileutils"
 require "json"
 require "jekyll"
 require "nokogiri"
+require "cgi"
+require_relative "../_research/scripts/article_presentation"
 
 root = File.expand_path("..", __dir__)
 Dir.chdir(root)
@@ -33,6 +35,7 @@ def document_record(document)
     "layout" => document.data["layout"], "hidden" => document.data["hidden"] == true,
     "tags" => Array(document.data["tags"]), "categories" => Array(document.data["categories"]),
     "excerpt" => excerpt, "html" => html,
+    "article" => ArticlePresentation.prepare(html, document.data["slug"], document.site),
     "minutes" => [plain_text(html).split.size / 200, 1].max,
     "headings" => fragment.css("h1[id],h2[id],h3[id],h4[id],h5[id],h6[id]").map do |heading|
       { "id" => heading["id"], "text" => heading.text, "level" => heading.name[1].to_i }
@@ -44,6 +47,8 @@ posts = site.posts.docs.map { |document| document_record(document) }.sort_by { |
 paths = posts.map { |post| post.fetch("path") }
 raise "Duplicate post paths" unless paths.uniq == paths
 slugs = posts.to_h { |post| [post.fetch("slug"), post] }
+unknown_supplements = site.data.fetch("article_supplements", {}).keys - slugs.keys
+raise "Unknown article supplements: #{unknown_supplements.join(', ')}" unless unknown_supplements.empty?
 site.data.fetch("sequences").each do |sequence|
   missing = sequence.fetch("posts") - slugs.keys
   raise "Missing sequence posts in #{sequence['slug']}: #{missing.join(', ')}" unless missing.empty?

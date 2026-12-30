@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" role="img" aria-labelledby="title desc">
+<title id="title">Missing feedback has more than one explanation</title><desc id="desc">Explicit ratings are direct but sparse; implicit events are abundant but harder to interpret.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#6c716d" stroke-width="1.5"/></marker></defs>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}path,line,polyline,circle,rect,ellipse{vector-effect:non-scaling-stroke}text{fill:#292e2c}</style>
+<rect width="900" height="430" fill="#faf9f5"/>
+<text x="28" y="34" font-size="23" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="28" dy="0">Missing feedback has more than one explanation</tspan></text>
+<text x="28" y="61" font-size="14" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="28" dy="0">Explicit ratings are direct but sparse; implicit events are abundant but harder to interpret.</tspan></text>
+<text x="30" y="111" font-size="21" text-anchor="start" font-weight="700" style="fill:#292e2c"><tspan x="30" dy="0">a</tspan></text>
+<text x="57" y="111" font-size="18" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="57" dy="0">Explicit signal</tspan></text>
+<path d="M63.0 166.0 L66.5 176.1 L77.3 176.4 L68.7 182.9 L71.8 193.1 L63.0 187.0 L54.2 193.1 L57.3 182.9 L48.7 176.4 L59.5 176.1 Z" fill="#f1ecd9" stroke="#c1a153" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M98.0 166.0 L101.5 176.1 L112.3 176.4 L103.7 182.9 L106.8 193.1 L98.0 187.0 L89.2 193.1 L92.3 182.9 L83.7 176.4 L94.5 176.1 Z" fill="#f1ecd9" stroke="#c1a153" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M133.0 166.0 L136.5 176.1 L147.3 176.4 L138.7 182.9 L141.8 193.1 L133.0 187.0 L124.2 193.1 L127.3 182.9 L118.7 176.4 L129.5 176.1 Z" fill="#f1ecd9" stroke="#c1a153" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M168.0 166.0 L171.5 176.1 L182.3 176.4 L173.7 182.9 L176.8 193.1 L168.0 187.0 L159.2 193.1 L162.3 182.9 L153.7 176.4 L164.5 176.1 Z" fill="#f1ecd9" stroke="#c1a153" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M203.0 166.0 L206.5 176.1 L217.3 176.4 L208.7 182.9 L211.8 193.1 L203.0 187.0 L194.2 193.1 L197.3 182.9 L188.7 176.4 L199.5 176.1 Z" fill="#f1ecd9" stroke="#c1a153" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="40" y="241" font-size="18" text-anchor="start" font-weight="400" style="fill:#292e2c"><tspan x="40" dy="0">1–5 star ratings</tspan></text>
+<text x="40" y="270" font-size="15" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="40" dy="0">Clear signal · relatively rare</tspan></text>
+<text x="467" y="111" font-size="21" text-anchor="start" font-weight="700" style="fill:#292e2c"><tspan x="467" dy="0">b</tspan></text>
+<text x="494" y="111" font-size="18" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="494" dy="0">Implicit signal</tspan></text>
+<text x="478" y="163" font-size="16" text-anchor="start" font-weight="400" style="fill:#292e2c"><tspan x="478" dy="0">Clicks</tspan></text>
+<rect x="580" y="149" width="224" height="17" rx="0" fill="#577c91" stroke="none" stroke-width="1"/>
+<text x="478" y="211" font-size="16" text-anchor="start" font-weight="400" style="fill:#292e2c"><tspan x="478" dy="0">Views</tspan></text>
+<rect x="580" y="197" width="280" height="17" rx="0" fill="#738b72" stroke="none" stroke-width="1"/>
+<text x="478" y="259" font-size="16" text-anchor="start" font-weight="400" style="fill:#292e2c"><tspan x="478" dy="0">Purchases</tspan></text>
+<rect x="580" y="245" width="116" height="17" rx="0" fill="#bf775d" stroke="none" stroke-width="1"/>
+<line x1="80" y1="312" x2="814" y2="312" stroke="#d9d8ce" stroke-width="1"/>
+<text x="450" y="353" font-size="22" text-anchor="middle" font-weight="600" style="fill:#292e2c"><tspan x="450" dy="0">Missing: not interested, or simply never shown?</tspan></text>
+<line x1="28" y1="390" x2="872" y2="390" stroke="#d9d8ce" stroke-width="1"/>
+<text x="28" y="412" font-size="13" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="28" dy="0">Most systems combine signals. Bar lengths are illustrative, not observed event counts.</tspan></text>
+</svg>

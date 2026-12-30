@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 490" role="img" aria-labelledby="title desc">
+<title id="title">An agent closes the loop between reasoning and action</title><desc id="desc">Observations inform a decision; tools produce a new state that can be observed again.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#6c716d" stroke-width="1.5"/></marker></defs>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}path,line,polyline,circle,rect,ellipse{vector-effect:non-scaling-stroke}text{fill:#292e2c}</style>
+<rect width="900" height="490" fill="#faf9f5"/>
+<text x="28" y="34" font-size="23" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="28" dy="0">An agent closes the loop between reasoning and action</tspan></text>
+<text x="28" y="61" font-size="14" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="28" dy="0">Observations inform a decision; tools produce a new state that can be observed again.</tspan></text>
+<circle cx="193" cy="190" r="61" fill="#e5edf0" stroke="#577c91"/>
+<path d="M157 190 Q193 155 229 190 Q193 225 157 190" fill="none" stroke="#577c91" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="193" cy="190" r="11" fill="#577c91" stroke="none"/>
+<text x="193" y="293" font-size="22" text-anchor="middle" font-weight="600" style="fill:#292e2c"><tspan x="193" dy="0">Observe</tspan></text>
+<circle cx="450" cy="190" r="61" fill="#f2e5dd" stroke="#c1a153"/>
+<line x1="418.0" y1="171.33333333333334" x2="450.0" y2="169.0" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="418.0" y1="171.33333333333334" x2="450.0" y2="183.0" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="418.0" y1="171.33333333333334" x2="450.0" y2="197.0" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="418.0" y1="171.33333333333334" x2="450.0" y2="211.0" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="418.0" y1="190.0" x2="450.0" y2="169.0" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="418.0" y1="190.0" x2="450.0" y2="183.0" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="418.0" y1="190.0" x2="450.0" y2="197.0" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="418.0" y1="190.0" x2="450.0" y2="211.0" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="418.0" y1="208.66666666666666" x2="450.0" y2="169.0" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="418.0" y1="208.66666666666666" x2="450.0" y2="183.0" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="418.0" y1="208.66666666666666" x2="450.0" y2="197.0" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="418.0" y1="208.66666666666666" x2="450.0" y2="211.0" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="450.0" y1="169.0" x2="482.0" y2="171.33333333333334" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="450.0" y1="169.0" x2="482.0" y2="190.0" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="450.0" y1="169.0" x2="482.0" y2="208.66666666666666" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="450.0" y1="183.0" x2="482.0" y2="171.33333333333334" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="450.0" y1="183.0" x2="482.0" y2="190.0" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="450.0" y1="183.0" x2="482.0" y2="208.66666666666666" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="450.0" y1="197.0" x2="482.0" y2="171.33333333333334" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="450.0" y1="197.0" x2="482.0" y2="190.0" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="450.0" y1="197.0" x2="482.0" y2="208.66666666666666" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="450.0" y1="211.0" x2="482.0" y2="171.33333333333334" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="450.0" y1="211.0" x2="482.0" y2="190.0" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="450.0" y1="211.0" x2="482.0" y2="208.66666666666666" stroke="#d9d8ce" stroke-width="1"/>
+<circle cx="418.0" cy="171.33333333333334" r="7" fill="#faf9f5" stroke="#c1a153"/>
+<circle cx="418.0" cy="190.0" r="7" fill="#faf9f5" stroke="#c1a153"/>
+<circle cx="418.0" cy="208.66666666666666" r="7" fill="#faf9f5" stroke="#c1a153"/>
+<circle cx="450.0" cy="169.0" r="7" fill="#faf9f5" stroke="#c1a153"/>
+<circle cx="450.0" cy="183.0" r="7" fill="#faf9f5" stroke="#c1a153"/>
+<circle cx="450.0" cy="197.0" r="7" fill="#faf9f5" stroke="#c1a153"/>
+<circle cx="450.0" cy="211.0" r="7" fill="#faf9f5" stroke="#c1a153"/>
+<circle cx="482.0" cy="171.33333333333334" r="7" fill="#faf9f5" stroke="#c1a153"/>
+<circle cx="482.0" cy="190.0" r="7" fill="#faf9f5" stroke="#c1a153"/>
+<circle cx="482.0" cy="208.66666666666666" r="7" fill="#faf9f5" stroke="#c1a153"/>
+<text x="450" y="293" font-size="22" text-anchor="middle" font-weight="600" style="fill:#292e2c"><tspan x="450" dy="0">Think</tspan></text>
+<circle cx="708" cy="190" r="61" fill="#f1ecd9" stroke="#bf775d"/>
+<path d="M682 171 L703 190 L682 209 M712 209 H739" fill="none" stroke="#bf775d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="708" y="293" font-size="22" text-anchor="middle" font-weight="600" style="fill:#292e2c"><tspan x="708" dy="0">Act</tspan></text>
+<line x1="259" y1="190" x2="382" y2="190" stroke="#d9d8ce" stroke-width="1" marker-end="url(#arrow)"/>
+<line x1="517" y1="190" x2="640" y2="190" stroke="#d9d8ce" stroke-width="1" marker-end="url(#arrow)"/>
+<path d="M708 314 V365 H193 V314" fill="none" stroke="#6c716d" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="450" y="351" font-size="16" text-anchor="middle" font-weight="400" style="fill:#6c716d"><tspan x="450" dy="0">Feedback from the environment</tspan></text>
+<text x="193" y="426" font-size="16" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="193" dy="0">Task · state · results</tspan></text>
+<text x="450" y="426" font-size="16" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="450" dy="0">Reason about the next action</tspan></text>
+<text x="708" y="426" font-size="16" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="708" dy="0">Code · search · APIs · files</tspan></text>
+<line x1="28" y1="450" x2="872" y2="450" stroke="#d9d8ce" stroke-width="1"/>
+<text x="28" y="472" font-size="13" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="28" dy="0">A loop may stop with an answer, request more information, or continue with another action.</tspan></text>
+</svg>

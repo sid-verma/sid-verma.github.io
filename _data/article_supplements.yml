@@ -1,0 +1,14 @@
+# Optional editorial additions. Existing bibliographies are collected from each
+# essay automatically. Leave an essay out until its material has been reviewed.
+deep-research-agents:
+  questions:
+    - title: When should an agent stop following a source?
+      body: |
+        This essay describes a research process that branches into sub-questions
+        and follows sources. A useful next question is how to set a stopping rule
+        that balances coverage, source quality and the cost of another search.
+    - title: How can readers distinguish a source from an agent's interpretation?
+      body: |
+        Consider which claims can be traced to a primary source, which combine
+        several sources, and which remain the agent's inference. Those distinctions
+        are useful criteria for reviewing a generated research report.

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 450" role="img" aria-labelledby="title desc">
+<title id="title">Balance fit against the cost of model capacity</title><desc id="desc">Structural risk minimization compares nested hypothesis classes using an error bound.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#6c716d" stroke-width="1.5"/></marker></defs>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}path,line,polyline,circle,rect,ellipse{vector-effect:non-scaling-stroke}text{fill:#292e2c}</style>
+<rect width="900" height="450" fill="#faf9f5"/>
+<text x="28" y="34" font-size="23" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="28" dy="0">Balance fit against the cost of model capacity</tspan></text>
+<text x="28" y="61" font-size="14" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="28" dy="0">Structural risk minimization compares nested hypothesis classes using an error bound.</tspan></text>
+<line x1="92" y1="330" x2="755" y2="330" stroke="#6c716d" stroke-width="1"/>
+<line x1="92" y1="330" x2="92" y2="120" stroke="#6c716d" stroke-width="1"/>
+<path d="M110 146 C270 260 450 294 735 303" fill="none" stroke="#577c91" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M110 303 C340 290 530 215 735 123" fill="none" stroke="#bf775d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M110 154 C300 316 420 225 735 130" fill="none" stroke="#738b72" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="330" cy="241" r="6" fill="#738b72" stroke="none"/>
+<text x="135" y="358" font-size="17" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="135" dy="0">H₁</tspan></text>
+<text x="315" y="358" font-size="17" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="315" dy="0">H₂</tspan></text>
+<text x="495" y="358" font-size="17" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="495" dy="0">H₃</tspan></text>
+<text x="675" y="358" font-size="17" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="675" dy="0">H₄</tspan></text>
+<text x="416" y="393" font-size="16" text-anchor="middle" font-weight="400" style="fill:#6c716d"><tspan x="416" dy="0">Increasing model complexity →</tspan></text>
+<text x="570" y="286" font-size="15" text-anchor="start" font-weight="400" style="fill:#577c91"><tspan x="570" dy="0">Training error</tspan></text>
+<text x="570" y="183" font-size="15" text-anchor="start" font-weight="400" style="fill:#bf775d"><tspan x="570" dy="0">Capacity penalty</tspan></text>
+<text x="233" y="208" font-size="16" text-anchor="start" font-weight="400" style="fill:#738b72"><tspan x="233" dy="0">Balanced bound</tspan></text>
+<line x1="28" y1="410" x2="872" y2="410" stroke="#d9d8ce" stroke-width="1"/>
+<text x="28" y="432" font-size="13" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="28" dy="0">Curves show a qualitative tradeoff; the selected class depends on data and the chosen bound.</tspan></text>
+</svg>

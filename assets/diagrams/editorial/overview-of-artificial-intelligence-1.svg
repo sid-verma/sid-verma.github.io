@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 510" role="img" aria-labelledby="title desc">
+<title id="title">Attention mixes values according to query–key similarity</title><desc id="desc">A schematic transformer block links token embeddings to the next-token distribution.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#6c716d" stroke-width="1.5"/></marker></defs>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}path,line,polyline,circle,rect,ellipse{vector-effect:non-scaling-stroke}text{fill:#292e2c}</style>
+<rect width="900" height="510" fill="#faf9f5"/>
+<text x="28" y="34" font-size="23" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="28" dy="0">Attention mixes values according to query–key similarity</tspan></text>
+<text x="28" y="61" font-size="14" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="28" dy="0">A schematic transformer block links token embeddings to the next-token distribution.</tspan></text>
+<text x="28" y="108" font-size="21" text-anchor="start" font-weight="700" style="fill:#292e2c"><tspan x="28" dy="0">a</tspan></text>
+<text x="55" y="108" font-size="18" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="55" dy="0">Represent tokens</tspan></text>
+<rect x="54" y="146" width="21" height="21" fill="#577c91" opacity="0.18"/>
+<rect x="78" y="146" width="21" height="21" fill="#577c91" opacity="0.72"/>
+<rect x="102" y="146" width="21" height="21" fill="#577c91" opacity="0.18"/>
+<rect x="126" y="146" width="21" height="21" fill="#577c91" opacity="0.72"/>
+<rect x="54" y="170" width="21" height="21" fill="#577c91" opacity="1"/>
+<rect x="78" y="170" width="21" height="21" fill="#577c91" opacity="0.4"/>
+<rect x="102" y="170" width="21" height="21" fill="#577c91" opacity="1"/>
+<rect x="126" y="170" width="21" height="21" fill="#577c91" opacity="0.4"/>
+<rect x="54" y="194" width="21" height="21" fill="#577c91" opacity="0.72"/>
+<rect x="78" y="194" width="21" height="21" fill="#577c91" opacity="0.18"/>
+<rect x="102" y="194" width="21" height="21" fill="#577c91" opacity="0.72"/>
+<rect x="126" y="194" width="21" height="21" fill="#577c91" opacity="0.18"/>
+<rect x="54" y="218" width="21" height="21" fill="#577c91" opacity="0.4"/>
+<rect x="78" y="218" width="21" height="21" fill="#577c91" opacity="1"/>
+<rect x="102" y="218" width="21" height="21" fill="#577c91" opacity="0.4"/>
+<rect x="126" y="218" width="21" height="21" fill="#577c91" opacity="1"/>
+<text x="105" y="280" font-size="16" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="105" dy="0">Tokens + positions</tspan></text>
+<line x1="172" y1="193" x2="225" y2="193" stroke="#d9d8ce" stroke-width="1" marker-end="url(#arrow)"/>
+<text x="257" y="137" font-size="18" text-anchor="middle" font-weight="600" style="fill:#577c91"><tspan x="257" dy="0">Q</tspan></text>
+<rect x="236" y="149" width="14" height="14" fill="#577c91" opacity="0.18"/>
+<rect x="253" y="149" width="14" height="14" fill="#577c91" opacity="0.72"/>
+<rect x="270" y="149" width="14" height="14" fill="#577c91" opacity="0.18"/>
+<rect x="236" y="166" width="14" height="14" fill="#577c91" opacity="1"/>
+<rect x="253" y="166" width="14" height="14" fill="#577c91" opacity="0.4"/>
+<rect x="270" y="166" width="14" height="14" fill="#577c91" opacity="1"/>
+<text x="257" y="230" font-size="18" text-anchor="middle" font-weight="600" style="fill:#bf775d"><tspan x="257" dy="0">K</tspan></text>
+<rect x="236" y="242" width="14" height="14" fill="#bf775d" opacity="0.18"/>
+<rect x="253" y="242" width="14" height="14" fill="#bf775d" opacity="0.72"/>
+<rect x="270" y="242" width="14" height="14" fill="#bf775d" opacity="0.18"/>
+<rect x="236" y="259" width="14" height="14" fill="#bf775d" opacity="1"/>
+<rect x="253" y="259" width="14" height="14" fill="#bf775d" opacity="0.4"/>
+<rect x="270" y="259" width="14" height="14" fill="#bf775d" opacity="1"/>
+<text x="257" y="323" font-size="18" text-anchor="middle" font-weight="600" style="fill:#738b72"><tspan x="257" dy="0">V</tspan></text>
+<rect x="236" y="335" width="14" height="14" fill="#738b72" opacity="0.18"/>
+<rect x="253" y="335" width="14" height="14" fill="#738b72" opacity="0.72"/>
+<rect x="270" y="335" width="14" height="14" fill="#738b72" opacity="0.18"/>
+<rect x="236" y="352" width="14" height="14" fill="#738b72" opacity="1"/>
+<rect x="253" y="352" width="14" height="14" fill="#738b72" opacity="0.4"/>
+<rect x="270" y="352" width="14" height="14" fill="#738b72" opacity="1"/>
+<text x="345" y="108" font-size="21" text-anchor="start" font-weight="700" style="fill:#292e2c"><tspan x="345" dy="0">b</tspan></text>
+<text x="372" y="108" font-size="18" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="372" dy="0">Attend</tspan></text>
+<rect x="380" y="167" width="27" height="27" fill="#577c91" opacity="0.18"/>
+<rect x="410" y="167" width="27" height="27" fill="#577c91" opacity="0.72"/>
+<rect x="440" y="167" width="27" height="27" fill="#577c91" opacity="0.18"/>
+<rect x="470" y="167" width="27" height="27" fill="#577c91" opacity="0.72"/>
+<rect x="380" y="197" width="27" height="27" fill="#577c91" opacity="1"/>
+<rect x="410" y="197" width="27" height="27" fill="#577c91" opacity="0.4"/>
+<rect x="440" y="197" width="27" height="27" fill="#577c91" opacity="1"/>
+<rect x="470" y="197" width="27" height="27" fill="#577c91" opacity="0.4"/>
+<rect x="380" y="227" width="27" height="27" fill="#577c91" opacity="0.72"/>
+<rect x="410" y="227" width="27" height="27" fill="#577c91" opacity="0.18"/>
+<rect x="440" y="227" width="27" height="27" fill="#577c91" opacity="0.72"/>
+<rect x="470" y="227" width="27" height="27" fill="#577c91" opacity="0.18"/>
+<rect x="380" y="257" width="27" height="27" fill="#577c91" opacity="0.4"/>
+<rect x="410" y="257" width="27" height="27" fill="#577c91" opacity="1"/>
+<rect x="440" y="257" width="27" height="27" fill="#577c91" opacity="0.4"/>
+<rect x="470" y="257" width="27" height="27" fill="#577c91" opacity="1"/>
+<text x="440" y="321" font-size="18" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="440" dy="0">softmax(QKᵀ / √d)</tspan></text>
+<path d="M296 167 H351 V204 H373" fill="none" stroke="#6c716d" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M296 259 H351 V246 H373" fill="none" stroke="#6c716d" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<path d="M295 354 H544 V273" fill="none" stroke="#738b72" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<line x1="510" y1="224" x2="566" y2="224" stroke="#d9d8ce" stroke-width="1" marker-end="url(#arrow)"/>
+<text x="587" y="220" font-size="17" text-anchor="start" font-weight="400" style="fill:#292e2c"><tspan x="587" dy="0">Weighted</tspan></text>
+<text x="587" y="244" font-size="17" text-anchor="start" font-weight="400" style="fill:#292e2c"><tspan x="587" dy="0">values</tspan></text>
+<line x1="637" y1="276" x2="637" y2="319" stroke="#d9d8ce" stroke-width="1" marker-end="url(#arrow)"/>
+<text x="585" y="348" font-size="17" text-anchor="start" font-weight="400" style="fill:#292e2c"><tspan x="585" dy="0">Linear + ReLU</tspan></text>
+<text x="585" y="376" font-size="17" text-anchor="start" font-weight="400" style="fill:#292e2c"><tspan x="585" dy="0">Linear</tspan></text>
+<line x1="706" y1="354" x2="745" y2="354" stroke="#d9d8ce" stroke-width="1" marker-end="url(#arrow)"/>
+<rect x="772" y="384" width="14" height="17" rx="0" fill="#577c91" stroke="none" stroke-width="1"/>
+<rect x="794" y="349" width="14" height="52" rx="0" fill="#577c91" stroke="none" stroke-width="1"/>
+<rect x="816" y="309" width="14" height="92" rx="0" fill="#577c91" stroke="none" stroke-width="1"/>
+<rect x="838" y="366" width="14" height="35" rx="0" fill="#577c91" stroke="none" stroke-width="1"/>
+<text x="810" y="432" font-size="16" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="810" dy="0">Next token</tspan></text>
+<line x1="28" y1="470" x2="872" y2="470" stroke="#d9d8ce" stroke-width="1"/>
+<text x="28" y="492" font-size="13" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="28" dy="0">Matrix colors are illustrative. Multiple attention heads learn different query–key relationships.</tspan></text>
+</svg>

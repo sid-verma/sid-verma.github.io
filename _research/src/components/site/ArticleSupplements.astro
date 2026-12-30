@@ -1,0 +1,17 @@
+---
+import type { Post } from '../../lib/content';
+interface Props { sections: Post['article']['sections'] }
+const { sections } = Astro.props;
+---
+{sections.length > 0 && <div class="article-supplements" aria-label="Further exploration">
+  {sections.map(section => <details class="article-disclosure" data-article-disclosure>
+    <summary><h2 id={section.id}>{section.title}</h2><span class="article-disclosure__count">{section.count > 0 ? `${section.count} ${section.kind === 'references' ? 'works' : 'items'}` : ''}</span><span class="article-disclosure__mark" aria-hidden="true"></span></summary>
+    <div class="article-disclosure__body">
+      {section.html && <Fragment set:html={section.html} />}
+      {section.items?.map((item, index) => <details class="article-question">
+        <summary><span class="article-question__number">{String(index + 1).padStart(2, '0')}</span><h3 id={`${section.id}-${index + 1}`}>{item.title}</h3><span class="article-disclosure__mark" aria-hidden="true"></span></summary>
+        <div><Fragment set:html={item.html} /></div>
+      </details>)}
+    </div>
+  </details>)}
+</div>}

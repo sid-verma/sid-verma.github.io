@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 450" role="img" aria-labelledby="title desc">
+<title id="title">Retrieve broadly, then rank with richer information</title><desc id="desc">Two stages trade the cost of scoring against recall and precision.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#6c716d" stroke-width="1.5"/></marker></defs>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}path,line,polyline,circle,rect,ellipse{vector-effect:non-scaling-stroke}text{fill:#292e2c}</style>
+<rect width="900" height="450" fill="#faf9f5"/>
+<text x="28" y="34" font-size="23" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="28" dy="0">Retrieve broadly, then rank with richer information</tspan></text>
+<text x="28" y="61" font-size="14" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="28" dy="0">Two stages trade the cost of scoring against recall and precision.</tspan></text>
+<text x="28" y="108" font-size="21" text-anchor="start" font-weight="700" style="fill:#292e2c"><tspan x="28" dy="0">a</tspan></text>
+<text x="55" y="108" font-size="18" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="55" dy="0">Candidate generation</tspan></text>
+<path d="M50 143 H430 L339 264 H141 Z" fill="#e5edf0" stroke="#577c91" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="78" cy="160" r="3" fill="#577c91" stroke="none"/>
+<circle cx="113" cy="160" r="3" fill="#577c91" stroke="none"/>
+<circle cx="148" cy="160" r="3" fill="#577c91" stroke="none"/>
+<circle cx="183" cy="160" r="3" fill="#577c91" stroke="none"/>
+<circle cx="218" cy="160" r="3" fill="#577c91" stroke="none"/>
+<circle cx="253" cy="160" r="3" fill="#577c91" stroke="none"/>
+<circle cx="288" cy="160" r="3" fill="#577c91" stroke="none"/>
+<circle cx="323" cy="160" r="3" fill="#577c91" stroke="none"/>
+<circle cx="358" cy="160" r="3" fill="#577c91" stroke="none"/>
+<circle cx="393" cy="160" r="3" fill="#577c91" stroke="none"/>
+<circle cx="78" cy="179" r="3" fill="#577c91" stroke="none"/>
+<circle cx="113" cy="179" r="3" fill="#577c91" stroke="none"/>
+<circle cx="148" cy="179" r="3" fill="#577c91" stroke="none"/>
+<circle cx="183" cy="179" r="3" fill="#577c91" stroke="none"/>
+<circle cx="218" cy="179" r="3" fill="#577c91" stroke="none"/>
+<circle cx="253" cy="179" r="3" fill="#577c91" stroke="none"/>
+<circle cx="288" cy="179" r="3" fill="#577c91" stroke="none"/>
+<circle cx="323" cy="179" r="3" fill="#577c91" stroke="none"/>
+<circle cx="358" cy="179" r="3" fill="#577c91" stroke="none"/>
+<circle cx="393" cy="179" r="3" fill="#577c91" stroke="none"/>
+<circle cx="78" cy="198" r="3" fill="#577c91" stroke="none"/>
+<circle cx="113" cy="198" r="3" fill="#577c91" stroke="none"/>
+<circle cx="148" cy="198" r="3" fill="#577c91" stroke="none"/>
+<circle cx="183" cy="198" r="3" fill="#577c91" stroke="none"/>
+<circle cx="218" cy="198" r="3" fill="#577c91" stroke="none"/>
+<circle cx="253" cy="198" r="3" fill="#577c91" stroke="none"/>
+<circle cx="288" cy="198" r="3" fill="#577c91" stroke="none"/>
+<circle cx="323" cy="198" r="3" fill="#577c91" stroke="none"/>
+<circle cx="358" cy="198" r="3" fill="#577c91" stroke="none"/>
+<circle cx="393" cy="198" r="3" fill="#577c91" stroke="none"/>
+<circle cx="78" cy="217" r="3" fill="#577c91" stroke="none"/>
+<circle cx="113" cy="217" r="3" fill="#577c91" stroke="none"/>
+<circle cx="148" cy="217" r="3" fill="#577c91" stroke="none"/>
+<circle cx="183" cy="217" r="3" fill="#577c91" stroke="none"/>
+<circle cx="218" cy="217" r="3" fill="#577c91" stroke="none"/>
+<text x="240" y="290" font-size="21" text-anchor="middle" font-weight="600" style="fill:#292e2c"><tspan x="240" dy="0">Billions → about 1,000</tspan></text>
+<text x="240" y="320" font-size="16" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="240" dy="0">Two-tower retrieval · high recall</tspan></text>
+<line x1="449" y1="218" x2="500" y2="218" stroke="#d9d8ce" stroke-width="1" marker-end="url(#arrow)"/>
+<text x="530" y="108" font-size="21" text-anchor="start" font-weight="700" style="fill:#292e2c"><tspan x="530" dy="0">b</tspan></text>
+<text x="557" y="108" font-size="18" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="557" dy="0">Ranking</tspan></text>
+<line x1="558.0" y1="161.33333333333334" x2="628.0" y2="156.75" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="558.0" y1="161.33333333333334" x2="628.0" y2="184.25" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="558.0" y1="161.33333333333334" x2="628.0" y2="211.75" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="558.0" y1="161.33333333333334" x2="628.0" y2="239.25" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="558.0" y1="198.0" x2="628.0" y2="156.75" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="558.0" y1="198.0" x2="628.0" y2="184.25" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="558.0" y1="198.0" x2="628.0" y2="211.75" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="558.0" y1="198.0" x2="628.0" y2="239.25" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="558.0" y1="234.66666666666669" x2="628.0" y2="156.75" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="558.0" y1="234.66666666666669" x2="628.0" y2="184.25" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="558.0" y1="234.66666666666669" x2="628.0" y2="211.75" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="558.0" y1="234.66666666666669" x2="628.0" y2="239.25" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="628.0" y1="156.75" x2="698.0" y2="161.33333333333334" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="628.0" y1="156.75" x2="698.0" y2="198.0" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="628.0" y1="156.75" x2="698.0" y2="234.66666666666669" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="628.0" y1="184.25" x2="698.0" y2="161.33333333333334" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="628.0" y1="184.25" x2="698.0" y2="198.0" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="628.0" y1="184.25" x2="698.0" y2="234.66666666666669" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="628.0" y1="211.75" x2="698.0" y2="161.33333333333334" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="628.0" y1="211.75" x2="698.0" y2="198.0" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="628.0" y1="211.75" x2="698.0" y2="234.66666666666669" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="628.0" y1="239.25" x2="698.0" y2="161.33333333333334" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="628.0" y1="239.25" x2="698.0" y2="198.0" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="628.0" y1="239.25" x2="698.0" y2="234.66666666666669" stroke="#d9d8ce" stroke-width="1"/>
+<circle cx="558.0" cy="161.33333333333334" r="7" fill="#faf9f5" stroke="#738b72"/>
+<circle cx="558.0" cy="198.0" r="7" fill="#faf9f5" stroke="#738b72"/>
+<circle cx="558.0" cy="234.66666666666669" r="7" fill="#faf9f5" stroke="#738b72"/>
+<circle cx="628.0" cy="156.75" r="7" fill="#faf9f5" stroke="#738b72"/>
+<circle cx="628.0" cy="184.25" r="7" fill="#faf9f5" stroke="#738b72"/>
+<circle cx="628.0" cy="211.75" r="7" fill="#faf9f5" stroke="#738b72"/>
+<circle cx="628.0" cy="239.25" r="7" fill="#faf9f5" stroke="#738b72"/>
+<circle cx="698.0" cy="161.33333333333334" r="7" fill="#faf9f5" stroke="#738b72"/>
+<circle cx="698.0" cy="198.0" r="7" fill="#faf9f5" stroke="#738b72"/>
+<circle cx="698.0" cy="234.66666666666669" r="7" fill="#faf9f5" stroke="#738b72"/>
+<rect x="735" y="151" width="110" height="12" rx="0" fill="#738b72" stroke="none" stroke-width="1"/>
+<rect x="735" y="172" width="94" height="12" rx="0" fill="#738b72" stroke="none" stroke-width="1"/>
+<rect x="735" y="193" width="78" height="12" rx="0" fill="#738b72" stroke="none" stroke-width="1"/>
+<rect x="735" y="214" width="62" height="12" rx="0" fill="#738b72" stroke="none" stroke-width="1"/>
+<rect x="735" y="235" width="46" height="12" rx="0" fill="#738b72" stroke="none" stroke-width="1"/>
+<text x="688" y="290" font-size="21" text-anchor="middle" font-weight="600" style="fill:#292e2c"><tspan x="688" dy="0">About 1,000 → about 10</tspan></text>
+<text x="688" y="320" font-size="15" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="688" dy="0">Rich features · deep ranker · high precision</tspan></text>
+<line x1="28" y1="410" x2="872" y2="410" stroke="#d9d8ce" stroke-width="1"/>
+<text x="28" y="432" font-size="13" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="28" dy="0">Candidate counts are examples. Retrieval and ranking optimize different stages of the same experience.</tspan></text>
+</svg>

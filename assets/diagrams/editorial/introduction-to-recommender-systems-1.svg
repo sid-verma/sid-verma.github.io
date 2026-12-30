@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" role="img" aria-labelledby="title desc">
+<title id="title">Recommendations begin with a sparse interaction matrix</title><desc id="desc">Observed user–item ratings leave missing entries to estimate.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#6c716d" stroke-width="1.5"/></marker></defs>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}path,line,polyline,circle,rect,ellipse{vector-effect:non-scaling-stroke}text{fill:#292e2c}</style>
+<rect width="900" height="440" fill="#faf9f5"/>
+<text x="28" y="34" font-size="23" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="28" dy="0">Recommendations begin with a sparse interaction matrix</tspan></text>
+<text x="28" y="61" font-size="14" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="28" dy="0">Observed user–item ratings leave missing entries to estimate.</tspan></text>
+<text x="28" y="109" font-size="21" text-anchor="start" font-weight="700" style="fill:#292e2c"><tspan x="28" dy="0">a</tspan></text>
+<text x="55" y="109" font-size="18" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="55" dy="0">Users and items</tspan></text>
+<circle cx="57" cy="159" r="12" fill="#e5edf0" stroke="#577c91"/>
+<path d="M37 191 Q57 163 77 191" fill="none" stroke="#577c91" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="91" y="171" font-size="18" text-anchor="start" font-weight="400" style="fill:#292e2c"><tspan x="91" dy="0">Alice</tspan></text>
+<circle cx="57" cy="224" r="12" fill="#e5edf0" stroke="#577c91"/>
+<path d="M37 256 Q57 228 77 256" fill="none" stroke="#577c91" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="91" y="236" font-size="18" text-anchor="start" font-weight="400" style="fill:#292e2c"><tspan x="91" dy="0">Bob</tspan></text>
+<circle cx="57" cy="289" r="12" fill="#e5edf0" stroke="#577c91"/>
+<path d="M37 321 Q57 293 77 321" fill="none" stroke="#577c91" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="91" y="301" font-size="18" text-anchor="start" font-weight="400" style="fill:#292e2c"><tspan x="91" dy="0">Carol</tspan></text>
+<text x="277" y="109" font-size="21" text-anchor="start" font-weight="700" style="fill:#292e2c"><tspan x="277" dy="0">b</tspan></text>
+<text x="304" y="109" font-size="18" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="304" dy="0">R[u, i]</tspan></text>
+<text x="390" y="158" font-size="15" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="390" dy="0">Inception</tspan></text>
+<text x="508" y="158" font-size="15" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="508" dy="0">The Matrix</tspan></text>
+<text x="626" y="158" font-size="15" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="626" dy="0">Titanic</tspan></text>
+<rect x="338" y="180" width="105" height="48" rx="0" fill="#e5edf0" stroke="#faf9f5" stroke-width="1"/>
+<text x="390" y="212" font-size="21" text-anchor="middle" font-weight="400" style="fill:#577c91"><tspan x="390" dy="0">5</tspan></text>
+<rect x="456" y="180" width="105" height="48" rx="0" fill="#e5edf0" stroke="#faf9f5" stroke-width="1"/>
+<text x="508" y="212" font-size="21" text-anchor="middle" font-weight="400" style="fill:#577c91"><tspan x="508" dy="0">4</tspan></text>
+<rect x="574" y="180" width="105" height="48" rx="0" fill="#f1ecd9" stroke="#faf9f5" stroke-width="1"/>
+<text x="626" y="212" font-size="21" text-anchor="middle" font-weight="400" style="fill:#bf775d"><tspan x="626" dy="0">?</tspan></text>
+<rect x="338" y="238" width="105" height="48" rx="0" fill="#f1ecd9" stroke="#faf9f5" stroke-width="1"/>
+<text x="390" y="270" font-size="21" text-anchor="middle" font-weight="400" style="fill:#bf775d"><tspan x="390" dy="0">?</tspan></text>
+<rect x="456" y="238" width="105" height="48" rx="0" fill="#e5edf0" stroke="#faf9f5" stroke-width="1"/>
+<text x="508" y="270" font-size="21" text-anchor="middle" font-weight="400" style="fill:#577c91"><tspan x="508" dy="0">5</tspan></text>
+<rect x="574" y="238" width="105" height="48" rx="0" fill="#e5edf0" stroke="#faf9f5" stroke-width="1"/>
+<text x="626" y="270" font-size="21" text-anchor="middle" font-weight="400" style="fill:#577c91"><tspan x="626" dy="0">2</tspan></text>
+<rect x="338" y="296" width="105" height="48" rx="0" fill="#e5edf0" stroke="#faf9f5" stroke-width="1"/>
+<text x="390" y="328" font-size="21" text-anchor="middle" font-weight="400" style="fill:#577c91"><tspan x="390" dy="0">2</tspan></text>
+<rect x="456" y="296" width="105" height="48" rx="0" fill="#f1ecd9" stroke="#faf9f5" stroke-width="1"/>
+<text x="508" y="328" font-size="21" text-anchor="middle" font-weight="400" style="fill:#bf775d"><tspan x="508" dy="0">?</tspan></text>
+<rect x="574" y="296" width="105" height="48" rx="0" fill="#e5edf0" stroke="#faf9f5" stroke-width="1"/>
+<text x="626" y="328" font-size="21" text-anchor="middle" font-weight="400" style="fill:#577c91"><tspan x="626" dy="0">5</tspan></text>
+<line x1="711" y1="265" x2="758" y2="265" stroke="#d9d8ce" stroke-width="1" marker-end="url(#arrow)"/>
+<text x="779" y="247" font-size="19" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="779" dy="0">Predict</tspan></text>
+<text x="779" y="275" font-size="17" text-anchor="start" font-weight="400" style="fill:#292e2c"><tspan x="779" dy="0">missing</tspan></text>
+<text x="779" y="301" font-size="17" text-anchor="start" font-weight="400" style="fill:#292e2c"><tspan x="779" dy="0">entries</tspan></text>
+<line x1="28" y1="400" x2="872" y2="400" stroke="#d9d8ce" stroke-width="1"/>
+<text x="28" y="422" font-size="13" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="28" dy="0">Synthetic ratings. “?” denotes an unobserved interaction, not a negative preference.</tspan></text>
+</svg>

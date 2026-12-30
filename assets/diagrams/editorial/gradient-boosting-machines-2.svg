@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 450" role="img" aria-labelledby="title desc">
+<title id="title">Organize columns, find splits, then regularize leaves</title><desc id="desc">An illustrative view of the XGBoost training pipeline.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#6c716d" stroke-width="1.5"/></marker></defs>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}path,line,polyline,circle,rect,ellipse{vector-effect:non-scaling-stroke}text{fill:#292e2c}</style>
+<rect width="900" height="450" fill="#faf9f5"/>
+<text x="28" y="34" font-size="23" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="28" dy="0">Organize columns, find splits, then regularize leaves</tspan></text>
+<text x="28" y="61" font-size="14" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="28" dy="0">An illustrative view of the XGBoost training pipeline.</tspan></text>
+<text x="28" y="110" font-size="21" text-anchor="start" font-weight="700" style="fill:#292e2c"><tspan x="28" dy="0">a</tspan></text>
+<text x="55" y="110" font-size="18" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="55" dy="0">Sorted column blocks</tspan></text>
+<rect x="61" y="154" width="21" height="21" fill="#577c91" opacity="0.18"/>
+<rect x="85" y="154" width="21" height="21" fill="#577c91" opacity="0.72"/>
+<rect x="109" y="154" width="21" height="21" fill="#577c91" opacity="0.18"/>
+<rect x="133" y="154" width="21" height="21" fill="#577c91" opacity="0.72"/>
+<rect x="157" y="154" width="21" height="21" fill="#577c91" opacity="0.18"/>
+<rect x="61" y="178" width="21" height="21" fill="#577c91" opacity="1"/>
+<rect x="85" y="178" width="21" height="21" fill="#577c91" opacity="0.4"/>
+<rect x="109" y="178" width="21" height="21" fill="#577c91" opacity="1"/>
+<rect x="133" y="178" width="21" height="21" fill="#577c91" opacity="0.4"/>
+<rect x="157" y="178" width="21" height="21" fill="#577c91" opacity="1"/>
+<rect x="61" y="202" width="21" height="21" fill="#577c91" opacity="0.72"/>
+<rect x="85" y="202" width="21" height="21" fill="#577c91" opacity="0.18"/>
+<rect x="109" y="202" width="21" height="21" fill="#577c91" opacity="0.72"/>
+<rect x="133" y="202" width="21" height="21" fill="#577c91" opacity="0.18"/>
+<rect x="157" y="202" width="21" height="21" fill="#577c91" opacity="0.72"/>
+<rect x="61" y="226" width="21" height="21" fill="#577c91" opacity="0.4"/>
+<rect x="85" y="226" width="21" height="21" fill="#577c91" opacity="1"/>
+<rect x="109" y="226" width="21" height="21" fill="#577c91" opacity="0.4"/>
+<rect x="133" y="226" width="21" height="21" fill="#577c91" opacity="1"/>
+<rect x="157" y="226" width="21" height="21" fill="#577c91" opacity="0.4"/>
+<rect x="61" y="250" width="21" height="21" fill="#577c91" opacity="0.18"/>
+<rect x="85" y="250" width="21" height="21" fill="#577c91" opacity="0.72"/>
+<rect x="109" y="250" width="21" height="21" fill="#577c91" opacity="0.18"/>
+<rect x="133" y="250" width="21" height="21" fill="#577c91" opacity="0.72"/>
+<rect x="157" y="250" width="21" height="21" fill="#577c91" opacity="0.18"/>
+<rect x="61" y="274" width="21" height="21" fill="#577c91" opacity="1"/>
+<rect x="85" y="274" width="21" height="21" fill="#577c91" opacity="0.4"/>
+<rect x="109" y="274" width="21" height="21" fill="#577c91" opacity="1"/>
+<rect x="133" y="274" width="21" height="21" fill="#577c91" opacity="0.4"/>
+<rect x="157" y="274" width="21" height="21" fill="#577c91" opacity="1"/>
+<text x="122" y="338" font-size="16" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="122" dy="0">Training features</tspan></text>
+<line x1="225" y1="228" x2="310" y2="228" stroke="#d9d8ce" stroke-width="1" marker-end="url(#arrow)"/>
+<text x="336" y="110" font-size="21" text-anchor="start" font-weight="700" style="fill:#292e2c"><tspan x="336" dy="0">b</tspan></text>
+<text x="363" y="110" font-size="18" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="363" dy="0">Parallel split search</tspan></text>
+<rect x="345" y="174" width="30" height="13" rx="0" fill="#577c91" stroke="none" stroke-width="1"/>
+<rect x="345" y="193" width="30" height="13" rx="0" fill="#577c91" stroke="none" stroke-width="1"/>
+<rect x="345" y="212" width="30" height="13" rx="0" fill="#577c91" stroke="none" stroke-width="1"/>
+<rect x="345" y="231" width="30" height="13" rx="0" fill="#577c91" stroke="none" stroke-width="1"/>
+<rect x="345" y="250" width="30" height="13" rx="0" fill="#577c91" stroke="none" stroke-width="1"/>
+<rect x="391" y="174" width="30" height="13" rx="0" fill="#bf775d" stroke="none" stroke-width="1"/>
+<rect x="391" y="193" width="30" height="13" rx="0" fill="#bf775d" stroke="none" stroke-width="1"/>
+<rect x="391" y="212" width="30" height="13" rx="0" fill="#bf775d" stroke="none" stroke-width="1"/>
+<rect x="391" y="231" width="30" height="13" rx="0" fill="#bf775d" stroke="none" stroke-width="1"/>
+<rect x="391" y="250" width="30" height="13" rx="0" fill="#bf775d" stroke="none" stroke-width="1"/>
+<rect x="437" y="174" width="30" height="13" rx="0" fill="#738b72" stroke="none" stroke-width="1"/>
+<rect x="437" y="193" width="30" height="13" rx="0" fill="#738b72" stroke="none" stroke-width="1"/>
+<rect x="437" y="212" width="30" height="13" rx="0" fill="#738b72" stroke="none" stroke-width="1"/>
+<rect x="437" y="231" width="30" height="13" rx="0" fill="#738b72" stroke="none" stroke-width="1"/>
+<rect x="437" y="250" width="30" height="13" rx="0" fill="#738b72" stroke="none" stroke-width="1"/>
+<text x="410" y="338" font-size="16" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="410" dy="0">Evaluate candidate splits</tspan></text>
+<line x1="514" y1="228" x2="601" y2="228" stroke="#d9d8ce" stroke-width="1" marker-end="url(#arrow)"/>
+<text x="625" y="110" font-size="21" text-anchor="start" font-weight="700" style="fill:#292e2c"><tspan x="625" dy="0">c</tspan></text>
+<text x="652" y="110" font-size="18" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="652" dy="0">Regularized tree</tspan></text>
+<line x1="733" y1="170" x2="691" y2="215" stroke="#738b72" stroke-width="1.4"/>
+<line x1="733" y1="170" x2="775" y2="215" stroke="#738b72" stroke-width="1.4"/>
+<circle cx="733" cy="170" r="7" fill="#738b72" stroke="none"/>
+<circle cx="691" cy="215" r="7" fill="#738b72" stroke="#738b72"/>
+<line x1="691" y1="215" x2="670" y2="260" stroke="#738b72" stroke-width="1.4"/>
+<circle cx="670" cy="260" r="6" fill="#faf9f5" stroke="#738b72"/>
+<line x1="691" y1="215" x2="712" y2="260" stroke="#738b72" stroke-width="1.4"/>
+<circle cx="712" cy="260" r="6" fill="#faf9f5" stroke="#738b72"/>
+<circle cx="775" cy="215" r="7" fill="#738b72" stroke="#738b72"/>
+<line x1="775" y1="215" x2="754" y2="260" stroke="#738b72" stroke-width="1.4"/>
+<circle cx="754" cy="260" r="6" fill="#faf9f5" stroke="#738b72"/>
+<line x1="775" y1="215" x2="796" y2="260" stroke="#738b72" stroke-width="1.4"/>
+<circle cx="796" cy="260" r="6" fill="#faf9f5" stroke="#738b72"/>
+<text x="674" y="300" font-size="16" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="674" dy="0">w₁</tspan></text>
+<text x="716" y="300" font-size="16" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="716" dy="0">w₂</tspan></text>
+<text x="758" y="300" font-size="16" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="758" dy="0">w₃</tspan></text>
+<text x="800" y="300" font-size="16" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="800" dy="0">w₄</tspan></text>
+<text x="737" y="338" font-size="16" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="737" dy="0">Leaf weights</tspan></text>
+<line x1="28" y1="410" x2="872" y2="410" stroke="#d9d8ce" stroke-width="1"/>
+<text x="28" y="432" font-size="13" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="28" dy="0">The drawing explains data organization and tree structure, not a measured training trace.</tspan></text>
+</svg>

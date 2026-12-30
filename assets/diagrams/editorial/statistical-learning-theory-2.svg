@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 410" role="img" aria-labelledby="title desc">
+<title id="title">The same observations can support very different fits</title><desc id="desc">Schematic fits to one dataset. Complexity changes what the model can represent.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#6c716d" stroke-width="1.5"/></marker></defs>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}path,line,polyline,circle,rect,ellipse{vector-effect:non-scaling-stroke}text{fill:#292e2c}</style>
+<rect width="900" height="410" fill="#faf9f5"/>
+<text x="28" y="34" font-size="23" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="28" dy="0">The same observations can support very different fits</tspan></text>
+<text x="28" y="61" font-size="14" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="28" dy="0">Schematic fits to one dataset. Complexity changes what the model can represent.</tspan></text>
+<text x="36" y="108" font-size="21" text-anchor="start" font-weight="700" style="fill:#292e2c"><tspan x="36" dy="0">a</tspan></text>
+<text x="63" y="108" font-size="18" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="63" dy="0">Underfitting</tspan></text>
+<line x1="56" y1="300" x2="276" y2="300" stroke="#6c716d" stroke-width="1"/>
+<line x1="56" y1="300" x2="56" y2="140" stroke="#6c716d" stroke-width="1"/>
+<circle cx="66" cy="179.72500000000002" r="4" fill="#6c716d" stroke="none"/>
+<circle cx="87" cy="207.764" r="4" fill="#6c716d" stroke="none"/>
+<circle cx="108" cy="249.101" r="4" fill="#6c716d" stroke="none"/>
+<circle cx="129" cy="259.736" r="4" fill="#6c716d" stroke="none"/>
+<circle cx="150" cy="281.669" r="4" fill="#6c716d" stroke="none"/>
+<circle cx="171" cy="268.9" r="4" fill="#6c716d" stroke="none"/>
+<circle cx="192" cy="270.429" r="4" fill="#6c716d" stroke="none"/>
+<circle cx="213" cy="237.256" r="4" fill="#6c716d" stroke="none"/>
+<circle cx="234" cy="218.381" r="4" fill="#6c716d" stroke="none"/>
+<circle cx="255" cy="175.804" r="4" fill="#6c716d" stroke="none"/>
+<path d="M62 239 L266 239" fill="none" stroke="#bf775d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="161" y="333" font-size="15" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="161" dy="0">High bias · low variance</tspan></text>
+<text x="326" y="108" font-size="21" text-anchor="start" font-weight="700" style="fill:#292e2c"><tspan x="326" dy="0">b</tspan></text>
+<text x="353" y="108" font-size="18" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="353" dy="0">Balanced complexity</tspan></text>
+<line x1="346" y1="300" x2="566" y2="300" stroke="#6c716d" stroke-width="1"/>
+<line x1="346" y1="300" x2="346" y2="140" stroke="#6c716d" stroke-width="1"/>
+<circle cx="356" cy="179.72500000000002" r="4" fill="#6c716d" stroke="none"/>
+<circle cx="377" cy="207.764" r="4" fill="#6c716d" stroke="none"/>
+<circle cx="398" cy="249.101" r="4" fill="#6c716d" stroke="none"/>
+<circle cx="419" cy="259.736" r="4" fill="#6c716d" stroke="none"/>
+<circle cx="440" cy="281.669" r="4" fill="#6c716d" stroke="none"/>
+<circle cx="461" cy="268.9" r="4" fill="#6c716d" stroke="none"/>
+<circle cx="482" cy="270.429" r="4" fill="#6c716d" stroke="none"/>
+<circle cx="503" cy="237.256" r="4" fill="#6c716d" stroke="none"/>
+<circle cx="524" cy="218.381" r="4" fill="#6c716d" stroke="none"/>
+<circle cx="545" cy="175.804" r="4" fill="#6c716d" stroke="none"/>
+<path d="M352 170 Q454 367 556 170" fill="none" stroke="#738b72" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="451" y="333" font-size="15" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="451" dy="0">Captures the pattern</tspan></text>
+<text x="616" y="108" font-size="21" text-anchor="start" font-weight="700" style="fill:#292e2c"><tspan x="616" dy="0">c</tspan></text>
+<text x="643" y="108" font-size="18" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="643" dy="0">Overfitting</tspan></text>
+<line x1="636" y1="300" x2="856" y2="300" stroke="#6c716d" stroke-width="1"/>
+<line x1="636" y1="300" x2="636" y2="140" stroke="#6c716d" stroke-width="1"/>
+<circle cx="646" cy="179.72500000000002" r="4" fill="#6c716d" stroke="none"/>
+<circle cx="667" cy="207.764" r="4" fill="#6c716d" stroke="none"/>
+<circle cx="688" cy="249.101" r="4" fill="#6c716d" stroke="none"/>
+<circle cx="709" cy="259.736" r="4" fill="#6c716d" stroke="none"/>
+<circle cx="730" cy="281.669" r="4" fill="#6c716d" stroke="none"/>
+<circle cx="751" cy="268.9" r="4" fill="#6c716d" stroke="none"/>
+<circle cx="772" cy="270.429" r="4" fill="#6c716d" stroke="none"/>
+<circle cx="793" cy="237.256" r="4" fill="#6c716d" stroke="none"/>
+<circle cx="814" cy="218.381" r="4" fill="#6c716d" stroke="none"/>
+<circle cx="835" cy="175.804" r="4" fill="#6c716d" stroke="none"/>
+<path d="M646.0 179.7 L667.0 207.8 L688.0 249.1 L709.0 259.7 L730.0 281.7 L751.0 268.9 L772.0 270.4 L793.0 237.3 L814.0 218.4 L835.0 175.8" fill="none" stroke="#577c91" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="741" y="333" font-size="15" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="741" dy="0">Low bias · high variance</tspan></text>
+<line x1="28" y1="370" x2="872" y2="370" stroke="#d9d8ce" stroke-width="1"/>
+<text x="28" y="392" font-size="13" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="28" dy="0">Illustrative geometry, not an empirical benchmark. The target is performance on unseen observations.</tspan></text>
+</svg>
