@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" role="img" aria-labelledby="title desc">
+<title id="title">From a query to a small set of useful documents</title><desc id="desc">Text normalization and index lookup narrow the search before a neural model re-ranks candidates.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#6c716d" stroke-width="1.5"/></marker></defs>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}path,line,polyline,circle,rect,ellipse{vector-effect:non-scaling-stroke}text{fill:#292e2c}</style>
+<rect width="900" height="460" fill="#faf9f5"/>
+<text x="28" y="34" font-size="23" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="28" dy="0">From a query to a small set of useful documents</tspan></text>
+<text x="28" y="61" font-size="14" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="28" dy="0">Text normalization and index lookup narrow the search before a neural model re-ranks candidates.</tspan></text>
+<text x="30" y="110" font-size="21" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="30" dy="0">“machine learning frameworks python”</tspan></text>
+<text x="32" y="164" font-size="21" text-anchor="start" font-weight="700" style="fill:#292e2c"><tspan x="32" dy="0">a</tspan></text>
+<text x="59" y="164" font-size="18" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="59" dy="0">Tokenize</tspan></text>
+<rect x="32" y="188" width="257" height="60" rx="0" fill="#e5edf0" stroke="none" stroke-width="1"/>
+<text x="46" y="225" font-size="16" text-anchor="start" font-weight="400" style="fill:#292e2c"><tspan x="46" dy="0">Split into tokens</tspan></text>
+<text x="319" y="164" font-size="21" text-anchor="start" font-weight="700" style="fill:#292e2c"><tspan x="319" dy="0">b</tspan></text>
+<text x="346" y="164" font-size="18" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="346" dy="0">Normalize</tspan></text>
+<rect x="319" y="188" width="257" height="60" rx="0" fill="#f2e5dd" stroke="none" stroke-width="1"/>
+<text x="333" y="225" font-size="16" text-anchor="start" font-weight="400" style="fill:#292e2c"><tspan x="333" dy="0">Lowercase · clean</tspan></text>
+<text x="606" y="164" font-size="21" text-anchor="start" font-weight="700" style="fill:#292e2c"><tspan x="606" dy="0">c</tspan></text>
+<text x="633" y="164" font-size="18" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="633" dy="0">Stem / lemmatize</tspan></text>
+<rect x="606" y="188" width="257" height="60" rx="0" fill="#f1ecd9" stroke="none" stroke-width="1"/>
+<text x="620" y="225" font-size="16" text-anchor="start" font-weight="400" style="fill:#292e2c"><tspan x="620" dy="0">machin · learn · framework</tspan></text>
+<line x1="292" y1="214" x2="312" y2="214" stroke="#d9d8ce" stroke-width="1" marker-end="url(#arrow)"/>
+<line x1="580" y1="214" x2="600" y2="214" stroke="#d9d8ce" stroke-width="1" marker-end="url(#arrow)"/>
+<rect x="70" y="289" width="58" height="72" rx="0" fill="#faf9f5" stroke="#d9d8ce" stroke-width="1"/>
+<rect x="64" y="294" width="58" height="72" rx="0" fill="#faf9f5" stroke="#577c91" stroke-width="1"/>
+<line x1="74" y1="312" x2="110" y2="312" stroke="#577c91" stroke-width="1"/>
+<line x1="74" y1="322" x2="110" y2="322" stroke="#577c91" stroke-width="1"/>
+<line x1="74" y1="332" x2="110" y2="332" stroke="#577c91" stroke-width="1"/>
+<line x1="74" y1="342" x2="97" y2="342" stroke="#577c91" stroke-width="1"/>
+<text x="93.0" y="389" font-size="15" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="93.0" dy="0">Inverted index</tspan></text>
+<line x1="148" y1="330" x2="265" y2="330" stroke="#d9d8ce" stroke-width="1" marker-end="url(#arrow)"/>
+<rect x="302" y="296" width="125" height="10" rx="0" fill="#bf775d" stroke="none" stroke-width="1"/>
+<rect x="302" y="314" width="102" height="10" rx="0" fill="#bf775d" stroke="none" stroke-width="1"/>
+<rect x="302" y="332" width="79" height="10" rx="0" fill="#bf775d" stroke="none" stroke-width="1"/>
+<rect x="302" y="350" width="56" height="10" rx="0" fill="#bf775d" stroke="none" stroke-width="1"/>
+<text x="305" y="394" font-size="16" text-anchor="start" font-weight="400" style="fill:#292e2c"><tspan x="305" dy="0">BM25 · Top-100</tspan></text>
+<line x1="445" y1="330" x2="555" y2="330" stroke="#d9d8ce" stroke-width="1" marker-end="url(#arrow)"/>
+<line x1="586.0" y1="298.6666666666667" x2="636.0" y2="295.0" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="586.0" y1="298.6666666666667" x2="636.0" y2="317.0" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="586.0" y1="298.6666666666667" x2="636.0" y2="339.0" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="586.0" y1="298.6666666666667" x2="636.0" y2="361.0" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="586.0" y1="328.0" x2="636.0" y2="295.0" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="586.0" y1="328.0" x2="636.0" y2="317.0" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="586.0" y1="328.0" x2="636.0" y2="339.0" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="586.0" y1="328.0" x2="636.0" y2="361.0" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="586.0" y1="357.3333333333333" x2="636.0" y2="295.0" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="586.0" y1="357.3333333333333" x2="636.0" y2="317.0" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="586.0" y1="357.3333333333333" x2="636.0" y2="339.0" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="586.0" y1="357.3333333333333" x2="636.0" y2="361.0" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="636.0" y1="295.0" x2="686.0" y2="298.6666666666667" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="636.0" y1="295.0" x2="686.0" y2="328.0" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="636.0" y1="295.0" x2="686.0" y2="357.3333333333333" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="636.0" y1="317.0" x2="686.0" y2="298.6666666666667" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="636.0" y1="317.0" x2="686.0" y2="328.0" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="636.0" y1="317.0" x2="686.0" y2="357.3333333333333" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="636.0" y1="339.0" x2="686.0" y2="298.6666666666667" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="636.0" y1="339.0" x2="686.0" y2="328.0" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="636.0" y1="339.0" x2="686.0" y2="357.3333333333333" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="636.0" y1="361.0" x2="686.0" y2="298.6666666666667" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="636.0" y1="361.0" x2="686.0" y2="328.0" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="636.0" y1="361.0" x2="686.0" y2="357.3333333333333" stroke="#d9d8ce" stroke-width="1"/>
+<circle cx="586.0" cy="298.6666666666667" r="7" fill="#faf9f5" stroke="#738b72"/>
+<circle cx="586.0" cy="328.0" r="7" fill="#faf9f5" stroke="#738b72"/>
+<circle cx="586.0" cy="357.3333333333333" r="7" fill="#faf9f5" stroke="#738b72"/>
+<circle cx="636.0" cy="295.0" r="7" fill="#faf9f5" stroke="#738b72"/>
+<circle cx="636.0" cy="317.0" r="7" fill="#faf9f5" stroke="#738b72"/>
+<circle cx="636.0" cy="339.0" r="7" fill="#faf9f5" stroke="#738b72"/>
+<circle cx="636.0" cy="361.0" r="7" fill="#faf9f5" stroke="#738b72"/>
+<circle cx="686.0" cy="298.6666666666667" r="7" fill="#faf9f5" stroke="#738b72"/>
+<circle cx="686.0" cy="328.0" r="7" fill="#faf9f5" stroke="#738b72"/>
+<circle cx="686.0" cy="357.3333333333333" r="7" fill="#faf9f5" stroke="#738b72"/>
+<text x="582" y="394" font-size="16" text-anchor="start" font-weight="400" style="fill:#292e2c"><tspan x="582" dy="0">Neural re-ranking</tspan></text>
+<line x1="715" y1="330" x2="772" y2="330" stroke="#d9d8ce" stroke-width="1" marker-end="url(#arrow)"/>
+<text x="787" y="333" font-size="18" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="787" dy="0">Top-K</tspan></text>
+<line x1="28" y1="420" x2="872" y2="420" stroke="#d9d8ce" stroke-width="1"/>
+<text x="28" y="442" font-size="13" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="28" dy="0">Each stage keeps a different representation: tokens, indexed documents, scores, then a ranked list.</tspan></text>
+</svg>

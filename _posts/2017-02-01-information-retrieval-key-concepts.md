@@ -1,5 +1,5 @@
 ---
-title: "The Quest for Relevance: A Journey Through Information Retrieval from Library Cards to Neural Search"
+title: "Information Retrieval Key Concepts: From Inverted Indexes and BM25 to Learning to Rank"
 date: 2017-02-01
 categories:
   - Artificial Intelligence
@@ -9,142 +9,98 @@ tags:
   - search
   - nlp
   - text-processing
-  - neural-search
+  - learning-to-rank
   - sequence
 ---
 
 > *"The problem of storing and retrieving information is not new. It is as old as civilization itself."*
-> — **Gerard Salton**, pioneer of information retrieval
+> — **Gerard Salton**
 
-Every day, you perform information retrieval without thinking about it. You search Google, query a database, ask ChatGPT, or filter your email. Behind each interaction lies a question as old as the Library of Alexandria: *how do we find what we're looking for in a sea of information?*
+Almost every ML problem I have looked at so far assumes you already have a clean matrix of features waiting to be fed into a model. Information retrieval (IR) flips that around: you start with a pile of unstructured text, a short ambiguous query like `"neural network search"`, and milliseconds to decide which few documents actually matter.
 
-This question has driven six decades of research, from punch cards to transformers, from exact string matching to semantic understanding. The journey reveals fundamental truths about language, relevance, and the nature of information itself.
+This post pulls together my notes from going through classic IR lectures and papers—from Vannevar Bush and Gerard Salton's SMART system, through inverted indexes, TF-IDF, and BM25, up to latent semantics, early neural matching, and Learning to Rank.
 
-> **Related reading**: For the broader AI arc that made neural retrieval possible, see [The Long Arc of Machine Intelligence](/posts/overview-of-artificial-intelligence/).
-
----
-
-## Chapter I: The Information Explosion and the Birth of a Field
-
-### Before Computers: The Librarian's Problem
-
-In 1945, Vannevar Bush published "As We May Think" in *The Atlantic*, prophesying a "memex"—a device for storing, linking, and retrieving information. Bush foresaw a future drowning in documents: scientific papers, engineering reports, medical records. How would humans cope?
-
-The answer would come from an unlikely place: the technical challenges of library science. Cataloging systems (Dewey Decimal, Library of Congress) had organized books for centuries, but they required human indexers to assign categories. As information volumes exploded, this became untenable.
-
-### The SMART System and Gerard Salton
-
-Gerard Salton, often called the "father of information retrieval," began building the **SMART system** (System for the Mechanical Analysis and Retrieval of Text) at Harvard in the 1960s, continuing at Cornell for three decades. SMART wasn't just a search engine—it was a laboratory for testing ideas.
-
-From SMART emerged concepts that remain foundational:
-
-- **Vector Space Model**: Represent documents and queries as vectors in high-dimensional space
-- **TF-IDF weighting**: Balance term frequency against corpus-wide rarity
-- **Relevance Feedback**: Use user judgments to improve retrieval
-- **Rocchio Classification**: Expand queries based on relevant documents
-
-Salton's insight was profound: *similarity could be computed*. If documents and queries were vectors, relevance became a measurable quantity—the angle between them.
-
-### The Cranfield Paradigm and TREC
-
-But how do you know if a retrieval system is good?
-
-The **Cranfield experiments** (1960s) established the paradigm still used today: create test collections with queries, documents, and human relevance judgments, then measure precision and recall.
-
-The **Text REtrieval Conference (TREC)**, launched by NIST in 1992, industrialized this approach. TREC created massive test collections and standardized evaluation, enabling rigorous comparison of retrieval methods. BM25, learning-to-rank, and dense retrieval were all benchmarked on TREC collections.
-
-As Hal Varian (Google's chief economist) acknowledged: TREC "revitalized information retrieval research" and created the scientific foundations for web search.
+> **Related reading**: For the broader AI context behind learned representations and neural ranking, see [An Overview of Artificial Intelligence](/posts/overview-of-artificial-intelligence/).
 
 ---
 
-## Chapter II: The Mathematics of Finding Needles
+## 1. The Roots of Information Retrieval
 
-### TF-IDF: Frequency Meets Rarity
+In 1945, Vannevar Bush published *"As We May Think"* in *The Atlantic*, imagining a **memex**—a desk-like device for storing, linking, and retrieving books and records. Library classification schemes like Dewey Decimal worked for static collections, but manual cataloging could not keep up once scientific and technical literature exploded.
 
-The intuition behind TF-IDF is elegant: important terms appear frequently *in this document* but rarely *across the corpus*.
+Two foundations turned search into an engineering discipline:
 
-**Term Frequency (TF)**: How often does term $$t$$ appear in document $$d$$?
+- **The SMART System (1960s–1990s)**: Gerard Salton's lab at Harvard and Cornell built the *System for the Mechanical Analysis and Retrieval of Text*, giving us the **Vector Space Model**, **TF-IDF weighting**, **relevance feedback**, and **Rocchio's algorithm**. The core insight was geometric: if documents and queries are vectors, relevance becomes measurable.
+- **The Cranfield Paradigm & TREC**: The Cranfield experiments (1960s) established offline IR evaluation—fixed document collections, test queries, and human relevance judgments. NIST's **Text REtrieval Conference (TREC)**, launched in 1992, scaled that approach into shared benchmarks where probabilistic models like BM25 could be tested head-to-head.
+
+---
+
+## 2. Representing Text and Scoring Relevance
+
+### TF-IDF: Balancing Frequency Against Rarity
+
+The intuition behind **TF-IDF** is simple: a term matters most when it appears often inside one document, yet rarely across the rest of the corpus.
+
+- **Term Frequency (TF)**:
 
 $$\text{TF}(t, d) = \frac{f_{t,d}}{\sum_{t' \in d} f_{t',d}}$$
 
-**Inverse Document Frequency (IDF)**: How rare is term $$t$$ across corpus $$D$$?
+- **Inverse Document Frequency (IDF)**:
 
 $$\text{IDF}(t, D) = \log \frac{\lvert D \rvert}{\lvert \{d \in D : t \in d\} \rvert}$$
 
-**TF-IDF**: The product captures term importance:
+- **TF-IDF**:
 
 $$\text{TF-IDF}(t, d, D) = \text{TF}(t, d) \times \text{IDF}(t, D)$$
 
-Common words ("the", "is", "and") have low IDF; domain-specific terms ("eigenvalue", "LSTM") have high IDF. The product surfaces distinctive terms.
-
-**Example**: In a machine learning corpus, "learning" appears everywhere (low IDF). But "meta-learning" appears rarely (high IDF). A document about meta-learning with frequent "meta-learning" mentions will score highly for that query.
-
-### BM25: The Industry Standard
-
-Karen Spärck Jones and Stephen Robertson, working at Cambridge and City University London, developed **BM25** (Best Match 25) in the 1990s—a probabilistic ranking function that remains the default in modern search engines like Elasticsearch and Solr.
-
-$$\text{score}(d, Q) = \sum_{i=1}^{n} \text{IDF}(q_i) \cdot \frac{f(q_i, d) \cdot (k_1 + 1)}{f(q_i, d) + k_1 \cdot \left(1 - b + b \cdot \frac{\lvert d \rvert}{\text{avgdl}}\right)}$$
-
-The key improvements over TF-IDF:
-
-| Parameter | Purpose | Typical Value |
-|-----------|---------|---------------|
-| $$k_1$$ | Term frequency saturation | 1.2-2.0 |
-| $$b$$ | Document length normalization | 0.75 |
-| avgdl | Average document length | Corpus-dependent |
-
-**Term saturation**: BM25 uses a saturation function—the jump from 0 to 1 occurrence matters more than from 10 to 11. This prevents long documents from dominating just by repeating terms.
-
-**Length normalization**: Parameter $$b$$ controls how much longer documents are penalized. At $$b=0$$, no penalty; at $$b=1$$, full penalty.
+Stop words like `"the"` or `"and"` occur in nearly every document, pushing their IDF close to zero. Specific terms like `"bm25"` or `"eigenvalue"` show up in far fewer documents and carry much more weight.
 
 ### The Vector Space Model
 
-Salton formalized retrieval as geometry. Documents become vectors in term-space:
+In Salton's Vector Space Model, each document and query becomes a weighted term vector $$\vec{d}, \vec{q} \in \mathbb{R}^{\lvert V \rvert}$$. Similarity is measured by the cosine of the angle between them:
 
-$$\vec{d} = (w_1, w_2, ..., w_n)$$
+$$\text{sim}(q, d) = \frac{\vec{q} \cdot \vec{d}}{\lVert \vec{q} \rVert \cdot \lVert \vec{d} \rVert} = \cos(\theta)$$
 
-where $$w_i$$ is the weight (TF-IDF or raw count) for term $$i$$.
+Cosine similarity naturally normalizes out document length so a long article does not beat a short, focused page purely by having more words.
 
-Query similarity uses cosine:
+### BM25: Saturation and Length Normalization
 
-$$\text{sim}(q, d) = \frac{\vec{q} \cdot \vec{d}}{\lvert \vec{q} \rvert \cdot \lvert \vec{d} \rvert} = \cos(\theta)$$
+**BM25** (Best Match 25), developed by Stephen Robertson, Karen Spärck Jones, and colleagues in the 1990s, refines TF-IDF using the probabilistic relevance framework. It remains the default baseline in search engines like Elasticsearch and Apache Solr:
 
-This geometric view enabled powerful operations:
-- Query expansion (move query toward relevant documents)
-- Clustering (group similar documents)
-- Dimensionality reduction (LSA, SVD)
+$$\text{score}(d, Q) = \sum_{i=1}^{n} \text{IDF}(q_i) \cdot \frac{f(q_i, d) \cdot (k_1 + 1)}{f(q_i, d) + k_1 \cdot \left(1 - b + b \cdot \frac{\lvert d \rvert}{\text{avgdl}}\right)}$$
+
+Notice how standard BM25 pairs with a **Robertson–Spärck Jones IDF** variant (often with a `+ 1` smoothing term inside the log, as in Lucene/Elasticsearch, to keep IDF non-negative even for very common terms):
+
+$$\text{IDF}_{\text{RSJ+1}}(t) = \log\!\left(\frac{N - \text{df}(t) + 0.5}{\text{df}(t) + 0.5} + 1\right)$$
+
+Two parameters control BM25's behavior:
+
+| Parameter | Purpose | Typical Value |
+| :--- | :--- | :---: |
+| $$k_1$$ | Term-frequency saturation (higher = less saturation) | `1.2` – `2.0` |
+| $$b$$ | Document length normalization (`0` = off, `1` = full) | `0.75` |
+| $$\text{avgdl}$$ | Average document length across the corpus | Corpus-dependent |
+
+The key difference from raw TF-IDF is **diminishing returns**: seeing a query term once instead of zero times matters far more than seeing it eleven times instead of ten.
 
 ---
 
-## Chapter III: The Architecture of Search
+## 3. Inverted Indexes and the Query Pipeline
 
-### The Inverted Index: Key to Speed
+Scanning every document at query time does not scale. Search engines flip the mapping with an **inverted index**:
 
-You cannot scan billions of documents for each query. The **inverted index** makes retrieval tractable.
+```text
+Forward index:
+  doc1 -> [machine, learning, algorithms, neural]
+  doc2 -> [neural, networks, deep, learning]
 
-A forward index maps documents to terms:
-```
-Doc1 → [machine, learning, algorithms, neural]
-Doc2 → [neural, networks, deep, learning]
-```
-
-An inverted index flips this:
-```
-machine → [(Doc1, pos:1)]
-learning → [(Doc1, pos:2), (Doc2, pos:4)]
-neural → [(Doc1, pos:4), (Doc2, pos:1)]
+Inverted index:
+  machine  -> [(doc1, pos:1)]
+  learning -> [(doc1, pos:2), (doc2, pos:4)]
+  neural   -> [(doc1, pos:4), (doc2, pos:1)]
 ```
 
-For each term, we store which documents contain it (and optionally, positions). Query processing becomes set operations—intersect posting lists for AND, union for OR.
-
-Modern inverted indexes include:
-- **Skip pointers** for efficient intersection
-- **Compression** (variable-byte encoding) for compact storage
-- **Tiered indexes** for latency optimization
-
-### Query Processing Pipeline
-
-A modern search system processes queries through multiple stages:
+Each term points to a **posting list** of document IDs (and often term positions for phrase queries). In real engines, those posting lists use **skip pointers** for faster intersections, **variable-byte or delta compression** to save memory, and **tiered indexes** so common queries stay fast.
 
 ```mermaid
 flowchart TB
@@ -162,129 +118,98 @@ flowchart TB
     end
 
     subgraph Ranking["Ranking Stage"]
-        Rerank["Neural Re-ranking"]
+        Rerank["Learned Re-ranking (LTR)"]
         Results["Top-K Results"]
     end
 
     Query --> Token
-    Token -->|"['machine', 'learning', 'frameworks', 'python']"| Norm
-    Norm -->|"lowercase, clean"| Stem
-    Stem -->|"['machin', 'learn', 'framework', 'python']"| Index
-    Index -->|"Candidate docs"| BM25
-    BM25 -->|"Top-100 candidates"| Rerank
+    Token --> Norm
+    Norm --> Stem
+    Stem --> Index
+    Index --> BM25
+    BM25 --> Rerank
     Rerank --> Results
-
-    style Processing fill:#e3f2fd
-    style Retrieval fill:#fff3e0
-    style Ranking fill:#e8f5e9
 ```
 
-### Implementation: BM25 from Scratch
+### A Minimal BM25 Index in Python
+
+Here is a self-contained Python implementation that strips punctuation, applies lightweight suffix normalization (so `"network"` matches `"networks"`), and uses the smoothed Robertson–Spärck Jones IDF shown above:
 
 ```python
 import math
+import re
 from collections import Counter, defaultdict
-from typing import List, Dict, Tuple
 
-class BM25Index:
-    """
-    Production-ready BM25 implementation.
 
-    This class demonstrates the core mechanics of BM25 ranking,
-    including term frequency saturation and document length normalization.
-    """
+class BM25Index(object):
+    """Minimal BM25 inverted index with basic normalization and RSJ+1 IDF."""
 
-    def __init__(self, k1: float = 1.5, b: float = 0.75):
-        """
-        Initialize BM25 with tunable parameters.
-
-        Args:
-            k1: Term frequency saturation parameter (higher = less saturation)
-            b: Document length normalization (0 = none, 1 = full)
-        """
+    def __init__(self, k1=1.5, b=0.75):
         self.k1 = k1
         self.b = b
         self.corpus_size = 0
-        self.avg_doc_len = 0
+        self.avg_doc_len = 0.0
         self.doc_lengths = {}
-        self.doc_term_freqs = {}  # doc_id -> Counter of terms
-        self.inverted_index = defaultdict(set)  # term -> set of doc_ids
+        self.doc_term_freqs = {}
+        self.inverted_index = defaultdict(set)
         self.idf_cache = {}
 
-    def tokenize(self, text: str) -> List[str]:
-        """Simple whitespace tokenization with lowercasing."""
-        return text.lower().split()
+    def tokenize(self, text):
+        """Lowercase, strip punctuation, and apply light plural normalization."""
+        tokens = re.findall(r"[a-z0-9]+", text.lower())
+        normalized = []
+        for tok in tokens:
+            if len(tok) > 3 and tok.endswith("s") and not tok.endswith("ss"):
+                tok = tok[:-1]
+            normalized.append(tok)
+        return normalized
 
-    def add_document(self, doc_id: str, text: str):
-        """Add a document to the index."""
+    def add_document(self, doc_id, text):
         tokens = self.tokenize(text)
         self.doc_term_freqs[doc_id] = Counter(tokens)
         self.doc_lengths[doc_id] = len(tokens)
-
         for term in set(tokens):
             self.inverted_index[term].add(doc_id)
 
     def build(self):
-        """Finalize index and compute statistics."""
         self.corpus_size = len(self.doc_lengths)
-        self.avg_doc_len = sum(self.doc_lengths.values()) / max(1, self.corpus_size)
-
-        # Pre-compute IDF for all terms
+        self.avg_doc_len = sum(self.doc_lengths.values()) / float(max(1, self.corpus_size))
         for term, doc_set in self.inverted_index.items():
             df = len(doc_set)
-            # Robertson-Spärck Jones IDF formula
+            # Smoothed Robertson-Sparck Jones IDF (non-negative)
             self.idf_cache[term] = math.log(
-                (self.corpus_size - df + 0.5) / (df + 0.5) + 1
+                (self.corpus_size - df + 0.5) / (df + 0.5) + 1.0
             )
 
-    def score(self, query: str, doc_id: str) -> float:
-        """
-        Compute BM25 score for a query-document pair.
-
-        The score accumulates contributions from each query term,
-        weighted by IDF and bounded by the saturation function.
-        """
+    def score(self, query, doc_id):
         query_terms = self.tokenize(query)
         doc_freqs = self.doc_term_freqs.get(doc_id, Counter())
         doc_len = self.doc_lengths.get(doc_id, 0)
+        if doc_len == 0:
+            return 0.0
 
-        score = 0.0
+        total = 0.0
         for term in query_terms:
             if term not in self.idf_cache:
                 continue
-
             tf = doc_freqs.get(term, 0)
+            if tf == 0:
+                continue
             idf = self.idf_cache[term]
+            num = tf * (self.k1 + 1.0)
+            den = tf + self.k1 * (1.0 - self.b + self.b * (doc_len / self.avg_doc_len))
+            total += idf * (num / den)
+        return total
 
-            # BM25 term frequency saturation
-            numerator = tf * (self.k1 + 1)
-            denominator = tf + self.k1 * (
-                1 - self.b + self.b * (doc_len / self.avg_doc_len)
-            )
-
-            score += idf * (numerator / denominator)
-
-        return score
-
-    def search(self, query: str, k: int = 10) -> List[Tuple[str, float]]:
-        """Search and return top-k results with scores."""
-        query_terms = self.tokenize(query)
-
-        # Get candidate documents (any that contain query terms)
+    def search(self, query, k=10):
         candidates = set()
-        for term in query_terms:
+        for term in self.tokenize(query):
             candidates.update(self.inverted_index.get(term, set()))
-
-        # Score candidates
-        results = [(doc_id, self.score(query, doc_id)) for doc_id in candidates]
-
-        # Sort by score descending
-        results.sort(key=lambda x: x[1], reverse=True)
-
-        return results[:k]
+        ranked = [(doc_id, self.score(query, doc_id)) for doc_id in candidates]
+        ranked.sort(key=lambda pair: pair[1], reverse=True)
+        return ranked[:k]
 
 
-# Example usage
 corpus = [
     ("doc1", "Machine learning is a subset of artificial intelligence."),
     ("doc2", "Deep learning uses neural networks with many layers."),
@@ -298,370 +223,97 @@ for doc_id, text in corpus:
     index.add_document(doc_id, text)
 index.build()
 
-results = index.search("neural network search", k=3)
-print("Query: 'neural network search'")
-for doc_id, score in results:
-    print(f"  {doc_id}: {score:.4f}")
+for doc_id, score in index.search("neural network search", k=3):
+    print("{}: {:.4f}".format(doc_id, score))
 ```
+
+In a real system you would swap that tiny plural rule for a proper stemmer (like Porter or Snowball) or lemmatizer—but even this makes clear why text preprocessing directly determines which documents enter the candidate pool.
 
 ---
 
-## Chapter IV: The Neural Revolution in Search
+## 4. Vocabulary Mismatch and Multi-Stage Ranking
 
-### The Vocabulary Mismatch Problem
+### When Exact Terms Fail
 
-Classical retrieval has an Achilles' heel: **vocabulary mismatch**.
+Classical lexical matching runs into **vocabulary mismatch**. If a user searches `"car repair tutorial"` and a relevant document talks about `"automobile maintenance guide"`, exact term matching scores zero.
 
-User searches: "car repair tutorial"
-Document contains: "automobile maintenance guide"
+Over the past few decades, IR researchers tackled this gap in stages:
 
-BM25 returns nothing—the terms don't overlap. Yet semantically, they're nearly identical.
+- **Query expansion & relevance feedback**: Rocchio's algorithm (1971) shifts the query vector toward terms appearing in known relevant documents, and **pseudo-relevance feedback** assumes the top-$$k$$ initial results are roughly relevant to expand the query automatically.
+- **Latent Semantic Analysis (LSA)**: Deerwester et al. (1990) applied truncated SVD to the term-document matrix so synonyms appearing in similar contexts share latent dimensions.
+- **Distributed embeddings**: **Word2Vec** (Mikolov et al., 2013) and **GloVe** (Pennington et al., 2014) moved that idea to large corpora. **Word Mover's Distance** (Kusner et al., 2015) even scores documents by the minimum "earth-mover" distance needed to transport query word embeddings to document word embeddings.
+- **Early neural ranking**: Models like **DSSM** (Huang et al., 2013) learned deep semantic vector representations from click logs, while **DRMM** (Guo et al., 2016) emphasized that ad-hoc retrieval still cares about exact *interaction histograms* between query and document terms—not just compressing a whole document into one generic vector.
 
-For decades, researchers tried to bridge this gap:
-- **Stemming**: Reduce words to roots (but "car" and "automobile" don't share stems)
-- **Thesauri**: Manual synonym lists (expensive to build, never complete)
-- **Latent Semantic Analysis**: SVD on term-document matrices (modest improvements)
+### Multi-Stage Search and Learning to Rank (LTR)
 
-None fully solved the problem. Then came BERT.
+Web-scale search engines combine fast lexical retrieval with richer feature-based ranking in a cascade:
 
-### Dense Passage Retrieval (DPR)
-
-In 2020, Facebook AI released **Dense Passage Retrieval (DPR)**, demonstrating that neural embeddings could match or exceed BM25 for open-domain question answering.
-
-The architecture is a **dual encoder**:
-- **Query encoder**: $$\mathbf{q} = E_Q(\text{query})$$ — maps query to 768-dimensional vector
-- **Document encoder**: $$\mathbf{d} = E_D(\text{document})$$ — maps document to same space
-- **Similarity**: $$s(q, d) = \mathbf{q} \cdot \mathbf{d}$$ (dot product)
-
-Both encoders are BERT-based, trained to maximize similarity for relevant pairs and minimize for irrelevant ones.
-
-**Why is this revolutionary?**
-
-DPR learns *semantic* similarity. "Car" and "automobile" share similar embeddings because they appear in similar contexts during BERT pretraining. The vocabulary mismatch problem dissolves.
-
-### Unsupervised Dense Retrieval (Contriever)
-
-Dense retrievers originally needed large labeled QA datasets. **Contriever** showed you can train dense retrievers with **unsupervised contrastive learning** and still beat BM25 on many BEIR datasets—critical when labels are scarce. This made dense retrieval a viable default for new domains.
-
-### Sparse Neural Retrieval (SPLADE)
-
-Dense vectors are fast, but they lose exact lexical matching. **SPLADE** learns *sparse* representations that behave like inverted-index terms while still benefiting from neural expansion. It bridges classic IR’s precision with neural semantics—and plays especially well in hybrid systems.
-
-### ColBERT: Late Interaction for the Best of Both Worlds
-
-**ColBERT** (Contextualized Late Interaction over BERT), developed by Stanford's Omar Khattab, offers a middle ground between:
-- Single-vector representations (fast but limited expressiveness)
-- Cross-encoder reranking (expressive but slow)
-
-The insight: represent queries and documents as *matrices* of token embeddings, not single vectors:
-
-$$\text{Query: } Q = [q_1, q_2, ..., q_m] \in \mathbb{R}^{m \times d}$$
-
-$$\text{Document: } D = [d_1, d_2, ..., d_n] \in \mathbb{R}^{n \times d}$$
-
-Similarity uses maximum similarity per query token:
-
-$$\text{score}(Q, D) = \sum_{i=1}^{m} \max_{j=1}^{n} (q_i \cdot d_j)$$
-
-This **late interaction** captures fine-grained matching while remaining efficient: document embeddings can be precomputed and indexed.
-
-**Recent advance**: ColBERTv2 compresses token representations to cut memory by ~6–10× while improving quality, pushing late interaction closer to production feasibility.
-
-### Hybrid Retrieval: The Production Reality
-
-Modern search systems rarely use a single method. Instead, they combine **sparse** (BM25) and **dense** (neural) retrieval:
-
-$$s_{\text{hybrid}}(q, d) = \alpha \cdot s_{\text{BM25}}(q, d) + (1 - \alpha) \cdot s_{\text{dense}}(q, d)$$
-
-Why hybrid?
-- BM25 handles exact matches (product IDs, proper nouns)
-- Dense handles semantic matches (synonyms, paraphrases)
-- Together, they're more robust than either alone
-
-**Production architecture**:
-1. Retrieve top-1000 from BM25
-2. Retrieve top-1000 from dense retrieval (ANN with FAISS/Milvus)
-3. Merge and deduplicate
-4. Re-rank top-100 with cross-encoder
-5. Return top-10 to user
+1. **Candidate generation**: Pull the top-1,000 documents quickly using the inverted index and BM25.
+2. **Feature extraction**: Compute query-document signals (BM25, TF-IDF, phrase/title matches), document signals (**PageRank**, freshness, authority), and click/engagement features.
+3. **Learning to Rank (LTR)**: Train a supervised model—such as **RankNet** (Burges et al., 2005), **LambdaRank** (Burges et al., 2006), or **LambdaMART** (Wu et al., 2010)—to optimize ranking metrics like nDCG over the top candidates.
 
 ```mermaid
 flowchart LR
-    Query["User Query"]
-
-    subgraph Retrieval["Parallel Retrieval"]
-        direction TB
-        BM25["BM25 Index"]
-        Dense["Dense Index (FAISS)"]
-    end
-
-    subgraph Fusion["Candidate Fusion"]
-        Merge["Merge & Dedupe"]
-        Score["α × BM25 + (1-α) × Dense"]
-    end
-
-    subgraph Rerank["Neural Re-ranking"]
-        Cross["Cross-Encoder"]
-        Top10["Top-10 Results"]
-    end
-
-    Query --> BM25
-    Query --> Dense
-    BM25 -->|"Top-1000"| Merge
-    Dense -->|"Top-1000"| Merge
-    Merge --> Score
-    Score -->|"Top-100"| Cross
-    Cross --> Top10
-
-    style Retrieval fill:#e3f2fd
-    style Fusion fill:#fff3e0
-    style Rerank fill:#e8f5e9
+    Query["User Query"] --> Index["Inverted Index + BM25"]
+    Index -->|"Top-1000"| Features["Feature Extraction (BM25, PageRank, clicks)"]
+    Features --> LTR["Learning to Rank (LambdaMART)"]
+    LTR -->|"Top-10"| Results["Ranked Results"]
 ```
+
+Splitting retrieval from ranking solves the latency problem: an expensive gradient-boosted tree or neural scorer only runs on a few hundred candidates instead of millions of documents.
 
 ---
 
-## Chapter V: Retrieval-Augmented Generation and LLMs
+## 5. Evaluating Retrieval Quality
 
-### The RAG Paradigm
+Building a ranking function is only half the problem; you also need metrics that reflect what users actually care about at the top of the page.
 
-Large Language Models know vast amounts—but their knowledge is static (training cutoff) and can hallucinate. **Retrieval-Augmented Generation (RAG)** grounds LLMs in retrieved evidence:
+| Metric | Formula | What It Measures |
+| :--- | :--- | :--- |
+| **Precision@$$k$$** | $$\dfrac{\text{relevant in top-}k}{k}$$ | Fraction of top-$$k$$ results that are relevant |
+| **Recall@$$k$$** | $$\dfrac{\text{relevant in top-}k}{\text{total relevant}}$$ | Fraction of all relevant docs recovered in top-$$k$$ |
+| **MRR** | $$\dfrac{1}{\lvert Q \rvert} \sum_{i=1}^{\lvert Q \rvert} \dfrac{1}{\text{rank}_i}$$ | How high the *first* relevant result appears |
+| **nDCG@$$k$$** | $$\dfrac{\text{DCG}@k}{\text{IDCG}@k}$$, where $$\text{DCG}@k = \sum_{i=1}^{k} \dfrac{2^{\text{rel}_i} - 1}{\log_2(i+1)}$$ | Graded relevance with a logarithmic position discount |
+
+**Mean Average Precision (MAP)** averages precision across every rank where a relevant document appears (binary relevance), while **nDCG@$$k$$** handles graded judgments (e.g., irrelevant = `0`, partially relevant = `1`, highly relevant = `2`) and heavily rewards putting the best documents at ranks 1–3.
 
 ```mermaid
 flowchart LR
-    Query["User Query"] --> Retriever["Vector Retriever"]
-
-    subgraph Knowledge["Knowledge Base"]
-        Docs["Document Chunks"]
-        Embed["Embeddings"]
-    end
-
-    Retriever --> TopK["Top-K Documents"]
-    Docs --> Embed
-    Embed --> Retriever
-
-    TopK --> Context["Context + Query"]
-    Query --> Context
-    Context --> LLM["Large Language Model"]
-    LLM --> Response["Grounded Response"]
-
-    style Knowledge fill:#e3f2fd
+    Queries["Test Queries + Docs"] --> System["Retrieval System"]
+    System --> Judgments["Human Relevance Judgments"]
+    Judgments --> Metrics["Precision@k · Recall@k · MRR · nDCG@k"]
+    Metrics -.->|"Tune k1, b, features"| System
 ```
 
-RAG combines the strengths of retrieval (access to current, authoritative information) and generation (fluent, synthesized responses).
-
-### Building a RAG System
-
-```python
-from sentence_transformers import SentenceTransformer
-import numpy as np
-import faiss
-from typing import List, Dict
-
-class SimpleRAGSystem:
-    """
-    Minimalist RAG implementation demonstrating core concepts.
-
-    In production, use LangChain, LlamaIndex, or similar frameworks.
-    """
-
-    def __init__(self, embedding_model: str = "all-MiniLM-L6-v2"):
-        self.embedder = SentenceTransformer(embedding_model)
-        self.index = None
-        self.documents = []
-
-    def add_documents(self, documents: List[Dict[str, str]]):
-        """
-        Add documents to the vector index.
-
-        Args:
-            documents: List of {"text": str, "source": str}
-        """
-        self.documents = documents
-        texts = [doc["text"] for doc in documents]
-
-        # Encode all documents
-        embeddings = self.embedder.encode(texts, normalize_embeddings=True)
-
-        # Build FAISS index (inner product for cosine similarity with normalized vectors)
-        dim = embeddings.shape[1]
-        self.index = faiss.IndexFlatIP(dim)
-        self.index.add(embeddings.astype("float32"))
-
-    def retrieve(self, query: str, k: int = 3) -> List[Dict]:
-        """Retrieve top-k most relevant documents."""
-        query_embedding = self.embedder.encode([query], normalize_embeddings=True)
-        scores, indices = self.index.search(query_embedding.astype("float32"), k)
-
-        results = []
-        for score, idx in zip(scores[0], indices[0]):
-            results.append({
-                "text": self.documents[idx]["text"],
-                "source": self.documents[idx].get("source", "unknown"),
-                "score": float(score)
-            })
-        return results
-
-    def build_prompt(self, query: str, retrieved: List[Dict]) -> str:
-        """
-        Construct RAG prompt for the LLM.
-
-        The prompt structure matters enormously for response quality.
-        """
-        context_parts = []
-        for i, doc in enumerate(retrieved, 1):
-            context_parts.append(f"[Source {i}: {doc['source']}]\n{doc['text']}")
-
-        context = "\n\n".join(context_parts)
-
-        return f"""Answer the question using ONLY the information provided in the context below. If the context doesn't contain enough information, say "I don't have enough information to answer this."
-
-CONTEXT:
-{context}
-
-QUESTION: {query}
-
-ANSWER:"""
-
-
-# Demonstration
-rag = SimpleRAGSystem()
-
-documents = [
-    {
-        "text": "BM25 is a bag-of-words retrieval function that ranks documents based on query terms. It was developed by Robertson and Spärck Jones in the 1990s.",
-        "source": "IR Textbook"
-    },
-    {
-        "text": "Dense Passage Retrieval (DPR) uses dual BERT encoders to embed queries and passages into a shared vector space, enabling semantic matching beyond lexical overlap.",
-        "source": "Facebook AI Research"
-    },
-    {
-        "text": "ColBERT represents queries and documents as matrices of token-level embeddings, using late interaction for efficient yet expressive matching.",
-        "source": "Stanford NLP"
-    }
-]
-
-rag.add_documents(documents)
-
-query = "How does semantic search differ from keyword matching?"
-retrieved = rag.retrieve(query, k=2)
-prompt = rag.build_prompt(query, retrieved)
-
-print("Query:", query)
-print("\nRetrieved documents:")
-for doc in retrieved:
-    print(f"  [{doc['score']:.3f}] {doc['source']}: {doc['text'][:80]}...")
-print("\nGenerated prompt (to send to LLM):")
-print(prompt[:500] + "...")
-```
-
-### Chunking Strategies
-
-How you split documents affects retrieval quality profoundly:
-
-| Strategy | Pros | Cons |
-|----------|------|------|
-| Fixed-size chunks | Simple, predictable | Breaks semantic units |
-| Sentence-based | Preserves meaning | Short contexts |
-| Paragraph-based | Natural boundaries | Variable sizes |
-| Semantic chunking | Optimal splits | Complex to implement |
-
-Rule of thumb: chunks should be large enough for context but small enough for focus. 200-500 tokens is common.
+In practice, offline Cranfield/TREC evaluation catches big regressions before launch, while online **A/B tests** and **interleaving** measure whether users actually click, read, and stay satisfied.
 
 ---
 
-## Chapter VI: Evaluation and Production Concerns
+## 6. Open Questions From My Notes
 
-### Retrieval Metrics
+As much as classic IR feels battle-tested, a few tensions stand out:
 
-How do you measure if retrieval is good?
-
-| Metric | Formula | Interpretation |
-|--------|---------|----------------|
-| Precision@k | $$\frac{\text{relevant in top-k}}{k}$$ | How accurate is top-k? |
-| Recall@k | $$\frac{\text{relevant in top-k}}{\text{total relevant}}$$ | How complete is top-k? |
-| MRR | $$\frac{1}{\lvert Q\rvert}\sum_{i=1}^{\lvert Q\rvert}\frac{1}{\text{rank}_i}$$ | Where's the first relevant result? |
-| nDCG@k | Discounted cumulative gain | How well-ordered is the ranking? |
-
-For RAG systems, also measure:
-- **Faithfulness**: Is the answer supported by retrieved context?
-- **Answer relevance**: Does the answer address the question?
-- **Hallucination rate**: What fraction of claims aren't grounded?
-
-**Benchmarking note**: BEIR standardized zero-shot retrieval evaluation across many domains, while MTEB expanded embedding evaluation across tasks and languages. These benchmarks now anchor model selection for real systems.
-
-### Latency vs. Quality Tradeoffs
-
-Production search must balance quality and speed:
-
-```
-Latency Budget: 200ms total
-
-BM25 retrieval:       10ms  (fast)
-Dense retrieval:      30ms  (FAISS with GPU)
-Candidate merging:     5ms
-Cross-encoder rerank: 100ms  (transformer inference)
-LLM generation:       N/A   (RAG) or ~1s (streaming)
-```
-
-**Techniques for latency**:
-- **Approximate Nearest Neighbor (ANN)**: FAISS, ScaNN, HNSW
-- **Index sharding**: Distribute across machines
-- **Cascade rankers**: Cheap filter → expensive rerank
-- **Caching**: Popular queries, recent embeddings
+- **Lexical precision vs. semantic recall**: Exact BM25 matching handles rare product codes and proper nouns effortlessly, whereas dense representations like Word2Vec or DSSM smooth over vocabulary mismatch. Finding clean ways to combine both without blowing up latency remains central.
+- **Document length and structure**: Titles, anchors, passages, and body text carry very different signal strengths than a single flat bag of words.
+- **Closing the feedback loop**: Real click logs are full of **position bias** (users click rank 1 even when rank 3 is better), so feeding raw clicks straight into Learning to Rank requires care.
 
 ---
 
-## Chapter VII: The Future of Search
+## References
 
-### Where We've Been
-
-From Gerard Salton's SMART system to today's RAG architectures, search has progressed through distinct eras:
-
-| Era | Dominant Approach | Key Insight |
-|-----|-------------------|-------------|
-| 1960s-1980s | Boolean | Exact match, set operations |
-| 1990s-2000s | Statistical (TF-IDF, BM25) | Term importance, probability |
-| 2010s | Learning to Rank | ML on handcrafted features |
-| 2020s | Neural (DPR, ColBERT) | Learned semantic representations |
-| 2025+ | RAG + Agents | Retrieval as LLM capability |
-
-### Where We're Going
-
-**Conversational Search**: Multi-turn interactions where the system maintains context and asks clarifying questions.
-
-**Agentic Retrieval**: LLMs that decide *when* to search, *what* to query, and *how* to integrate results—search becomes a tool for reasoning agents.
-
-**Multimodal Search**: Find images with text, search videos by content, retrieve across modalities.
-
-**Personalization**: Retrieval tailored to user history, preferences, and context—moving beyond one-size-fits-all relevance.
-
----
-
-## References and Further Exploration
-
-### Foundational Texts
-- Manning, Raghavan & Schütze, *Introduction to Information Retrieval* — [Free online](https://nlp.stanford.edu/IR-book/)
-- Croft, Metzler & Strohman, *Search Engines: Information Retrieval in Practice*
-
-### Seminal Papers
-- Salton et al., "A Vector Space Model for Automatic Indexing" (1975)
-- Robertson & Spärck Jones, "Probabilistic Models of Indexing and Searching" (1976)
-- Karpukhin et al., "Dense Passage Retrieval for Open-Domain QA" (2020) — [arXiv](https://arxiv.org/abs/2004.04906)
-- Khattab & Zaharia, "ColBERT: Efficient and Effective Passage Search" (2020) — [arXiv](https://arxiv.org/abs/2004.12832)
-- Santhanam et al., "ColBERTv2: Effective and Efficient Retrieval via Lightweight Late Interaction" (2022) — [ACL Anthology](https://aclanthology.org/2022.naacl-main.272/)
-- Izacard et al., "Unsupervised Dense Information Retrieval with Contrastive Learning" (2021) — [arXiv](https://arxiv.org/abs/2112.09118)
-- Formal et al., "SPLADE: Sparse Lexical and Expansion Model for First Stage Ranking" (2021) — [SIGIR](https://europe.naverlabs.com/research/publications/splade-sparse-lexical-and-expansion-model-for-first-stage-ranking/)
-- Thakur et al., "BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of IR Models" (2021) — [NeurIPS Datasets](https://datasets-benchmarks-proceedings.neurips.cc/paper/2021/hash/65b9eea6e1cc6bb9f0cd2a47751a186f-Abstract-round2.html)
-- Muennighoff et al., "MTEB: Massive Text Embedding Benchmark" (2022) — [arXiv](https://arxiv.org/abs/2210.07316)
-- Lewis et al., "Retrieval-Augmented Generation for NLP Tasks" (2020) — [arXiv](https://arxiv.org/abs/2005.11401)
-
-### Tools and Frameworks
-- **Elasticsearch/OpenSearch**: Production BM25 + vector search
-- **FAISS**: Facebook's vector similarity library
-- **LangChain/LlamaIndex**: RAG orchestration
-- **ColBERT implementations**: [GitHub](https://github.com/stanford-futuredata/ColBERT)
-
----
-
-*The quest for relevance began with punch cards and catalog systems, continued through probabilistic ranking and machine learning, and now enters an era where retrieval is a capability of reasoning systems rather than a standalone service. Through it all, the fundamental question remains: given what you're looking for, how do we find what matters? The answer keeps getting better.*
+- Bush, V. (1945). "As We May Think." *The Atlantic Monthly*.
+- Rocchio, J. J. (1971). "Relevance Feedback in Information Retrieval." In *The SMART Retrieval System*.
+- Salton, G., Wong, A., & Yang, C. S. (1975). "A Vector Space Model for Automatic Indexing." *Communications of the ACM*.
+- Robertson, S. E., & Spärck Jones, K. (1976). "Relevance Weighting of Search Terms." *Journal of the American Society for Information Science*.
+- Deerwester, S., et al. (1990). "Indexing by Latent Semantic Analysis." *JASIS*.
+- Page, L., Brin, S., Motwani, R., & Winograd, T. (1999). "The PageRank Citation Ranking: Bringing Order to the Web." Stanford InfoLab.
+- Burges, C., et al. (2005). "Learning to Rank Using Gradient Descent" (RankNet). *ICML*.
+- Burges, C., Ragno, R., & Le, Q. (2006). "Learning to Rank with Nonsmooth Cost Functions" (LambdaRank). *NIPS*.
+- Manning, C. D., Raghavan, P., & Schütze, H. (2008). *Introduction to Information Retrieval*. Cambridge University Press.
+- Croft, W. B., Metzler, D., & Strohman, T. (2009). *Search Engines: Information Retrieval in Practice*. Addison-Wesley.
+- Wu, Q., Burges, C. J. C., Svore, K. M., & Gao, J. (2010). "Adapting Boosting for Information Retrieval Measures" (LambdaMART). *Information Retrieval*.
+- Mikolov, T., Chen, K., Corrado, G., & Dean, J. (2013). "Efficient Estimation of Word Representations in Vector Space" (Word2Vec). arXiv:1301.3781.
+- Huang, P.-S., et al. (2013). "Learning Deep Structured Semantic Models for Web Search using Clickthrough Data" (DSSM). *CIKM*.
+- Pennington, J., Socher, R., & Manning, C. D. (2014). "GloVe: Global Vectors for Word Representation." *EMNLP*.
+- Kusner, M. J., et al. (2015). "From Word Embeddings To Document Distances" (WMD). *ICML*.
+- Guo, J., Fan, Y., Ai, Q., & Croft, W. B. (2016). "A Deep Relevance Matching Model for Ad-hoc Retrieval" (DRMM). *CIKM*.

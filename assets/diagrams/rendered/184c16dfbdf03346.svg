@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 410" role="img" aria-labelledby="title desc">
+<title id="title">Multi-stage search pairs fast retrieval with learned ranking</title><desc id="desc">An inverted index narrows the corpus before feature extraction and a LambdaMART ranker order the top results.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#6c716d" stroke-width="1.5"/></marker></defs>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}path,line,polyline,circle,rect,ellipse{vector-effect:non-scaling-stroke}text{fill:#292e2c}</style>
+<rect width="900" height="410" fill="#faf9f5"/>
+<text x="28" y="34" font-size="23" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="28" dy="0">Multi-stage search pairs fast retrieval with learned ranking</tspan></text>
+<text x="28" y="61" font-size="14" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="28" dy="0">An inverted index narrows the corpus before feature extraction and a LambdaMART ranker order the top results.</tspan></text>
+<rect x="28" y="146" width="140" height="118" rx="5" fill="#e5edf0" stroke="#577c91" stroke-width="1"/>
+<text x="98.0" y="184" font-size="18" text-anchor="middle" font-weight="600" style="fill:#292e2c"><tspan x="98.0" dy="0">Query</tspan></text>
+<text x="98.0" y="214" font-size="14" text-anchor="middle" font-weight="400" style="fill:#6c716d"><tspan x="98.0" dy="0">User query</tspan><tspan x="98.0" dy="18.900000000000002">tokens</tspan></text>
+<rect x="218" y="146" width="195" height="118" rx="5" fill="#f1ecd9" stroke="#c1a153" stroke-width="1"/>
+<text x="315.5" y="184" font-size="18" text-anchor="middle" font-weight="600" style="fill:#292e2c"><tspan x="315.5" dy="0">Candidate gen.</tspan></text>
+<text x="315.5" y="214" font-size="14" text-anchor="middle" font-weight="400" style="fill:#6c716d"><tspan x="315.5" dy="0">Inverted index</tspan><tspan x="315.5" dy="18.900000000000002">+ BM25 (Top-1,000)</tspan></text>
+<rect x="463" y="146" width="205" height="118" rx="5" fill="#f2e5dd" stroke="#bf775d" stroke-width="1"/>
+<text x="565.5" y="184" font-size="18" text-anchor="middle" font-weight="600" style="fill:#292e2c"><tspan x="565.5" dy="0">Features</tspan></text>
+<text x="565.5" y="214" font-size="14" text-anchor="middle" font-weight="400" style="fill:#6c716d"><tspan x="565.5" dy="0">BM25 · PageRank</tspan><tspan x="565.5" dy="18.900000000000002">phrase &amp; click signals</tspan></text>
+<rect x="718" y="146" width="155" height="118" rx="5" fill="#e8ede3" stroke="#738b72" stroke-width="1"/>
+<text x="795.5" y="184" font-size="18" text-anchor="middle" font-weight="600" style="fill:#292e2c"><tspan x="795.5" dy="0">LTR ranker</tspan></text>
+<text x="795.5" y="214" font-size="14" text-anchor="middle" font-weight="400" style="fill:#6c716d"><tspan x="795.5" dy="0">LambdaMART</tspan><tspan x="795.5" dy="18.900000000000002">Top-10 output</tspan></text>
+<line x1="168" y1="205" x2="218" y2="205" stroke="#6c716d" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="413" y1="205" x2="463" y2="205" stroke="#6c716d" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="668" y1="205" x2="718" y2="205" stroke="#6c716d" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="28" y1="370" x2="872" y2="370" stroke="#d9d8ce" stroke-width="1"/>
+<text x="28" y="392" font-size="13" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="28" dy="0">Expensive ranking features and models only evaluate the top-1,000 candidates rather than the full index.</tspan></text>
+</svg>

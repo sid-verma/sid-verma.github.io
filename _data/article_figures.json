@@ -26,7 +26,7 @@
     "caption": "Learned representations replaced hand-crafted features across vision, language, games, and generative modeling.",
     "height": 480
   },
-  "mermaid:0453313992cddf93": {
+  "mermaid:5c3db7d169fd090b": {
     "kind": "mermaid",
     "post": "information-retrieval-key-concepts",
     "path": "/assets/diagrams/editorial/information-retrieval-key-concepts-1.svg",
@@ -35,23 +35,23 @@
     "caption": "Text normalization and index lookup narrow the search before a neural model re-ranks candidates.",
     "height": 460
   },
-  "mermaid:9898551fdb349f66": {
+  "mermaid:184c16dfbdf03346": {
     "kind": "mermaid",
     "post": "information-retrieval-key-concepts",
     "path": "/assets/diagrams/editorial/information-retrieval-key-concepts-2.svg",
-    "title": "Two retrieval signals, one ranked result",
-    "alt": "Two retrieval signals, one ranked result. Sparse and dense search find different candidates before fusion and a more expensive re-ranker.",
-    "caption": "Sparse and dense search find different candidates before fusion and a more expensive re-ranker.",
-    "height": 430
+    "title": "Multi-stage search pairs fast retrieval with learned ranking",
+    "alt": "Multi-stage search pairs fast retrieval with learned ranking. An inverted index narrows the corpus before feature extraction and a LambdaMART ranker order the top results.",
+    "caption": "An inverted index narrows the corpus before feature extraction and a LambdaMART ranker order the top results.",
+    "height": 410
   },
-  "mermaid:de3f5c8bee20994a": {
+  "mermaid:3ed0e5c0808b5cfe": {
     "kind": "mermaid",
     "post": "information-retrieval-key-concepts",
     "path": "/assets/diagrams/editorial/information-retrieval-key-concepts-3.svg",
-    "title": "Retrieval connects an answer to its evidence",
-    "alt": "Retrieval connects an answer to its evidence. Index documents, retrieve relevant passages, then condition generation on the retrieved context.",
-    "caption": "Index documents, retrieve relevant passages, then condition generation on the retrieved context.",
-    "height": 490
+    "title": "Offline IR evaluation forms an iterative feedback loop",
+    "alt": "Offline IR evaluation forms an iterative feedback loop. Fixed queries, documents, and human relevance judgments guide parameter and feature tuning.",
+    "caption": "Fixed queries, documents, and human relevance judgments guide parameter and feature tuning.",
+    "height": 420
   },
   "mermaid:64a5f0536c6a2367": {
     "kind": "mermaid",
