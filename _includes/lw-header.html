@@ -1,8 +1,9 @@
 {%- assign active_tab = site.data.navigation.main | first -%}
+{%- assign section_url = page.nav_section | default: page.url -%}
 {%- for item in site.data.navigation.main -%}
   {%- assign prefix_length = item.url | size -%}
-  {%- assign route_prefix = page.url | slice: 0, prefix_length -%}
-  {%- if page.url == item.url or item.url != '/' and route_prefix == item.url -%}
+  {%- assign route_prefix = section_url | slice: 0, prefix_length -%}
+  {%- if section_url == item.url or item.url != '/' and route_prefix == item.url -%}
     {%- assign active_tab = item -%}
     {%- break -%}
   {%- endif -%}

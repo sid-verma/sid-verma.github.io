@@ -1,0 +1,93 @@
+# Photographs on /pixels/, in display order.
+#
+# Each entry:
+#   src          image path (web-sized copy; ~2000px long edge, WebP or JPEG)
+#   width/height intrinsic pixel size of src (keeps the layout stable while loading)
+#   title        short title shown in captions
+#   place, year  shown after the title
+#   description  one or two sentences, shown in the List view and fullscreen
+#   alt          what the photograph shows, for screen readers
+#   placeholder  true for stand-in frames; remove once a real photograph replaces it
+#
+# The eight entries below are neutral stand-ins so the layout can be reviewed
+# before the real photographs are added.
+
+- src: /assets/images/pixels/placeholder-01.webp
+  width: 1067
+  height: 1600
+  title: Frame 01
+  place: Place
+  year: Year
+  description: Description to come.
+  alt: Placeholder frame 01, portrait
+  placeholder: true
+
+- src: /assets/images/pixels/placeholder-02.webp
+  width: 1600
+  height: 1067
+  title: Frame 02
+  place: Place
+  year: Year
+  description: Description to come.
+  alt: Placeholder frame 02, landscape
+  placeholder: true
+
+- src: /assets/images/pixels/placeholder-03.webp
+  width: 1280
+  height: 1600
+  title: Frame 03
+  place: Place
+  year: Year
+  description: Description to come.
+  alt: Placeholder frame 03, portrait
+  placeholder: true
+
+- src: /assets/images/pixels/placeholder-04.webp
+  width: 1067
+  height: 1600
+  title: Frame 04
+  place: Place
+  year: Year
+  description: Description to come.
+  alt: Placeholder frame 04, portrait
+  placeholder: true
+
+- src: /assets/images/pixels/placeholder-05.webp
+  width: 1600
+  height: 1067
+  title: Frame 05
+  place: Place
+  year: Year
+  description: Description to come.
+  alt: Placeholder frame 05, landscape
+  placeholder: true
+
+- src: /assets/images/pixels/placeholder-06.webp
+  width: 1400
+  height: 1400
+  title: Frame 06
+  place: Place
+  year: Year
+  description: Description to come.
+  alt: Placeholder frame 06, square
+  placeholder: true
+
+- src: /assets/images/pixels/placeholder-07.webp
+  width: 1067
+  height: 1600
+  title: Frame 07
+  place: Place
+  year: Year
+  description: Description to come.
+  alt: Placeholder frame 07, portrait
+  placeholder: true
+
+- src: /assets/images/pixels/placeholder-08.webp
+  width: 1600
+  height: 900
+  title: Frame 08
+  place: Place
+  year: Year
+  description: Description to come.
+  alt: Placeholder frame 08, wide landscape
+  placeholder: true
