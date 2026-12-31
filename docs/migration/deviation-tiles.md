@@ -8,6 +8,12 @@ Are.na links to the owner's verified signed-in profile, `https://www.are.na/sidd
 
 The original Jekyll Trivia icon and game URL remain in the data for the retained renderer. Optional `art` and `landing_url` fields select the current engraved image and guide in Astro. New entries need only their destination, image and provenance. External destinations are restricted to HTTPS by content validation.
 
+## Background movement
+
+The bottom-left globe has a vector surface aligned with the original engraving. Twelve meridians sweep across its visible hemisphere around fixed poles on a tilted axis, completing a rotation every 144 seconds. This replaces the previous flat-image rocking. The three feathered wave bands drift independently on 47-, 61- and 73-second cycles, with different directions and phase offsets. They reuse the existing local wallpaper; no animation library or client JavaScript is loaded.
+
+The pause checkbox has been removed. The shared background automatically stays static for reduced-motion preferences and at mobile widths. Browser regression coverage advances the animations deterministically, checks that the globe's poles remain fixed while its meridians move, verifies the independent wave speeds and unchanged foreground geometry, and checks the static fallbacks.
+
 ## Pixels artwork
 
 `assets/images/deviations/pixels-camera.webp` is a transparent 1536 × 1024 camera illustration generated with the built-in image tool and encoded as WebP without changing its dimensions or alpha channel. The existing Trivia engraving was a style reference only. The original generated PNG remains under the generator's normal output directory.
