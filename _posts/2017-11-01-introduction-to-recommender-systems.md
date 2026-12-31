@@ -498,15 +498,15 @@ Recommender systems connect to almost every ML discipline:
 ## References and Further Exploration
 
 ### Foundational Papers
-- Koren, Bell & Volinsky, "Matrix Factorization Techniques for Recommender Systems" (IEEE Computer, 2009)
-- Hu, Koren & Volinsky, "Collaborative Filtering for Implicit Feedback Datasets" (ICDM 2008)
-- Rendle et al., "BPR: Bayesian Personalized Ranking from Implicit Feedback" (UAI 2009)
-- Covington et al., "Deep Neural Networks for YouTube Recommendations" (RecSys 2016)
+- Koren, Bell & Volinsky, ["Matrix Factorization Techniques for Recommender Systems"](https://doi.org/10.1109/MC.2009.263) (IEEE Computer, 2009)
+- Hu, Koren & Volinsky, ["Collaborative Filtering for Implicit Feedback Datasets"](https://doi.org/10.1109/ICDM.2008.22) (ICDM 2008)
+- Rendle et al., ["BPR: Bayesian Personalized Ranking from Implicit Feedback"](https://arxiv.org/abs/1205.2618) (UAI 2009)
+- Covington et al., ["Deep Neural Networks for YouTube Recommendations"](https://doi.org/10.1145/2959100.2959190) (RecSys 2016)
 
 ### Modern Approaches
-- He et al., "Neural Collaborative Filtering" (WWW 2017)
-- Kang & McAuley, "Self-Attentive Sequential Recommendation" (ICDM 2018) — SASRec
-- Sun et al., "BERT4Rec: Sequential Recommendation with Transformers" (CIKM 2019)
+- He et al., ["Neural Collaborative Filtering"](https://doi.org/10.1145/3038912.3052569) (WWW 2017)
+- Kang & McAuley, ["Self-Attentive Sequential Recommendation"](https://doi.org/10.1109/ICDM.2018.00035) (ICDM 2018) — SASRec
+- Sun et al., ["BERT4Rec: Sequential Recommendation with Transformers"](https://doi.org/10.1145/3357384.3357895) (CIKM 2019)
 
 ### Practical Resources
 - [Implicit](https://github.com/benfred/implicit) — Fast ALS for implicit feedback

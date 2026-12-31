@@ -269,6 +269,6 @@ Incrementality is the true measure of marketing effectiveness. Key takeaways:
 - True iCPA usually much higher than attributed CPA
 
 **Further Reading**:
-- Google's "Marketing Incrementality" whitepaper
-- Facebook's "Conversion Lift" documentation
-- Lewis & Rao, "The Unfavorable Economics of Measuring the Returns to Advertising"
+- Google's ["Marketing Incrementality" whitepaper](https://business.google.com/us/think/measurement/incrementality-testing/)
+- Facebook's ["Conversion Lift" documentation](https://www.facebook.com/business/help/221353413010930)
+- Lewis & Rao, ["The Unfavorable Economics of Measuring the Returns to Advertising"](https://doi.org/10.1093/qje/qjv023)

@@ -301,19 +301,19 @@ As much as classic IR feels battle-tested, a few tensions stand out:
 
 ## References
 
-- Bush, V. (1945). "As We May Think." *The Atlantic Monthly*.
-- Rocchio, J. J. (1971). "Relevance Feedback in Information Retrieval." In *The SMART Retrieval System*.
-- Salton, G., Wong, A., & Yang, C. S. (1975). "A Vector Space Model for Automatic Indexing." *Communications of the ACM*.
-- Robertson, S. E., & Spärck Jones, K. (1976). "Relevance Weighting of Search Terms." *Journal of the American Society for Information Science*.
-- Deerwester, S., et al. (1990). "Indexing by Latent Semantic Analysis." *JASIS*.
-- Page, L., Brin, S., Motwani, R., & Winograd, T. (1999). "The PageRank Citation Ranking: Bringing Order to the Web." Stanford InfoLab.
-- Burges, C., et al. (2005). "Learning to Rank Using Gradient Descent" (RankNet). *ICML*.
-- Burges, C., Ragno, R., & Le, Q. (2006). "Learning to Rank with Nonsmooth Cost Functions" (LambdaRank). *NIPS*.
-- Manning, C. D., Raghavan, P., & Schütze, H. (2008). *Introduction to Information Retrieval*. Cambridge University Press.
-- Croft, W. B., Metzler, D., & Strohman, T. (2009). *Search Engines: Information Retrieval in Practice*. Addison-Wesley.
-- Wu, Q., Burges, C. J. C., Svore, K. M., & Gao, J. (2010). "Adapting Boosting for Information Retrieval Measures" (LambdaMART). *Information Retrieval*.
-- Mikolov, T., Chen, K., Corrado, G., & Dean, J. (2013). "Efficient Estimation of Word Representations in Vector Space" (Word2Vec). arXiv:1301.3781.
-- Huang, P.-S., et al. (2013). "Learning Deep Structured Semantic Models for Web Search using Clickthrough Data" (DSSM). *CIKM*.
-- Pennington, J., Socher, R., & Manning, C. D. (2014). "GloVe: Global Vectors for Word Representation." *EMNLP*.
-- Kusner, M. J., et al. (2015). "From Word Embeddings To Document Distances" (WMD). *ICML*.
-- Guo, J., Fan, Y., Ai, Q., & Croft, W. B. (2016). "A Deep Relevance Matching Model for Ad-hoc Retrieval" (DRMM). *CIKM*.
+- Bush, V. (1945). ["As We May Think."](https://www.theatlantic.com/magazine/archive/1945/07/as-we-may-think/303881/) *The Atlantic Monthly*.
+- Rocchio, J. J. (1971). "Relevance Feedback in Information Retrieval." In [*The SMART Retrieval System*](https://archive.org/details/smartretrievalsy0000salt).
+- Salton, G., Wong, A., & Yang, C. S. (1975). ["A Vector Space Model for Automatic Indexing."](https://doi.org/10.1145/361219.361220) *Communications of the ACM*.
+- Robertson, S. E., & Spärck Jones, K. (1976). ["Relevance Weighting of Search Terms."](https://doi.org/10.1002/asi.4630270302) *Journal of the American Society for Information Science*.
+- Deerwester, S., et al. (1990). ["Indexing by Latent Semantic Analysis."](https://doi.org/10.1002/(SICI)1097-4571(199009)41:6%3C391::AID-ASI1%3E3.0.CO;2-9) *JASIS*.
+- Page, L., Brin, S., Motwani, R., & Winograd, T. (1999). ["The PageRank Citation Ranking: Bringing Order to the Web."](http://ilpubs.stanford.edu:8090/422/) Stanford InfoLab.
+- Burges, C., et al. (2005). ["Learning to Rank Using Gradient Descent"](https://doi.org/10.1145/1102351.1102363) (RankNet). *ICML*.
+- Burges, C., Ragno, R., & Le, Q. (2006). ["Learning to Rank with Nonsmooth Cost Functions"](https://proceedings.neurips.cc/paper/2006/hash/af44c4c56f385c43f2529f9b1b018f6a-Abstract.html) (LambdaRank). *NIPS*.
+- Manning, C. D., Raghavan, P., & Schütze, H. (2008). [*Introduction to Information Retrieval*](https://nlp.stanford.edu/IR-book/). Cambridge University Press.
+- Croft, W. B., Metzler, D., & Strohman, T. (2009). [*Search Engines: Information Retrieval in Practice*](https://ciir.cs.umass.edu/irbook/). Addison-Wesley.
+- Wu, Q., Burges, C. J. C., Svore, K. M., & Gao, J. (2010). ["Adapting Boosting for Information Retrieval Measures"](https://doi.org/10.1007/s10791-009-9112-1) (LambdaMART). *Information Retrieval*.
+- Mikolov, T., Chen, K., Corrado, G., & Dean, J. (2013). ["Efficient Estimation of Word Representations in Vector Space"](https://arxiv.org/abs/1301.3781) (Word2Vec). arXiv:1301.3781.
+- Huang, P.-S., et al. (2013). ["Learning Deep Structured Semantic Models for Web Search using Clickthrough Data"](https://doi.org/10.1145/2505515.2505665) (DSSM). *CIKM*.
+- Pennington, J., Socher, R., & Manning, C. D. (2014). ["GloVe: Global Vectors for Word Representation."](https://aclanthology.org/D14-1162/) *EMNLP*.
+- Kusner, M. J., et al. (2015). ["From Word Embeddings To Document Distances"](https://proceedings.mlr.press/v37/kusnerb15.html) (WMD). *ICML*.
+- Guo, J., Fan, Y., Ai, Q., & Croft, W. B. (2016). ["A Deep Relevance Matching Model for Ad-hoc Retrieval"](https://doi.org/10.1145/2983323.2983769) (DRMM). *CIKM*.

@@ -226,7 +226,7 @@ Difference-in-Differences estimates causal effects by comparing changes across g
 - Modern methods handle staggered adoption better than two-way fixed effects
 
 **Further Reading**:
-- Cunningham, *Causal Inference: The Mixtape*, Chapter on DiD
-- Angrist & Pischke, *Mostly Harmless Econometrics*, Chapter 5
-- Roth et al., "What's Trending in Difference-in-Differences?" (2023)
-- Goodman-Bacon, "Difference-in-Differences with Variation in Treatment Timing"
+- Cunningham, *Causal Inference: The Mixtape*, [Chapter on DiD](https://mixtape.scunning.com/09-difference_in_differences)
+- Angrist & Pischke, [*Mostly Harmless Econometrics*](https://press.princeton.edu/books/paperback/9780691120355/mostly-harmless-econometrics), Chapter 5
+- Roth et al., ["What's Trending in Difference-in-Differences?"](https://doi.org/10.1016/j.jeconom.2023.03.008) (2023)
+- Goodman-Bacon, ["Difference-in-Differences with Variation in Treatment Timing"](https://doi.org/10.1016/j.jeconom.2021.03.014)

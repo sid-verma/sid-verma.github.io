@@ -25,15 +25,15 @@ This post is a living curriculum for engineers who want to specialize in **Agent
 
 If you only read 5 papers, read these using a [Deep Research Agent](/posts/deep-research-agents/):
 
-1. **ReAct: Synergizing Reasoning and Acting in Language Models** (Yao et al., 2022)
+1. **[ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629)** (Yao et al., 2022)
    - *Why*: The "Hello World" of agent loops.
-2. **Toolformer: Language Models Can Teach Themselves to Use Tools** (Schick et al., 2023)
+2. **[Toolformer: Language Models Can Teach Themselves to Use Tools](https://arxiv.org/abs/2302.04761)** (Schick et al., 2023)
    - *Why*: How to train models to emit API calls naturally.
-3. **Generative Agents: Interactive Simulacra of Human Behavior** (Park et al., 2023)
+3. **[Generative Agents: Interactive Simulacra of Human Behavior](https://arxiv.org/abs/2304.03442)** (Park et al., 2023)
    - *Why*: The "Stanford Town" paper. Demonstrates memory, reflection, and social dynamics.
-4. **Voyager: An Open-Ended Embodied Agent with Large Language Models** (Wang et al., 2023)
+4. **[Voyager: An Open-Ended Embodied Agent with Large Language Models](https://arxiv.org/abs/2305.16291)** (Wang et al., 2023)
    - *Why*: Shows how agents can write their own code skills to solve Minecraft.
-5. **Reflexion: Language Agents with Verbal Reinforcement Learning** (Shinn et al., 2023)
+5. **[Reflexion: Language Agents with Verbal Reinforcement Learning](https://arxiv.org/abs/2303.11366)** (Shinn et al., 2023)
    - *Why*: Self-correction loops. "Wait, I made a mistake, let me fix it."
 
 ---

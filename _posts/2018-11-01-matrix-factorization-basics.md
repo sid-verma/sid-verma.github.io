@@ -225,6 +225,6 @@ Matrix factorization uncovers latent structure in sparse data. Key takeaways:
 - Add biases and regularization for better predictions
 
 **Further Reading**:
-- Koren, Bell & Volinsky, "Matrix Factorization Techniques for Recommender Systems"
-- Hu, Koren & Volinsky, "Collaborative Filtering for Implicit Feedback Datasets"
-- Lee & Seung, "Algorithms for Non-negative Matrix Factorization"
+- Koren, Bell & Volinsky, ["Matrix Factorization Techniques for Recommender Systems"](https://doi.org/10.1109/MC.2009.263)
+- Hu, Koren & Volinsky, ["Collaborative Filtering for Implicit Feedback Datasets"](https://doi.org/10.1109/ICDM.2008.22)
+- Lee & Seung, ["Algorithms for Non-negative Matrix Factorization"](https://proceedings.neurips.cc/paper_files/paper/2000/hash/f9d1152547c0bde01830b7e8bd60024c-Abstract.html)

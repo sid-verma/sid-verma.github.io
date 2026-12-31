@@ -262,6 +262,6 @@ Simple ML systems outperform complex ones more often than not. Key takeaways:
 - Design for failure and iteration speed
 
 **Further Reading**:
-- Sculley et al., "Hidden Technical Debt in Machine Learning Systems" (NIPS 2015)
-- Polyzotis et al., "Data Management Challenges in Production Machine Learning"
-- Google's "Rules of Machine Learning"
+- Sculley et al., ["Hidden Technical Debt in Machine Learning Systems"](https://papers.nips.cc/paper_files/paper/2015/hash/86df7dcfd896fcaf2674f757a2463eba-Abstract.html) (NIPS 2015)
+- Polyzotis et al., ["Data Management Challenges in Production Machine Learning"](https://doi.org/10.1145/3035918.3054782)
+- Google's ["Rules of Machine Learning"](https://developers.google.com/machine-learning/guides/rules-of-ml)

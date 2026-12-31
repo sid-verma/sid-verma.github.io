@@ -232,7 +232,7 @@ Customer Lifetime Value guides acquisition, retention, and resource allocation. 
 - Always consider CAC alongside LTV for decision-making
 
 **Further Reading**:
-- Fader, Hardie & Lee, "Counting Your Customers" (2005)
-- Fader & Hardie, "The Gamma-Gamma Model of Monetary Value" (2013)
-- lifetimes Python library documentation
-- McCarthy & Winer, "Valuing Customer Lifetime Value" (HBR)
+- Fader, Hardie & Lee, ["Counting Your Customers" the Easy Way](https://doi.org/10.1287/mksc.1040.0098) (2005)
+- Fader & Hardie, ["The Gamma-Gamma Model of Monetary Value"](https://www.brucehardie.com/notes/025/gamma_gamma.pdf) (2013)
+- [lifetimes](https://lifetimes.readthedocs.io/en/latest/) Python library documentation
+- McCarthy & Fader, ["How to Value a Company by Analyzing Its Customers"](https://hbr.org/2020/01/how-to-value-a-company-by-analyzing-its-customers) (HBR, 2020)

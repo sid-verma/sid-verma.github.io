@@ -252,6 +252,6 @@ Tree-based ranking with lambda gradients remains highly competitive. Key takeawa
 - Combine with neural embeddings for best results
 
 **Further Reading**:
-- Burges, "From RankNet to LambdaRank to LambdaMART" (2010)
-- Ke et al., "LightGBM: A Highly Efficient Gradient Boosting Decision Tree"
-- Wu et al., "Turning Clicks to Purchases: Revenue Optimization for Product Search"
+- Burges, ["From RankNet to LambdaRank to LambdaMART"](https://www.microsoft.com/en-us/research/publication/from-ranknet-to-lambdarank-to-lambdamart-an-overview/) (2010)
+- Ke et al., ["LightGBM: A Highly Efficient Gradient Boosting Decision Tree"](https://papers.nips.cc/paper_files/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html)
+- Wu et al., ["Turning Clicks into Purchases: Revenue Optimization for Product Search in E-Commerce"](https://doi.org/10.1145/3209978.3209993)

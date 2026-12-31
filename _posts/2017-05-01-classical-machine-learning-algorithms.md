@@ -509,30 +509,30 @@ The percentages vary by domain, but the pattern holds: **simplicity wins in prod
 ## References and Further Exploration
 
 ### Foundational Texts
-- Hastie, Tibshirani & Friedman, *The Elements of Statistical Learning* — [Free online](https://hastie.su.domains/ElemStatLearn/)
-- James et al., *An Introduction to Statistical Learning* — [Free online](https://www.statlearning.com/)
-- Breiman, "Statistical Modeling: The Two Cultures" (2001) — Essential reading on philosophy
+- Hastie, Tibshirani & Friedman, [*The Elements of Statistical Learning*](https://hastie.su.domains/ElemStatLearn/) — free online
+- James et al., [*An Introduction to Statistical Learning*](https://www.statlearning.com/) — free online
+- Breiman, ["Statistical Modeling: The Two Cultures"](https://doi.org/10.1214/ss/1009213726) (2001) — Essential reading on philosophy
 
 ### Seminal Papers
-- Breiman, "Random Forests" (2001) — [Original paper](https://link.springer.com/article/10.1023/A:1010933404324)
-- Cortes & Vapnik, "Support-Vector Networks" (1995)
-- Chen & Guestrin, "XGBoost: A Scalable Tree Boosting System" (2016) — [arXiv](https://arxiv.org/abs/1603.02754)
-- Ke et al., "LightGBM: A Highly Efficient Gradient Boosting Framework" (2017)
-- Prokhorenkova et al., "CatBoost: Unbiased Boosting with Categorical Features" (2018) — [arXiv](https://arxiv.org/abs/1706.09516)
-- Grinsztajn, Oyallon & Varoquaux, "Why do tree-based models still outperform deep learning on typical tabular data?" (2022) — [NeurIPS](https://proceedings.neurips.cc/paper_files/paper/2022/hash/0378c7692da36807a0eefb32a78c8fce-Abstract-Conference.html)
+- Breiman, ["Random Forests"](https://doi.org/10.1023/A:1010933404324) (2001)
+- Cortes & Vapnik, ["Support-Vector Networks"](https://doi.org/10.1007/BF00994018) (1995)
+- Chen & Guestrin, ["XGBoost: A Scalable Tree Boosting System"](https://doi.org/10.1145/2939672.2939785) (2016)
+- Ke et al., ["LightGBM: A Highly Efficient Gradient Boosting Decision Tree"](https://proceedings.neurips.cc/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html) (2017)
+- Prokhorenkova et al., ["CatBoost: Unbiased Boosting with Categorical Features"](https://proceedings.neurips.cc/paper/2018/hash/14491b756b3a51daac41c24863285549-Abstract.html) (2018)
+- Grinsztajn, Oyallon & Varoquaux, ["Why do tree-based models still outperform deep learning on typical tabular data?"](https://proceedings.neurips.cc/paper_files/paper/2022/hash/0378c7692da36807bdec87ab043cdadc-Abstract-Datasets_and_Benchmarks.html) (2022)
 
 ### The Tabular Frontier
-- Bischl et al., "OpenML Benchmarking Suites" (2021) — [arXiv](https://arxiv.org/abs/1708.03731)
-- McElfresh et al., "When Do Neural Nets Outperform Boosted Trees on Tabular Data?" (2023) — [arXiv](https://arxiv.org/abs/2305.02997)
-- Holzmüller, Grinsztajn & Steinwart, "Better by Default: Strong Pre-Tuned MLPs and Boosted Trees on Tabular Data" (2024) — [arXiv](https://arxiv.org/abs/2407.04491)
-- Hollmann et al., "Accurate Predictions on Small Data with a Tabular Foundation Model" (2025) — [*Nature*](https://www.nature.com/articles/s41586-024-08328-6)
-- Erickson et al., "TabArena: A Living Benchmark for Machine Learning on Tabular Data" (2025) — [arXiv](https://arxiv.org/abs/2506.16791)
-- Grinsztajn et al., "TabPFN-2.5: Advancing the State of the Art in Tabular Foundation Models" (2025) — [arXiv](https://arxiv.org/abs/2511.08667)
+- Bischl et al., ["OpenML Benchmarking Suites"](https://arxiv.org/abs/1708.03731) (2021)
+- McElfresh et al., ["When Do Neural Nets Outperform Boosted Trees on Tabular Data?"](https://arxiv.org/abs/2305.02997) (2023)
+- Holzmüller, Grinsztajn & Steinwart, ["Better by Default: Strong Pre-Tuned MLPs and Boosted Trees on Tabular Data"](https://arxiv.org/abs/2407.04491) (2024)
+- Hollmann et al., ["Accurate Predictions on Small Data with a Tabular Foundation Model"](https://doi.org/10.1038/s41586-024-08328-6) (2025) — *Nature*
+- Erickson et al., ["TabArena: A Living Benchmark for Machine Learning on Tabular Data"](https://arxiv.org/abs/2506.16791) (2025)
+- Grinsztajn et al., ["TabPFN-2.5: Advancing the State of the Art in Tabular Foundation Models"](https://arxiv.org/abs/2511.08667) (2025)
 
 ### Practical Resources
-- scikit-learn documentation and tutorials
-- XGBoost, LightGBM, CatBoost documentation
-- Kaggle competition kernels (real-world feature engineering)
+- [scikit-learn documentation and tutorials](https://scikit-learn.org/stable/)
+- [XGBoost](https://xgboost.readthedocs.io/), [LightGBM](https://lightgbm.readthedocs.io/), [CatBoost](https://catboost.ai/docs/) documentation
+- [Kaggle competition kernels](https://www.kaggle.com/code) (real-world feature engineering)
 
 ---
 

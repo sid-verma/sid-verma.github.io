@@ -205,6 +205,6 @@ IR has evolved from Boolean matching to neural semantic understanding. Key takea
 - Hybrid approaches (BM25 + dense + reranking) offer best of both worlds
 
 **Further Reading**:
-- Lin et al., "Pretrained Transformers for Text Ranking: BERT and Beyond"
-- Karpukhin et al., "Dense Passage Retrieval for Open-Domain Question Answering"
-- Khattab & Zaharia, "ColBERT: Efficient and Effective Passage Search"
+- Lin et al., ["Pretrained Transformers for Text Ranking: BERT and Beyond"](https://doi.org/10.1007/978-3-031-02181-7)
+- Karpukhin et al., ["Dense Passage Retrieval for Open-Domain Question Answering"](https://aclanthology.org/2020.emnlp-main.550/)
+- Khattab & Zaharia, ["ColBERT: Efficient and Effective Passage Search"](https://doi.org/10.1145/3397271.3401075)

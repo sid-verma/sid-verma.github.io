@@ -253,6 +253,6 @@ Causal discovery attempts to learn causal structure from data. Key takeaways:
 - Can only learn up to equivalence class from observational data
 
 **Further Reading**:
-- Spirtes, Glymour & Scheines, *Causation, Prediction, and Search*
-- Peters, Janzing & Schölkopf, *Elements of Causal Inference*
-- Causal Discovery Toolbox (CDT) Python library
+- Spirtes, Glymour & Scheines, [*Causation, Prediction, and Search*](https://doi.org/10.7551/mitpress/1754.001.0001)
+- Peters, Janzing & Schölkopf, [*Elements of Causal Inference*](https://mitpress.mit.edu/9780262037310/elements-of-causal-inference/)
+- [Causal Discovery Toolbox (CDT)](https://github.com/FenTechSolutions/CausalDiscoveryToolbox) Python library

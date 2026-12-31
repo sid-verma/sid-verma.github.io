@@ -250,6 +250,6 @@ Neural rankers capture semantic relevance beyond lexical matching. Key takeaways
 - Late interaction (ColBERT) balances quality and efficiency
 
 **Further Reading**:
-- Nogueira & Cho, "Passage Re-ranking with BERT"
-- Khattab & Zaharia, "ColBERT: Efficient and Effective Passage Search"
-- Hofstätter et al., "Efficiently Teaching an Effective Dense Retriever with Balanced Topic Aware Sampling"
+- Nogueira & Cho, ["Passage Re-ranking with BERT"](https://arxiv.org/abs/1901.04085)
+- Khattab & Zaharia, ["ColBERT: Efficient and Effective Passage Search"](https://doi.org/10.1145/3397271.3401075)
+- Hofstätter et al., ["Efficiently Teaching an Effective Dense Retriever with Balanced Topic Aware Sampling"](https://doi.org/10.1145/3404835.3462891)

@@ -201,7 +201,7 @@ Causal inference moves beyond prediction to understand what actually changes out
 - Always be explicit about identification assumptions
 
 **Further Reading**:
-- Angrist & Pischke, *Mostly Harmless Econometrics*
-- Imbens & Rubin, *Causal Inference for Statistics, Social, and Biomedical Sciences*
-- Cunningham, *Causal Inference: The Mixtape* (free online)
-- Hernán & Robins, *Causal Inference: What If* (free online)
+- Angrist & Pischke, [*Mostly Harmless Econometrics*](https://press.princeton.edu/books/paperback/9780691120355/mostly-harmless-econometrics)
+- Imbens & Rubin, [*Causal Inference for Statistics, Social, and Biomedical Sciences*](https://doi.org/10.1017/CBO9781139025751)
+- Cunningham, [*Causal Inference: The Mixtape*](https://mixtape.scunning.com/) (free online)
+- Hernán & Robins, [*Causal Inference: What If*](https://miguelhernan.org/whatifbook) (free online)

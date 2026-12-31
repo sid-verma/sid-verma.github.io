@@ -299,6 +299,6 @@ ML platforms enable reliable, scalable ML operations. Key takeaways:
 - Automation and self-service accelerate iteration
 
 **Further Reading**:
-- Uber's Michelangelo, Airbnb's Bighead, Spotify's ML platform papers
-- Feast feature store documentation
-- MLflow, Kubeflow documentation
+- Uber's [Michelangelo](https://www.uber.com/blog/michelangelo-machine-learning-platform/), Airbnb's [Bighead](https://www.youtube.com/watch?v=yBiyT1azwtQ), Spotify's [ML platform](https://engineering.atspotify.com/2019/12/the-winding-road-to-better-machine-learning-infrastructure-through-tensorflow-extended-and-kubeflow) papers
+- [Feast feature store documentation](https://docs.feast.dev/)
+- [MLflow](https://mlflow.org/docs/latest/), [Kubeflow](https://www.kubeflow.org/docs/) documentation
