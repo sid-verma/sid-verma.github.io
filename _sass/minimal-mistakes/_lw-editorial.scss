@@ -80,8 +80,6 @@ body::before {
 .page__content h3 { font-size: 1.3rem; }
 .page__content img { height: auto; }
 .lw-post-tags .lw-tag-chip { min-height: 30px; font-weight: 400; }
-.lw-reader { background: transparent; }
-.lw-reader__icon[hidden] { display: none; }
 @media (max-width: 899px) {
   .lw-shell { padding-top: 1.3rem; }
   .lw-right-rail { border-top: 1px solid var(--border); padding-top: 1.5rem; }

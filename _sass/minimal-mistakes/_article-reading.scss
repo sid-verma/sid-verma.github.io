@@ -74,9 +74,7 @@
     margin-block-end: .75rem;
   }
 
-  .page__meta,
-  .lw-reader,
-  .lw-reader button { font-family: var(--article-interface); }
+  .page__meta { font-family: var(--article-interface); }
 
   .page__content {
     font: 400 16px/1.6 var(--reading-font);

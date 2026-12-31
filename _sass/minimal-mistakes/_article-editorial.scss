@@ -2,29 +2,15 @@
   .sequence-article__topic { text-align: center; }
   .article-columns__main > header > :is(.page__meta, .lw-post-tags) { justify-content: center; text-align: center; }
 
-  // One quiet line for listening and sequence/archive navigation.
+  // One quiet line for sequence/archive navigation. Listening is handled by the ResponsiveVoice player.
   .article-utility {
     display: flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 4px 14px;
     margin: 10px 0 0; padding: 0; border: 0; min-inline-size: 0;
     color: var(--text-secondary); font: 500 11px/1.4 var(--article-interface); letter-spacing: .02em;
   }
-  .article-utility .lw-reader { display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 0; border: 0; background: none; font: inherit; }
-  .article-utility :is(.lw-reader__button, .lw-reader__icon) {
-    display: inline-flex; align-items: center; gap: 5px; min-block-size: 24px; inline-size: auto; padding: 0 2px;
-    border: 0; border-radius: 0; background: none; box-shadow: none; color: inherit; font: inherit; cursor: pointer;
-  }
-  .article-utility .lw-reader__button i, .article-utility .lw-reader__icon i { font-size: 9px; }
-  .article-utility :is(.lw-reader__button, .lw-reader__icon, a):is(:hover, :focus-visible) { color: var(--accent); }
-  .article-utility :is(button, a, input):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .article-utility .lw-reader__icon[hidden] { display: none; }
-  .article-utility input.lw-reader__rate {
-    inline-size: 52px; block-size: 24px; min-block-size: 24px; margin: 0; padding: 0;
-    border: 0; border-radius: 0; background: none; box-shadow: none; accent-color: var(--text-secondary); cursor: pointer;
-  }
-  .article-utility .lw-reader__status { min-inline-size: 0; font: inherit; font-variant-numeric: tabular-nums; }
-  .article-utility .lw-reader__status:empty { display: none; }
+  .article-utility a:is(:hover, :focus-visible) { color: var(--accent); }
+  .article-utility a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .article-utility__nav { display: inline-flex; align-items: center; gap: 12px; min-inline-size: 0; white-space: nowrap; }
-  .article-utility__nav::before { content: ''; inline-size: 1px; block-size: 10px; margin-inline-end: 2px; background: var(--border); }
   .article-utility__position { overflow: hidden; text-overflow: ellipsis; text-transform: uppercase; letter-spacing: .06em; }
   .article-utility__nav a { display: inline-flex; align-items: center; gap: 4px; min-block-size: 24px; color: inherit; font-weight: 600; text-decoration: none; }
   .article-tools { min-inline-size: 0; }
