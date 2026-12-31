@@ -3,7 +3,7 @@
 
   .page__content > :is(.article-code, .highlighter-rouge, pre, figure, .article-figure) {
     inline-size: 100%;
-    margin-block: clamp(1.5rem, 4vw, 2.15rem);
+    margin-block: 1rem;
   }
 
   .page__content .article-code,

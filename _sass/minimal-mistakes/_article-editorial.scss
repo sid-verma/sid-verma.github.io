@@ -1,7 +1,32 @@
 .layout--article {
   .sequence-article__topic { text-align: center; }
   .article-columns__main > header > :is(.page__meta, .lw-post-tags) { justify-content: center; text-align: center; }
-  .article-columns__main > header > .lw-reader { justify-content: center; }
+
+  // One quiet line for listening and sequence/archive navigation.
+  .article-utility {
+    display: flex; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 4px 14px;
+    margin: 10px 0 0; padding: 0; border: 0; min-inline-size: 0;
+    color: var(--text-secondary); font: 500 11px/1.4 var(--article-interface); letter-spacing: .02em;
+  }
+  .article-utility .lw-reader { display: inline-flex; align-items: center; gap: 6px; margin: 0; padding: 0; border: 0; background: none; font: inherit; }
+  .article-utility :is(.lw-reader__button, .lw-reader__icon) {
+    display: inline-flex; align-items: center; gap: 5px; min-block-size: 24px; inline-size: auto; padding: 0 2px;
+    border: 0; border-radius: 0; background: none; box-shadow: none; color: inherit; font: inherit; cursor: pointer;
+  }
+  .article-utility .lw-reader__button i, .article-utility .lw-reader__icon i { font-size: 9px; }
+  .article-utility :is(.lw-reader__button, .lw-reader__icon, a):is(:hover, :focus-visible) { color: var(--accent); }
+  .article-utility :is(button, a, input):focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .article-utility .lw-reader__icon[hidden] { display: none; }
+  .article-utility input.lw-reader__rate {
+    inline-size: 52px; block-size: 24px; min-block-size: 24px; margin: 0; padding: 0;
+    border: 0; border-radius: 0; background: none; box-shadow: none; accent-color: var(--text-secondary); cursor: pointer;
+  }
+  .article-utility .lw-reader__status { min-inline-size: 0; font: inherit; font-variant-numeric: tabular-nums; }
+  .article-utility .lw-reader__status:empty { display: none; }
+  .article-utility__nav { display: inline-flex; align-items: center; gap: 12px; min-inline-size: 0; white-space: nowrap; }
+  .article-utility__nav::before { content: ''; inline-size: 1px; block-size: 10px; margin-inline-end: 2px; background: var(--border); }
+  .article-utility__position { overflow: hidden; text-overflow: ellipsis; text-transform: uppercase; letter-spacing: .06em; }
+  .article-utility__nav a { display: inline-flex; align-items: center; gap: 4px; min-block-size: 24px; color: inherit; font-weight: 600; text-decoration: none; }
   .article-tools { min-inline-size: 0; }
   .article-tools section { margin: 0 0 32px; }
   .article-tools h2 {
@@ -44,8 +69,8 @@
   .article-citation h3 { font: 13px var(--editorial-heading-sans); }
 
   .page__content .article-figure {
-    border: 0; border-block: 1px solid var(--border); border-radius: 0;
-    padding: 18px 0 16px; margin-block: 36px;
+    border: 0; border-radius: 0;
+    padding: 0; margin-block: 1.25rem;
     background: transparent;
   }
   .article-figure__canvas { background: #faf9f5; position: relative; border: 0; border-radius: 0; }
@@ -60,29 +85,31 @@
     background: #faf9f5; color: #242824; font: 20px/1 system-ui;
   }
   .page__content .article-figure figcaption {
-    margin: 14px 0 0; color: var(--text-secondary);
-    font: 400 14px/1.5 var(--editorial-serif);
+    margin: 10px 0 0; color: var(--text-secondary);
+    font: 400 13px/1.5 var(--editorial-serif);
   }
   .figure-number { color: var(--text-primary); font-weight: 600; }
-  .article-supplements { margin-block: 56px 32px; }
+
+  // References and further reading: compact rows, light rules.
+  .article-supplements { margin-block: 1.75rem 0; }
   .article-disclosure { border-block-start: 1px solid var(--border); }
   .article-disclosure:last-child { border-block-end: 1px solid var(--border); }
   .article-disclosure > summary {
-    display: flex; align-items: center; gap: 16px; min-block-size: 80px;
-    padding-block: 20px; cursor: pointer; list-style: none;
+    display: flex; align-items: center; gap: 12px; min-block-size: 44px;
+    padding-block: 6px; cursor: pointer; list-style: none;
   }
-  .page__content .article-disclosure > summary h2 { flex: 1; min-inline-size: 0; margin: 0; font: 400 26px/1.25 var(--editorial-serif); }
-  .article-disclosure__count { font: 11px/1.5 var(--code-font); text-transform: uppercase; color: var(--text-secondary); white-space: nowrap; }
+  .page__content .article-disclosure > summary h2 { flex: 1; min-inline-size: 0; margin: 0; font: 400 19px/1.3 var(--editorial-serif); }
+  .article-disclosure__count { font: 10px/1.5 var(--code-font); text-transform: uppercase; color: var(--text-secondary); white-space: nowrap; }
   .article-disclosure__mark { position: relative; flex: 0 0 16px; inline-size: 16px; block-size: 16px; }
   .article-disclosure__mark::before, .article-disclosure__mark::after { content: ''; position: absolute; background: currentColor; }
   .article-disclosure__mark::before { inset: 7px 1px auto; block-size: 1px; }
   .article-disclosure__mark::after { inset: 1px auto 1px 7px; inline-size: 1px; }
   details[open] > summary > .article-disclosure__mark::after { display: none; }
-  .article-disclosure__body { padding-block: 4px 24px; }
+  .article-disclosure__body { padding-block: 2px 14px; font-size: 15px; }
   .article-question { border-block-start: 1px solid var(--border); }
-  .article-question > summary { display: flex; gap: 16px; align-items: baseline; padding-block: 20px; cursor: pointer; list-style: none; }
+  .article-question > summary { display: flex; gap: 12px; align-items: baseline; padding-block: 10px; cursor: pointer; list-style: none; }
   .article-question__number { color: var(--text-secondary); font: 12px/1.5 var(--code-font); }
-  .page__content .article-question > summary h3 { flex: 1; font: 400 19px/1.45 var(--editorial-serif); margin: 0; }
+  .page__content .article-question > summary h3 { flex: 1; font: 400 17px/1.45 var(--editorial-serif); margin: 0; }
   .article-question > div { padding-inline-start: 32px; }
   :is(.article-question, .article-disclosure) > summary::-webkit-details-marker { display: none; }
   :is(.article-question, .article-disclosure) > summary:hover { color: var(--accent); }
@@ -100,7 +127,7 @@
     .article-tools { grid-template-columns: 1fr; gap: 0; }
     .article-tools > section { margin-block-end: 24px; }
     .article-disclosure > summary { gap: 10px; }
-    .page__content .article-disclosure > summary h2 { font-size: 23px; }
+    .page__content .article-disclosure > summary h2 { font-size: 18px; }
     .article-disclosure__count { font-size: 10px; white-space: normal; max-inline-size: 48px; }
   }
 }

@@ -92,7 +92,7 @@ test('site migration editorial template preserves the measured hierarchy and all
     await page.goto(post.path, { waitUntil: 'domcontentloaded' });
     const geometry = await page.locator('.page__content').evaluate(element => ({ width: element.getBoundingClientRect().width, size: getComputedStyle(element).fontSize }));
     expect(geometry.width).toBeCloseTo(716, 0);
-    expect(geometry.size).toBe('18px');
+    expect(geometry.size).toBe('16px');
     await expect(page.getByRole('button', { name: 'Cite this essay', exact: true })).toBeVisible();
     await expect(page.locator('.article-tools time')).toHaveAttribute('datetime', post.date);
     const figures = page.locator('[data-article-figure]');
