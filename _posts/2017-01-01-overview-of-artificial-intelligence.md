@@ -72,7 +72,7 @@ At the same time, neural network research had suffered its own freeze after Mins
 While symbolic AI cooled off, a small group of researchers kept pushing **connectionism**—learning representations directly from data rather than hand-coding rules.
 
 - **Backpropagation (1986)**: Rumelhart, Hinton, and Williams popularized reverse-mode automatic differentiation for training multi-layer networks via gradient descent in *"Learning Representations by Back-Propagating Errors"*.
-- **Universal Approximation (1989, 1991)**: Cybenko and Hornik proved that a feedforward network with a single hidden layer and suitable nonlinear activations can approximate any continuous function on a compact subset of $\mathbb{R}^n$ arbitrarily well. (Existence doesn't guarantee easy learning, though—a caveat worth keeping in mind!)
+- **Universal Approximation (1989, 1991)**: Cybenko and Hornik proved that a feedforward network with a single hidden layer and suitable nonlinear activations can approximate any continuous function on a compact subset of $$\mathbb{R}^n$$ arbitrarily well. (Existence doesn't guarantee easy learning, though—a caveat worth keeping in mind!)
 - **Convolutional Neural Networks (1989–1998)**: Yann LeCun and colleagues showed with **LeNet** that weight-sharing convolutional filters could read handwritten ZIP codes and bank checks directly from pixels.
 - **LSTM (1997)**: Hochreiter and Schmidhuber introduced **Long Short-Term Memory** units with gated memory cells to fight the vanishing-gradient problem in recurrent networks.
 
@@ -90,19 +90,19 @@ Everything flipped in September 2012 when **AlexNet** (Krizhevsky, Sutskever, an
 2. **Compute**: Training on NVIDIA GPUs turned weeks of CPU work into days.
 3. **Training tricks**: **ReLU** activations sped up convergence and eased gradient flow, while **dropout** helped curb overfitting.
 
-Over the next three years, vision architectures raced forward: **VGG (2014)** and **GoogLeNet (2014)** went deeper, and **ResNet (He et al., 2015)** pushed to 152 layers—driving top-5 ImageNet error down to **3.57%**, below commonly cited human benchmarks (~5.1%). The key trick in ResNet—**skip connections** $y = F(x) + x$—gives gradients an unobstructed path backward through the network.
+Over the next three years, vision architectures raced forward: **VGG (2014)** and **GoogLeNet (2014)** went deeper, and **ResNet (He et al., 2015)** pushed to 152 layers—driving top-5 ImageNet error down to **3.57%**, below commonly cited human benchmarks (~5.1%). The key trick in ResNet—**skip connections** $$y = F(x) + x$$—gives gradients an unobstructed path backward through the network.
 
 ### Learning as Optimization (and Why Gradients Vanish)
 
-At its core, supervised deep learning fits parameters $\theta$ by minimizing an empirical loss:
+At its core, supervised deep learning fits parameters $$\theta$$ by minimizing an empirical loss:
 
 $$\theta^* = \arg\min_\theta \frac{1}{n} \sum_{i=1}^{n} L(f_\theta(x_i), y_i)$$
 
-Backpropagation applies the chain rule across layers $a_1, \dots, a_L$ using Jacobian products:
+Backpropagation applies the chain rule across layers $$a_1, \dots, a_L$$ using Jacobian products:
 
 $$\frac{\partial L}{\partial a_k} = \frac{\partial L}{\partial a_L} \prod_{j=k+1}^{L} \frac{\partial a_j}{\partial a_{j-1}}$$
 
-Writing it as a product immediately reveals the classic headache of deep networks: if each Jacobian factor tends to shrink gradients (as with saturating sigmoid activations, whose derivative peaks at $0.25$), the product decays **exponentially** with depth—early layers barely learn. If factors grow larger than $1$, gradients **explode**.
+Writing it as a product immediately reveals the classic headache of deep networks: if each Jacobian factor tends to shrink gradients (as with saturating sigmoid activations, whose derivative peaks at $$0.25$$), the product decays **exponentially** with depth—early layers barely learn. If factors grow larger than $$1$$, gradients **explode**.
 
 Here is a quick Python 3.5 / NumPy experiment that made this click for me far more than any equation alone:
 
@@ -157,7 +157,7 @@ for depth in [2, 5, 10, 20]:
     ))
 ```
 
-By depth 20, the sigmoid gradient shrinks by roughly twelve orders of magnitude (down near $10^{-13}$), while the He-initialized ReLU network keeps its gradient norm right around the output scale ($\sqrt{64} = 8$, hovering near $10$–$20$). Seeing that gap makes the rise of ReLU, Batch Normalization (Ioffe & Szegedy, 2015), and residual connections feel completely inevitable.
+By depth 20, the sigmoid gradient shrinks by roughly twelve orders of magnitude (down near $$10^{-13}$$), while the He-initialized ReLU network keeps its gradient norm right around the output scale ($$\sqrt{64} = 8$$, hovering near $$10$$–$$20$$). Seeing that gap makes the rise of ReLU, Batch Normalization (Ioffe & Szegedy, 2015), and residual connections feel completely inevitable.
 
 ---
 
