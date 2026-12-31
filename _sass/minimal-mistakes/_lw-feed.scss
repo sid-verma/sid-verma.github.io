@@ -50,11 +50,12 @@
   hyphens: none;
 }
 
-.lw-featured a { text-decoration: none; }
+.lw-featured a { color: var(--text-primary); text-decoration: none; }
 .lw-featured a:hover { color: var(--accent); text-decoration: none; }
 .lw-featured a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
-.lw-featured__read {
+.lw-featured .lw-featured__read {
+  color: var(--accent);
   display: inline-flex;
   align-items: center;
   justify-self: start;
