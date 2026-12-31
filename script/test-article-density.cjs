@@ -64,9 +64,7 @@ const measure = () => {
     utility: utility && {
       height: utilityBox.height, fontSize: px(utilityStyle.fontSize), borders: px(utilityStyle.borderTopWidth) + px(utilityStyle.borderBottomWidth),
       rowSpread: rowCenters.length ? rowCenters.at(-1) - rowCenters[0] : 0, text: utility.innerText.replace(/\s+/g, ' ').trim(),
-      hasReader: !!utility.querySelector('[data-reader-toggle]'), hasRate: !!utility.querySelector('[data-reader-rate]'),
     },
-    readers: document.querySelectorAll('[data-reader]').length,
     navLinks: navLinks.map(element => ({ text: element.textContent.trim(), href: element.getAttribute('href') })).filter(link => link.href),
     sequenceNavs: document.querySelectorAll('.lw-sequence-nav').length,
     pagination: document.querySelectorAll('nav.pagination').length,
@@ -85,6 +83,8 @@ const measure = () => {
   const check = (condition, message) => { if (!condition) failures.push(message); };
   try {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+    // The ResponsiveVoice key only works on the live domain; script/test-article-reader.cjs covers the embed.
+    await page.route(/responsivevoice\.org/, route => route.abort());
     page.on('pageerror', error => failures.push(`page error: ${error.message}`));
     for (const post of essays) {
       await page.goto(base + post.path, { waitUntil: 'domcontentloaded' });
@@ -106,16 +106,14 @@ const measure = () => {
       check(m.figures.every(figure => figure.top === 0 && figure.bottom === 0), `${where}: figure borders ${JSON.stringify(m.figures.filter(f => f.top || f.bottom).slice(0, 2))}`);
       // 4. Code blocks sit close to the prose around them.
       check(m.codeGaps.every(gap => gap >= 8 && gap <= 20), `${where}: code block gaps ${m.codeGaps.map(Math.round)} (want 8–20px)`);
-      // 6. One compact utility line holds listening and navigation.
+      // 6. One compact utility line holds sequence/archive navigation.
       check(m.utility, `${where}: missing the compact utility line`);
       if (m.utility) {
         check(m.utility.height <= 32, `${where}: utility line ${Math.round(m.utility.height)}px tall`);
         check(m.utility.rowSpread <= 4, `${where}: utility controls wrap onto several rows (${m.utility.rowSpread}px)`);
         check(m.utility.fontSize >= 10 && m.utility.fontSize <= 12, `${where}: utility font ${m.utility.fontSize}px`);
         check(m.utility.borders === 0, `${where}: utility line has rules`);
-        check(m.utility.hasReader && m.utility.hasRate, `${where}: utility line lacks the reader controls`);
       }
-      check(m.readers === 1, `${where}: ${m.readers} reader blocks`);
       // 6 and 7. Previous/next appear once, at the top, and never again at the bottom.
       check(m.pagination === 0, `${where}: bottom pagination still present`);
       check(m.sequenceNavs === 0, `${where}: old sequence nav blocks still present (${m.sequenceNavs})`);
@@ -139,6 +137,7 @@ const measure = () => {
 
     // Phone width: the utility line still fits on one row and nothing overflows.
     const phone = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await phone.route(/responsivevoice\.org/, route => route.abort());
     for (const route of ['/posts/agentic-ai/', '/posts/ml-platform-engineering/', essays[0].path]) {
       await phone.goto(base + route, { waitUntil: 'domcontentloaded' });
       await phone.evaluate(() => document.fonts.ready);
@@ -148,17 +147,8 @@ const measure = () => {
       if (route === '/posts/agentic-ai/') await phone.screenshot({ path: path.join(out, 'agentic-ai-top-390.png') });
     }
 
-    // The reader still starts and stops from the compact control.
-    await page.goto(base + '/posts/agentic-ai/');
-    const toggle = page.locator('[data-reader-toggle]');
-    await toggle.click();
-    await page.waitForTimeout(300);
-    const started = await page.evaluate(() => ({ label: document.querySelector('[data-reader-label]').textContent, stopVisible: !document.querySelector('[data-reader-stop]').hidden, speaking: speechSynthesis.speaking || speechSynthesis.pending }));
-    check(started.label === 'Pause' && started.stopVisible, `reader did not start: ${JSON.stringify(started)}`);
-    await page.locator('[data-reader-stop]').click();
-    check((await page.locator('[data-reader-label]').textContent()) === 'Listen', 'reader did not stop');
-
     // Keyboard: the utility controls are reachable and labelled.
+    await page.goto(base + '/posts/agentic-ai/');
     const names = await page.locator('.article-utility :is(a, button, input)').evaluateAll(elements => elements.map(element => element.getAttribute('aria-label') || element.textContent.trim()));
     check(names.every(Boolean), `unlabelled utility control: ${JSON.stringify(names)}`);
   } finally { await browser.close(); }

@@ -42,6 +42,16 @@ const sizes = topic ? content.data.sequence_tile_art[topic.slug]?.[post.slug] : 
     </div>
   </article>
 </div>
+<!-- ResponsiveVoice reads the essay aloud; its web player is placed just before the essay body. -->
+<script is:inline src="https://cdn.responsivevoice.org/sdk/latest/responsivevoice.js"></script>
+<script is:inline>
+if (window.responsiveVoice) {
+  responsiveVoice.init({
+      "apiKey": "wH2TFuCB",
+      "features": { "webPlayer": { "selector": ".page__content" } }
+  });
+}
+</script>
 <script>
   import '../../../../assets/js/scroll-rail.js';
   import '../../scripts/article-tools.js';
