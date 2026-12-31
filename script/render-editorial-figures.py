@@ -302,6 +302,38 @@ def compose(kind):
         d.text(551,319,'Cross-encoder',18,weight=600)
         d.text(551,346,'Top-100 in → Top-10 out',15,color=MUTED)
         d.note('Candidate counts are the illustrative settings used in this essay.')
+    elif kind == 'ltr-pipeline':
+        d = Drawing('Multi-stage search pairs fast retrieval with learned ranking', 'An inverted index narrows the corpus before feature extraction and a LambdaMART ranker order the top results.', 410)
+        steps = [
+            (28, 'Query', 'User query\ntokens', PALE[0], BLUE, 140),
+            (218, 'Candidate gen.', 'Inverted index\n+ BM25 (Top-1,000)', PALE[2], GOLD, 195),
+            (463, 'Features', 'BM25 · PageRank\nphrase & click signals', PALE[1], CORAL, 205),
+            (718, 'LTR ranker', 'LambdaMART\nTop-10 output', PALE[3], GREEN, 155),
+        ]
+        for x, title, detail, fill, color, w in steps:
+            d.rect(x, 146, w, 118, fill, color, 5)
+            d.text(x + w/2, 184, title, 18, anchor='middle', weight=600)
+            d.text(x + w/2, 214, detail, 14, anchor='middle', color=MUTED)
+        for x1, x2 in [(168, 218), (413, 463), (668, 718)]:
+            d.line(x1, 205, x2, 205, MUTED, 1.5, arrow=True)
+        d.note('Expensive ranking features and models only evaluate the top-1,000 candidates rather than the full index.')
+    elif kind == 'ir-eval':
+        d = Drawing('Offline IR evaluation forms an iterative feedback loop', 'Fixed queries, documents, and human relevance judgments guide parameter and feature tuning.', 420)
+        steps = [
+            (28, 'Test collection', 'Queries +\ndocument corpus', PALE[0], BLUE, 180),
+            (256, 'Retrieval system', 'BM25 / LTR\nranked lists', PALE[2], GOLD, 180),
+            (484, 'Judgments', 'Human relevance\nlabels (0, 1, 2)', PALE[1], CORAL, 180),
+            (712, 'Metrics', 'P@k · R@k\nMRR · nDCG@k', PALE[3], GREEN, 160),
+        ]
+        for x, title, detail, fill, color, w in steps:
+            d.rect(x, 134, w, 110, fill, color, 5)
+            d.text(x + w/2, 170, title, 17, anchor='middle', weight=600)
+            d.text(x + w/2, 200, detail, 14, anchor='middle', color=MUTED)
+        for x1, x2 in [(208, 256), (436, 484), (664, 712)]:
+            d.line(x1, 189, x2, 189, MUTED, 1.5, arrow=True)
+        d.path('M792 244 V308 H346 V249', MUTED, 1.4, dash=True, arrow=True)
+        d.text(569, 330, 'Tune k₁, b, preprocessing, and ranking features', 15, anchor='middle', color=MUTED)
+        d.note('Cranfield/TREC offline checks catch regressions; online A/B tests and interleaving measure user satisfaction.')
     elif kind == 'ir':
         d = Drawing('From a query to a small set of useful documents', 'Text normalization and index lookup narrow the search before a neural model re-ranks candidates.', 460)
         d.text(30,110,'“machine learning frameworks python”',21,weight=600)
@@ -763,7 +795,7 @@ def compose(kind):
 DESIGNS = {
     'musings-on-game-theory': ['auction', 'gan'],
     'overview-of-artificial-intelligence': ['dl-landscape'],
-    'information-retrieval-key-concepts': ['ir', 'hybrid', 'rag'],
+    'information-retrieval-key-concepts': ['ir', 'ltr-pipeline', 'ir-eval'],
     'classical-machine-learning-algorithms': ['chooser', 'logistic', 'bias', 'loan', 'scaling'],
     'statistical-learning-theory': ['generalization', 'bias-theory', 'vc', 'srm', 'double'],
     'introduction-to-recommender-systems': ['ratings', 'feedback', 'funnel', 'towers'],
