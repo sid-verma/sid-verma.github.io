@@ -4,6 +4,9 @@ import { formatDate, slugify, truncate } from '../../lib/presentation';
 import PostRow from './PostRow.astro';
 const essays = posts.filter(post => !post.hidden && post.layout !== 'deviations');
 const [latest] = essays;
+const titleWords = latest?.title.split(/\s+/) ?? [];
+const titleLead = titleWords.slice(0, -3).join(' ');
+const titleEnd = titleWords.slice(-3).join(' ');
 const years = [...new Set(essays.map(post => post.date.slice(0, 4)))];
 const tags = [...new Set(essays.flatMap(post => post.tags))];
 ---
@@ -15,7 +18,7 @@ const tags = [...new Set(essays.flatMap(post => post.tags))];
     </header>
     {latest && <section class="lw-featured" data-featured-post aria-labelledby="featured-title">
       <div class="lw-featured__meta"><p class="lw-featured__label">Latest Post</p><time datetime={latest.date}>{formatDate(latest.date)}</time></div>
-      <div class="lw-featured__content"><h2 id="featured-title"><a href={latest.path}>{latest.title}</a></h2><p class="lw-featured__excerpt">{truncate(latest.excerpt, 145)}</p></div>
+      <div class="lw-featured__content"><h2 id="featured-title"><a href={latest.path}>{titleLead && titleLead + ' '}<span class="lw-featured__title-end">{titleEnd}</span></a></h2><p class="lw-featured__excerpt">{truncate(latest.excerpt, 145)}</p></div>
       <a class="lw-featured__read" href={latest.path} aria-label={`Read ${latest.title}`}>Read post <span aria-hidden="true">→</span></a>
     </section>}
     <section class="lw-catalog" id="recent-posts" aria-label="Recent posts">

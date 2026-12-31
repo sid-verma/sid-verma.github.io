@@ -12,13 +12,15 @@ layout: default
       <p class="lw-home-intro__subtitle">My random essays, notes, and unfinished thoughts. Plus a few interesting detours.</p>
     </header>
     {% if latest %}
+    {% assign title_words = latest.title | split: ' ' %}
+    {% assign title_break = title_words.size | minus: 3 | at_least: 0 %}
     <section class="lw-featured" data-featured-post aria-labelledby="featured-title">
       <div class="lw-featured__meta">
         <p class="lw-featured__label">Latest Post</p>
         <time datetime="{{ latest.date | date_to_xmlschema }}">{{ latest.date | date: '%b %-d, %Y' }}</time>
       </div>
       <div class="lw-featured__content">
-        <h2 id="featured-title"><a href="{{ latest.url | relative_url }}">{{ latest.title | escape }}</a></h2>
+        <h2 id="featured-title"><a href="{{ latest.url | relative_url }}">{% if title_break > 0 %}{{ title_words | slice: 0, title_break | join: ' ' | escape }} {% endif %}<span class="lw-featured__title-end">{{ title_words | slice: title_break, 3 | join: ' ' | escape }}</span></a></h2>
         <p class="lw-featured__excerpt">{{ latest.excerpt | markdownify | strip_html | normalize_whitespace | truncate: 145 | escape }}</p>
       </div>
       <a class="lw-featured__read" href="{{ latest.url | relative_url }}" aria-label="Read {{ latest.title | escape }}">Read post <span aria-hidden="true">&rarr;</span></a>
