@@ -15,8 +15,9 @@ interface Props {
   date?: string;
   redirect?: string;
   math?: boolean;
+  section?: string;
 }
-const { title, description = content.site.description, layout = 'default', classes = '', article = false, date, redirect, math = false } = Astro.props;
+const { title, description = content.site.description, layout = 'default', classes = '', article = false, date, redirect, math = false, section } = Astro.props;
 const canonical = new URL(redirect || Astro.url.pathname, Astro.site).href;
 const shareCard = shareCardFor(new URL(canonical).pathname);
 const previewDescription = shareDescription(description);
@@ -85,7 +86,7 @@ const cssVersion = createHash('sha256').update(compiledStyles).digest('hex').sli
   </head>
   <body class:list={[`layout--${layout}`, article && 'layout--article', classes]}>
     <a class="skip-link screen-reader-text" href="#main">Skip to content</a>
-    <Header />
+    <Header section={section} />
     <div class="lw-shell"><div class="initial-content lw-main"><slot /></div></div>
     <Search />
     <div id="footer" class="page__footer">

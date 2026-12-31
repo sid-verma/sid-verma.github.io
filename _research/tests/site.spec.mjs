@@ -302,7 +302,15 @@ test('site migration keeps all primary pages available without JavaScript', asyn
   }
   await page.getByRole('link', { name: 'Pixels', exact: true }).click();
   await expect(page).toHaveURL(/\/pixels\/$/);
-  await expect(page.locator('main#main')).toBeEmpty();
+  await expect(page.locator('h1#pixels-title')).toHaveText('Pixels');
+  await expect(page.locator('.lw-top-nav a[aria-current="location"]')).toHaveText('Random Deviations');
+  await expect(page.locator('.pixels__frame')).not.toHaveCount(0);
+  await expect(page.locator('[data-pixels-views]')).toBeHidden();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  for (const image of (await page.locator('.pixels__frame img').all()).slice(0, 3)) {
+    await expect(image).toHaveJSProperty('complete', true);
+    expect(await image.evaluate(element => element.naturalWidth)).toBeGreaterThan(0);
+  }
   await expect(page).toHaveTitle('Pixels - sidv.log');
   await page.goto('/random-deviations/');
   await page.getByRole('link', { name: 'Trivia', exact: true }).click();
@@ -404,10 +412,11 @@ test('site migration renders slow liquid wallpaper with theme and static fallbac
   await expect(fallbackPage.locator('[data-liquid-wallpaper]')).toHaveCSS('opacity', '0');
   expect(await fallbackPage.locator('.deviations-stage').evaluate(element => getComputedStyle(element).backgroundImage)).toContain('radial-gradient');
   await fallbackPage.getByRole('link', { name: 'Pixels', exact: true }).click();
-  await expect(fallbackPage.locator('main#main')).toBeEmpty();
+  await expect(fallbackPage.locator('main#main h1#pixels-title')).toHaveText('Pixels');
+  await expect(fallbackPage.locator('[data-pixels-views]')).toBeVisible();
   await fallback.close();
 
-  // Shared chrome follows the same palette on an ordinary essay and the empty gallery.
+  // Shared chrome follows the same palette on an ordinary essay and the gallery.
   await page.locator('#theme-toggle').click();
   for (const path of ['/posts/deep-research-agents/', '/pixels/']) {
     await page.goto(path);

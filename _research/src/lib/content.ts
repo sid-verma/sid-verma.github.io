@@ -23,6 +23,12 @@ const sequenceSchema = z.object({
   slug: z.string(), title: z.string(), description: z.string(),
   eyebrow: z.string(), panel: z.number().int(), accent: z.string(), posts: z.array(z.string()),
 });
+const photoSchema = z.object({
+  src: z.string().regex(/^\/assets\/images\/pixels\/[a-z0-9-]+\.(?:webp|jpe?g|png|avif)$/),
+  width: z.number().int().positive(), height: z.number().int().positive(),
+  title: z.string().min(1), place: z.string().optional(), year: z.union([z.string(), z.number()]).optional(),
+  description: z.string().optional(), alt: z.string().min(1), placeholder: z.boolean().optional(),
+});
 
 export const contentSchema = z.object({
   version: z.literal(1),
@@ -41,6 +47,7 @@ export const contentSchema = z.object({
       name: z.string(), url: tileDestination, icon: z.string(), credit: z.string(), credit_url: z.url(),
       landing_url: publicPath.optional(), art: z.string().optional(),
     })) })),
+    pixels: z.array(photoSchema).min(1),
   }),
 }).superRefine((content, context) => {
   const paths = content.posts.map(post => post.path);
@@ -58,6 +65,7 @@ export const contentSchema = z.object({
 export const content = contentSchema.parse(snapshot);
 export type Post = z.infer<typeof postSchema>;
 export type Sequence = z.infer<typeof sequenceSchema>;
+export type Photo = z.infer<typeof photoSchema>;
 export const posts = content.posts;
 export const postBySlug = new Map(posts.map(post => [post.slug, post]));
 export const sequences = content.data.sequences;

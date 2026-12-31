@@ -1,8 +1,10 @@
 ---
 import { content } from '../../lib/content';
+interface Props { section?: string }
 const path = Astro.url.pathname;
+const sectionPath = Astro.props.section || path;
 const links = content.data.navigation.main;
-const active = links.find(item => item.url !== '/' && path.startsWith(item.url)) || links[0];
+const active = links.find(item => item.url !== '/' && sectionPath.startsWith(item.url)) || links[0];
 ---
 <header class="lw-header" role="banner">
   <div class="lw-header__inner">

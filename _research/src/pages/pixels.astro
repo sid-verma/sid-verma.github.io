@@ -1,6 +1,58 @@
 ---
 import Site from '../layouts/Site.astro';
+import { content } from '../lib/content';
+const photos = content.data.pixels;
+const hasPlaceholders = photos.some(photo => photo.placeholder);
+const captionFor = (photo: (typeof photos)[number]) => [photo.title, photo.place, photo.year].filter(part => part !== undefined && part !== '').join(', ');
 ---
-<Site title="Pixels" classes="viewport-footer">
-  <main id="main" aria-label="Pixels"></main>
+<Site title="Pixels" classes="viewport-footer pixels-page" section="/random-deviations/">
+  <main id="main" class="pixels" aria-labelledby="pixels-title">
+    <header class="pixels__intro">
+      <p class="pixels__kicker">Photographed by Sid</p>
+      <h1 id="pixels-title" class="pixels__title">Pixels</h1>
+      <nav class="pixels__views" aria-label="Gallery view" data-pixels-views hidden>
+        <span aria-hidden="true">View</span>
+        <button type="button" data-view="carousel" aria-pressed="true">Carousel</button>
+        <button type="button" data-view="grid" aria-pressed="false">Grid</button>
+        <button type="button" data-view="list" aria-pressed="false">List</button>
+        <button type="button" data-view="fullscreen" aria-haspopup="dialog">Fullscreen</button>
+      </nav>
+      {hasPlaceholders && <p class="pixels__draft">Placeholder frames. Photographs to come.</p>}
+    </header>
+
+    <ol class="pixels__frames" data-pixels-frames aria-label="Photographs">
+      {photos.map((photo, index) => (
+        <li class="pixels__frame" style={`--i: ${index}`}>
+          <figure>
+            <a class="pixels__open" href={photo.src} data-index={index}><span class="pixels__image"><img src={photo.src} width={photo.width} height={photo.height} alt={photo.alt} loading={index < 3 ? 'eager' : 'lazy'} decoding="async" /></span></a>
+            <figcaption>
+              <span class="pixels__caption">{captionFor(photo)}</span>
+              {photo.description && <span class="pixels__description">{photo.description}</span>}
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ol>
+
+    <div class="pixels__arrows" data-pixels-arrows hidden>
+      <button type="button" data-step="-1" aria-label="Previous photograph"><svg viewBox="0 0 20 40" aria-hidden="true"><path d="M18 2 2 20l16 18" /></svg></button>
+      <button type="button" data-step="1" aria-label="Next photograph"><svg viewBox="0 0 20 40" aria-hidden="true"><path d="m2 2 16 18L2 38" /></svg></button>
+    </div>
+
+    <dialog class="pixels-viewer" aria-label="Photograph viewer" tabindex="-1" data-pixels-viewer>
+      <div class="pixels-viewer__bar">
+        <span class="pixels-viewer__count" aria-live="polite"></span>
+        <button type="button" class="pixels-viewer__close" data-viewer-close>Close</button>
+      </div>
+      <div class="pixels-viewer__stage">
+        <button type="button" class="pixels-viewer__arrow" data-viewer-step="-1" aria-label="Previous photograph"><svg viewBox="0 0 20 40" aria-hidden="true"><path d="M18 2 2 20l16 18" /></svg></button>
+        <img alt="" />
+        <button type="button" class="pixels-viewer__arrow" data-viewer-step="1" aria-label="Next photograph"><svg viewBox="0 0 20 40" aria-hidden="true"><path d="m2 2 16 18L2 38" /></svg></button>
+      </div>
+      <p class="pixels-viewer__text"><span class="pixels-viewer__caption"></span><span class="pixels-viewer__description"></span></p>
+    </dialog>
+  </main>
+  <script>
+    import '../../../assets/js/pixels.js';
+  </script>
 </Site>
