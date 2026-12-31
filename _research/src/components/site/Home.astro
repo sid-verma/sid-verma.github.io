@@ -2,8 +2,8 @@
 import { posts, sequences } from '../../lib/content';
 import { formatDate, slugify, truncate } from '../../lib/presentation';
 import PostRow from './PostRow.astro';
-const essays = posts.filter(post => !post.hidden);
-const latest = essays.find(post => post.layout !== 'deviations');
+const essays = posts.filter(post => !post.hidden && post.layout !== 'deviations');
+const [latest] = essays;
 const years = [...new Set(essays.map(post => post.date.slice(0, 4)))];
 const tags = [...new Set(essays.flatMap(post => post.tags))];
 ---
@@ -18,11 +18,7 @@ const tags = [...new Set(essays.flatMap(post => post.tags))];
       <div class="lw-featured__content"><h2 id="featured-title"><a href={latest.path}>{latest.title}</a></h2><p class="lw-featured__excerpt">{truncate(latest.excerpt, 145)}</p></div>
       <a class="lw-featured__read" href={latest.path} aria-label={`Read ${latest.title}`}>Read post <span aria-hidden="true">→</span></a>
     </section>}
-    <section class="lw-catalog" id="recent-posts" aria-labelledby="catalog-title">
-      <h2 id="catalog-title">Posts by year</h2>
-      <ul class="taxonomy__index" data-year-index>{years.map(year =>
-        <li data-year={year}><a href={`#year-${year}`}><strong>{year}</strong> <span class="taxonomy__count">{essays.filter(post => post.date.startsWith(year)).length}</span></a></li>
-      )}</ul>
+    <section class="lw-catalog" id="recent-posts" aria-label="Recent posts">
       <div class="lw-catalog__controls" data-catalog-controls hidden>
         <label>Sort posts <span class="lw-catalog__select"><select data-sort-posts><option value="newest">Most recent</option><option value="oldest">Least recent</option></select></span></label>
         <label>Filter by tag <span class="lw-catalog__select"><select data-tag-select>
@@ -33,7 +29,7 @@ const tags = [...new Set(essays.flatMap(post => post.tags))];
         <div class="lw-catalog__chips" data-active-tags aria-label="Active filters"></div>
         <button type="button" class="lw-tag-chip" data-clear-tags hidden>Clear filters</button>
       </div>
-      <div class="lw-density"><p class="lw-feed__status" data-lw-feed-status role="status">{essays.length} posts · Most recent first</p><label class="lw-density-toggle" hidden data-density-control><input type="checkbox" data-density-toggle /> Compact view</label></div>
+      <p class="lw-feed__status" data-lw-feed-status role="status">{essays.length} posts · Most recent first</p>
       <p class="lw-feed__empty" data-lw-feed-empty hidden>No posts match all selected tags.</p>
       <div class="lw-post-list" data-lw-post-list>{years.map(year =>
         <section class="lw-catalog__year" data-year-group={year} id={`year-${year}`}>

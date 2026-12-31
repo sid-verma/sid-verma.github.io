@@ -60,13 +60,9 @@ body::before {
 .lw-post-row__meta { font-size: .72rem; }
 .lw-post-row__excerpt { font-size: .82rem; line-height: 1.45; }
 .lw-tag-row .lw-tag-chip { background: transparent; border-color: transparent; padding-left: 0; font-weight: 400; font-size: .68rem; }
-.lw-density { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin: .4rem 0; font-family: var(--editorial-sans); }
-.lw-density .lw-feed__status { margin: 0; }
-.lw-density-toggle { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; cursor: pointer; color: var(--text-secondary); font-size: .74rem; white-space: nowrap; }
-.lw-density-toggle input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); }
-.lw-home.is-compact .lw-post-row__excerpt { display: none; }
-.lw-home.is-compact .lw-tag-row { display: flex; }
-.lw-home.is-compact .lw-post-row { padding-block: .6rem; }
+.lw-catalog > .lw-feed__status { margin: .5rem 0; font-family: var(--editorial-sans); text-align: start; }
+.lw-home .lw-post-row__excerpt { display: none; }
+.lw-home .lw-tag-row { display: flex; }
 .lw-topic-entry { display: block; overflow: hidden; background: var(--bg-secondary); border: 1px solid var(--border); margin-bottom: 1.5rem; text-decoration: none; }
 .lw-topic-entry img { display: block; width: 100%; height: 160px; object-fit: cover; opacity: .88; transition: opacity var(--lw-motion-fast) ease; }
 .lw-topic-entry:hover img { opacity: 1; }
@@ -82,7 +78,7 @@ body::before {
 .page__content img { height: auto; }
 .lw-post-tags .lw-tag-chip { min-height: 30px; font-weight: 400; }
 .lw-reader { background: transparent; }
-.lw-reader__icon[hidden], .lw-density-toggle[hidden] { display: none; }
+.lw-reader__icon[hidden] { display: none; }
 @media (max-width: 899px) {
   .lw-shell { padding-top: 1.3rem; }
   .lw-right-rail { border-top: 1px solid var(--border); padding-top: 1.5rem; }
@@ -94,8 +90,6 @@ body::before {
   .lw-home-intro > p { font-size: .88rem; }
   .lw-post-row { padding-inline: .35rem; grid-template-columns: 2.1rem minmax(0, 1fr); }
   .lw-post-row__title { font-size: 1.02rem; }
-  .lw-density { align-items: center; }
-  .lw-density .lw-feed__status { max-width: 25ch; }
   .layout--single .page__content { font-size: 1rem; }
   .layout--single .page__title { font-size: 2rem; }
 }

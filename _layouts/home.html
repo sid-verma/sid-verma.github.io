@@ -1,10 +1,9 @@
 ---
 layout: default
 ---
-{% assign essays = site.posts | where_exp: 'post', 'post.hidden != true' %}
+{% assign essays = site.posts | where_exp: 'post', 'post.hidden != true' | where_exp: 'post', 'post.layout != "deviations"' %}
 {% assign years = essays | group_by_exp: 'post', 'post.date | date: "%Y"' %}
-{% assign latest_posts = essays | where_exp: 'post', 'post.layout != "deviations"' %}
-{% assign latest = latest_posts.first %}
+{% assign latest = essays.first %}
 <div id="main" role="main">
   <section class="archive lw-home">
     {{ content }}
@@ -25,28 +24,22 @@ layout: default
       <a class="lw-featured__read" href="{{ latest.url | relative_url }}" aria-label="Read {{ latest.title | escape }}">Read post <span aria-hidden="true">&rarr;</span></a>
     </section>
     {% endif %}
-    <section class="lw-catalog" id="recent-posts" aria-labelledby="catalog-title">
-      <h2 id="catalog-title">Posts by year</h2>
-      <ul class="taxonomy__index" data-year-index>
-        {% for year in years %}
-          <li data-year="{{ year.name }}"><a href="#year-{{ year.name }}"><strong>{{ year.name }}</strong> <span class="taxonomy__count">{{ year.items.size }}</span></a></li>
-        {% endfor %}
-      </ul>
+    <section class="lw-catalog" id="recent-posts" aria-label="Recent posts">
       <div class="lw-catalog__controls" data-catalog-controls hidden>
         <label>Sort posts <span class="lw-catalog__select"><select data-sort-posts><option value="newest">Most recent</option><option value="oldest">Least recent</option></select></span></label>
         <label>Filter by tag <span class="lw-catalog__select"><select data-tag-select>
           <option value="">Choose a tag</option>
           <option value="sequence">Sequences</option>
           {% for topic in site.data.sequences %}<option data-sequence-topic value="{{ topic.slug }}">{{ topic.title | escape }}</option>{% endfor %}
-          {% for tag in site.tags %}<option value="{{ tag[0] | slugify }}">{{ tag[0] | escape }}</option>{% endfor %}
+          {% for tag in site.tags %}
+            {% assign tagged_essays = tag[1] | where_exp: 'post', 'post.hidden != true' | where_exp: 'post', 'post.layout != "deviations"' %}
+            {% if tagged_essays.size > 0 %}<option value="{{ tag[0] | slugify }}">{{ tag[0] | escape }}</option>{% endif %}
+          {% endfor %}
         </select></span></label>
         <div class="lw-catalog__chips" data-active-tags aria-label="Active filters"></div>
         <button type="button" class="lw-tag-chip" data-clear-tags hidden>Clear filters</button>
       </div>
-      <div class="lw-density">
-        <p class="lw-feed__status" data-lw-feed-status role="status">{{ essays.size }} posts · Most recent first</p>
-        <label class="lw-density-toggle" hidden data-density-control><input type="checkbox" data-density-toggle> Compact view</label>
-      </div>
+      <p class="lw-feed__status" data-lw-feed-status role="status">{{ essays.size }} posts · Most recent first</p>
       <p class="lw-feed__empty" data-lw-feed-empty hidden>No posts match all selected tags.</p>
       <div class="lw-post-list" data-lw-post-list>
         {% for year in years %}

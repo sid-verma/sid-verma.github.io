@@ -10,7 +10,7 @@ const base = process.env.BLOG_URL || 'http://127.0.0.1:4407';
   assert.deepEqual(await page.locator('.lw-top-nav a').allTextContents(), ['Home','Sequences','Random Deviations','About','Contact']);
   assert.equal(await page.locator('.lw-feed__tabs').count(),0);
   const featured = page.locator('[data-featured-post]');
-  const years = page.locator('[data-year-index]');
+  const years = page.locator('[data-scroll-rail] a[href^="#year-"]');
   const list = page.locator('[data-lw-post-list]');
   assert(await featured.isVisible());
   assert.equal(await featured.locator('.lw-featured__label').textContent(),'Latest Post');
@@ -53,39 +53,42 @@ const base = process.env.BLOG_URL || 'http://127.0.0.1:4407';
   const featureLayout=()=>featured.evaluate(el=>{
    const title=el.querySelector('h2'), excerpt=el.querySelector('.lw-featured__excerpt');
    const t=title.getBoundingClientRect(),e=excerpt.getBoundingClientRect();
-   return {beside:e.left>=t.right && e.top<t.bottom && e.bottom>t.top,
-    stacked:Math.abs(e.left-t.left)<=1 && e.top>=t.bottom,
-    divider:getComputedStyle(excerpt).borderInlineStartWidth,
-    larger:parseFloat(getComputedStyle(title).fontSize)>parseFloat(getComputedStyle(excerpt).fontSize),
+   const elements=[title,excerpt,el.querySelector('time'),el.querySelector('.lw-featured__read')];
+   return {stacked:Math.abs(e.left-t.left)<=1 && e.top>=t.bottom,
+    oneFamily:new Set(elements.map(node=>getComputedStyle(node).fontFamily)).size===1,
     fits:e.right<=el.getBoundingClientRect().right};
   });
   const wide=await featureLayout();
-  assert(wide.beside && wide.larger && wide.fits && wide.divider==='1px','a larger title sits left of a divider and the smaller description');
+  assert(wide.stacked && wide.oneFamily && wide.fits);
   const viewport=page.viewportSize();
   await page.setViewportSize({width:390,height:viewport.height});
   const narrow=await featureLayout();
-  assert(narrow.stacked && narrow.larger && narrow.fits && narrow.divider==='0px','mobile stacks at the same left margin');
+  assert(narrow.stacked && narrow.oneFamily && narrow.fits);
   await checkCard();
   await page.setViewportSize(viewport);
   await page.locator('#theme-toggle').click();
   await checkCard();
   await page.locator('#theme-toggle').click();
-  assert.equal((await featured.boundingBox()).width,(await list.boundingBox()).width);
-  assert((await featured.boundingBox()).y < (await years.boundingBox()).y);
+  const featuredBox = await featured.boundingBox();
+  const listBox = await list.boundingBox();
+  assert.equal(featuredBox.width, listBox.width);
+  assert(featuredBox.y < listBox.y);
+  assert.equal(await page.locator('[data-year-index], [data-density-toggle]').count(),0);
   const rows = list.locator('[data-lw-post-row]');
   const visible = list.locator('[data-lw-post-row]:visible');
   const total=await rows.count(); assert(total>40);
-  assert.equal(await featured.locator('h2 a').getAttribute('href'), '/posts/future-of-ai/');
+  assert.equal(await featured.locator('h2 a').getAttribute('href'),await rows.first().locator('h2 a, h3 a').first().getAttribute('href'));
+  assert.equal(await list.locator('a[href="/random-deviations/"]').count(),0);
   const dates = () => visible.locator('time').evaluateAll(es=>es.map(e=>e.dateTime));
-  const countYears = () => years.locator('li:visible .taxonomy__count').evaluateAll(es=>es.reduce((n,e)=>n+Number(e.textContent),0));
-  assert.equal(await countYears(),total);
+  const checkYears = async () => assert.deepEqual(await years.evaluateAll(links=>links.map(link=>link.hash)), await list.locator('[data-year-group]:visible').evaluateAll(groups=>groups.map(group=>'#'+group.id)));
+  await checkYears();
   assert.deepEqual(await dates(),(await dates()).sort().reverse());
   await page.getByLabel('Sort posts').selectOption('oldest');
   assert.deepEqual(await dates(),(await dates()).sort());
   await page.getByLabel('Filter by tag').selectOption('sequence');
   await page.getByLabel('Filter by tag').selectOption('causal-inference');
   assert.equal(await page.locator('[data-active-tags] button').count(),2);
-  assert.equal(await countYears(),await visible.count());
+  await checkYears();
   await page.reload();
   assert.equal(await page.getByLabel('Sort posts').inputValue(),'oldest');
   await page.getByRole('button',{name:'Remove Sequences filter'}).click();
@@ -103,8 +106,8 @@ const base = process.env.BLOG_URL || 'http://127.0.0.1:4407';
    assert.deepEqual(await page.locator('[data-lw-post-row]').evaluateAll(es=>es.map(e=>e.dataset.postSlug)),topic.posts);
   }
   await page.goto(base+'/');
-  await page.getByLabel('Filter by tag').selectOption('trivia');
-  await page.getByLabel('Filter by tag').selectOption('sequence');
+  await page.getByLabel('Filter by tag').selectOption('research-agents');
+  await page.getByLabel('Filter by tag').selectOption('causal-inference');
   assert.equal(await visible.count(),0);
   assert(await page.locator('[data-lw-feed-empty]').isVisible());
   await page.getByRole('button',{name:'Clear filters'}).click();
@@ -115,11 +118,12 @@ const base = process.env.BLOG_URL || 'http://127.0.0.1:4407';
   const noJs = await browser.newPage({javaScriptEnabled:false});
   await noJs.goto(base+'/');
   assert.equal(await noJs.locator('[data-lw-post-row]:visible').count(),total);
-  assert(await noJs.locator('[data-year-index] a').first().getAttribute('href'));
+  assert(await noJs.locator('[data-year-group]').count());
+  assert(!(await noJs.locator('.lw-post-row__excerpt').first().isVisible()));
   await page.setViewportSize({width:320,height:850});
   await page.goto(base+'/');
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   assert.deepEqual(errors,[]);
-  console.log(`Verified ${total} posts, year totals, sort, removable tag filters, history and all sequence links.`);
+  console.log(`Verified ${total} posts, year navigation, sort, removable tag filters, history and all sequence links.`);
  } finally { await browser.close(); }
 })().catch(e=>{ console.error(e); process.exitCode=1; });

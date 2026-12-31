@@ -71,7 +71,7 @@ document.addEventListener('DOMContentLoaded', function () {
   panel.addEventListener('focusout', function (event) { if (!panel.contains(event.relatedTarget) && !(active && active.contains(event.relatedTarget))) scheduleClose(); });
   document.addEventListener('keydown', function (event) { if (event.key === 'Escape' && active) {var source=active; dismissed=source; var returnFocus=panel.contains(document.activeElement);close();if(returnFocus)source.querySelector('[data-preview-toggle]').focus();} });
   document.addEventListener('pointerdown', function (event) { if (active && !panel.contains(event.target) && !active.contains(event.target)) close(); });
-  document.querySelectorAll('[data-filter-tag], [data-density-toggle]').forEach(function (control) {control.addEventListener('click', close);});
+  document.querySelectorAll('[data-filter-tag]').forEach(function (control) {control.addEventListener('click', close);});
   window.addEventListener('resize', close);
   window.addEventListener('scroll', function () {
     if (active && window.scrollY !== openedAt) close();
