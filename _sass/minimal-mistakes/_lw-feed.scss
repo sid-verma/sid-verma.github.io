@@ -9,39 +9,88 @@
 }
 
 .lw-featured {
-  padding: 14px clamp(16px, 2.3vw, 24px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px 24px;
+  padding: 14px clamp(16px, 2vw, 24px);
   border: 1px solid var(--border);
   border-inline-start: 3px solid var(--accent);
   border-radius: 6px;
-  margin: 1.5rem 0;
+  margin: 1rem 0;
   background: var(--bg-secondary);
+  font: 400 16px/1.4 var(--editorial-heading-sans);
 }
+
 .lw-featured__meta {
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: .3rem .8rem;
-  margin-block-end: .5rem;
+  gap: 4px 12px;
+  color: var(--text-secondary);
+  font-size: 13px;
 }
-.lw-featured__read {
+
+.lw-featured .lw-featured__label {
+  margin: 0;
+  color: var(--text-primary);
+  font: inherit;
+  font-weight: 650;
+}
+
+.lw-featured h2 {
+  margin: 0 0 4px;
+  font: 650 clamp(19px, 2.2vw, 24px)/1.2 var(--editorial-heading-sans);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.lw-featured__title-end {
+  display: inline-block;
+  inline-size: max-content;
+  max-inline-size: 100%;
+  text-wrap: wrap;
+}
+
+.lw-home .lw-featured .lw-featured__excerpt {
+  margin: 0;
+  color: var(--text-secondary);
+  font: inherit;
+  text-align: start;
+  text-wrap: balance;
+  hyphens: none;
+}
+
+.lw-featured a { color: var(--text-primary); text-decoration: none; }
+.lw-featured a:hover { color: var(--accent); text-decoration: none; }
+.lw-featured a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
+.lw-featured .lw-featured__read {
+  color: var(--accent);
   display: inline-flex;
   align-items: center;
-  gap: .5rem;
-  margin-block-start: .5rem;
-  font: 600 .75rem var(--editorial-sans);
+  justify-self: start;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 650;
+  white-space: nowrap;
 }
-.lw-featured a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-.lw-featured__content { display: grid; align-items: center; gap: 6px; }
-.lw-featured h2 { font: 400 clamp(1.25rem, 2.15vw, 1.9rem)/1.13 var(--editorial-serif); margin: 0; min-inline-size: 0; overflow-wrap: anywhere; }
-.lw-featured .lw-featured__label, .lw-featured time { margin: 0; font: .7rem var(--editorial-sans); color: var(--text-secondary); }
-.lw-featured .lw-featured__label { color: var(--text-primary); text-transform: uppercase; letter-spacing: .09em; font-weight: 650; }
-.lw-featured .lw-featured__excerpt { margin: 0; font: .84rem/1.35 var(--editorial-sans); color: var(--text-secondary); text-align: start; }
-@media (min-width: 600px) {
-  .lw-featured__content { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: clamp(12px, 2vw, 24px); }
-  .lw-featured .lw-featured__excerpt { border-inline-start: 1px solid var(--border); padding-inline-start: clamp(12px, 2vw, 24px); }
+
+@media (max-width: 719px) {
+  .lw-home .lw-featured .lw-featured__excerpt {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+  }
 }
+
+@media (min-width: 720px) {
+  .lw-featured { grid-template-columns: minmax(0, 1fr) auto; }
+  .lw-featured__meta { grid-column: 1 / -1; }
+  .lw-featured__read { align-self: end; }
+}
+
 .lw-catalog, .lw-catalog__year { scroll-margin-top: calc(var(--lw-header-height) + 20px); }
-.lw-catalog > h2 { font: 400 1.4rem var(--editorial-serif); }
 .lw-catalog__controls, .lw-catalog__chips { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem .65rem; }
 .lw-catalog__controls { padding: .6rem 0; border-block: 1px solid var(--border); }
 .lw-catalog__controls label { display: flex; align-items: center; gap: .45rem; margin: 0; max-width: 100%; color: var(--text-primary); font: .78rem var(--editorial-sans); }
@@ -69,7 +118,7 @@
   .lw-catalog__select::after { display: none; }
 }
 .lw-catalog__controls button { cursor: pointer; min-height: 36px; }
-.lw-catalog__controls [hidden], .lw-catalog__controls[hidden], .lw-catalog__year[hidden], .lw-catalog [data-year][hidden], .lw-featured[hidden] { display: none; }
+.lw-catalog__controls [hidden], .lw-catalog__controls[hidden], .lw-catalog__year[hidden], .lw-featured[hidden] { display: none; }
 .lw-catalog__year > h3 { margin-top: 1rem; }
 
 .lw-post-row {

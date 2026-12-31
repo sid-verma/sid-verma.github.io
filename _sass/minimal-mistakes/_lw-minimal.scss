@@ -52,7 +52,7 @@ body.viewport-footer { display: flex; flex-direction: column; min-height: 100vh;
 @media(hover:hover) { .lw-path:hover .lw-path__description, .lw-path:focus-visible .lw-path__description { opacity: 1; transform: translateY(0); } .lw-path:hover .lw-path__copy, .lw-path:focus-visible .lw-path__copy { transform: translateY(-9px); } }
 .lw-path__copy { transition: transform 180ms ease; }
 // Two tightly set rows: title, then metadata + topics. Touch controls stay 44px.
-.lw-home.is-compact .lw-post-row { padding: 7px 8px; gap: 9px; }
+.lw-home .lw-post-row { padding: 7px 8px; gap: 9px; }
 .lw-post-row__body { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 8px; }
 .lw-post-row__title { flex: 0 0 100%; margin: 0; font-size: 1rem; line-height: 1.2; }
 .lw-post-row__meta { margin: 0; font-size: .65rem; line-height: 1.4; }
@@ -71,7 +71,7 @@ body.viewport-footer { display: flex; flex-direction: column; min-height: 100vh;
  .lw-path__art { flex-basis: 28px; font-size: 1.2rem; }
  .lw-path strong { font-size: .69rem; }
  .lw-post-row__title { font-size: .96rem; }
- .lw-home.is-compact .lw-post-row { padding: 7px 4px; }
+ .lw-home .lw-post-row { padding: 7px 4px; }
  .lw-tag-row { min-height: 0; }
 }
 @media(prefers-reduced-motion:reduce) { .lw-path, .lw-path * { transition: none !important; } }

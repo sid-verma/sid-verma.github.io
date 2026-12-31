@@ -3,14 +3,12 @@ document.addEventListener('DOMContentLoaded', function () {
   if (!catalog) return;
   const get = selector => catalog.querySelector(selector);
   const list = get('[data-lw-post-list]');
-  const years = get('[data-year-index]');
   const controls = get('[data-catalog-controls]');
   const dropdown = get('[data-tag-select]');
   const sort = get('[data-sort-posts]');
   const chips = get('[data-active-tags]');
   const clear = get('[data-clear-tags]');
   const featured = document.querySelector('[data-featured-post]');
-  const density = get('[data-density-toggle]');
   const labels = new Map();
   const topics = new Set();
   for (const option of Array.from(dropdown.options).slice(1)) {
@@ -22,7 +20,6 @@ document.addEventListener('DOMContentLoaded', function () {
   for (const option of Array.from(dropdown.options).slice(1).sort((a,b) => a.textContent.localeCompare(b.textContent))) dropdown.append(option);
   const groups = Array.from(list.children).map(section => ({
     section,
-    index: years.querySelector('[data-year="' + section.dataset.yearGroup + '"]'),
     rows: Array.from(section.querySelectorAll('[data-lw-post-row]'), node => ({
       node,
       tags: new Set(node.dataset.tags.split(',')),
@@ -40,7 +37,6 @@ document.addEventListener('DOMContentLoaded', function () {
     if (renderedOrder !== order) {
       for (const group of oldest ? groups.slice().reverse() : groups) {
         list.append(group.section);
-        years.append(group.index);
         for (const row of oldest ? group.rows.slice().reverse() : group.rows) group.section.append(row.node);
       }
       renderedOrder = order;
@@ -57,8 +53,7 @@ document.addEventListener('DOMContentLoaded', function () {
         if (matches) count++;
       }
       total += count;
-      group.section.hidden = group.index.hidden = !count;
-      group.index.querySelector('.taxonomy__count').textContent = count;
+      group.section.hidden = !count;
     }
     sort.value = order;
     placeholder.selected = true;
@@ -74,7 +69,7 @@ document.addEventListener('DOMContentLoaded', function () {
       chips.append(chip);
     }
     clear.hidden = !active.size;
-    featured.hidden = !!active.size;
+    if (featured) featured.hidden = !!active.size;
     get('[data-lw-feed-empty]').hidden = !!total;
     get('[data-lw-feed-status]').textContent = total + (total === 1 ? ' post' : ' posts') + ' · ' + (oldest ? 'Least recent first' : 'Most recent first');
     list.dispatchEvent(new Event('lw:catalog-change', {bubbles:true}));
@@ -110,14 +105,6 @@ document.addEventListener('DOMContentLoaded', function () {
     dropdown.focus({preventScroll:true});
   });
   window.addEventListener('popstate', restore);
-  const home = catalog.closest('.lw-home');
-  try { density.checked = localStorage.getItem('feed-density') !== 'expanded'; } catch (_) { density.checked = true; }
-  home.classList.toggle('is-compact', density.checked);
-  density.addEventListener('change', () => {
-    home.classList.toggle('is-compact', density.checked);
-    try { localStorage.setItem('feed-density', density.checked ? 'compact' : 'expanded'); } catch (_) {}
-  });
-  get('[data-density-control]').hidden = false;
   controls.hidden = false;
   restore();
 });
