@@ -384,13 +384,13 @@ def compose(kind):
         d.network(135,214,BLUE,130,100)
         d.text(200,345,'Deep learning',20,anchor='middle',color=BLUE)
         d.text(650,194,'Tabular data',18,anchor='middle')
-        for i,(size,label,color) in enumerate([('< 10K rows','RF / logistic regression',GREEN),('10K–1M rows','Gradient boosting',GOLD),('> 1M rows','GBDT vs neural models',CORAL)]):
-            y=232+i*60
+        for i,(size,label,color) in enumerate([('Interpretable','Linear / logistic regression',BLUE),('< 10K rows','GBDT / RF vs TabPFN',GREEN),('10K–1M rows','Gradient boosting',GOLD),('> 1M rows','GBDT vs neural models',CORAL)]):
+            y=232+i*52
             d.text(480,y,size,16,color=MUTED)
             d.line(601,y-5,628,y-5,arrow=True)
             d.text(647,y,label,17,color=color)
-        d.text(480,426,'Need interpretability? Keep GBDT in the comparison.',15,color=MUTED)
-        d.note('Dataset-size cutoffs reproduce the essay’s illustrative heuristic, rather than universal model-selection rules.')
+        d.text(480,436,'Size rows apply when interpretability is not a hard constraint.',15,color=MUTED)
+        d.note('Dataset-size cutoffs are the essay’s illustrative heuristic, shared with its selection matrix—not universal model-selection rules.')
     elif kind == 'loan':
         d = Drawing('A decision tree partitions the feature space', 'The path is a sequence of explicit conditions. These are the essay’s fictional rules.', 450)
         d.rect(348,96,204,51,PALE[2],GOLD,4)
