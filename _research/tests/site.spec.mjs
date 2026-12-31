@@ -364,12 +364,12 @@ test('site migration renders slow liquid wallpaper with theme and static fallbac
   expect(await canvas.evaluate(element => element.width * element.height)).toBeLessThan(1_403_000);
   await expect(page.locator('.deviations-motion-control')).toHaveCount(0);
   await expect(page.getByRole('checkbox', { name: /pause.*animation/i })).toHaveCount(0);
-  await expect(page.locator('.lw-header')).toHaveCSS('background-color', 'rgb(249, 245, 215)');
-  await expect(page.locator('.page__footer')).toHaveCSS('background-color', 'rgb(249, 245, 215)');
+  await expect(page.locator('.lw-header')).toHaveCSS('background-color', 'rgb(207, 232, 235)');
+  await expect(page.locator('.page__footer')).toHaveCSS('background-color', 'rgb(185, 217, 225)');
   await page.locator('#theme-toggle').click();
   await expect.poll(() => page.evaluate(() => window.wallpaperSamples.dark)).toBe(1);
-  await expect(page.locator('.lw-header')).toHaveCSS('background-color', 'rgb(60, 56, 54)');
-  await expect(page.locator('.page__footer')).toHaveCSS('background-color', 'rgb(60, 56, 54)');
+  await expect(page.locator('.lw-header')).toHaveCSS('background-color', 'rgb(241, 234, 219)');
+  await expect(page.locator('.page__footer')).toHaveCSS('background-color', 'rgb(176, 123, 73)');
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(canvas).toHaveAttribute('data-wallpaper-state', 'static');
   await expect(canvas).toBeHidden();
@@ -420,8 +420,11 @@ test('site migration renders slow liquid wallpaper with theme and static fallbac
   await page.locator('#theme-toggle').click();
   for (const path of ['/posts/deep-research-agents/', '/pixels/']) {
     await page.goto(path);
-    await expect(page.locator('.lw-header')).toHaveCSS('background-color', 'rgb(249, 245, 215)');
-    await expect(page.locator('.page__footer')).toHaveCSS('background-color', 'rgb(249, 245, 215)');
+    await expect(page.locator('.lw-header')).toHaveCSS('background-color', 'rgb(207, 232, 235)');
+    await expect(page.locator('.page__footer')).toHaveCSS('background-color', 'rgb(185, 217, 225)');
+    await expect(page.locator('.lw-header__brand')).toHaveCSS('color', 'rgb(23, 55, 70)');
+    await expect(page.locator('.page__footer-copyright')).toHaveCSS('color', 'rgb(23, 55, 70)');
+    expect(await page.locator('html').evaluate(root => getComputedStyle(root).getPropertyValue('--accent').trim())).toBe('#265e75');
     await expect(page.locator('[data-liquid-wallpaper]')).toHaveCount(0);
   }
 });

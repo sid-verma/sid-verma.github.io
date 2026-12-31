@@ -10,22 +10,39 @@ html[data-theme="light"], html:not([data-theme]) {
   color-scheme: light;
   --bg-primary: #f8f6f1;
   --bg-secondary: #ffffff;
-  --site-chrome-background: #f9f5d7;
+  --site-header-background: #cfe8eb;
+  --site-header-text: #173746;
+  --site-header-muted: #355464;
+  --site-header-accent: #265e75;
+  --site-header-border: #8db9c7;
+  --site-footer-background: #b9d9e1;
+  --site-footer-text: #173746;
+  --site-footer-border: #8db9c7;
   --text-primary: #292c28;
   --text-secondary: #62685f;
-  --accent: #466d50;
-  --accent-glow: rgba(70, 109, 80, .12);
-  --border: #dedfd7;
+  --accent: #265e75;
+  --accent-glow: rgba(38, 94, 117, .12);
+  --link-color: var(--accent);
+  --link-color-hover: #174a63;
+  --link-color-visited: #3b5978;
+  --border: #d8e0e2;
   --glass-bg: rgba(248, 246, 241, .96);
-  --glass-border: #dedfd7;
-  --lw-bg-hover: #eeefe8;
-  --lw-accent-soft: #e6ece2;
+  --glass-border: #d8e0e2;
+  --lw-bg-hover: #edf3f6;
+  --lw-accent-soft: #dcebf2;
 }
 html[data-theme="dark"] {
   color-scheme: dark;
   --bg-primary: #32302f;
   --bg-secondary: #3c3836;
-  --site-chrome-background: #3c3836;
+  --site-header-background: #f1eadb;
+  --site-header-text: #2f261e;
+  --site-header-muted: #514234;
+  --site-header-accent: #674924;
+  --site-header-border: #987e5e;
+  --site-footer-background: #b07b49;
+  --site-footer-text: #23170d;
+  --site-footer-border: #7c532b;
   --text-primary: #ebdbb2;
   --text-secondary: #c7b99b;
   --accent: #e9b66e;
@@ -45,8 +62,29 @@ body::before {
   opacity: .025;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='paper'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23808080' filter='url(%23paper)' d='M0 0h180v180H0z'/%3E%3C/svg%3E");
 }
-.lw-header, .page__footer { background: var(--site-chrome-background); }
-.page__footer { color: var(--text-secondary); }
+// Header controls and the mobile menu share the masthead's foreground colors.
+.lw-header {
+  --bg-secondary: var(--site-header-background);
+  --text-primary: var(--site-header-text);
+  --text-secondary: var(--site-header-muted);
+  --accent: var(--site-header-accent);
+  --border: var(--site-header-border);
+  --lw-bg-hover: color-mix(in srgb, var(--text-primary) 8%, var(--bg-secondary));
+  --link-color-visited: var(--text-primary);
+  --link-color-hover: var(--accent);
+
+  background: var(--bg-secondary);
+  border-color: var(--border);
+}
+
+.page__footer {
+  --text-primary: var(--site-footer-text);
+  --text-secondary: var(--site-footer-text);
+
+  background: var(--site-footer-background);
+  border-block-start: 1px solid var(--site-footer-border);
+  color: var(--site-footer-text);
+}
 .lw-header__brand { font-family: var(--editorial-serif); font-size: 1.16rem; font-weight: 400; }
 .lw-header__subtitle { font-size: .76rem; }
 .lw-shell { padding-top: 2rem; }
