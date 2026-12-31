@@ -215,7 +215,7 @@ Econometrics provides rigorous tools for causal inference from observational dat
 - Fixed effects, IV, and DiD are workhorses of causal econometrics
 
 **Further Reading**:
-- Angrist & Pischke, *Mostly Harmless Econometrics*
-- Wooldridge, *Econometric Analysis of Cross Section and Panel Data*
-- Cunningham, *Causal Inference: The Mixtape* (free online)
-- Stock & Watson, *Introduction to Econometrics*
+- Angrist & Pischke, [*Mostly Harmless Econometrics*](https://press.princeton.edu/books/paperback/9780691120355/mostly-harmless-econometrics)
+- Wooldridge, [*Econometric Analysis of Cross Section and Panel Data*](https://mitpress.mit.edu/9780262232586/econometric-analysis-of-cross-section-and-panel-data/)
+- Cunningham, [*Causal Inference: The Mixtape*](https://mixtape.scunning.com/) (free online)
+- Stock & Watson, [*Introduction to Econometrics*](https://www.pearson.com/en-us/subject-catalog/p/introduction-to-econometrics/P200000006421/9780136879787)

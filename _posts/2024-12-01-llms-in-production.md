@@ -350,6 +350,6 @@ Before you roll out a new LLM-powered feature to users, ask:
 If the answer to several of these is \"no,\" you’re still at the **prototype** stage. Borrow a page from production systems like Pinterest’s: treat your LLM feature like any other critical service—with SLAs, guardrails, and a clear story about how it creates value.
 
 **Further Reading**:
-- Hu et al., "LoRA: Low-Rank Adaptation of Large Language Models"
-- Wei et al., "Chain-of-Thought Prompting Elicits Reasoning"
-- OpenAI Cookbook, Anthropic prompt engineering guide
+- Hu et al., ["LoRA: Low-Rank Adaptation of Large Language Models"](https://arxiv.org/abs/2106.09685)
+- Wei et al., ["Chain-of-Thought Prompting Elicits Reasoning"](https://proceedings.neurips.cc/paper_files/paper/2022/hash/9d5609613524ecf4f15af0f7b31abca4-Abstract-Conference.html)
+- [OpenAI Cookbook](https://developers.openai.com/cookbook), [Anthropic prompt engineering guide](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview)

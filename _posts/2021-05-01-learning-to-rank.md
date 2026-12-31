@@ -282,7 +282,7 @@ Learning to Rank optimizes ML models for ranking metrics. Key takeaways:
 - Neural rankers excel with raw text but are expensive
 
 **Further Reading**:
-- Burges, "From RankNet to LambdaRank to LambdaMART" (2010)
-- Nogueira & Cho, "Passage Re-ranking with BERT" (2019)
-- Liu, *Learning to Rank for Information Retrieval* (book)
-- Ai et al., "Unbiased Learning to Rank" (2018)
+- Burges, ["From RankNet to LambdaRank to LambdaMART"](https://www.microsoft.com/en-us/research/publication/from-ranknet-to-lambdarank-to-lambdamart-an-overview/) (2010)
+- Nogueira & Cho, ["Passage Re-ranking with BERT"](https://arxiv.org/abs/1901.04085) (2019)
+- Liu, [*Learning to Rank for Information Retrieval*](https://doi.org/10.1007/978-3-642-14267-3) (book)
+- Ai et al., ["Unbiased Learning to Rank with Unbiased Propensity Estimation"](https://doi.org/10.1145/3209978.3209986) (2018)

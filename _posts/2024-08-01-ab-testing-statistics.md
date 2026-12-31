@@ -288,6 +288,6 @@ Rigorous A/B testing requires careful design and analysis. Key takeaways:
 - Variance reduction (CUPED) makes tests more efficient
 
 **Further Reading**:
-- Kohavi, Tang & Xu, *Trustworthy Online Controlled Experiments*
-- Deng et al., "Improving the Sensitivity of Online Controlled Experiments" (CUPED)
-- Netflix Tech Blog on experimentation
+- Kohavi, Tang & Xu, [*Trustworthy Online Controlled Experiments*](https://doi.org/10.1017/9781108653985)
+- Deng et al., ["Improving the Sensitivity of Online Controlled Experiments"](https://doi.org/10.1145/2433396.2433413) (CUPED)
+- [Netflix Tech Blog on experimentation](https://netflixtechblog.com/tagged/experimentation)

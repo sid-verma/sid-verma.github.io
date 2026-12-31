@@ -394,25 +394,25 @@ If there is one takeaway I want to carry into grad school, it is to always ask: 
 
 ## References
 
-- von Neumann, J., & Morgenstern, O. (1944). *Theory of Games and Economic Behavior*.
-- Nash, J. (1950). "Equilibrium Points in N-Person Games." *PNAS*.
-- Daskalakis, C., Goldberg, P. W., & Papadimitriou, C. H. (2006). "The Complexity of Computing a Nash Equilibrium." *STOC* / *SIAM J. Comput.* (2009).
-- Chen, X., Deng, X., & Teng, S.-H. (2006). "Settling the Complexity of Computing Two-Player Nash Equilibria." *FOCS* / *JACM* (2009).
-- Edelman, B., Ostrovsky, M., & Schwarz, M. (2007). "Internet Advertising and the Generalized Second-Price Auction." *American Economic Review*.
-- Varian, H. R. (2007). "Position Auctions." *International Journal of Industrial Organization*.
-- Varian, H. R., & Harris, C. (2014). "The VCG Auction in Theory and Practice." *American Economic Review*.
-- Nekipelov, D., Syrgkanis, V., & Tardos, E. (2015). "Econometrics for Learning Agents." *EC*.
-- Lasry, J.-M., & Lions, P.-L. (2007). "Mean Field Games." *Japanese Journal of Mathematics*.
-- Zinkevich, M., Johanson, M., Bowling, M., & Piccione, C. (2007). "Regret Minimization in Games with Incomplete Information." *NIPS*.
-- Tammelin, O. (2014). "Solving Large Imperfect Information Games Using CFR+." arXiv:1407.5042.
-- Bowling, M., Burch, N., Johanson, M., & Tammelin, O. (2015). "Heads-up Limit Hold'em Poker is Solved." *Science*.
-- Heinrich, J., & Silver, D. (2016). "Deep Reinforcement Learning from Self-Play in Imperfect-Information Games" (NFSP). arXiv:1603.01121.
-- Silver, D., et al. (2016). "Mastering the Game of Go with Deep Neural Networks and Tree Search." *Nature*.
-- Goodfellow, I., et al. (2014). "Generative Adversarial Nets." *NIPS*.
-- Goodfellow, I., Shlens, J., & Szegedy, C. (2015). "Explaining and Harnessing Adversarial Examples." *ICLR*.
-- Papernot, N., et al. (2016). "Practical Black-Box Attacks against Machine Learning." *AsiaCCS* (arXiv:1602.02697).
-- Radford, A., Metz, L., & Chintala, S. (2015). "Unsupervised Representation Learning with Deep Convolutional Generative Adversarial Networks" (DCGAN). arXiv:1511.06434.
-- Nowozin, S., Cseke, B., & Tomioka, R. (2016). "f-GAN: Training Generative Neural Samplers using Variational Divergence Minimization." *NIPS*.
-- Salimans, T., et al. (2016). "Improved Techniques for Training GANs." *NIPS*.
-- Foerster, J., et al. (2016). "Learning to Communicate with Deep Multi-Agent Reinforcement Learning." *NIPS*.
-- Nisan, N., Roughgarden, T., Tardos, E., & Vazirani, V. (2007). *Algorithmic Game Theory*.
+- von Neumann, J., & Morgenstern, O. (1944). [*Theory of Games and Economic Behavior*](https://doi.org/10.1515/9781400829460).
+- Nash, J. (1950). ["Equilibrium Points in N-Person Games."](https://doi.org/10.1073/pnas.36.1.48) *PNAS*.
+- Daskalakis, C., Goldberg, P. W., & Papadimitriou, C. H. (2006). ["The Complexity of Computing a Nash Equilibrium."](https://doi.org/10.1137/070699652) *STOC* / *SIAM J. Comput.* (2009).
+- Chen, X., Deng, X., & Teng, S.-H. (2006). ["Settling the Complexity of Computing Two-Player Nash Equilibria."](https://doi.org/10.1145/1516512.1516516) *FOCS* / *JACM* (2009).
+- Edelman, B., Ostrovsky, M., & Schwarz, M. (2007). ["Internet Advertising and the Generalized Second-Price Auction."](https://doi.org/10.1257/aer.97.1.242) *American Economic Review*.
+- Varian, H. R. (2007). ["Position Auctions."](https://doi.org/10.1016/j.ijindorg.2006.10.002) *International Journal of Industrial Organization*.
+- Varian, H. R., & Harris, C. (2014). ["The VCG Auction in Theory and Practice."](https://doi.org/10.1257/aer.104.5.442) *American Economic Review*.
+- Nekipelov, D., Syrgkanis, V., & Tardos, E. (2015). ["Econometrics for Learning Agents."](https://doi.org/10.1145/2764468.2764522) *EC*.
+- Lasry, J.-M., & Lions, P.-L. (2007). ["Mean Field Games."](https://doi.org/10.1007/s11537-007-0657-8) *Japanese Journal of Mathematics*.
+- Zinkevich, M., Johanson, M., Bowling, M., & Piccione, C. (2007). ["Regret Minimization in Games with Incomplete Information."](https://proceedings.neurips.cc/paper/2007/hash/08d98638c6fcd194a4b1e6992063e944-Abstract.html) *NIPS*.
+- Tammelin, O. (2014). ["Solving Large Imperfect Information Games Using CFR+."](https://arxiv.org/abs/1407.5042) arXiv:1407.5042.
+- Bowling, M., Burch, N., Johanson, M., & Tammelin, O. (2015). ["Heads-up Limit Hold'em Poker is Solved."](https://doi.org/10.1126/science.1259433) *Science*.
+- Heinrich, J., & Silver, D. (2016). ["Deep Reinforcement Learning from Self-Play in Imperfect-Information Games"](https://arxiv.org/abs/1603.01121) (NFSP). arXiv:1603.01121.
+- Silver, D., et al. (2016). ["Mastering the Game of Go with Deep Neural Networks and Tree Search."](https://doi.org/10.1038/nature16961) *Nature*.
+- Goodfellow, I., et al. (2014). ["Generative Adversarial Nets."](https://proceedings.neurips.cc/paper/2014/hash/f033ed80deb0234979a61f95710dbe25-Abstract.html) *NIPS*.
+- Goodfellow, I., Shlens, J., & Szegedy, C. (2015). ["Explaining and Harnessing Adversarial Examples."](https://arxiv.org/abs/1412.6572) *ICLR*.
+- Papernot, N., et al. (2016). ["Practical Black-Box Attacks against Machine Learning."](https://arxiv.org/abs/1602.02697) *AsiaCCS* (arXiv:1602.02697).
+- Radford, A., Metz, L., & Chintala, S. (2015). ["Unsupervised Representation Learning with Deep Convolutional Generative Adversarial Networks"](https://arxiv.org/abs/1511.06434) (DCGAN). arXiv:1511.06434.
+- Nowozin, S., Cseke, B., & Tomioka, R. (2016). ["f-GAN: Training Generative Neural Samplers using Variational Divergence Minimization."](https://proceedings.neurips.cc/paper/2016/hash/cedebb6e872f539bef8c3f919874e9d7-Abstract.html) *NIPS*.
+- Salimans, T., et al. (2016). ["Improved Techniques for Training GANs."](https://proceedings.neurips.cc/paper/2016/hash/8a3363abe792db2d8761d6403605aeb7-Abstract.html) *NIPS*.
+- Foerster, J., et al. (2016). ["Learning to Communicate with Deep Multi-Agent Reinforcement Learning."](https://proceedings.neurips.cc/paper/2016/hash/c7635bfd99248a2cdef8249ef7bfbef4-Abstract.html) *NIPS*.
+- Nisan, N., Roughgarden, T., Tardos, E., & Vazirani, V. (2007). [*Algorithmic Game Theory*](https://doi.org/10.1017/CBO9780511800481).

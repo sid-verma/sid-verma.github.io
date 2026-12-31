@@ -244,6 +244,6 @@ Multi-objective optimization provides principled frameworks for trade-offs. Key 
 - Scalarization, constraints, and evolutionary methods explore frontiers
 
 **Further Reading**:
-- Deb, *Multi-Objective Optimization Using Evolutionary Algorithms*
-- Sener & Koltun, "Multi-Task Learning as Multi-Objective Optimization" (NeurIPS 2018)
-- Miettinen, *Nonlinear Multiobjective Optimization*
+- Deb, [*Multi-Objective Optimization Using Evolutionary Algorithms*](https://www.wiley.com/en-us/Multi+Objective+Optimization+using+Evolutionary+Algorithms-p-9780471873396)
+- Sener & Koltun, ["Multi-Task Learning as Multi-Objective Optimization"](https://proceedings.neurips.cc/paper_files/paper/2018/hash/432aca3a1e345e339f35a30c8f65edce-Abstract.html) (NeurIPS 2018)
+- Miettinen, [*Nonlinear Multiobjective Optimization*](https://doi.org/10.1007/978-1-4615-5563-6)

@@ -242,7 +242,7 @@ Double Machine Learning enables valid causal inference with ML-estimated nuisanc
 - Use any ML method for predictions; DML ensures valid inference
 
 **Further Reading**:
-- Chernozhukov et al., "Double/Debiased Machine Learning for Treatment and Causal Parameters" (2018)
-- DoubleML Python/R package documentation
-- Kennedy, "Semiparametric Doubly Robust Targeted Minimum Loss-Based Estimation"
-- Athey & Wager, "Estimating Treatment Effects with Causal Forests"
+- Chernozhukov et al., ["Double/Debiased Machine Learning for Treatment and Structural Parameters"](https://doi.org/10.1111/ectj.12097) (2018)
+- [DoubleML](https://docs.doubleml.org/) Python/R package documentation
+- Kennedy, ["Semiparametric Doubly Robust Targeted Double Machine Learning: A Review"](https://arxiv.org/abs/2203.06469)
+- Athey & Wager, ["Estimating Treatment Effects with Causal Forests: An Application"](https://doi.org/10.1353/obs.2019.0001)

@@ -262,6 +262,6 @@ Real-time ranking combines ML sophistication with systems engineering. Key takea
 - Design for failures with timeouts and fallbacks
 
 **Further Reading**:
-- Covington et al., "Deep Neural Networks for YouTube Recommendations"
-- Huang et al., "Embedding-based Retrieval in Facebook Search"
-- Google research blog on ranking systems
+- Covington et al., ["Deep Neural Networks for YouTube Recommendations"](https://doi.org/10.1145/2959100.2959190)
+- Huang et al., ["Embedding-based Retrieval in Facebook Search"](https://doi.org/10.1145/3394486.3403305)
+- [Google research blog](https://research.google/blog/) on ranking systems

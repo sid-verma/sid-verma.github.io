@@ -274,6 +274,6 @@ Contextual bandits optimally balance exploration and exploitation using context.
 - Off-policy evaluation enables learning from logged data
 
 **Further Reading**:
-- Lattimore & Szepesvári, *Bandit Algorithms*
-- Li et al., "A Contextual-Bandit Approach to Personalized News Article Recommendation"
-- Chapelle & Li, "An Empirical Evaluation of Thompson Sampling" (NIPS 2011)
+- Lattimore & Szepesvári, [*Bandit Algorithms*](https://doi.org/10.1017/9781108571401)
+- Li et al., ["A Contextual-Bandit Approach to Personalized News Article Recommendation"](https://doi.org/10.1145/1772690.1772758)
+- Chapelle & Li, ["An Empirical Evaluation of Thompson Sampling"](https://papers.nips.cc/paper_files/paper/2011/hash/e53a0a2978c28872a4505bdb51db06dc-Abstract.html) (NIPS 2011)

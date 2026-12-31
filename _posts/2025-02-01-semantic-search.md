@@ -328,6 +328,6 @@ Before you flip traffic to a dense or hybrid retriever:
 If you treat semantic search as a **gradual, measured upgrade to your existing stack**—rather than a rip-and-replace—you can get the best parts of Eugene-style semantic IDs and dense retrieval while preserving the reliability of classic search.
 
 **Further Reading**:
-- Reimers & Gurevych, "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks"
-- Karpukhin et al., "Dense Passage Retrieval for Open-Domain Question Answering"
-- FAISS documentation and tutorials
+- Reimers & Gurevych, ["Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks"](https://doi.org/10.18653/v1/D19-1410)
+- Karpukhin et al., ["Dense Passage Retrieval for Open-Domain Question Answering"](https://doi.org/10.18653/v1/2020.emnlp-main.550)
+- [FAISS documentation](https://faiss.ai/) and [tutorials](https://github.com/facebookresearch/faiss/wiki)

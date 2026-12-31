@@ -226,7 +226,7 @@ Personalization at scale requires efficient architectures and careful handling o
 - Balance exploitation (known preferences) with exploration (discovering new)
 
 **Further Reading**:
-- Covington et al., "Deep Neural Networks for YouTube Recommendations" (2016)
-- He et al., "Neural Collaborative Filtering" (2017)
-- Wang et al., "Deep & Cross Network" (2021)
-- Kang & McAuley, "Self-Attentive Sequential Recommendation" (2018)
+- Covington et al., ["Deep Neural Networks for YouTube Recommendations"](https://doi.org/10.1145/2959100.2959190) (2016)
+- He et al., ["Neural Collaborative Filtering"](https://doi.org/10.1145/3038912.3052569) (2017)
+- Wang et al., ["DCN V2: Improved Deep & Cross Network"](https://doi.org/10.1145/3442381.3450078) (2021)
+- Kang & McAuley, ["Self-Attentive Sequential Recommendation"](https://doi.org/10.1109/ICDM.2018.00035) (2018)

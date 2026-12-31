@@ -253,6 +253,6 @@ Uplift modeling enables truly personalized interventions. Key takeaways:
 - Requires experimental data for valid estimation
 
 **Further Reading**:
-- Künzel et al., "Metalearners for Estimating Heterogeneous Treatment Effects" (2019)
-- Athey & Imbens, "Recursive Partitioning for Heterogeneous Causal Effects"
-- Gutierrez & Gérardy, "Causal Inference and Uplift Modelling: A Review"
+- Künzel et al., ["Metalearners for Estimating Heterogeneous Treatment Effects"](https://doi.org/10.1073/pnas.1804597116) (2019)
+- Athey & Imbens, ["Recursive Partitioning for Heterogeneous Causal Effects"](https://doi.org/10.1073/pnas.1510489113)
+- Gutierrez & Gérardy, ["Causal Inference and Uplift Modelling: A Review"](https://proceedings.mlr.press/v67/gutierrez17a.html)

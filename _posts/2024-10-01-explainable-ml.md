@@ -247,6 +247,6 @@ Explainability methods make ML predictions understandable. Key takeaways:
 - Multiple methods give complementary insights
 
 **Further Reading**:
-- Lundberg & Lee, "A Unified Approach to Interpreting Model Predictions" (SHAP)
-- Ribeiro et al., "Why Should I Trust You?" (LIME)
-- Molnar, *Interpretable Machine Learning* (free online book)
+- Lundberg & Lee, ["A Unified Approach to Interpreting Model Predictions"](https://proceedings.neurips.cc/paper/2017/hash/8a20a8621978632d76c43dfd28b67767-Abstract.html) (SHAP)
+- Ribeiro et al., ["Why Should I Trust You?"](https://doi.org/10.1145/2939672.2939778) (LIME)
+- Molnar, [*Interpretable Machine Learning*](https://christophm.github.io/interpretable-ml-book/) (free online book)

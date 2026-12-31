@@ -194,7 +194,7 @@ AI is at an inflection point—capable enough to be useful, not yet reliable eno
 The future is being built by practitioners who understand both capabilities and limitations. Stay curious, stay humble, and keep building.
 
 **Further Reading**:
-- AI research labs' annual reports (OpenAI, DeepMind, Anthropic)
-- State of AI Report (annual)
-- AI Alignment Forum
+- AI research labs' annual reports ([OpenAI](https://openai.com/research/), [DeepMind](https://deepmind.google/research/), [Anthropic](https://www.anthropic.com/research))
+- [State of AI Report](https://www.stateof.ai/) (annual)
+- [AI Alignment Forum](https://www.alignmentforum.org/)
 - Your own experiments—nothing teaches like building

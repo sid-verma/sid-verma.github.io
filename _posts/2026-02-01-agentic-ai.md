@@ -326,6 +326,6 @@ Agentic AI extends LLMs with autonomous reasoning and action. Key takeaways:
 - Reliability, safety, and observability are critical
 
 **Further Reading**:
-- Yao et al., "ReAct: Synergizing Reasoning and Acting in Language Models"
-- AutoGPT, LangChain Agents, CrewAI documentation
-- Wu et al., "AutoGen: Enabling Next-Gen LLM Applications"
+- Yao et al., ["ReAct: Synergizing Reasoning and Acting in Language Models"](https://arxiv.org/abs/2210.03629)
+- [AutoGPT](https://github.com/Significant-Gravitas/AutoGPT), [LangChain Agents](https://docs.langchain.com/oss/python/langchain/agents), [CrewAI](https://docs.crewai.com/) documentation
+- Wu et al., ["AutoGen: Enabling Next-Gen LLM Applications"](https://arxiv.org/abs/2308.08155)

@@ -211,7 +211,7 @@ Instrumental variables enable causal inference when unmeasured confounders exist
 - IV estimates LATE, not ATE—the effect on compliers
 
 **Further Reading**:
-- Angrist & Pischke, *Mostly Harmless Econometrics*, Chapter 4
-- Angrist, Imbens & Rubin, "Identification of Causal Effects Using Instrumental Variables" (1996)
-- Stock, Wright & Yogo, "A Survey of Weak Instruments" (2002)
-- Cunningham, *Causal Inference: The Mixtape*, IV chapter
+- Angrist & Pischke, [*Mostly Harmless Econometrics*](https://press.princeton.edu/books/paperback/9780691120355/mostly-harmless-econometrics), Chapter 4
+- Angrist, Imbens & Rubin, ["Identification of Causal Effects Using Instrumental Variables"](https://doi.org/10.1080/01621459.1996.10476902) (1996)
+- Stock, Wright & Yogo, ["A Survey of Weak Instruments"](https://doi.org/10.1198/073500102288618658) (2002)
+- Cunningham, *Causal Inference: The Mixtape*, [IV chapter](https://mixtape.scunning.com/07-instrumental_variables) — free online

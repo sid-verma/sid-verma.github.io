@@ -336,6 +336,6 @@ RAG grounds LLM responses in retrieved evidence. Key takeaways:
 - Hybrid and advanced techniques improve robustness
 
 **Further Reading**:
-- Lewis et al., "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks"
-- Gao et al., "Retrieval-Augmented Generation for Large Language Models: A Survey"
-- LangChain, LlamaIndex documentation
+- Lewis et al., ["Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks"](https://proceedings.neurips.cc/paper/2020/hash/6b493230205f780e1bc26945df7481e5-Abstract.html)
+- Gao et al., ["Retrieval-Augmented Generation for Large Language Models: A Survey"](https://arxiv.org/abs/2312.10997)
+- [LangChain](https://docs.langchain.com/), [LlamaIndex](https://developers.llamaindex.ai/python/framework/) documentation

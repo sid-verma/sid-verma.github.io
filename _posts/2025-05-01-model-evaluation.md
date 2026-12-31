@@ -256,6 +256,6 @@ Comprehensive evaluation goes beyond accuracy. Key takeaways:
 - Monitor continuously in production
 
 **Further Reading**:
-- Raschka, "Model Evaluation, Model Selection, and Algorithm Selection in ML"
-- Guo et al., "On Calibration of Modern Neural Networks"
-- Barocas, Hardt & Narayanan, *Fairness and Machine Learning*
+- Raschka, ["Model Evaluation, Model Selection, and Algorithm Selection in ML"](https://arxiv.org/abs/1811.12808)
+- Guo et al., ["On Calibration of Modern Neural Networks"](https://proceedings.mlr.press/v70/guo17a.html)
+- Barocas, Hardt & Narayanan, [*Fairness and Machine Learning*](https://fairmlbook.org/)

@@ -196,29 +196,29 @@ If I am lucky, over the next few years of grad school I will get to watch at lea
 
 ## References
 
-- Turing, A. M. (1950). "Computing Machinery and Intelligence." *Mind*, 59(236), 433–460.
-- McCarthy, J., Minsky, M. L., Rochester, N., & Shannon, C. E. (1955). "A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence."
-- Minsky, M., & Papert, S. (1969). *Perceptrons*. MIT Press.
-- Lighthill, J. (1973). "Artificial Intelligence: A General Survey." *Science Research Council*.
-- Rumelhart, D. E., Hinton, G. E., & Williams, R. J. (1986). "Learning Representations by Back-Propagating Errors." *Nature*, 323, 533–536.
-- Cybenko, G. (1989). "Approximation by Superpositions of a Sigmoidal Function." *Mathematics of Control, Signals, and Systems*.
-- Hornik, K. (1991). "Approximation Capabilities of Multilayer Feedforward Networks." *Neural Networks*.
-- Hochreiter, S., & Schmidhuber, J. (1997). "Long Short-Term Memory." *Neural Computation*.
-- LeCun, Y., Bottou, L., Bengio, Y., & Haffner, P. (1998). "Gradient-Based Learning Applied to Document Recognition." *Proceedings of the IEEE*.
-- Russell, S., & Norvig, P. (2009). *Artificial Intelligence: A Modern Approach* (3rd ed.). Prentice Hall.
-- Krizhevsky, A., Sutskever, I., & Hinton, G. E. (2012). "ImageNet Classification with Deep Convolutional Neural Networks." *NIPS*.
-- Mikolov, T., Chen, K., Corrado, G., & Dean, J. (2013). "Efficient Estimation of Word Representations in Vector Space" (Word2Vec). arXiv:1301.3781.
-- Kingma, D. P., & Welling, M. (2013). "Auto-Encoding Variational Bayes." arXiv:1312.6114.
-- Pennington, J., Socher, R., & Manning, C. D. (2014). "GloVe: Global Vectors for Word Representation." *EMNLP*.
-- Sutskever, I., Vinyals, O., & Le, Q. V. (2014). "Sequence to Sequence Learning with Neural Networks." *NIPS*.
-- Goodfellow, I., et al. (2014). "Generative Adversarial Nets." *NIPS*.
-- Bostrom, N. (2014). *Superintelligence: Paths, Dangers, Strategies*. Oxford University Press.
-- Bahdanau, D., Cho, K., & Bengio, Y. (2015). "Neural Machine Translation by Jointly Learning to Align and Translate." *ICLR*.
-- Ioffe, S., & Szegedy, C. (2015). "Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift." *ICML*.
-- He, K., Zhang, X., Ren, S., & Sun, J. (2015). "Deep Residual Learning for Image Recognition." arXiv:1512.03385.
-- Mnih, V., et al. (2015). "Human-level Control through Deep Reinforcement Learning." *Nature*, 518, 529–533.
-- Goodfellow, I., Shlens, J., & Szegedy, C. (2015). "Explaining and Harnessing Adversarial Examples." *ICLR*.
-- Silver, D., et al. (2016). "Mastering the Game of Go with Deep Neural Networks and Tree Search." *Nature*, 529, 484–489.
-- Lake, B. M., Ullman, T. D., Tenenbaum, J. B., & Gershman, S. J. (2016). "Building Machines That Learn and Think Like People." *Behavioral and Brain Sciences*.
-- Amodei, D., Olah, C., Steinhardt, J., Christiano, P., Schulman, J., & Mané, D. (2016). "Concrete Problems in AI Safety." arXiv:1606.06565.
-- Crevier, D. (1993). *AI: The Tumultuous History of the Search for Artificial Intelligence*. Basic Books.
+- Turing, A. M. (1950). ["Computing Machinery and Intelligence."](https://doi.org/10.1093/mind/LIX.236.433) *Mind*, 59(236), 433–460.
+- McCarthy, J., Minsky, M. L., Rochester, N., & Shannon, C. E. (1955). ["A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence."](http://jmc.stanford.edu/articles/dartmouth.html)
+- Minsky, M., & Papert, S. (1969). [*Perceptrons*](https://mitpress.mit.edu/9780262630221/perceptrons/). MIT Press.
+- Lighthill, J. (1973). ["Artificial Intelligence: A General Survey."](https://www.chilton-computing.org.uk/inf/literature/reports/lighthill_report/overview.htm) *Science Research Council*.
+- Rumelhart, D. E., Hinton, G. E., & Williams, R. J. (1986). ["Learning Representations by Back-Propagating Errors."](https://doi.org/10.1038/323533a0) *Nature*, 323, 533–536.
+- Cybenko, G. (1989). ["Approximation by Superpositions of a Sigmoidal Function."](https://doi.org/10.1007/BF02551274) *Mathematics of Control, Signals, and Systems*.
+- Hornik, K. (1991). ["Approximation Capabilities of Multilayer Feedforward Networks."](https://doi.org/10.1016/0893-6080(91)90009-T) *Neural Networks*.
+- Hochreiter, S., & Schmidhuber, J. (1997). ["Long Short-Term Memory."](https://doi.org/10.1162/neco.1997.9.8.1735) *Neural Computation*.
+- LeCun, Y., Bottou, L., Bengio, Y., & Haffner, P. (1998). ["Gradient-Based Learning Applied to Document Recognition."](https://doi.org/10.1109/5.726791) *Proceedings of the IEEE*.
+- Russell, S., & Norvig, P. (2009). [*Artificial Intelligence: A Modern Approach*](https://aima.cs.berkeley.edu/3rd-ed/) (3rd ed.). Prentice Hall.
+- Krizhevsky, A., Sutskever, I., & Hinton, G. E. (2012). ["ImageNet Classification with Deep Convolutional Neural Networks."](https://proceedings.neurips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html) *NIPS*.
+- Mikolov, T., Chen, K., Corrado, G., & Dean, J. (2013). ["Efficient Estimation of Word Representations in Vector Space"](https://arxiv.org/abs/1301.3781) (Word2Vec). arXiv:1301.3781.
+- Kingma, D. P., & Welling, M. (2013). ["Auto-Encoding Variational Bayes."](https://arxiv.org/abs/1312.6114) arXiv:1312.6114.
+- Pennington, J., Socher, R., & Manning, C. D. (2014). ["GloVe: Global Vectors for Word Representation."](https://aclanthology.org/D14-1162/) *EMNLP*.
+- Sutskever, I., Vinyals, O., & Le, Q. V. (2014). ["Sequence to Sequence Learning with Neural Networks."](https://proceedings.neurips.cc/paper/2014/hash/5a18e133cbf9f257297f410bb7eca942-Abstract.html) *NIPS*.
+- Goodfellow, I., et al. (2014). ["Generative Adversarial Nets."](https://proceedings.neurips.cc/paper/2014/hash/f033ed80deb0234979a61f95710dbe25-Abstract.html) *NIPS*.
+- Bostrom, N. (2014). [*Superintelligence: Paths, Dangers, Strategies*](https://global.oup.com/academic/product/superintelligence-9780199678112). Oxford University Press.
+- Bahdanau, D., Cho, K., & Bengio, Y. (2015). ["Neural Machine Translation by Jointly Learning to Align and Translate."](https://arxiv.org/abs/1409.0473) *ICLR*.
+- Ioffe, S., & Szegedy, C. (2015). ["Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift."](https://proceedings.mlr.press/v37/ioffe15.html) *ICML*.
+- He, K., Zhang, X., Ren, S., & Sun, J. (2015). ["Deep Residual Learning for Image Recognition."](https://arxiv.org/abs/1512.03385) arXiv:1512.03385.
+- Mnih, V., et al. (2015). ["Human-level Control through Deep Reinforcement Learning."](https://doi.org/10.1038/nature14236) *Nature*, 518, 529–533.
+- Goodfellow, I., Shlens, J., & Szegedy, C. (2015). ["Explaining and Harnessing Adversarial Examples."](https://arxiv.org/abs/1412.6572) *ICLR*.
+- Silver, D., et al. (2016). ["Mastering the Game of Go with Deep Neural Networks and Tree Search."](https://doi.org/10.1038/nature16961) *Nature*, 529, 484–489.
+- Lake, B. M., Ullman, T. D., Tenenbaum, J. B., & Gershman, S. J. (2016). ["Building Machines That Learn and Think Like People."](https://doi.org/10.1017/S0140525X16001837) *Behavioral and Brain Sciences*.
+- Amodei, D., Olah, C., Steinhardt, J., Christiano, P., Schulman, J., & Mané, D. (2016). ["Concrete Problems in AI Safety."](https://arxiv.org/abs/1606.06565) arXiv:1606.06565.
+- Crevier, D. (1993). [*AI: The Tumultuous History of the Search for Artificial Intelligence*](https://archive.org/details/aitumultuoushist00crev). Basic Books.

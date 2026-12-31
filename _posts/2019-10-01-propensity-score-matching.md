@@ -227,7 +227,7 @@ Propensity scores enable causal inference by balancing observed confounders. Key
 - Unmeasured confounding remains a threat—be transparent about assumptions
 
 **Further Reading**:
-- Rosenbaum & Rubin (1983), "The Central Role of the Propensity Score"
-- Austin (2011), "An Introduction to Propensity Score Methods" (Statistics in Medicine)
-- Stuart (2010), "Matching Methods for Causal Inference" (Statistical Science)
-- Hernán & Robins, *Causal Inference: What If*, Chapter 12
+- Rosenbaum & Rubin (1983), ["The Central Role of the Propensity Score"](https://doi.org/10.1093/biomet/70.1.41)
+- Austin (2011), ["An Introduction to Propensity Score Methods"](https://doi.org/10.1080/00273171.2011.568786) (Multivariate Behavioral Research)
+- Stuart (2010), ["Matching Methods for Causal Inference"](https://doi.org/10.1214/09-STS313) (Statistical Science)
+- Hernán & Robins, [*Causal Inference: What If*](https://miguelhernan.org/whatifbook), Chapter 12

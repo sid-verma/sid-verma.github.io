@@ -270,6 +270,6 @@ Implicit and explicit feedback require different modeling approaches. Key takeaw
 - Combine signals and validate with long-term outcomes
 
 **Further Reading**:
-- Hu, Koren & Volinsky, "Collaborative Filtering for Implicit Feedback Datasets"
-- Rendle et al., "BPR: Bayesian Personalized Ranking from Implicit Feedback"
-- Chen et al., "Bias and Debias in Recommender System: A Survey and Future Directions"
+- Hu, Koren & Volinsky, ["Collaborative Filtering for Implicit Feedback Datasets"](https://doi.org/10.1109/ICDM.2008.22)
+- Rendle et al., ["BPR: Bayesian Personalized Ranking from Implicit Feedback"](https://arxiv.org/abs/1205.2618)
+- Chen et al., ["Bias and Debias in Recommender System: A Survey and Future Directions"](https://doi.org/10.1145/3564284)

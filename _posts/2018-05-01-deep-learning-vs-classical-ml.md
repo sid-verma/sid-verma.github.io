@@ -284,6 +284,6 @@ Before defaulting to a neural network, ask:
 If you can't answer \"yes\" to several of these, **ship a strong classical ML baseline first**, and treat deep learning as a follow-up experiment—not the starting point.
 
 **Further Reading**:
-- Shwartz-Ziv & Armon, "Tabular Data: Deep Learning is Not All You Need" (2022)
-- Grinsztajn et al., "Why do tree-based models still outperform deep learning on tabular data?" (NeurIPS 2022)
-- Gorishniy et al., "Revisiting Deep Learning Models for Tabular Data" (2021)
+- Shwartz-Ziv & Armon, ["Tabular Data: Deep Learning is Not All You Need"](https://doi.org/10.1016/j.inffus.2021.11.011) (2022)
+- Grinsztajn et al., ["Why do tree-based models still outperform deep learning on tabular data?"](https://proceedings.neurips.cc/paper_files/paper/2022/hash/0378c7692da36807bdec87ab043cdadc-Abstract-Datasets_and_Benchmarks.html) (NeurIPS 2022)
+- Gorishniy et al., ["Revisiting Deep Learning Models for Tabular Data"](https://proceedings.neurips.cc/paper_files/paper/2021/hash/9d86d83f925f2149e9edb0ac3b49229c-Abstract.html) (2021)

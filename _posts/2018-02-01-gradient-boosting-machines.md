@@ -552,17 +552,17 @@ For batch inference:
 ## References and Further Exploration
 
 ### Foundational Papers
-- Friedman, "Greedy Function Approximation: A Gradient Boosting Machine" (2001) — [Original GBM paper](https://statweb.stanford.edu/~jhf/ftp/trebst.pdf)
-- Friedman, "Stochastic Gradient Boosting" (2002)
-- Chen & Guestrin, "XGBoost: A Scalable Tree Boosting System" (KDD 2016) — [Paper](https://arxiv.org/abs/1603.02754)
-- Ke et al., "LightGBM" (NeurIPS 2017)
-- Prokhorenkova et al., "CatBoost: Unbiased Boosting with Categorical Features" (NeurIPS 2018)
+- Friedman, ["Greedy Function Approximation: A Gradient Boosting Machine"](https://doi.org/10.1214/aos/1013203451) (2001) — original GBM paper
+- Friedman, ["Stochastic Gradient Boosting"](https://doi.org/10.1016/S0167-9473(01)00065-2) (2002)
+- Chen & Guestrin, ["XGBoost: A Scalable Tree Boosting System"](https://doi.org/10.1145/2939672.2939785) (KDD 2016)
+- Ke et al., ["LightGBM"](https://proceedings.neurips.cc/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html) (NeurIPS 2017)
+- Prokhorenkova et al., ["CatBoost: Unbiased Boosting with Categorical Features"](https://proceedings.neurips.cc/paper/2018/hash/14491b756b3a51daac41c24863285549-Abstract.html) (NeurIPS 2018)
 
 ### Practical Resources
 - [XGBoost Documentation](https://xgboost.readthedocs.io/)
 - [LightGBM Documentation](https://lightgbm.readthedocs.io/)
 - [SHAP Documentation](https://shap.readthedocs.io/)
-- Optuna for hyperparameter optimization
+- [Optuna](https://optuna.org/) for hyperparameter optimization
 
 ### Related Posts
 - [Classical ML Algorithms](/posts/classical-machine-learning-algorithms/) — Decision trees and random forests

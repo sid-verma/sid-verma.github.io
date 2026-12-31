@@ -203,7 +203,7 @@ Observational data requires careful handling for causal inference. Key takeaways
 - Always assess sensitivity to unmeasured confounding
 
 **Further Reading**:
-- Pearl, *Causality* (for DAGs and do-calculus)
-- Hernán & Robins, *Causal Inference: What If* (free online)
-- Angrist & Pischke, *Mastering 'Metrics*
-- VanderWeele & Ding, "Sensitivity Analysis in Observational Research"
+- Pearl, [*Causality*](https://doi.org/10.1017/CBO9780511803161) (for DAGs and do-calculus)
+- Hernán & Robins, [*Causal Inference: What If*](https://miguelhernan.org/whatifbook) (free online)
+- Angrist & Pischke, [*Mastering 'Metrics*](https://press.princeton.edu/books/paperback/9780691152844/mastering-metrics)
+- VanderWeele & Ding, ["Sensitivity Analysis in Observational Research"](https://doi.org/10.7326/M16-2607)

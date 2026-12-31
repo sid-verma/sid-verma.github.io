@@ -255,6 +255,6 @@ Ranking metrics capture different aspects of quality. Key takeaways:
 - Choose metric matching your use case; don't optimize the wrong thing
 
 **Further Reading**:
-- Järvelin & Kekäläinen, "Cumulated Gain-Based Evaluation of IR Techniques"
-- Chapelle et al., "Expected Reciprocal Rank for Graded Relevance"
-- Manning, Raghavan & Schütze, *Introduction to Information Retrieval*, Chapter 8
+- Järvelin & Kekäläinen, ["Cumulated Gain-Based Evaluation of IR Techniques"](https://doi.org/10.1145/582415.582418)
+- Chapelle et al., ["Expected Reciprocal Rank for Graded Relevance"](https://doi.org/10.1145/1645953.1646033)
+- Manning, Raghavan & Schütze, [*Introduction to Information Retrieval*, Chapter 8](https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-in-information-retrieval-1.html)

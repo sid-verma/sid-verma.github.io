@@ -476,19 +476,19 @@ print(f"Optimal regularization: α = {optimal_alpha:.4f}")
 ## References and Further Exploration
 
 ### Foundational Texts
-- Shalev-Shwartz & Ben-David, *Understanding Machine Learning: From Theory to Algorithms* — [Free online](https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/)
-- Abu-Mostafa, Magdon-Ismail & Lin, *Learning From Data* — [Free lectures online](https://work.caltech.edu/telecourse.html)
-- Vapnik, *The Nature of Statistical Learning Theory* — The original VC theory book
+- Shalev-Shwartz & Ben-David, [*Understanding Machine Learning: From Theory to Algorithms*](https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/) — free online
+- Abu-Mostafa, Magdon-Ismail & Lin, [*Learning From Data*](https://amlbook.com/) — [free lectures online](https://work.caltech.edu/telecourse.html)
+- Vapnik, [*The Nature of Statistical Learning Theory*](https://doi.org/10.1007/978-1-4757-2440-0) — The original VC theory book
 
 ### Seminal Papers
-- Valiant, "A Theory of the Learnable" (1984) — [PAC learning origin](https://dl.acm.org/doi/10.1145/1968.1972)
-- Vapnik & Chervonenkis, "On the Uniform Convergence of Relative Frequencies of Events to Their Probabilities" (1971)
-- Belkin et al., "Reconciling Modern Machine Learning Practice and the Bias-Variance Trade-off" (2019) — [Double descent](https://arxiv.org/abs/1812.11118)
-- Nakkiran et al., "Deep Double Descent" (2019) — [OpenAI paper](https://arxiv.org/abs/1912.02292)
+- Valiant, ["A Theory of the Learnable"](https://doi.org/10.1145/1968.1972) (1984) — PAC learning origin
+- Vapnik & Chervonenkis, ["On the Uniform Convergence of Relative Frequencies of Events to Their Probabilities"](https://doi.org/10.1137/1116025) (1971)
+- Belkin et al., ["Reconciling Modern Machine Learning Practice and the Bias-Variance Trade-off"](https://doi.org/10.1073/pnas.1903070116) (2019) — double descent
+- Nakkiran et al., ["Deep Double Descent"](https://arxiv.org/abs/1912.02292) (2019) — OpenAI paper
 
 ### Modern Perspectives
-- Zhang et al., "Understanding Deep Learning Requires Rethinking Generalization" (2017)
-- Bartlett et al., "Benign Overfitting in Linear Regression" (2020) — [arXiv](https://arxiv.org/abs/1906.11300)
+- Zhang et al., ["Understanding Deep Learning Requires Rethinking Generalization"](https://arxiv.org/abs/1611.03530) (2017)
+- Bartlett et al., ["Benign Overfitting in Linear Regression"](https://doi.org/10.1073/pnas.1907378117) (2020)
 
 ---
 
