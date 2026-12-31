@@ -233,14 +233,32 @@
     "caption": "The ad server coordinates retrieval, prediction and the auction before returning a creative.",
     "height": 460
   },
-  "mermaid:88b3d3571121f63d": {
+  "mermaid:f568ca5cf92b4cce": {
     "kind": "mermaid",
     "post": "deep-research-agents",
     "path": "/assets/diagrams/editorial/deep-research-agents-1.svg",
-    "title": "A research agent follows an evidence trail",
-    "alt": "A research agent follows an evidence trail. A broad goal branches into questions; a useful result becomes a path to a primary source.",
-    "caption": "A broad goal branches into questions; a useful result becomes a path to a primary source.",
-    "height": 520
+    "title": "Inside a deep research agent",
+    "alt": "Inside a deep research agent. A controller coordinates tools, stores the evidence and returns to open questions.",
+    "caption": "A controller coordinates tools, stores the evidence and returns to open questions.",
+    "height": 670
+  },
+  "mermaid:d342a10bdbebf789": {
+    "kind": "mermaid",
+    "post": "deep-research-agents",
+    "path": "/assets/diagrams/editorial/deep-research-agents-2.svg",
+    "title": "An evidence ledger connects claims to their origins",
+    "alt": "An evidence ledger connects claims to their origins. Evidence can support a claim, challenge it, or fall outside the comparison.",
+    "caption": "Evidence can support a claim, challenge it, or fall outside the comparison.",
+    "height": 570
+  },
+  "mermaid:52687901dbbce05c": {
+    "kind": "mermaid",
+    "post": "deep-research-agents",
+    "path": "/assets/diagrams/editorial/deep-research-agents-3.svg",
+    "title": "An experiment has separate execution and verification stages",
+    "alt": "An experiment has separate execution and verification stages. A reranker benchmark from a pinned specification to an independently checked run.",
+    "caption": "A reranker benchmark from a pinned specification to an independently checked run.",
+    "height": 650
   },
   "drawio:rag-architecture": {
     "kind": "drawio",

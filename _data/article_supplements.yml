@@ -2,13 +2,9 @@
 # essay automatically. Leave an essay out until its material has been reviewed.
 deep-research-agents:
   questions:
-    - title: When should an agent stop following a source?
+    - title: What should count as a useful next action?
       body: |
-        This essay describes a research process that branches into sub-questions
-        and follows sources. A useful next question is how to set a stopping rule
-        that balances coverage, source quality and the cost of another search.
-    - title: How can readers distinguish a source from an agent's interpretation?
+        Consider a run with one unresolved claim and enough budget for one more tool call. Would you use it to find a newer study, inspect the existing paper's methods, or rerun an analysis? The best choice depends on which result could change the conclusion.
+    - title: What should survive a handoff between agents?
       body: |
-        Consider which claims can be traced to a primary source, which combine
-        several sources, and which remain the agent's inference. Those distinctions
-        are useful criteria for reviewing a generated research report.
+        Compare a worker's one-line summary with an evidence record that includes the excerpt, the version of the source, and the assumptions behind the claim. Which would let another worker resolve a contradiction without repeating the original search?

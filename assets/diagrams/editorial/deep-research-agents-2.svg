@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 570" role="img" aria-labelledby="title desc">
+<title id="title">An evidence ledger connects claims to their origins</title><desc id="desc">Evidence can support a claim, challenge it, or fall outside the comparison.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#6c716d" stroke-width="1.5"/></marker></defs>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}path,line,polyline,circle,rect,ellipse{vector-effect:non-scaling-stroke}text{fill:#292e2c}</style>
+<rect width="900" height="570" fill="#faf9f5"/>
+<text x="28" y="34" font-size="23" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="28" dy="0">An evidence ledger connects claims to their origins</tspan></text>
+<text x="28" y="61" font-size="14" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="28" dy="0">Evidence can support a claim, challenge it, or fall outside the comparison.</tspan></text>
+<rect x="28" y="94" width="248" height="70" rx="5" fill="#faf9f5" stroke="#577c91" stroke-width="1"/>
+<text x="43" y="123" font-size="20" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="43" dy="0">Paper A</tspan></text>
+<text x="43" y="146" font-size="15" text-anchor="start" font-weight="400" style="fill:#292e2c"><tspan x="43" dy="0">Journal version · DOI</tspan></text>
+<line x1="152" y1="164" x2="152" y2="190" stroke="#577c91" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="28" y="196" width="248" height="77" rx="5" fill="#e5edf0" stroke="#577c91" stroke-width="1"/>
+<text x="43" y="225" font-size="18" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="43" dy="0">E1 · Published result</tspan></text>
+<text x="43" y="251" font-size="15" text-anchor="start" font-weight="400" style="fill:#292e2c"><tspan x="43" dy="0">Table 3, p. 8 · split S</tspan></text>
+<text x="152" y="300" font-size="15" text-anchor="middle" font-weight="600" style="fill:#577c91"><tspan x="152" dy="0">Supports</tspan></text>
+<rect x="325" y="94" width="248" height="70" rx="5" fill="#faf9f5" stroke="#bf775d" stroke-width="1"/>
+<text x="340" y="123" font-size="20" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="340" dy="0">Analysis run R17</tspan></text>
+<text x="340" y="146" font-size="15" text-anchor="start" font-weight="400" style="fill:#292e2c"><tspan x="340" dy="0">Code and dataset versions</tspan></text>
+<line x1="449" y1="164" x2="449" y2="190" stroke="#bf775d" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="325" y="196" width="248" height="77" rx="5" fill="#f2e5dd" stroke="#bf775d" stroke-width="1"/>
+<text x="340" y="225" font-size="18" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="340" dy="0">E2 · Reproduced result</tspan></text>
+<text x="340" y="251" font-size="15" text-anchor="start" font-weight="400" style="fill:#292e2c"><tspan x="340" dy="0">Metric artifact · split S</tspan></text>
+<text x="449" y="300" font-size="15" text-anchor="middle" font-weight="600" style="fill:#bf775d"><tspan x="449" dy="0">Challenges</tspan></text>
+<rect x="622" y="94" width="248" height="70" rx="5" fill="#faf9f5" stroke="#c1a153" stroke-width="1"/>
+<text x="637" y="123" font-size="20" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="637" dy="0">Paper B</tspan></text>
+<text x="637" y="146" font-size="15" text-anchor="start" font-weight="400" style="fill:#292e2c"><tspan x="637" dy="0">Alternative evaluation</tspan></text>
+<line x1="746" y1="164" x2="746" y2="190" stroke="#c1a153" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="622" y="196" width="248" height="77" rx="5" fill="#f1ecd9" stroke="#c1a153" stroke-width="1"/>
+<text x="637" y="225" font-size="18" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="637" dy="0">E3 · Related result</tspan></text>
+<text x="637" y="251" font-size="15" text-anchor="start" font-weight="400" style="fill:#292e2c"><tspan x="637" dy="0">Same metric · different split</tspan></text>
+<text x="746" y="300" font-size="15" text-anchor="middle" font-weight="600" style="fill:#c1a153"><tspan x="746" dy="0">Excluded</tspan></text>
+<path d="M152 311 V330 H376 V350" fill="none" stroke="#577c91" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<line x1="449" y1="311" x2="449" y2="350" stroke="#bf775d" stroke-width="1.5" marker-end="url(#arrow)"/>
+<path d="M746 311 V330 H530 V350" fill="none" stroke="#c1a153" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<rect x="135" y="356" width="630" height="68" rx="5" fill="#faf9f5" stroke="#577c91" stroke-width="1"/>
+<text x="450" y="382" font-size="20" text-anchor="middle" font-weight="600" style="fill:#292e2c"><tspan x="450" dy="0">C1 · Reranking improved nDCG@10 on split S</tspan></text>
+<text x="450" y="407" font-size="16" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="450" dy="0">Status: mixed evidence</tspan></text>
+<line x1="450" y1="424" x2="450" y2="451" stroke="#6c716d" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="135" y="457" width="630" height="48" rx="5" fill="#e8ede3" stroke="#738b72" stroke-width="1"/>
+<text x="450" y="487" font-size="17" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="450" dy="0">Report · show E1 and E2 and state the unresolved discrepancy</tspan></text>
+<line x1="28" y1="530" x2="872" y2="530" stroke="#d9d8ce" stroke-width="1"/>
+<text x="28" y="552" font-size="13" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="28" dy="0">Illustrative records. E3 is retained in the ledger and excluded from the claim comparison.</tspan></text>
+</svg>

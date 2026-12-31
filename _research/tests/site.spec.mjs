@@ -71,7 +71,7 @@ test('site migration share previews are crawler-readable, correctly sized and ma
   }
   expect(images.size).toBe(50);
   await page.goto('/posts/deep-research-agents/');
-  await expect(page.locator('meta[property="og:description"]')).toHaveAttribute('content', /plan searches, follow sources/);
+  await expect(page.locator('meta[property="og:description"]')).toHaveAttribute('content', /search papers, manage evidence/);
   await page.setViewportSize({ width: 1512, height: 1000 });
   await page.getByText('Preview link card', { exact: true }).click();
   const preview = page.locator('.article-share-preview img');
@@ -79,7 +79,7 @@ test('site migration share previews are crawler-readable, correctly sized and ma
   await expect(preview).toHaveJSProperty('naturalWidth', 1200);
   const bounds = await preview.boundingBox();
   expect(bounds.width / bounds.height).toBeCloseTo(1200 / 630, 1);
-  await expect(page.locator('.article-share-preview__title')).toHaveText('Deep Research Agents: Automating Literature Review and Synthesis');
+  await expect(page.locator('.article-share-preview__title')).toHaveText('Deep Research Agents: From Literature Search to Scientific Discovery');
   expect(await page.locator('.article-share-preview__title').evaluate(element => getComputedStyle(element).textAlign)).toBe('start');
 });
 
@@ -199,7 +199,7 @@ test('site migration editorial disclosures retain fragment navigation and work w
   await expect(page.locator('.article-disclosure')).toHaveJSProperty('open', true);
   await expect(page.locator('#' + references.id)).toBeVisible();
   await page.goto('/posts/deep-research-agents/');
-  await page.locator('.article-disclosure > summary').click();
+  await page.locator('summary').filter({ has: page.locator('#article-questions') }).click();
   const question = page.locator('.article-question').first();
   await question.locator('summary').click();
   await expect(question.locator('div')).toBeVisible();
