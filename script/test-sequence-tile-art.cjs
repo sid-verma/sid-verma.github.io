@@ -49,7 +49,13 @@ const { chromium } = require('node:module').createRequire(process.env.REA_ENTRY)
       await page.waitForFunction(src=>document.querySelector('.sequence-panel:not([hidden]) [data-mosaic-art]').getAttribute('src')===src, defaultArt);
     }
     assert.equal(allSources.size, 54);
-    assert.equal(newImages, 25, 'all available illustrations are integrated');
+    // Expected count comes from the tile-art manifest, so adding artwork never needs a test edit.
+    const { data } = JSON.parse(require('node:fs').readFileSync(require('node:path').resolve(__dirname, '../_research/.generated/content.json'), 'utf8'));
+    const expectedImages = data.sequences.reduce((sum, topic) => sum + Array.from({ length: 9 }, (_, cell) => {
+      const slug = topic.posts.slice(0, 8)[cell];
+      return cell === 8 ? '_overview' : slug || `_interlude-${cell}`;
+    }).filter(key => data.sequence_tile_art[topic.slug]?.[key]).length, 0);
+    assert.equal(newImages, expectedImages, 'all available illustrations are integrated');
     assert.deepEqual(errors, []);
     console.log(`${newImages} new and ${allSources.size - newImages} provisional full-grid preview states verified.`);
   } finally { await browser.close(); }

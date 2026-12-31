@@ -64,7 +64,7 @@ routes = Dir.glob(File.join(site.dest, "**/*.html")).sort.map do |file|
   }
 end
 raise "Unexpected Liquid in article HTML" if posts.any? { |post| post["html"].match?(/\{%|\{\{\s*(?:site|page|include)\./) }
-data_keys = %w[navigation sequences about_resume deviations sequence_tile_art pixels]
+data_keys = %w[navigation sequences about_resume deviations pixels]
 payload = {
   "version" => 1, "posts" => posts, "routes" => routes,
   "data" => site.data.slice(*data_keys),
