@@ -315,55 +315,106 @@ test('site migration keeps all primary pages available without JavaScript', asyn
   await context.close();
 });
 
-test('site migration turns the Deviations globe on its axis and flows waves independently', async ({ page }) => {
+test('site migration renders slow liquid wallpaper with theme and static fallbacks', async ({ page, browser }) => {
+  const errors = [], wallpaperRequests = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('request', request => { if (request.url().includes('sepia-wallpaper')) wallpaperRequests.push(request.url()); });
+  await page.addInitScript(() => {
+    window.wallpaperSamples = { time: [], dark: null, contexts: 0 };
+    const context = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+      if (type === 'webgl') window.wallpaperSamples.contexts++;
+      return context.call(this, type, ...args);
+    };
+    const names = new WeakMap();
+    const location = WebGLRenderingContext.prototype.getUniformLocation;
+    WebGLRenderingContext.prototype.getUniformLocation = function (program, name) {
+      const result = location.call(this, program, name);
+      if (result) names.set(result, name);
+      return result;
+    };
+    const uniform = WebGLRenderingContext.prototype.uniform1f;
+    WebGLRenderingContext.prototype.uniform1f = function (location, value) {
+      if (names.get(location) === 'time') window.wallpaperSamples.time.push({ value, wall: performance.now() });
+      if (names.get(location) === 'dark') window.wallpaperSamples.dark = value;
+      return uniform.call(this, location, value);
+    };
+  });
   await page.setViewportSize({ width: 1512, height: 1000 });
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.goto('/random-deviations/');
-  await expect(page.locator('.deviations-motion')).toBeVisible();
+  const canvas = page.locator('[data-liquid-wallpaper]');
+  await expect(canvas).toHaveAttribute('data-wallpaper-state', 'running');
+  const initial = await page.evaluate(() => window.wallpaperSamples.time.at(-1));
+  const gridBefore = await page.locator('.deviations-grid').boundingBox();
+  const firstPixels = createHash('sha256').update(await canvas.screenshot()).digest('hex');
+  await expect.poll(async () => createHash('sha256').update(await canvas.screenshot()).digest('hex')).not.toBe(firstPixels);
+  const later = await page.evaluate(() => window.wallpaperSamples.time.at(-1));
+  expect(later.value).toBeGreaterThan(initial.value);
+  expect((later.value - initial.value) / ((later.wall - initial.wall) / 1000)).toBeLessThanOrEqual(.30);
+  expect(await page.locator('.deviations-grid').boundingBox()).toEqual(gridBefore);
+  expect(await canvas.evaluate(element => element.width * element.height)).toBeLessThan(1_403_000);
   await expect(page.locator('.deviations-motion-control')).toHaveCount(0);
   await expect(page.getByRole('checkbox', { name: /pause.*animation/i })).toHaveCount(0);
-  await expect(page.locator('.globe-meridian')).toHaveCount(12);
-  const gridBefore = await page.locator('.deviations-grid').boundingBox();
-  const globe = await page.locator('.globe-meridian').first().evaluate(path => {
-    const animation = path.getAnimations()[0];
-    animation.pause();
-    const frame = time => {
-      animation.currentTime = time;
-      const transform = new DOMMatrix(getComputedStyle(path).transform);
-      const matrix = path.getCTM();
-      return {
-        scale: transform.a,
-        north: new DOMPoint(0, -300).matrixTransform(matrix).toJSON(),
-        south: new DOMPoint(0, 300).matrixTransform(matrix).toJSON(),
-      };
-    };
-    return { duration: animation.effect.getTiming().duration, first: frame(18000), second: frame(54000) };
-  });
-  expect(globe.duration).toBe(144000);
-  expect(globe.first.scale).toBeCloseTo(-.7071, 3);
-  expect(globe.second.scale).toBeCloseTo(.7071, 3);
-  expect(globe.first.north).toEqual(globe.second.north);
-  expect(globe.first.south).toEqual(globe.second.south);
-  const waves = await page.locator('.wave').evaluateAll(paths => paths.map(path => {
-    const animation = path.getAnimations()[0];
-    animation.pause();
-    const { duration, delay } = animation.effect.getTiming();
-    animation.currentTime = -delay;
-    const start = getComputedStyle(path).transform;
-    animation.currentTime = -delay + duration / 2;
-    return { duration, start, finish: getComputedStyle(path).transform };
-  }));
-  expect(waves.map(wave => wave.duration)).toEqual([47000, 61000, 73000]);
-  for (const wave of waves) expect(wave.finish).not.toBe(wave.start);
-  expect(await page.locator('.deviations-grid').boundingBox()).toEqual(gridBefore);
+  await expect(page.locator('.lw-header')).toHaveCSS('background-color', 'rgb(249, 245, 215)');
+  await expect(page.locator('.page__footer')).toHaveCSS('background-color', 'rgb(249, 245, 215)');
+  await page.locator('#theme-toggle').click();
+  await expect.poll(() => page.evaluate(() => window.wallpaperSamples.dark)).toBe(1);
+  await expect(page.locator('.lw-header')).toHaveCSS('background-color', 'rgb(60, 56, 54)');
+  await expect(page.locator('.page__footer')).toHaveCSS('background-color', 'rgb(60, 56, 54)');
   await page.emulateMedia({ reducedMotion: 'reduce' });
-  await expect(page.locator('.deviations-motion')).toBeHidden();
-  expect(await page.locator('.deviations-motion').evaluate(svg => svg.getAnimations({ subtree: true }).length)).toBe(0);
+  await expect(canvas).toHaveAttribute('data-wallpaper-state', 'static');
+  await expect(canvas).toBeHidden();
   await expect(page.getByRole('link', { name: 'Pixels', exact: true })).toBeVisible();
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   await page.setViewportSize({ width: 390, height: 900 });
-  await expect(page.locator('.deviations-motion')).toBeHidden();
+  await expect(canvas).toHaveAttribute('data-wallpaper-state', 'running');
+  await expect.poll(() => canvas.evaluate(element => element.width * element.height)).toBeLessThan(652_000);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   await expect(page.getByRole('link', { name: 'Are.na (opens in a new tab)', exact: true })).toBeVisible();
+  expect(wallpaperRequests).toEqual([]);
+  expect(errors).toEqual([]);
+
+  // Reduced motion at first load must avoid even allocating a graphics context.
+  const reduced = await browser.newContext({ reducedMotion: 'reduce' });
+  await reduced.addInitScript(() => {
+    window.graphicsContexts = 0;
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+      if (type === 'webgl') window.graphicsContexts++;
+      return original.call(this, type, ...args);
+    };
+  });
+  const staticPage = await reduced.newPage();
+  await staticPage.route('**/*', route => route.request().url().startsWith('http://127.0.0.1:4330') ? route.continue() : route.abort());
+  await staticPage.goto('/random-deviations/');
+  await expect(staticPage.locator('[data-liquid-wallpaper]')).toHaveAttribute('data-wallpaper-state', 'static');
+  expect(await staticPage.evaluate(() => window.graphicsContexts)).toBe(0);
+  await reduced.close();
+
+  const fallback = await browser.newContext({ reducedMotion: 'no-preference' });
+  await fallback.addInitScript(() => {
+    const original = HTMLCanvasElement.prototype.getContext;
+    HTMLCanvasElement.prototype.getContext = function (type, ...args) { return type === 'webgl' ? null : original.call(this, type, ...args); };
+  });
+  const fallbackPage = await fallback.newPage();
+  await fallbackPage.route('**/*', route => route.request().url().startsWith('http://127.0.0.1:4330') ? route.continue() : route.abort());
+  await fallbackPage.goto('/random-deviations/');
+  await expect(fallbackPage.locator('[data-liquid-wallpaper]')).toHaveAttribute('data-wallpaper-state', 'unavailable');
+  await expect(fallbackPage.locator('[data-liquid-wallpaper]')).toHaveCSS('opacity', '0');
+  expect(await fallbackPage.locator('.deviations-stage').evaluate(element => getComputedStyle(element).backgroundImage)).toContain('radial-gradient');
+  await fallbackPage.getByRole('link', { name: 'Pixels', exact: true }).click();
+  await expect(fallbackPage.locator('main#main')).toBeEmpty();
+  await fallback.close();
+
+  // Shared chrome follows the same palette on an ordinary essay and the empty gallery.
+  await page.locator('#theme-toggle').click();
+  for (const path of ['/posts/deep-research-agents/', '/pixels/']) {
+    await page.goto(path);
+    await expect(page.locator('.lw-header')).toHaveCSS('background-color', 'rgb(249, 245, 215)');
+    await expect(page.locator('.page__footer')).toHaveCSS('background-color', 'rgb(249, 245, 215)');
+    await expect(page.locator('[data-liquid-wallpaper]')).toHaveCount(0);
+  }
 });
 
 test('site migration preserves sequence art, profile tabs and mobile navigation', async ({ page }) => {

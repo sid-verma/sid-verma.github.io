@@ -10,9 +10,7 @@ The original Jekyll Trivia icon and game URL remain in the data for the retained
 
 ## Background movement
 
-The bottom-left globe has a vector surface aligned with the original engraving. Twelve meridians sweep across its visible hemisphere around fixed poles on a tilted axis, completing a rotation every 144 seconds. This replaces the previous flat-image rocking. The three feathered wave bands drift independently on 47-, 61- and 73-second cycles, with different directions and phase offsets. They reuse the existing local wallpaper; no animation library or client JavaScript is loaded.
-
-The pause checkbox has been removed. The shared background automatically stays static for reduced-motion preferences and at mobile widths. Browser regression coverage advances the animations deterministically, checks that the globe's poles remain fixed while its meridians move, verifies the independent wave speeds and unchanged foreground geometry, and checks the static fallbacks.
+The original rotating globe and wave engraving have been replaced by the reviewed slow liquid wallpaper. See [liquid-wallpaper.md](liquid-wallpaper.md) for its rendering, theme, performance and static fallback behavior, along with the header/footer palette addendum. The pause checkbox remains removed.
 
 ## Pixels artwork
 

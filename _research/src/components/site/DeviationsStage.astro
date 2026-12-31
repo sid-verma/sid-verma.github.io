@@ -1,204 +1,66 @@
----
-const globeRadius = 300;
-const latitudes = [-60, -40, -20, 0, 20, 40, 60].map(degrees => ({
-  y: Math.sin(degrees * Math.PI / 180) * globeRadius,
-  radius: Math.cos(degrees * Math.PI / 180) * globeRadius,
-}));
-const meridians = Array.from({ length: 12 }, (_, index) => index);
----
 <main id="main" class="deviations-stage">
-  <svg class="deviations-motion" viewBox="0 0 1536 1024" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-    <defs>
-      <image id="deviations-engraving" href="/assets/images/deviations/sepia-wallpaper.webp" width="1536" height="1024" />
-      <radialGradient id="engraving-edge">
-        <stop offset=".55" stop-color="white" />
-        <stop offset="1" stop-color="white" stop-opacity="0" />
-      </radialGradient>
-      <mask id="engraving-gyro" maskUnits="userSpaceOnUse">
-        <ellipse cx="171" cy="203" rx="349" ry="316" fill="url(#engraving-edge)" />
-      </mask>
-      <mask id="engraving-sun" maskUnits="userSpaceOnUse">
-        <ellipse cx="1462" cy="161" rx="349" ry="309" fill="url(#engraving-edge)" />
-      </mask>
-      <mask id="engraving-globe" maskUnits="userSpaceOnUse">
-        <ellipse cx="110" cy="965" rx="332" ry="259" fill="url(#engraving-edge)" />
-      </mask>
-      <mask id="engraving-orbits" maskUnits="userSpaceOnUse">
-        <ellipse cx="1418" cy="805" rx="372" ry="289" fill="url(#engraving-edge)" />
-      </mask>
-      <mask id="engraving-wave-north" maskUnits="userSpaceOnUse">
-        <ellipse cx="720" cy="240" rx="330" ry="130" fill="url(#engraving-edge)" />
-      </mask>
-      <mask id="engraving-wave-east" maskUnits="userSpaceOnUse">
-        <ellipse cx="1180" cy="525" rx="260" ry="130" fill="url(#engraving-edge)" transform="rotate(-20 1180 525)" />
-      </mask>
-      <mask id="engraving-wave-south" maskUnits="userSpaceOnUse">
-        <ellipse cx="700" cy="750" rx="270" ry="170" fill="url(#engraving-edge)" />
-      </mask>
-      <radialGradient id="engraving-globe-paper" cx=".3" cy=".25" r=".8">
-        <stop offset="0" stop-color="#eed8ad" />
-        <stop offset=".6" stop-color="#c9a672" />
-        <stop offset="1" stop-color="#78502e" />
-      </radialGradient>
-      <pattern id="engraving-globe-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-28)">
-        <path d="M0 0V5" stroke="#59381f" stroke-width=".65" />
-      </pattern>
-      <clipPath id="engraving-globe-surface"><circle r={globeRadius} /></clipPath>
-    </defs>
-    <g mask="url(#engraving-wave-north)"><use class="wave wave-north" href="#deviations-engraving" /></g>
-    <g mask="url(#engraving-wave-east)"><use class="wave wave-east" href="#deviations-engraving" /></g>
-    <g mask="url(#engraving-wave-south)"><use class="wave wave-south" href="#deviations-engraving" /></g>
-    <g mask="url(#engraving-gyro)"><use class="gyro" href="#deviations-engraving" /></g>
-    <g mask="url(#engraving-sun)"><use class="sun" href="#deviations-engraving" /></g>
-    <g class="engraving-globe" mask="url(#engraving-globe)">
-      <g transform="translate(84 1008) rotate(-14)">
-        <circle r={globeRadius} fill="url(#engraving-globe-paper)" />
-        <circle r={globeRadius} fill="url(#engraving-globe-hatch)" opacity=".3" />
-        <g clip-path="url(#engraving-globe-surface)" fill="none" stroke="#674423" stroke-width="1.25">
-          {latitudes.map(latitude => <ellipse cy={latitude.y} rx={latitude.radius} ry={latitude.radius * .14} opacity=".65" />)}
-          {meridians.map(index => <path class="globe-meridian" style={`--meridian-phase: -${index * 12}s`}
-            d={`M0 -${globeRadius} A${globeRadius} ${globeRadius} 0 0 1 0 ${globeRadius}`} />)}
-        </g>
-        <circle r={globeRadius - 2} fill="none" stroke="#674423" stroke-width="2" opacity=".7" />
-      </g>
-    </g>
-    <g mask="url(#engraving-orbits)"><use class="orbits" href="#deviations-engraving" /></g>
-  </svg>
-  <div class="deviations-wash" aria-hidden="true"></div>
+  <canvas class="deviations-liquid" data-liquid-wallpaper aria-hidden="true"></canvas>
   <div class="deviations-frame"><slot /></div>
 </main>
 
+<script>
+  import { mountLiquidWallpaper } from '../../scripts/deviations-liquid';
+  document.querySelectorAll<HTMLCanvasElement>('[data-liquid-wallpaper]').forEach(mountLiquidWallpaper);
+</script>
+
 <style>
   :global(.layout--deviations .lw-shell) {
-    inline-size: 100%;
-    max-inline-size: none;
-    margin: 0;
-    padding: 0;
+    inline-size: 100%; max-inline-size: none; margin: 0; padding: 0;
   }
-
   .deviations-stage {
     --deviations-paper: #ebd9b9;
-    --deviations-wash: rgb(242 228 204 / .88);
-    --deviations-edge-wash: rgb(242 228 204 / .68);
     --deviations-ink: #241b12;
-    --deviations-rule: #282015;
-    --deviations-cell: rgb(255 243 217 / .09);
+    --deviations-rule: #756044;
+    --deviations-cell: rgb(249 236 210 / .42);
     --deviations-tile: #f0dfbe;
     --deviations-hover: #16130f;
     --deviations-light: #fff0d4;
     --deviations-link: #653a22;
-    --deviations-wallpaper: url('/assets/images/deviations/sepia-wallpaper.webp');
     --deviations-serif: Georgia, serif;
     --deviations-mono: 'JetBrains Mono', monospace;
-
+    --liquid-highlight: #f6e6c0;
+    --liquid-shadow: #ad9062;
     position: relative;
     isolation: isolate;
     min-block-size: calc(100svh - var(--lw-header-height, 4rem));
     padding: 38px 24px 48px;
     color: var(--deviations-ink);
     background:
-      var(--deviations-wallpaper) center / cover no-repeat,
+      radial-gradient(ellipse at 15% 15%, var(--liquid-highlight), transparent 47%),
+      radial-gradient(ellipse at 85% 75%, var(--liquid-highlight), transparent 46%),
+      radial-gradient(ellipse at 40% 80%, var(--liquid-shadow), transparent 65%),
       var(--deviations-paper);
   }
-
   :global(html[data-theme='dark']) .deviations-stage {
-    --deviations-paper: #34271c;
-    --deviations-wash: rgb(39 29 22 / .83);
-    --deviations-edge-wash: rgb(39 29 22 / .76);
+    --deviations-paper: #302319;
     --deviations-ink: #f5e6cc;
     --deviations-rule: #a1805f;
-    --deviations-cell: rgb(255 243 217 / .035);
+    --deviations-cell: rgb(45 31 21 / .42);
     --deviations-tile: #e1c99f;
     --deviations-link: #f0c180;
+    --liquid-highlight: #765733;
+    --liquid-shadow: #1b130d;
   }
-
-  .deviations-wash {
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: var(--deviations-wash);
-    pointer-events: none;
+  .deviations-liquid {
+    position: absolute; inset: 0; inline-size: 100%; block-size: 100%;
+    z-index: -1; pointer-events: none; opacity: 0;
   }
-
+  .deviations-liquid[data-wallpaper-state='running'] { opacity: 1; }
   .deviations-frame { position: relative; max-inline-size: 1120px; margin-inline: auto; }
-
-  .deviations-motion { display: none; }
-
-  @media (min-width: 721px) {
-    .deviations-wash {
-      background: radial-gradient(ellipse at center, var(--deviations-wash) 42%, var(--deviations-edge-wash));
-    }
-  }
-
-  @media (min-width: 721px) and (prefers-reduced-motion: no-preference) {
-    .deviations-motion {
-      display: block;
-      position: absolute;
-      inset: 0;
-      inline-size: 100%;
-      block-size: 100%;
-      overflow: hidden;
-      pointer-events: none;
-      z-index: -1;
-    }
-
-    .gyro, .sun, .orbits {
-      animation: engraving-turn var(--cycle) ease-in-out infinite;
-    }
-
-    .gyro { transform-origin: 171px 203px; --cycle: 29s; --turn: 13deg; }
-    .sun { transform-origin: 1462px 161px; --cycle: 37s; --turn: -18deg; }
-    .orbits { transform-origin: 1418px 805px; --cycle: 34s; --turn: 15deg; }
-
-    .wave { animation: engraving-flow var(--flow-cycle) ease-in-out infinite; }
-    .wave-north { --flow-cycle: 47s; --flow-x: 22px; --flow-y: -10px; }
-    .wave-east { --flow-cycle: 61s; --flow-x: -18px; --flow-y: 12px; animation-delay: -17s; }
-    .wave-south { --flow-cycle: 73s; --flow-x: 16px; --flow-y: 9px; animation-delay: -31s; }
-
-    .globe-meridian {
-      transform-origin: 0 0;
-      animation: globe-axial-turn 144s linear var(--meridian-phase) infinite;
-    }
-  }
-
-  @keyframes engraving-turn {
-    0%, 100% { transform: rotate(0); }
-    50% { transform: rotate(var(--turn)); }
-  }
-
-  @keyframes engraving-flow {
-    0%, 100% { transform: translate(0, 0); }
-    50% { transform: translate(var(--flow-x), var(--flow-y)); }
-  }
-
-  /* Project each meridian across the sphere's front hemisphere. Its poles stay
-     fixed on the tilted axis; the globe no longer rocks as a flat image. */
-  @keyframes globe-axial-turn {
-    0% { transform: scaleX(-1); opacity: 0; }
-    1% { opacity: .8; }
-    12.5% { transform: scaleX(-.7071); opacity: .8; }
-    25% { transform: scaleX(0); opacity: .8; }
-    37.5% { transform: scaleX(.7071); opacity: .8; }
-    49% { opacity: .8; }
-    50% { transform: scaleX(1); opacity: 0; }
-    62.5% { transform: scaleX(.7071); opacity: 0; }
-    75% { transform: scaleX(0); opacity: 0; }
-    87.5% { transform: scaleX(-.7071); opacity: 0; }
-    100% { transform: scaleX(-1); opacity: 0; }
-  }
-
   .deviations-frame :global(.deviations-title) {
-    margin: 0 0 28px;
-    color: inherit;
+    margin: 0 0 28px; color: inherit;
     font: 400 clamp(2.75rem, 6vw, 4.4rem)/1.03 var(--deviations-serif);
     letter-spacing: -.045em;
   }
-
   @media (max-width: 720px) {
     .deviations-stage { padding: 28px 16px 40px; }
   }
-
-  @media (max-width: 600px) {
-    .deviations-stage { --deviations-wallpaper: url('/assets/images/deviations/sepia-wallpaper-small.webp'); }
+  @media (prefers-reduced-motion: reduce) {
+    .deviations-liquid { display: none; }
   }
 </style>
