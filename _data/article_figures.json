@@ -1,14 +1,14 @@
 {
-  "mermaid:558b35fae30e1012": {
+  "mermaid:9889cab9e64485b8": {
     "kind": "mermaid",
     "post": "musings-on-game-theory",
     "path": "/assets/diagrams/editorial/musings-on-game-theory-1.svg",
     "title": "A generalized second-price auction orders ads by rank",
-    "alt": "A generalized second-price auction orders ads by rank. Bids enter the quality-adjusted ranking process; the example then assigns a slot and payment.",
-    "caption": "Bids enter the quality-adjusted ranking process; the example then assigns a slot and payment.",
+    "alt": "A generalized second-price auction orders ads by rank. Bids enter the quality-adjusted ranking process; each winner pays the minimum needed to hold their slot.",
+    "caption": "Bids enter the quality-adjusted ranking process; each winner pays the minimum needed to hold their slot.",
     "height": 440
   },
-  "mermaid:f94629e376b48724": {
+  "mermaid:4526ca3434f9d9fc": {
     "kind": "mermaid",
     "post": "musings-on-game-theory",
     "path": "/assets/diagrams/editorial/musings-on-game-theory-2.svg",
@@ -17,14 +17,14 @@
     "caption": "A generator turns noise into samples; a discriminator compares generated and real observations.",
     "height": 490
   },
-  "mermaid:e18ec6022f276c82": {
+  "mermaid:fb0ef219aaf1a831": {
     "kind": "mermaid",
     "post": "overview-of-artificial-intelligence",
     "path": "/assets/diagrams/editorial/overview-of-artificial-intelligence-1.svg",
-    "title": "Attention mixes values according to query–key similarity",
-    "alt": "Attention mixes values according to query–key similarity. A schematic transformer block links token embeddings to the next-token distribution.",
-    "caption": "A schematic transformer block links token embeddings to the next-token distribution.",
-    "height": 510
+    "title": "Deep learning spread across AI from 2012 to 2016",
+    "alt": "Deep learning spread across AI from 2012 to 2016. Learned representations replaced hand-crafted features across vision, language, games, and generative modeling.",
+    "caption": "Learned representations replaced hand-crafted features across vision, language, games, and generative modeling.",
+    "height": 480
   },
   "mermaid:0453313992cddf93": {
     "kind": "mermaid",

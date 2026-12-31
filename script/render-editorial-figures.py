@@ -593,26 +593,26 @@ def compose(kind):
         d.text(210,374,'Ad server → app → user sees the winning ad',19)
         d.note('The candidate counts and auction families are the example architecture described in the essay.')
     elif kind == 'auction':
-        d = Drawing('A generalized second-price auction orders ads by rank', 'Bids enter the quality-adjusted ranking process; the example then assigns a slot and payment.', 440)
-        d.panel(28,110,'a','Submitted bids')
-        for i,(label,bid) in enumerate([('Nike',5),('Adidas',4),('Puma',3)]):
+        d = Drawing('A generalized second-price auction orders ads by rank', 'Bids enter the quality-adjusted ranking process; each winner pays the minimum needed to hold their slot.', 440)
+        d.panel(28,110,'a','Submitted bids & QS')
+        for i,(label,bid,qs) in enumerate([('Nike',5,0.9),('Adidas',4,1.0),('Puma',3,0.9)]):
             y=162+i*56
             d.text(38,y,label,17)
             d.rect(114,y-17,bid*25,22,BLUE,stroke='none')
-            d.text(249,y,f'${bid:.2f}',16)
+            d.text(249,y,f'${bid:.2f} · {qs:.1f}',15)
         d.line(304,226,361,226,arrow=True)
         d.panel(384,110,'b','Auction engine')
-        d.text(384,177,'Quality score multiplier',17)
+        d.text(384,177,'Ad rank = bid × quality score',16)
         d.line(480,193,480,221,arrow=True)
-        d.text(384,252,'Calculate ad rank',17)
+        d.text(384,252,'Sort descending by ad rank',16)
         d.line(480,267,480,295,arrow=True)
-        d.text(384,325,'Sort by ad rank',17)
+        d.text(384,325,'Next rank / own QS + $0.01',16)
         d.line(592,226,649,226,arrow=True)
-        d.panel(677,110,'c','Results')
-        for i,price in enumerate(['$2.01','$1.51','$0.01']):
-            d.text(687,171+i*66,f'Position {i+1}',16,color=MUTED)
+        d.panel(677,110,'c','Clearing prices')
+        for i,(adv,price) in enumerate([('Nike','$4.45'),('Adidas','$2.71'),('Puma','$0.01')]):
+            d.text(687,171+i*66,f'{i+1}. {adv}',16,color=MUTED)
             d.text(687,198+i*66,price,22,color=CORAL,weight=600)
-        d.note('Toy payments reproduce the original example. Actual charges depend on quality scores and auction rules.')
+        d.note('Clearing prices match the Python example: next ad rank divided by own quality score, plus $0.01 reserve.')
     elif kind == 'gan':
         d = Drawing('Generator and discriminator learn through opposing objectives', 'A generator turns noise into samples; a discriminator compares generated and real observations.', 490)
         d.panel(28,111,'a','Generate')
@@ -634,6 +634,31 @@ def compose(kind):
         d.path('M648 343 V380 H230 V343',MUTED,1.3,dash=True,arrow=True)
         d.text(450,411,'G learns to fool D · D learns to detect fakes',18,anchor='middle')
         d.note('Dashed feedback indicates parameter updates in the minimax game; it is not another sample stream.')
+    elif kind == 'dl-landscape':
+        d = Drawing('Deep learning spread across AI from 2012 to 2016', 'Learned representations replaced hand-crafted features across vision, language, games, and generative modeling.', 480)
+        d.panel(28,140,'a','Inputs')
+        d.rect(38,188,185,112,PALE[0],BLUE,5)
+        d.text(130,236,'Raw data',19,anchor='middle',weight=600)
+        d.text(130,264,'Pixels · text · reward',15,anchor='middle',color=MUTED)
+        d.line(223,244,274,244,arrow=True)
+        d.panel(282,140,'b','Core shift')
+        d.network(296,192,BLUE,155,108)
+        d.text(373,330,'Learned representations',16,anchor='middle',weight=600)
+        d.line(466,244,504,244,arrow=True)
+        d.line(504,132,504,358,MUTED,1.2)
+        domains = [
+            ('Vision', 'AlexNet (2012) · ResNet (2015)', BLUE, PALE[0]),
+            ('NLP', 'Word2Vec (2013) · Seq2Seq + Attention (2014–15)', CORAL, PALE[1]),
+            ('RL & Games', 'DQN (2013/15) · AlphaGo (2016)', GOLD, PALE[2]),
+            ('Generative', 'VAEs (2013) · GANs (2014)', GREEN, PALE[3]),
+        ]
+        for i,(title,detail,color,fill) in enumerate(domains):
+            y = 104 + i * 76
+            d.line(504,y+28,536,y+28,MUTED,1.2,arrow=True)
+            d.rect(542,y,330,56,fill,color,5)
+            d.text(558,y+24,title,17,weight=600)
+            d.text(558,y+44,detail,13,color=MUTED)
+        d.note('Shared ingredients across all four areas: end-to-end gradient training, large datasets, and GPU compute.')
     elif kind == 'attention':
         d = Drawing('Attention mixes values according to query–key similarity', 'A schematic transformer block links token embeddings to the next-token distribution.', 510)
         d.panel(28,108,'a','Represent tokens')
@@ -737,7 +762,7 @@ def compose(kind):
 # Ordered entries correspond to the editable source diagrams within each essay.
 DESIGNS = {
     'musings-on-game-theory': ['auction', 'gan'],
-    'overview-of-artificial-intelligence': ['attention'],
+    'overview-of-artificial-intelligence': ['dl-landscape'],
     'information-retrieval-key-concepts': ['ir', 'hybrid', 'rag'],
     'classical-machine-learning-algorithms': ['chooser', 'logistic', 'bias', 'loan', 'scaling'],
     'statistical-learning-theory': ['generalization', 'bias-theory', 'vc', 'srm', 'double'],

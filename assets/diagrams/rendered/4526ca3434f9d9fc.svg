@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 490" role="img" aria-labelledby="title desc">
+<title id="title">Generator and discriminator learn through opposing objectives</title><desc id="desc">A generator turns noise into samples; a discriminator compares generated and real observations.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#6c716d" stroke-width="1.5"/></marker></defs>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}path,line,polyline,circle,rect,ellipse{vector-effect:non-scaling-stroke}text{fill:#292e2c}</style>
+<rect width="900" height="490" fill="#faf9f5"/>
+<text x="28" y="34" font-size="23" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="28" dy="0">Generator and discriminator learn through opposing objectives</tspan></text>
+<text x="28" y="61" font-size="14" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="28" dy="0">A generator turns noise into samples; a discriminator compares generated and real observations.</tspan></text>
+<text x="28" y="111" font-size="21" text-anchor="start" font-weight="700" style="fill:#292e2c"><tspan x="28" dy="0">a</tspan></text>
+<text x="55" y="111" font-size="18" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="55" dy="0">Generate</tspan></text>
+<text x="35" y="169" font-size="17" text-anchor="start" font-weight="400" style="fill:#292e2c"><tspan x="35" dy="0">Noise z</tspan></text>
+<circle cx="44" cy="202" r="3" fill="#577c91" stroke="none"/>
+<circle cx="62" cy="202" r="3" fill="#577c91" stroke="none"/>
+<circle cx="80" cy="202" r="3" fill="#577c91" stroke="none"/>
+<circle cx="44" cy="222" r="3" fill="#577c91" stroke="none"/>
+<circle cx="62" cy="222" r="3" fill="#577c91" stroke="none"/>
+<circle cx="80" cy="222" r="3" fill="#577c91" stroke="none"/>
+<circle cx="44" cy="242" r="3" fill="#577c91" stroke="none"/>
+<circle cx="62" cy="242" r="3" fill="#577c91" stroke="none"/>
+<circle cx="80" cy="242" r="3" fill="#577c91" stroke="none"/>
+<circle cx="44" cy="262" r="3" fill="#577c91" stroke="none"/>
+<line x1="110" y1="229" x2="154" y2="229" stroke="#d9d8ce" stroke-width="1" marker-end="url(#arrow)"/>
+<line x1="176.0" y1="191.66666666666666" x2="231.0" y2="187.5" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="176.0" y1="191.66666666666666" x2="231.0" y2="212.5" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="176.0" y1="191.66666666666666" x2="231.0" y2="237.5" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="176.0" y1="191.66666666666666" x2="231.0" y2="262.5" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="176.0" y1="225.0" x2="231.0" y2="187.5" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="176.0" y1="225.0" x2="231.0" y2="212.5" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="176.0" y1="225.0" x2="231.0" y2="237.5" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="176.0" y1="225.0" x2="231.0" y2="262.5" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="176.0" y1="258.3333333333333" x2="231.0" y2="187.5" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="176.0" y1="258.3333333333333" x2="231.0" y2="212.5" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="176.0" y1="258.3333333333333" x2="231.0" y2="237.5" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="176.0" y1="258.3333333333333" x2="231.0" y2="262.5" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="231.0" y1="187.5" x2="286.0" y2="191.66666666666666" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="231.0" y1="187.5" x2="286.0" y2="225.0" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="231.0" y1="187.5" x2="286.0" y2="258.3333333333333" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="231.0" y1="212.5" x2="286.0" y2="191.66666666666666" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="231.0" y1="212.5" x2="286.0" y2="225.0" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="231.0" y1="212.5" x2="286.0" y2="258.3333333333333" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="231.0" y1="237.5" x2="286.0" y2="191.66666666666666" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="231.0" y1="237.5" x2="286.0" y2="225.0" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="231.0" y1="237.5" x2="286.0" y2="258.3333333333333" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="231.0" y1="262.5" x2="286.0" y2="191.66666666666666" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="231.0" y1="262.5" x2="286.0" y2="225.0" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="231.0" y1="262.5" x2="286.0" y2="258.3333333333333" stroke="#d9d8ce" stroke-width="1"/>
+<circle cx="176.0" cy="191.66666666666666" r="7" fill="#faf9f5" stroke="#577c91"/>
+<circle cx="176.0" cy="225.0" r="7" fill="#faf9f5" stroke="#577c91"/>
+<circle cx="176.0" cy="258.3333333333333" r="7" fill="#faf9f5" stroke="#577c91"/>
+<circle cx="231.0" cy="187.5" r="7" fill="#faf9f5" stroke="#577c91"/>
+<circle cx="231.0" cy="212.5" r="7" fill="#faf9f5" stroke="#577c91"/>
+<circle cx="231.0" cy="237.5" r="7" fill="#faf9f5" stroke="#577c91"/>
+<circle cx="231.0" cy="262.5" r="7" fill="#faf9f5" stroke="#577c91"/>
+<circle cx="286.0" cy="191.66666666666666" r="7" fill="#faf9f5" stroke="#577c91"/>
+<circle cx="286.0" cy="225.0" r="7" fill="#faf9f5" stroke="#577c91"/>
+<circle cx="286.0" cy="258.3333333333333" r="7" fill="#faf9f5" stroke="#577c91"/>
+<text x="230" y="317" font-size="19" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="230" dy="0">Generator G</tspan></text>
+<line x1="303" y1="229" x2="366" y2="229" stroke="#d9d8ce" stroke-width="1" marker-end="url(#arrow)"/>
+<rect x="389" y="196" width="21" height="21" fill="#577c91" opacity="0.18"/>
+<rect x="413" y="196" width="21" height="21" fill="#577c91" opacity="0.72"/>
+<rect x="437" y="196" width="21" height="21" fill="#577c91" opacity="0.18"/>
+<rect x="389" y="220" width="21" height="21" fill="#577c91" opacity="1"/>
+<rect x="413" y="220" width="21" height="21" fill="#577c91" opacity="0.4"/>
+<rect x="437" y="220" width="21" height="21" fill="#577c91" opacity="1"/>
+<rect x="389" y="244" width="21" height="21" fill="#577c91" opacity="0.72"/>
+<rect x="413" y="244" width="21" height="21" fill="#577c91" opacity="0.18"/>
+<rect x="437" y="244" width="21" height="21" fill="#577c91" opacity="0.72"/>
+<text x="424" y="317" font-size="17" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="424" dy="0">Fake samples</tspan></text>
+<line x1="477" y1="229" x2="541" y2="229" stroke="#d9d8ce" stroke-width="1" marker-end="url(#arrow)"/>
+<text x="563" y="111" font-size="21" text-anchor="start" font-weight="700" style="fill:#292e2c"><tspan x="563" dy="0">b</tspan></text>
+<text x="590" y="111" font-size="18" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="590" dy="0">Discriminate</tspan></text>
+<line x1="579.0" y1="191.66666666666666" x2="641.5" y2="187.5" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="579.0" y1="191.66666666666666" x2="641.5" y2="212.5" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="579.0" y1="191.66666666666666" x2="641.5" y2="237.5" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="579.0" y1="191.66666666666666" x2="641.5" y2="262.5" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="579.0" y1="225.0" x2="641.5" y2="187.5" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="579.0" y1="225.0" x2="641.5" y2="212.5" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="579.0" y1="225.0" x2="641.5" y2="237.5" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="579.0" y1="225.0" x2="641.5" y2="262.5" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="579.0" y1="258.3333333333333" x2="641.5" y2="187.5" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="579.0" y1="258.3333333333333" x2="641.5" y2="212.5" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="579.0" y1="258.3333333333333" x2="641.5" y2="237.5" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="579.0" y1="258.3333333333333" x2="641.5" y2="262.5" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="641.5" y1="187.5" x2="704.0" y2="191.66666666666666" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="641.5" y1="187.5" x2="704.0" y2="225.0" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="641.5" y1="187.5" x2="704.0" y2="258.3333333333333" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="641.5" y1="212.5" x2="704.0" y2="191.66666666666666" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="641.5" y1="212.5" x2="704.0" y2="225.0" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="641.5" y1="212.5" x2="704.0" y2="258.3333333333333" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="641.5" y1="237.5" x2="704.0" y2="191.66666666666666" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="641.5" y1="237.5" x2="704.0" y2="225.0" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="641.5" y1="237.5" x2="704.0" y2="258.3333333333333" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="641.5" y1="262.5" x2="704.0" y2="191.66666666666666" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="641.5" y1="262.5" x2="704.0" y2="225.0" stroke="#d9d8ce" stroke-width="1"/>
+<line x1="641.5" y1="262.5" x2="704.0" y2="258.3333333333333" stroke="#d9d8ce" stroke-width="1"/>
+<circle cx="579.0" cy="191.66666666666666" r="7" fill="#faf9f5" stroke="#bf775d"/>
+<circle cx="579.0" cy="225.0" r="7" fill="#faf9f5" stroke="#bf775d"/>
+<circle cx="579.0" cy="258.3333333333333" r="7" fill="#faf9f5" stroke="#bf775d"/>
+<circle cx="641.5" cy="187.5" r="7" fill="#faf9f5" stroke="#bf775d"/>
+<circle cx="641.5" cy="212.5" r="7" fill="#faf9f5" stroke="#bf775d"/>
+<circle cx="641.5" cy="237.5" r="7" fill="#faf9f5" stroke="#bf775d"/>
+<circle cx="641.5" cy="262.5" r="7" fill="#faf9f5" stroke="#bf775d"/>
+<circle cx="704.0" cy="191.66666666666666" r="7" fill="#faf9f5" stroke="#bf775d"/>
+<circle cx="704.0" cy="225.0" r="7" fill="#faf9f5" stroke="#bf775d"/>
+<circle cx="704.0" cy="258.3333333333333" r="7" fill="#faf9f5" stroke="#bf775d"/>
+<text x="643" y="317" font-size="19" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="643" dy="0">Discriminator D</tspan></text>
+<text x="624" y="152" font-size="17" text-anchor="start" font-weight="400" style="fill:#738b72"><tspan x="624" dy="0">Real data ↓</tspan></text>
+<line x1="729" y1="229" x2="774" y2="229" stroke="#d9d8ce" stroke-width="1" marker-end="url(#arrow)"/>
+<text x="787" y="235" font-size="16" text-anchor="start" font-weight="400" style="fill:#292e2c"><tspan x="787" dy="0">Real / fake?</tspan></text>
+<path d="M648 343 V380 H230 V343" fill="none" stroke="#6c716d" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="450" y="411" font-size="18" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="450" dy="0">G learns to fool D · D learns to detect fakes</tspan></text>
+<line x1="28" y1="450" x2="872" y2="450" stroke="#d9d8ce" stroke-width="1"/>
+<text x="28" y="472" font-size="13" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="28" dy="0">Dashed feedback indicates parameter updates in the minimax game; it is not another sample stream.</tspan></text>
+</svg>
