@@ -412,10 +412,11 @@ test('site migration renders slow liquid wallpaper with theme and static fallbac
   await expect(fallbackPage.locator('[data-liquid-wallpaper]')).toHaveCSS('opacity', '0');
   expect(await fallbackPage.locator('.deviations-stage').evaluate(element => getComputedStyle(element).backgroundImage)).toContain('radial-gradient');
   await fallbackPage.getByRole('link', { name: 'Pixels', exact: true }).click();
-  await expect(fallbackPage.locator('main#main')).toBeEmpty();
+  await expect(fallbackPage.locator('main#main h1#pixels-title')).toHaveText('Pixels');
+  await expect(fallbackPage.locator('[data-pixels-views]')).toBeVisible();
   await fallback.close();
 
-  // Shared chrome follows the same palette on an ordinary essay and the empty gallery.
+  // Shared chrome follows the same palette on an ordinary essay and the gallery.
   await page.locator('#theme-toggle').click();
   for (const path of ['/posts/deep-research-agents/', '/pixels/']) {
     await page.goto(path);
