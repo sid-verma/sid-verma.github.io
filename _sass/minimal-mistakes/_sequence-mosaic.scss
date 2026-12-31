@@ -9,6 +9,7 @@
 .sequence-gallery__index {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   column-gap: clamp(.8rem, 2vw, 1.4rem);
   margin: 0 0 20px;
   border-bottom: 1px solid var(--border);
@@ -18,6 +19,8 @@
 .sequence-gallery__index a {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  text-align: center;
   min-height: 44px;
   max-width: 100%;
   border-bottom: 2px solid transparent;
@@ -78,7 +81,8 @@
   inset-block-end: clamp(3px, .6vw, 8px);
   font-family: var(--editorial-heading-sans);
   font-size: clamp(.62rem, 1.35vw, .82rem);
-  font-weight: 400;
+  font-weight: 200;
+  color: #fff;
   line-height: 1.2;
   text-shadow: 0 1px 2px #191411, 0 0 4px #191411, 0 0 8px #191411;
   overflow-wrap: anywhere;
@@ -87,12 +91,18 @@
   -webkit-line-clamp: 2;
   overflow: hidden;
   max-height: calc(100% - 6px);
-  transition: transform 140ms ease-out;
+  transition: transform 140ms ease-out, font-weight 140ms ease-out, text-shadow 140ms ease-out;
   pointer-events: none;
 }
 .sequence-mosaic .mosaic-tile.is-active { z-index: 3; }
 .sequence-mosaic .mosaic-tile.is-active::before { opacity: 1; }
 .sequence-mosaic .mosaic-tile.is-active .mosaic-tile__copy { transform: translateY(-2px); }
+.mosaic-tile:hover .mosaic-tile__copy,
+.mosaic-tile:focus-visible .mosaic-tile__copy,
+.mosaic-tile.is-active .mosaic-tile__copy {
+  font-weight: 700;
+  text-shadow: 0 1px 2px #191411, 0 0 8px rgba(255,255,255,.6), 0 0 16px rgba(255,255,255,.3);
+}
 .mosaic-tile:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
 .sequence-panel__description { margin: 12px 0 0; font-family: var(--editorial-sans); font-size: .78rem; color: var(--text-secondary); line-height: 1.45; }
 @media (prefers-reduced-motion: reduce) {

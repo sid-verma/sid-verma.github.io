@@ -494,6 +494,14 @@ test('site migration preserves sequence art, profile tabs and mobile navigation'
   await page.goto('/sequences/');
   await expect(page.locator('[data-mosaic]')).toHaveCount(content.data.sequences.length);
   await expect(page.locator('[data-sequence-full]')).toHaveCount(content.data.sequences.length);
+  await expect(page.getByRole('tab')).toHaveText(['Foundations', 'Ad Tech', 'Ranking & Retrieval', 'Causal Inference & Measurement', 'ML Operations', 'Agentic AI']);
+  await expect(page.getByRole('tab', { name: 'Foundations', exact: true })).toHaveAttribute('aria-selected', 'true');
+  await page.getByRole('tab', { name: 'Causal Inference & Measurement', exact: true }).click();
+  for (const slug of ['ab-testing-statistics', 'ab-testing-designs']) {
+    await expect(page.locator(`#sequence-causal-inference a[href="/posts/${slug}/"]`)).toBeVisible();
+    await expect(page.locator(`#sequence-ad-tech-measurement a[href="/posts/${slug}/"]`)).toHaveCount(0);
+  }
+  await page.getByRole('tab', { name: 'Foundations', exact: true }).click();
   const art = page.locator('[data-mosaic-art]').first();
   await expect(art).toHaveJSProperty('complete', true);
   expect(await art.evaluate(image => image.naturalWidth)).toBeGreaterThan(0);

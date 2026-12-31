@@ -1,20 +1,30 @@
 ---
-- slug: causal-inference
-  title: Causal Inference
-  eyebrow: Natural experiments, treatment effects, and measurement
-  description: Essays on estimating what actually caused an outcome when the world
-    refuses to run a clean experiment.
-  panel: 0
-  accent: "#8d6f44"
+- slug: foundations
+  title: Foundations
+  eyebrow: Theory, algorithms, and early intuitions
+  description: 'The conceptual bedrock: game theory, classical ML, boosting, learning
+    theory, deep learning, and the arc of AI.'
+  panel: 5
+  accent: "#7c5f8d"
   posts:
-  - joining-amazon-causal-inference
-  - introduction-to-econometrics
-  - difference-in-differences
-  - propensity-score-matching
-  - instrumental-variables
-  - double-machine-learning
-  - observational-data-challenges
-  - causal-discovery
+  - musings-on-game-theory
+  - overview-of-artificial-intelligence
+  - classical-machine-learning-algorithms
+  - statistical-learning-theory
+  - gradient-boosting-machines
+  - deep-learning-vs-classical-ml
+- slug: ad-tech-measurement
+  title: Ad Tech
+  eyebrow: Auctions, ad delivery, and marketplace metrics
+  description: A tour through ad delivery systems, bid optimization, budget pacing,
+    and the tradeoffs that shape advertising marketplaces.
+  panel: 2
+  accent: "#9b6846"
+  posts:
+  - deep-dive-into-ad-systems
+  - online-bid-optimization
+  - ad-tech-metrics-explained
+  - funnel-tradeoffs-in-advertising
 - slug: ranking-retrieval
   title: Ranking & Retrieval
   eyebrow: Search, recommenders, and relevance systems
@@ -33,24 +43,43 @@
   - evaluation-metrics-for-ranking
   - semantic-search
   - neural-ranking-models
-- slug: ad-tech-measurement
-  title: Ad Tech & Measurement
-  eyebrow: Auctions, incrementality, and marketplace metrics
-  description: A tour through ad delivery systems, lift measurement, budget pacing,
-    and the traps hiding inside attribution.
-  panel: 2
-  accent: "#9b6846"
+- slug: causal-inference
+  title: Causal Inference & Measurement
+  eyebrow: Experiments, treatment effects, and causal measurement
+  description: Essays on A/B testing, natural experiments, treatment effects, and
+    measuring what actually caused an outcome.
+  panel: 0
+  accent: "#8d6f44"
   posts:
-  - marketing-incrementality-measurement
-  - uplift-modeling
+  - joining-amazon-causal-inference
+  - introduction-to-econometrics
   - ab-testing-statistics
   - ab-testing-designs
+  - difference-in-differences
+  - propensity-score-matching
+  - instrumental-variables
+  - double-machine-learning
+  - observational-data-challenges
+  - causal-discovery
+  - marketing-incrementality-measurement
+  - uplift-modeling
   - randomized-control-trials-in-marketing
   - incrementality-testing-at-scale
-  - deep-dive-into-ad-systems
-  - online-bid-optimization
-  - ad-tech-metrics-explained
-  - funnel-tradeoffs-in-advertising
+- slug: ml-systems-evaluation
+  title: ML Operations
+  eyebrow: Production models, objectives, and operating constraints
+  description: Practical engineering essays about model quality, platform choices,
+    latency, objectives, and robust deployment.
+  panel: 4
+  accent: "#6f7f59"
+  posts:
+  - simplifying-ml-systems
+  - model-evaluation
+  - explainable-ml
+  - multi-objective-optimization
+  - contextual-bandits
+  - personalization-at-scale
+  - implicit-vs-explicit-feedback
 - slug: agentic-ai
   title: Agentic AI
   eyebrow: LLMs, retrieval, tools, and autonomous loops
@@ -66,32 +95,3 @@
   - agentic-ai-resources
   - agentic-ai
   - future-of-ai
-- slug: ml-systems-evaluation
-  title: ML Systems & Evaluation
-  eyebrow: Production models, objectives, and operating constraints
-  description: Practical engineering essays about model quality, platform choices,
-    latency, objectives, and robust deployment.
-  panel: 4
-  accent: "#6f7f59"
-  posts:
-  - simplifying-ml-systems
-  - model-evaluation
-  - explainable-ml
-  - multi-objective-optimization
-  - contextual-bandits
-  - personalization-at-scale
-  - implicit-vs-explicit-feedback
-- slug: foundations
-  title: Foundations
-  eyebrow: Theory, algorithms, and early intuitions
-  description: 'The conceptual bedrock: game theory, classical ML, boosting, learning
-    theory, deep learning, and the arc of AI.'
-  panel: 5
-  accent: "#7c5f8d"
-  posts:
-  - musings-on-game-theory
-  - overview-of-artificial-intelligence
-  - classical-machine-learning-algorithms
-  - statistical-learning-theory
-  - gradient-boosting-machines
-  - deep-learning-vs-classical-ml
