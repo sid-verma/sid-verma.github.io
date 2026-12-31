@@ -14,4 +14,6 @@ The shared header and footer now use `--site-chrome-background`: `#f9f5d7` (pale
 
 ## Validation
 
+The latest main-branch article revision changed two Mermaid fingerprints and introduced equations without pre-existing vector glyphs. Refresh the two manifest keys and let Jekyll use the already-authored editorial SVG directly when available. Normalize its 69 single-dollar inline math delimiters to the site's supported double-dollar syntax and regenerate its equation sprite/metrics. This preserves the revised article's prose, formulas and existing illustrations while restoring figure coverage, native equation rendering and mobile layout. These compatibility repairs are separate from the wallpaper renderer.
+
 Browser coverage checks that rendered pixels change over time at the slower time rate, foreground geometry remains fixed, theme changes reach the shader and both shared surfaces, the mobile pixel budget is respected, reduced motion avoids context allocation, missing WebGL falls back cleanly, and the old wallpaper is not requested. Existing article, navigation, sharing, no-JavaScript and route checks remain part of the full suite.

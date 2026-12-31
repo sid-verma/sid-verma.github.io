@@ -9,7 +9,7 @@ module ArticlePresentation
     document.css("figure.article-figure").each_with_index do |figure, index|
       image = figure.at_css("img")
       source_key = image && "mermaid:#{File.basename(image['src'], '.svg')}"
-      record = figures[source_key]
+      record = figures[source_key] || figures.values.find { |item| image && item["path"] == image["src"] }
       if figure.at_css("iframe")
         record = figures.values.find { |item| item["kind"] == "drawio" && item["post"] == slug }
       end
