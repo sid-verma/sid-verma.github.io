@@ -289,7 +289,22 @@ test('site migration keeps all primary pages available without JavaScript', asyn
   await expect(page.getByRole('link', { name: 'Book a 30-minute chat' })).toHaveAttribute('href', 'https://app.cal.com/siddharth-verma-h0gllg/30m');
   await page.goto('/random-deviations/');
   await expect(page.locator('.deviations-cell')).toHaveCount(15);
-  await expect(page.locator('.deviations-cell[aria-hidden="true"]')).toHaveCount(14);
+  await expect(page.locator('.deviations-cell[aria-hidden="true"]')).toHaveCount(12);
+  await expect(page.getByRole('link', { name: 'Pixels', exact: true })).toHaveAttribute('href', '/pixels/');
+  const arena = page.getByRole('link', { name: 'Are.na (opens in a new tab)', exact: true });
+  await expect(arena).toHaveAttribute('href', 'https://www.are.na/siddharth-verma');
+  await expect(arena).toHaveAttribute('target', '_blank');
+  await expect(arena).toHaveAttribute('rel', 'noopener noreferrer');
+  for (const image of await page.locator('.deviations-tile img').all()) {
+    await image.scrollIntoViewIfNeeded();
+    await expect(image).toHaveJSProperty('complete', true);
+    expect(await image.evaluate(element => element.naturalWidth)).toBeGreaterThan(0);
+  }
+  await page.getByRole('link', { name: 'Pixels', exact: true }).click();
+  await expect(page).toHaveURL(/\/pixels\/$/);
+  await expect(page.locator('main#main')).toBeEmpty();
+  await expect(page).toHaveTitle('Pixels - sidv.log');
+  await page.goto('/random-deviations/');
   await page.getByRole('link', { name: 'Trivia', exact: true }).click();
   await expect(page).toHaveURL(/\/random-deviations\/trivia-guide\/$/);
   await expect(page.locator('.trivia-guide p')).toHaveCount(2);
@@ -298,6 +313,57 @@ test('site migration keeps all primary pages available without JavaScript', asyn
   await expect(page.getByRole('link', { name: 'Play Trivia', exact: true })).toHaveAttribute('href', '/random-deviations/trivia/');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
   await context.close();
+});
+
+test('site migration turns the Deviations globe on its axis and flows waves independently', async ({ page }) => {
+  await page.setViewportSize({ width: 1512, height: 1000 });
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/random-deviations/');
+  await expect(page.locator('.deviations-motion')).toBeVisible();
+  await expect(page.locator('.deviations-motion-control')).toHaveCount(0);
+  await expect(page.getByRole('checkbox', { name: /pause.*animation/i })).toHaveCount(0);
+  await expect(page.locator('.globe-meridian')).toHaveCount(12);
+  const gridBefore = await page.locator('.deviations-grid').boundingBox();
+  const globe = await page.locator('.globe-meridian').first().evaluate(path => {
+    const animation = path.getAnimations()[0];
+    animation.pause();
+    const frame = time => {
+      animation.currentTime = time;
+      const transform = new DOMMatrix(getComputedStyle(path).transform);
+      const matrix = path.getCTM();
+      return {
+        scale: transform.a,
+        north: new DOMPoint(0, -300).matrixTransform(matrix).toJSON(),
+        south: new DOMPoint(0, 300).matrixTransform(matrix).toJSON(),
+      };
+    };
+    return { duration: animation.effect.getTiming().duration, first: frame(18000), second: frame(54000) };
+  });
+  expect(globe.duration).toBe(144000);
+  expect(globe.first.scale).toBeCloseTo(-.7071, 3);
+  expect(globe.second.scale).toBeCloseTo(.7071, 3);
+  expect(globe.first.north).toEqual(globe.second.north);
+  expect(globe.first.south).toEqual(globe.second.south);
+  const waves = await page.locator('.wave').evaluateAll(paths => paths.map(path => {
+    const animation = path.getAnimations()[0];
+    animation.pause();
+    const { duration, delay } = animation.effect.getTiming();
+    animation.currentTime = -delay;
+    const start = getComputedStyle(path).transform;
+    animation.currentTime = -delay + duration / 2;
+    return { duration, start, finish: getComputedStyle(path).transform };
+  }));
+  expect(waves.map(wave => wave.duration)).toEqual([47000, 61000, 73000]);
+  for (const wave of waves) expect(wave.finish).not.toBe(wave.start);
+  expect(await page.locator('.deviations-grid').boundingBox()).toEqual(gridBefore);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect(page.locator('.deviations-motion')).toBeHidden();
+  expect(await page.locator('.deviations-motion').evaluate(svg => svg.getAnimations({ subtree: true }).length)).toBe(0);
+  await expect(page.getByRole('link', { name: 'Pixels', exact: true })).toBeVisible();
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.setViewportSize({ width: 390, height: 900 });
+  await expect(page.locator('.deviations-motion')).toBeHidden();
+  await expect(page.getByRole('link', { name: 'Are.na (opens in a new tab)', exact: true })).toBeVisible();
 });
 
 test('site migration preserves sequence art, profile tabs and mobile navigation', async ({ page }) => {

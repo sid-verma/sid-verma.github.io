@@ -3,5 +3,19 @@
     - name: Trivia
       url: /random-deviations/trivia/
       icon: /assets/images/deviations/trivia-quiz.png
+      landing_url: /random-deviations/trivia-guide/
+      art: /assets/images/deviations/trivia-engraving.webp
       credit: Quiz icon designed by Talha Dogar from Flaticon
       credit_url: https://www.flaticon.com/free-icon/quiz_3341090
+- name: Visual Notes
+  tiles:
+    - name: Pixels
+      url: /pixels/
+      icon: /assets/images/deviations/pixels-camera.webp
+      credit: Original camera illustration for sidv.log
+      credit_url: https://sid-verma.github.io/assets/images/deviations/pixels-camera.webp
+    - name: Are.na
+      url: https://www.are.na/siddharth-verma
+      icon: /assets/images/deviations/arena-logo.svg
+      credit: Official Are.na mark
+      credit_url: https://www.are.na/
