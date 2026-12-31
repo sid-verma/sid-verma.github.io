@@ -277,7 +277,22 @@ test('site migration keeps all primary pages available without JavaScript', asyn
   await expect(page.getByRole('link', { name: 'Book a 30-minute chat' })).toHaveAttribute('href', 'https://app.cal.com/siddharth-verma-h0gllg/30m');
   await page.goto('/random-deviations/');
   await expect(page.locator('.deviations-cell')).toHaveCount(15);
-  await expect(page.locator('.deviations-cell[aria-hidden="true"]')).toHaveCount(14);
+  await expect(page.locator('.deviations-cell[aria-hidden="true"]')).toHaveCount(12);
+  await expect(page.getByRole('link', { name: 'Pixels', exact: true })).toHaveAttribute('href', '/pixels/');
+  const arena = page.getByRole('link', { name: 'Are.na (opens in a new tab)', exact: true });
+  await expect(arena).toHaveAttribute('href', 'https://www.are.na/siddharth-verma');
+  await expect(arena).toHaveAttribute('target', '_blank');
+  await expect(arena).toHaveAttribute('rel', 'noopener noreferrer');
+  for (const image of await page.locator('.deviations-tile img').all()) {
+    await image.scrollIntoViewIfNeeded();
+    await expect(image).toHaveJSProperty('complete', true);
+    expect(await image.evaluate(element => element.naturalWidth)).toBeGreaterThan(0);
+  }
+  await page.getByRole('link', { name: 'Pixels', exact: true }).click();
+  await expect(page).toHaveURL(/\/pixels\/$/);
+  await expect(page.locator('main#main')).toBeEmpty();
+  await expect(page).toHaveTitle('Pixels - sidv.log');
+  await page.goto('/random-deviations/');
   await page.getByRole('link', { name: 'Trivia', exact: true }).click();
   await expect(page).toHaveURL(/\/random-deviations\/trivia-guide\/$/);
   await expect(page.locator('.trivia-guide p')).toHaveCount(2);

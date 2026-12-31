@@ -2,6 +2,7 @@ import { z } from 'astro/zod';
 import snapshot from '../../.generated/content.json' with { type: 'json' };
 
 const publicPath = z.string().regex(/^\/(?:[a-z0-9-]+\/)*$/);
+const tileDestination = z.union([publicPath, z.url({ protocol: /^https$/ })]);
 const postSchema = z.object({
   id: z.string(), source: z.string(), path: publicPath, slug: z.string(),
   title: z.string().min(1), date: z.iso.datetime({ offset: true }),
@@ -37,7 +38,8 @@ export const contentSchema = z.object({
     sequence_tile_art: z.record(z.string(), z.record(z.string(), z.array(z.number().positive()))),
     about_resume: z.record(z.string(), z.unknown()),
     deviations: z.array(z.object({ name: z.string(), tiles: z.array(z.object({
-      name: z.string(), url: publicPath, icon: z.string(), credit: z.string(), credit_url: z.url(),
+      name: z.string(), url: tileDestination, icon: z.string(), credit: z.string(), credit_url: z.url(),
+      landing_url: publicPath.optional(), art: z.string().optional(),
     })) })),
   }),
 }).superRefine((content, context) => {

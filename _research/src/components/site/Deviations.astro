@@ -1,19 +1,32 @@
 ---
-import type { Post } from '../../lib/content';
+import { content, type Post } from '../../lib/content';
+import { slugify } from '../../lib/presentation';
 import DeviationsStage from './DeviationsStage.astro';
 
 interface Props { post: Post }
 const { post } = Astro.props;
-const emptyCells = Array.from({ length: 14 });
+const tiles = content.data.deviations.flatMap(group => group.tiles.map((tile, index) => ({
+  ...tile, anchor: index === 0 ? `deviations-${slugify(group.name)}` : undefined,
+})));
+const emptyCells = Array.from({ length: Math.max(0, 15 - tiles.length) });
 ---
 
 <DeviationsStage>
   <h1 id="page-title" class="deviations-title">{post.title}</h1>
   <div id="deviations-games" class="deviations-grid">
-    <a class="deviations-cell trivia-tile" href="/random-deviations/trivia-guide/">
-      <img src="/assets/images/deviations/trivia-engraving.webp" width="768" height="512" alt="" />
-      <span>Trivia</span>
-    </a>
+    {tiles.map(tile => {
+      const href = tile.landing_url ?? tile.url;
+      const external = !href.startsWith('/');
+      return <a class:list={['deviations-cell', 'deviations-tile', { 'trivia-tile': tile.name === 'Trivia' }]}
+        id={tile.anchor === 'deviations-games' ? undefined : tile.anchor}
+        href={href} target={external ? '_blank' : undefined} rel={external ? 'noopener noreferrer' : undefined}
+        aria-label={external ? `${tile.name} (opens in a new tab)` : undefined}>
+        <span class="deviations-tile__art" aria-hidden="true">
+          <img src={tile.art ?? tile.icon} width="240" height="160" alt="" loading="lazy" decoding="async" />
+        </span>
+        <span>{tile.name}</span>
+      </a>;
+    })}
     {emptyCells.map(() => <div class="deviations-cell" aria-hidden="true"></div>)}
   </div>
 </DeviationsStage>
@@ -33,7 +46,7 @@ const emptyCells = Array.from({ length: 14 });
     background: var(--deviations-cell);
   }
 
-  .trivia-tile {
+  .deviations-tile {
     display: grid;
     grid-template-rows: minmax(0, 1fr) auto;
     place-items: center;
@@ -45,36 +58,42 @@ const emptyCells = Array.from({ length: 14 });
     font: 700 .875rem/1.2 var(--deviations-mono);
   }
 
-  .trivia-tile img {
-    display: block;
+  .deviations-tile__art {
+    display: grid;
+    place-items: center;
     inline-size: min(72%, 145px);
-    block-size: auto;
-    max-block-size: 100%;
+    aspect-ratio: 3 / 2;
+  }
+
+  .deviations-tile img {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
     object-fit: contain;
     filter: grayscale(1) sepia(.9) saturate(2.1) hue-rotate(-17deg) brightness(.68);
   }
 
-  .trivia-tile:is(:focus-visible, :active) {
+  .deviations-tile:is(:focus-visible, :active) {
     color: var(--deviations-light);
     background: var(--deviations-hover);
   }
 
-  .trivia-tile:is(:focus-visible, :active) img {
+  .deviations-tile:is(:focus-visible, :active) img {
     filter: grayscale(1) brightness(.28) invert(1) sepia(.28);
   }
 
-  .trivia-tile:focus-visible {
+  .deviations-tile:focus-visible {
     outline: 2px solid var(--deviations-light);
     outline-offset: -4px;
   }
 
   @media (hover: hover) {
-    .trivia-tile:hover {
+    .deviations-tile:hover {
       color: var(--deviations-light);
       background: var(--deviations-hover);
     }
 
-    .trivia-tile:hover img {
+    .deviations-tile:hover img {
       filter: grayscale(1) brightness(.28) invert(1) sepia(.28);
     }
   }

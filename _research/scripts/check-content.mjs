@@ -21,4 +21,7 @@ assert(!contentSchema.safeParse(duplicate).success, 'duplicate routes must fail 
 const orphan = structuredClone(content);
 orphan.data.sequences[0].posts.push('missing-post');
 assert(!contentSchema.safeParse(orphan).success, 'missing sequence references must fail validation');
+const unsafeTile = structuredClone(content);
+unsafeTile.data.deviations[0].tiles[0].url = 'javascript:alert(1)';
+assert(!contentSchema.safeParse(unsafeTile).success, 'tile links must reject executable protocols');
 console.log(`Validated ${content.posts.length} article bodies, ${equations} equations, ${content.routes.length} reference routes, and invalid-data fixtures.`);

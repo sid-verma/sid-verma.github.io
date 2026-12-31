@@ -12,7 +12,7 @@ layout: default
         <h2 id="deviations-{{ group.name | slugify }}">{{ group.name | escape }}</h2>
         <ul class="deviations__tiles" role="list">
           {% for tile in group.tiles %}
-            <li><a class="deviations__tile" href="{{ tile.url | relative_url }}">
+            <li><a class="deviations__tile" href="{{ tile.url | relative_url }}"{% if tile.url contains 'https://' %} target="_blank" rel="noopener noreferrer" aria-label="{{ tile.name | escape }} (opens in a new tab)"{% endif %}>
               <img src="{{ tile.icon | relative_url }}" width="56" height="56" alt="">
               <span>{{ tile.name | escape }}</span>
             </a></li>
