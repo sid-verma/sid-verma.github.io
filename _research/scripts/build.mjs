@@ -3,6 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { buildShareCards } from './share-cards.mjs';
+import { sequenceTileArt } from './sequence-tile-art.mjs';
 
 const project = fileURLToPath(new URL('..', import.meta.url));
 const root = path.dirname(project);
@@ -15,6 +16,10 @@ function run(command, args, cwd) {
 
 if (!fixtures) {
   run('bundle', ['exec', 'ruby', 'script/export-research-content.rb'], root);
+  const contentPath = path.join(project, '.generated/content.json');
+  const exported = JSON.parse(readFileSync(contentPath, 'utf8'));
+  exported.data.sequence_tile_art = sequenceTileArt(path.join(root, 'assets/images/sequences/tiles'));
+  writeFileSync(contentPath, JSON.stringify(exported, null, 2));
   run(process.execPath, ['scripts/check-content.mjs'], project);
   const generated = path.join(project, '.generated');
   const publicDir = path.join(generated, 'public');
