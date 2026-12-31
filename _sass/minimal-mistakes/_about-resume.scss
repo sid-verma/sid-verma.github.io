@@ -29,6 +29,30 @@ html:has(.layout--about-resume) {
 .about-resume__section-title h2 { margin: 0; font: 400 clamp(25px, 2.4vw, 32px)/1.2 var(--editorial-serif); }
 .about-resume [data-about-panel]:target h2 { text-decoration: underline; text-decoration-color: var(--resume-accent); text-underline-offset: .2em; }
 .about-resume .about-resume__intro { margin: 0; font: 400 clamp(18px, 2.1vw, 24px)/1.55 var(--reading-font); text-align: start; }
+.about-resume__introduction { font-family: var(--reading-font); }
+.about-resume .about-resume__intro + .about-resume__intro { margin-block-start: 1em; }
+.about-sports { position: relative; }
+.about-sports__trigger {
+  display: inline; padding: 0; border: 0; border-radius: 0;
+  font: inherit; line-height: inherit; color: var(--resume-accent);
+  background: transparent; cursor: pointer;
+  text-decoration: underline dotted; text-underline-offset: .18em;
+}
+.about-sports__bubble {
+  position: fixed; z-index: 1100; display: block;
+  inline-size: min(300px, calc(100vw - 32px)); box-sizing: border-box;
+  padding: 12px 15px; border: 1px solid var(--border); border-radius: 7px;
+  background: var(--site-chrome-background, var(--bg-secondary)); color: var(--text-primary);
+  box-shadow: 0 5px 18px rgb(0 0 0 / .12);
+  font: 400 16px/1.5 var(--reading-font); text-align: start;
+  visibility: hidden; opacity: 0; pointer-events: none;
+}
+.about-sports[data-open] .about-sports__bubble {
+  visibility: visible; opacity: 1; pointer-events: auto;
+}
+.about-sports:not([data-tooltip-ready]):is(:hover, :focus-within) .about-sports__bubble {
+  position: static; visibility: visible; opacity: 1; pointer-events: auto;
+}
 .about-resume__education { margin-top: .45rem; padding-top: .35rem; border-top: 1px solid var(--border); }
 .about-resume__education h3 { margin: .25rem 0 .6rem; }
 .about-resume__education ul { margin: 0 0 .55rem; }
