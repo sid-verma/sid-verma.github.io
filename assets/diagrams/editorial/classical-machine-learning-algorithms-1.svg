@@ -45,16 +45,19 @@
 <circle cx="265.0" cy="297.3333333333333" r="7" fill="#faf9f5" stroke="#577c91"/>
 <text x="200" y="345" font-size="20" text-anchor="middle" font-weight="400" style="fill:#577c91"><tspan x="200" dy="0">Deep learning</tspan></text>
 <text x="650" y="194" font-size="18" text-anchor="middle" font-weight="400" style="fill:#292e2c"><tspan x="650" dy="0">Tabular data</tspan></text>
-<text x="480" y="232" font-size="16" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="480" dy="0">&lt; 10K rows</tspan></text>
+<text x="480" y="232" font-size="16" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="480" dy="0">Interpretable</tspan></text>
 <line x1="601" y1="227" x2="628" y2="227" stroke="#d9d8ce" stroke-width="1" marker-end="url(#arrow)"/>
-<text x="647" y="232" font-size="17" text-anchor="start" font-weight="400" style="fill:#738b72"><tspan x="647" dy="0">RF / logistic regression</tspan></text>
-<text x="480" y="292" font-size="16" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="480" dy="0">10K–1M rows</tspan></text>
-<line x1="601" y1="287" x2="628" y2="287" stroke="#d9d8ce" stroke-width="1" marker-end="url(#arrow)"/>
-<text x="647" y="292" font-size="17" text-anchor="start" font-weight="400" style="fill:#c1a153"><tspan x="647" dy="0">Gradient boosting</tspan></text>
-<text x="480" y="352" font-size="16" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="480" dy="0">&gt; 1M rows</tspan></text>
-<line x1="601" y1="347" x2="628" y2="347" stroke="#d9d8ce" stroke-width="1" marker-end="url(#arrow)"/>
-<text x="647" y="352" font-size="17" text-anchor="start" font-weight="400" style="fill:#bf775d"><tspan x="647" dy="0">GBDT vs neural models</tspan></text>
-<text x="480" y="426" font-size="15" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="480" dy="0">Need interpretability? Keep GBDT in the comparison.</tspan></text>
+<text x="647" y="232" font-size="17" text-anchor="start" font-weight="400" style="fill:#577c91"><tspan x="647" dy="0">Linear / logistic regression</tspan></text>
+<text x="480" y="284" font-size="16" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="480" dy="0">&lt; 10K rows</tspan></text>
+<line x1="601" y1="279" x2="628" y2="279" stroke="#d9d8ce" stroke-width="1" marker-end="url(#arrow)"/>
+<text x="647" y="284" font-size="17" text-anchor="start" font-weight="400" style="fill:#738b72"><tspan x="647" dy="0">GBDT / RF vs TabPFN</tspan></text>
+<text x="480" y="336" font-size="16" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="480" dy="0">10K–1M rows</tspan></text>
+<line x1="601" y1="331" x2="628" y2="331" stroke="#d9d8ce" stroke-width="1" marker-end="url(#arrow)"/>
+<text x="647" y="336" font-size="17" text-anchor="start" font-weight="400" style="fill:#c1a153"><tspan x="647" dy="0">Gradient boosting</tspan></text>
+<text x="480" y="388" font-size="16" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="480" dy="0">&gt; 1M rows</tspan></text>
+<line x1="601" y1="383" x2="628" y2="383" stroke="#d9d8ce" stroke-width="1" marker-end="url(#arrow)"/>
+<text x="647" y="388" font-size="17" text-anchor="start" font-weight="400" style="fill:#bf775d"><tspan x="647" dy="0">GBDT vs neural models</tspan></text>
+<text x="480" y="436" font-size="15" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="480" dy="0">Size rows apply when interpretability is not a hard constraint.</tspan></text>
 <line x1="28" y1="440" x2="872" y2="440" stroke="#d9d8ce" stroke-width="1"/>
-<text x="28" y="462" font-size="13" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="28" dy="0">Dataset-size cutoffs reproduce the essay’s illustrative heuristic, rather than universal model-selection rules.</tspan></text>
+<text x="28" y="462" font-size="13" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="28" dy="0">Dataset-size cutoffs are the essay’s illustrative heuristic, shared with its selection matrix—not universal model-selection rules.</tspan></text>
 </svg>
