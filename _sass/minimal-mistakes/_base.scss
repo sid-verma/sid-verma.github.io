@@ -131,11 +131,11 @@ a {
   }
 
   &:visited {
-    color: $link-color-visited;
+    color: var(--link-color-visited, #{$link-color-visited});
   }
 
   &:hover {
-    color: $link-color-hover;
+    color: var(--link-color-hover, #{$link-color-hover});
     outline: 0;
   }
 }
@@ -272,7 +272,7 @@ figcaption {
     transition: $global-transition;
 
     &:hover {
-      color: $link-color-hover;
+      color: var(--link-color-hover, #{$link-color-hover});
     }
   }
 }
