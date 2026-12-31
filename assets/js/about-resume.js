@@ -2,6 +2,41 @@
   const root = document.querySelector('[data-about-resume]');
   const masthead = document.querySelector('.lw-header');
   if (!root || !masthead) return;
+  root.querySelectorAll('[data-sports-tooltip]').forEach(wrapper => {
+    const trigger = wrapper.querySelector('button');
+    const bubble = wrapper.querySelector('[role="tooltip"]');
+    let closeTimer;
+    wrapper.dataset.tooltipReady = '';
+    function positionBubble() {
+      const anchor = trigger.getBoundingClientRect();
+      const size = bubble.getBoundingClientRect();
+      const bannerBottom = root.querySelector('[data-about-banner]').getBoundingClientRect().bottom;
+      const above = anchor.top - size.height - 10;
+      const top = above >= Math.max(16, bannerBottom + 8) ? above : anchor.bottom + 10;
+      bubble.style.left = `${Math.max(16, Math.min(anchor.left + anchor.width / 2 - size.width / 2, innerWidth - size.width - 16))}px`;
+      bubble.style.top = `${Math.max(8, Math.min(top, innerHeight - size.height - 8))}px`;
+    }
+    function close() {
+      clearTimeout(closeTimer);
+      wrapper.removeAttribute('data-open');
+      trigger.setAttribute('aria-expanded', 'false');
+    }
+    function open() {
+      clearTimeout(closeTimer);
+      positionBubble();
+      wrapper.setAttribute('data-open', '');
+      trigger.setAttribute('aria-expanded', 'true');
+    }
+    wrapper.addEventListener('pointerenter', event => { if (event.pointerType !== 'touch') open(); });
+    wrapper.addEventListener('pointerleave', () => { closeTimer = setTimeout(close, 160); });
+    trigger.addEventListener('focus', () => { if (trigger.matches(':focus-visible')) open(); });
+    trigger.addEventListener('blur', close);
+    trigger.addEventListener('click', () => wrapper.hasAttribute('data-open') ? close() : open());
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') close(); });
+    document.addEventListener('pointerdown', event => { if (!wrapper.contains(event.target)) close(); });
+    addEventListener('resize', () => { if (wrapper.hasAttribute('data-open')) positionBubble(); });
+    addEventListener('scroll', () => { if (wrapper.hasAttribute('data-open')) positionBubble(); }, { capture: true, passive: true });
+  });
   const artCards = [...root.querySelectorAll('[data-resume-art]')].map(art => art.parentElement);
   let artObserver;
   function observeArt() {

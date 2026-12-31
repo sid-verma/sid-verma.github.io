@@ -5,7 +5,7 @@ layout: default
 {% assign sections = 'Intro,Experience,Research,Education,Interests' | split: ',' %}
 <main id="main" class="about-resume" data-about-resume>
   <header class="about-resume__banner" data-about-banner>
-    <h1><span data-about-headline="intro">Hi! I'm <a class="about-resume__sid" href="https://www.linkedin.com/in/sidv1993/">Sid</a>. <span aria-hidden="true">👋</span></span>{% for item in resume.headings %}<span data-about-headline="{{ item[0] }}" hidden>I'm <strong>{{ item[1] | remove_first: "I'm " | escape }}</strong></span>{% endfor %}</h1>
+    <h1><span data-about-headline="intro">Hi, I’m <a class="about-resume__sid" href="https://www.linkedin.com/in/sidv1993/">Siddharth</a>!</span>{% for item in resume.headings %}<span data-about-headline="{{ item[0] }}" hidden>I'm <strong>{{ item[1] | remove_first: "I'm " | escape }}</strong></span>{% endfor %}</h1>
   </header>
   <div class="about-resume__masthead">
     {% if resume.portrait %}<img class="about-resume__portrait" src="{{ resume.portrait | relative_url }}" alt="Portrait of Siddharth Verma" width="240" height="240">{% endif %}
@@ -20,7 +20,10 @@ layout: default
       <section id="{{ key }}" data-about-panel{% if key == 'intro' %} aria-label="Introduction"{% else %} aria-labelledby="about-heading-{{ key }}"{% endif %} tabindex="-1">
         <div data-about-body>
         {% if key == 'intro' %}
-          <p class="about-resume__intro" data-about-intro tabindex="-1">{{ resume.intro | escape }}</p>
+          <div class="about-resume__introduction" data-about-intro tabindex="-1">
+            <p class="about-resume__intro">{{ resume.intro | escape }}</p>
+            <p class="about-resume__intro">{{ resume.intro_hobbies.lead | escape }} <span class="about-sports" data-sports-tooltip><button type="button" class="about-sports__trigger" aria-describedby="about-sports-tip" aria-expanded="false">sports</button><span class="about-sports__bubble" id="about-sports-tip" role="tooltip">{{ resume.intro_hobbies.sports | escape }}</span></span> {{ resume.intro_hobbies.tail | escape }}</p>
+          </div>
         {% else %}
           <div class="about-resume__section-title" data-about-section-title>
             <h2 id="about-heading-{{ key }}" tabindex="-1">{{ label }}</h2>

@@ -1,7 +1,7 @@
 const assert=require('node:assert/strict');
 const {chromium}=require('node:module').createRequire(process.env.REA_ENTRY)('playwright-core');
 const base=process.env.BLOG_URL||'http://127.0.0.1:4418';
-const chapters={intro:"Hi! I'm Sid. 👋",experience:"I'm an Applied Scientist.",research:"I'm an AI/ML enthusiast.",education:"I'm a Lifelong Learner",interests:"I'm an Internet Explorer"};
+const chapters={intro:"Hi, I’m Siddharth!",experience:"I'm an Applied Scientist.",research:"I'm an AI/ML enthusiast.",education:"I'm a Lifelong Learner",interests:"I'm an Internet Explorer"};
 (async()=>{const b=await chromium.launch({executablePath:process.env.CHROME_BIN||'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});try{
  for(const [width,height] of [[1440,900],[390,844],[756,413]]){
   const page=await b.newPage({viewport:{width,height}});

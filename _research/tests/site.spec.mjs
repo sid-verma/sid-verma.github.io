@@ -426,6 +426,65 @@ test('site migration renders slow liquid wallpaper with theme and static fallbac
   }
 });
 
+test('site migration introduces Siddharth with a keyboard and touch accessible sports tooltip', async ({ page, browser }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.setViewportSize({ width: 1280, height: 1000 });
+  await page.goto('/about/');
+  await expect(page.locator('[data-about-headline="intro"]')).toHaveText('Hi, I’m Siddharth!');
+  await expect(page.locator('#intro .about-resume__intro').first()).toHaveText(content.data.about_resume.intro);
+  await expect(page.locator('#intro .about-resume__intro').last()).toContainText('I’m also into puzzles, trivia, and photography.');
+  const sports = page.getByRole('button', { name: 'sports', exact: true });
+  const bubble = page.getByRole('tooltip', { includeHidden: true });
+  await expect(bubble).toBeHidden();
+  await sports.hover();
+  await expect(bubble).toBeVisible();
+  await expect(bubble).toHaveText('Soccer, basketball, tennis, pickleball, and other racket sports.');
+  await expect(sports).toHaveAttribute('aria-expanded', 'true');
+  await page.keyboard.press('Escape');
+  await expect(bubble).toBeHidden();
+  await page.mouse.move(0, 0);
+  await sports.focus();
+  await expect(bubble).toBeVisible();
+  await sports.press('Escape');
+  await expect(bubble).toBeHidden();
+  await expect(sports).toBeFocused();
+  await sports.press('Enter');
+  await expect(bubble).toBeVisible();
+  await page.locator('#theme-toggle').click();
+  await expect(bubble).toBeHidden();
+  await page.keyboard.press('Tab');
+  await sports.focus();
+  await expect(bubble).toBeVisible();
+  await expect(bubble).toHaveCSS('background-color', 'rgb(60, 56, 54)');
+
+  const touch = await browser.newContext({ viewport: { width: 320, height: 900 }, hasTouch: true, reducedMotion: 'reduce' });
+  const mobile = await touch.newPage();
+  await mobile.route('**/*', route => route.request().url().startsWith('http://127.0.0.1:4330') ? route.continue() : route.abort());
+  await mobile.goto('/about/');
+  const tap = mobile.getByRole('button', { name: 'sports', exact: true });
+  await tap.tap();
+  await expect(mobile.getByRole('tooltip')).toBeVisible();
+  const bounds = await mobile.getByRole('tooltip').boundingBox();
+  expect(bounds.x).toBeGreaterThanOrEqual(15);
+  expect(bounds.x + bounds.width).toBeLessThanOrEqual(305);
+  await tap.tap();
+  await expect(mobile.getByRole('tooltip', { includeHidden: true })).toBeHidden();
+  await tap.tap();
+  await mobile.locator('#theme-toggle').tap();
+  await expect(mobile.getByRole('tooltip', { includeHidden: true })).toBeHidden();
+  expect(await mobile.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  await touch.close();
+
+  const plain = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 900 } });
+  const plainPage = await plain.newPage();
+  await plainPage.route('**/*', route => route.request().url().startsWith('http://127.0.0.1:4330') ? route.continue() : route.abort());
+  await plainPage.goto('/about/');
+  await plainPage.getByRole('button', { name: 'sports', exact: true }).focus();
+  await expect(plainPage.getByRole('tooltip')).toBeVisible();
+  expect(await plainPage.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  await plain.close();
+});
+
 test('site migration preserves sequence art, profile tabs and mobile navigation', async ({ page }) => {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));

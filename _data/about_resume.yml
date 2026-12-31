@@ -1,4 +1,8 @@
-intro: "I like following interesting ideas, building things with AI, and running experiments to see what actually works."
+intro: "I’m a senior applied scientist at Moloco Ads Research Science, and I’ve previously worked at Amazon, FactSet, and Qualcomm. Most of my work involves machine learning and advertising, but my curiosity tends to wander into tech, finance, and the tangled world of business and geopolitics. This website is partly an attempt to keep those rabbit holes organized."
+intro_hobbies:
+  lead: "Outside work, I enjoy picking up different"
+  sports: "Soccer, basketball, tennis, pickleball, and other racket sports."
+  tail: "and seeing how the skills from one carry over to another. I’m also into puzzles, trivia, and photography."
 headings:
   experience: "I'm an Applied Scientist."
   research: "I'm an AI/ML enthusiast."
