@@ -179,3 +179,6 @@ html:has(.layout--about-resume) {
   .about-resume .about-resume__card-art { opacity: .10; transition: none; }
   .about-resume .about-resume__card-art img { transition: none; transform: translateX(3%); }
 }
+
+// Experience entries use the full text column without company artwork.
+#experience .about-resume__card { grid-template-columns: minmax(0, 1fr); gap: 4px; }
