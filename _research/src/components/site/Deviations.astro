@@ -11,7 +11,7 @@ const tiles = content.data.deviations.flatMap(group => group.tiles.map((tile, in
 const emptyCells = Array.from({ length: Math.max(0, 15 - tiles.length) });
 ---
 
-<DeviationsStage>
+<DeviationsStage interactive>
   <header class="deviations-heading">
     <h1 id="page-title" class="deviations-title">{post.title}</h1>
   </header>

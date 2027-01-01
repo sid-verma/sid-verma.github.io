@@ -1,5 +1,10 @@
+---
+interface Props { interactive?: boolean }
+const { interactive = false } = Astro.props;
+---
+
 <main id="main" class="deviations-stage">
-  <canvas class="deviations-liquid" data-liquid-wallpaper aria-hidden="true"></canvas>
+  <canvas class="deviations-liquid" data-liquid-wallpaper data-liquid-interactive={interactive || undefined} aria-hidden="true"></canvas>
   <div class="deviations-frame"><slot /></div>
 </main>
 

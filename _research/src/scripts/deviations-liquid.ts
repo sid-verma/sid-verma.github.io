@@ -9,6 +9,11 @@ export function mountLiquidWallpaper(canvas: HTMLCanvasElement) {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const compact = matchMedia('(max-width: 720px)');
   const events = new AbortController();
+  const interactive = canvas.hasAttribute('data-liquid-interactive');
+  const wake = new Float32Array(12);
+  const stamps = new Float64Array(4);
+  let nextStamp = 0;
+  let lastStamp = -Infinity;
   let gl: WebGLRenderingContext | null = null;
   let program: WebGLProgram | null = null;
   let buffer: WebGLBuffer | null = null;
@@ -54,7 +59,7 @@ export function mountLiquidWallpaper(canvas: HTMLCanvasElement) {
       const position = gl.getAttribLocation(program, 'position');
       gl.enableVertexAttribArray(position);
       gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
-      uniforms = Object.fromEntries(['resolution', 'time', 'dark', 'depth'].map(name => [name, gl!.getUniformLocation(program!, name)]));
+      uniforms = Object.fromEntries(['resolution', 'time', 'dark', 'depth', 'spectrum', 'wake[0]'].map(name => [name, gl!.getUniformLocation(program!, name)]));
       return true;
     } catch {
       release();
@@ -69,6 +74,16 @@ export function mountLiquidWallpaper(canvas: HTMLCanvasElement) {
     gl.uniform1f(uniforms.time, elapsed);
     gl.uniform1f(uniforms.dark, dark ? 1 : 0);
     gl.uniform1f(uniforms.depth, .7);
+    // Elapsed shader time runs at .28 of wall time. One spectrum pass takes about two minutes.
+    gl.uniform1f(uniforms.spectrum, interactive ? (elapsed - 4) / (.28 * 126) : -1);
+    if (interactive) {
+      const now = performance.now();
+      for (let i = 0; i < stamps.length; i++) {
+        const fade = stamps[i] ? Math.max(0, 1 - (now - stamps[i]) / 1800) : 0;
+        wake[i * 3 + 2] = fade * fade;
+      }
+      gl.uniform3fv(uniforms['wake[0]'], wake);
+    }
     gl.drawArrays(gl.TRIANGLES, 0, 6);
   }
   function resize() {
@@ -114,6 +129,23 @@ export function mountLiquidWallpaper(canvas: HTMLCanvasElement) {
   });
   themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   const options = { signal: events.signal };
+  if (interactive) {
+    canvas.parentElement?.addEventListener('pointermove', event => {
+      const now = performance.now();
+      if (event.pointerType === 'touch' || reduced.matches || !frame || now - lastStamp < 55) return;
+      // The canvas stays pointer-transparent. Capture motion over the grid as well.
+      const box = canvas.getBoundingClientRect();
+      if (!box.width || !box.height) return;
+      const x = (event.clientX - box.left) / box.width;
+      const y = 1 - (event.clientY - box.top) / box.height;
+      if (x < 0 || x > 1 || y < 0 || y > 1) return;
+      const index = nextStamp * 3;
+      wake[index] = x;
+      wake[index + 1] = y;
+      stamps[nextStamp] = lastStamp = now;
+      nextStamp = (nextStamp + 1) % stamps.length;
+    }, { ...options, passive: true });
+  }
   reduced.addEventListener('change', update, options);
   compact.addEventListener('change', update, options);
   document.addEventListener('visibilitychange', update, options);

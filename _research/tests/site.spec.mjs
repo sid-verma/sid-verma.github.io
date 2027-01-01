@@ -328,7 +328,7 @@ test('site migration renders slow liquid wallpaper with theme and static fallbac
   page.on('pageerror', error => errors.push(error.message));
   page.on('request', request => { if (request.url().includes('sepia-wallpaper')) wallpaperRequests.push(request.url()); });
   await page.addInitScript(() => {
-    window.wallpaperSamples = { time: [], dark: null, contexts: 0 };
+    window.wallpaperSamples = { time: [], dark: null, spectrum: null, wake: [], contexts: 0 };
     const context = HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext = function (type, ...args) {
       if (type === 'webgl') window.wallpaperSamples.contexts++;
@@ -345,7 +345,13 @@ test('site migration renders slow liquid wallpaper with theme and static fallbac
     WebGLRenderingContext.prototype.uniform1f = function (location, value) {
       if (names.get(location) === 'time') window.wallpaperSamples.time.push({ value, wall: performance.now() });
       if (names.get(location) === 'dark') window.wallpaperSamples.dark = value;
+      if (names.get(location) === 'spectrum') window.wallpaperSamples.spectrum = value;
       return uniform.call(this, location, value);
+    };
+    const uniformVector = WebGLRenderingContext.prototype.uniform3fv;
+    WebGLRenderingContext.prototype.uniform3fv = function (location, value) {
+      if (names.get(location) === 'wake[0]') window.wallpaperSamples.wake = Array.from(value);
+      return uniformVector.call(this, location, value);
     };
   });
   await page.setViewportSize({ width: 1512, height: 1000 });
@@ -354,12 +360,20 @@ test('site migration renders slow liquid wallpaper with theme and static fallbac
   const canvas = page.locator('[data-liquid-wallpaper]');
   await expect(canvas).toHaveAttribute('data-wallpaper-state', 'running');
   const initial = await page.evaluate(() => window.wallpaperSamples.time.at(-1));
+  const initialSpectrum = await page.evaluate(() => window.wallpaperSamples.spectrum);
+  expect(initialSpectrum).toBeGreaterThanOrEqual(0);
   const gridBefore = await page.locator('.deviations-grid').boundingBox();
   const firstPixels = createHash('sha256').update(await canvas.screenshot()).digest('hex');
   await expect.poll(async () => createHash('sha256').update(await canvas.screenshot()).digest('hex')).not.toBe(firstPixels);
   const later = await page.evaluate(() => window.wallpaperSamples.time.at(-1));
   expect(later.value).toBeGreaterThan(initial.value);
   expect((later.value - initial.value) / ((later.wall - initial.wall) / 1000)).toBeLessThanOrEqual(.30);
+  expect(await page.evaluate(() => window.wallpaperSamples.spectrum)).toBeGreaterThan(initialSpectrum);
+  const tile = await page.getByRole('link', { name: 'Trivia', exact: true }).boundingBox();
+  await page.mouse.move(tile.x + tile.width / 2, tile.y + tile.height / 2);
+  const wakeStrength = () => page.evaluate(() => Math.max(0, ...window.wallpaperSamples.wake.filter((_, i) => i % 3 === 2)));
+  await expect.poll(wakeStrength).toBeGreaterThan(.2);
+  await expect.poll(wakeStrength).toBe(0);
   expect(await page.locator('.deviations-grid').boundingBox()).toEqual(gridBefore);
   expect(await canvas.evaluate(element => element.width * element.height)).toBeLessThan(1_403_000);
   await expect(page.locator('.deviations-motion-control')).toHaveCount(0);
