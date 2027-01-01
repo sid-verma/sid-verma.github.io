@@ -1,0 +1,12 @@
+# Propensity Score Matching banner
+
+Revised with built-in imagegen. Native 2172×724 (3:1) master; responsive WebP assets at 768×256 and 1728×576 are shared by the article and Causal Inference sequence tile.
+
+## Revision prompt
+
+Edit the reference banner substantially, replacing its composition while preserving its beautiful painterly translucent textures, sparkling bluish-green underwater palette, and sunbeams. Exact panoramic 3:1 aspect ratio, high native resolution, ideally 3840x1280.
+User correction is essential: there must be TONS OF FLOATING MIRRORS and jellyfish of VARYING SIZES ON EITHER SIDE OF THE MIRRORS.
+Create an expansive surreal underwater forest of approximately 25-40 distinct floating mirrors scattered throughout foreground, middle distance, and far distance, at varied angles and heights. Mirrors must be unmistakable physical reflective silver glass objects with thin visible silver edges: a mixture of tall rectangles and oval mirrors, some facing the viewer, others oblique with clearly reflective surfaces. They float freely in the ocean, not attached to walls, seabed or furniture. Many mirrors catch visible reflections of neighboring jellyfish and sunlight.
+Populate the entire panorama with dozens of translucent jellyfish in a wide range of sizes: a few medium-large foreground jellyfish, many mid-sized ones, and tiny distant ones. Jellyfish swim on BOTH sides of the individual mirrors, with matched counterparts and reflections visible around many different mirrors. Make the depth and scale variation obvious. The overall scene is an organic scattered population, not a single central symmetrical pair and not one central mirror plane. No oversized jellyfish dominating half the canvas.
+The jellyfish bells subtly resemble Gaussian statistical distribution curves, with fine nested luminous bell-curve contour filaments organically embedded in their domes. Mirrors pair similar shapes to evoke propensity score matching. Fine flowing tentacles.
+Rich turquoise, teal, emerald blue-green water, sparkling particles, sunlight streaming through rippling ocean surface, subtle warm sunlit highlights and caustics, layered fine-art painterly scientific surrealism, exquisite detail. Spread mirrors and jellyfish across the full panoramic width. The mirrors should be a major visible motif, numerous and recognizable at thumbnail size. No lettering, axes, formulas, charts, logos, borders, watermark, people, fish, coral, or seabed.
