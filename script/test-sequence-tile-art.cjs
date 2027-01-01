@@ -10,6 +10,7 @@ const { chromium } = require('node:module').createRequire(process.env.REA_ENTRY)
     await page.goto(new URL('/sequences/', process.env.BLOG_URL || 'http://127.0.0.1:4407').href);
     const tabs = page.getByRole('tab');
     assert.equal(await tabs.count(), 6);
+    const { data } = JSON.parse(require('node:fs').readFileSync(require('node:path').resolve(__dirname, '../_research/.generated/content.json'), 'utf8'));
     const allSources = new Set();
     let newImages = 0;
     for (const tab of await tabs.all()) {
@@ -20,9 +21,10 @@ const { chromium } = require('node:module').createRequire(process.env.REA_ENTRY)
       assert.equal(await images.count(), 1, 'one full-matrix image behind nine links');
       assert.deepEqual(await images.boundingBox(), await mosaic.boundingBox());
       const defaultArt = await images.getAttribute('src');
-      assert(defaultArt.includes('/tiles/'), 'show new artwork by default');
-      assert.equal(await tiles.count(), 9);
       const topic = (await tab.getAttribute('href')).replace('#sequence-', '');
+      const featured = data.sequences.find(sequence => sequence.slug === topic).posts.slice(0, 8);
+      assert.equal(defaultArt.includes('/tiles/'), featured.some(slug => data.sequence_tile_art[topic]?.[slug]), 'show available essay artwork by default');
+      assert.equal(await tiles.count(), 9);
       for (const [i, tile] of (await tiles.all()).entries()) {
         const src = await tile.getAttribute('data-art-src');
         const href = await tile.getAttribute('href');
@@ -50,7 +52,6 @@ const { chromium } = require('node:module').createRequire(process.env.REA_ENTRY)
     }
     assert.equal(allSources.size, 54);
     // Expected count comes from the tile-art manifest, so adding artwork never needs a test edit.
-    const { data } = JSON.parse(require('node:fs').readFileSync(require('node:path').resolve(__dirname, '../_research/.generated/content.json'), 'utf8'));
     const expectedImages = data.sequences.reduce((sum, topic) => sum + Array.from({ length: 9 }, (_, cell) => {
       const slug = topic.posts.slice(0, 8)[cell];
       return cell === 8 ? '_overview' : slug || `_interlude-${cell}`;

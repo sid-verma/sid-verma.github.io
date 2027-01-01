@@ -1,5 +1,5 @@
 ---
-title: "ML Systems & Evaluation"
+title: "ML Operations"
 permalink: /sequences/ml-systems-evaluation/
 layout: default
 sequence: ml-systems-evaluation

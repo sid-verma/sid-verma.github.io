@@ -1,5 +1,5 @@
 ---
-title: "Ad Tech & Measurement"
+title: "Ad Tech"
 permalink: /sequences/ad-tech-measurement/
 layout: default
 sequence: ad-tech-measurement
