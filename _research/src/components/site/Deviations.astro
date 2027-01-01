@@ -12,7 +12,9 @@ const emptyCells = Array.from({ length: Math.max(0, 15 - tiles.length) });
 ---
 
 <DeviationsStage>
-  <h1 id="page-title" class="deviations-title">{post.title}</h1>
+  <header class="deviations-heading">
+    <h1 id="page-title" class="deviations-title">{post.title}</h1>
+  </header>
   <div id="deviations-games" class="deviations-grid">
     {tiles.map(tile => {
       const href = tile.landing_url ?? tile.url;
@@ -32,6 +34,15 @@ const emptyCells = Array.from({ length: Math.max(0, 15 - tiles.length) });
 </DeviationsStage>
 
 <style>
+  .deviations-heading {
+    padding-block: clamp(24px, 3vw, 36px);
+  }
+
+  .deviations-heading h1.deviations-title {
+    margin: 0;
+    font-size: clamp(2.35rem, 5.2vw, 3.9rem);
+  }
+
   .deviations-grid {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
