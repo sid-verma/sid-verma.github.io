@@ -19,6 +19,8 @@ for(let i=0;i<6;i++){
  assert(await panels.nth(i).isVisible());
  await decodeArt(panels.nth(i));
  const panel=panels.nth(i);assert.equal(await panel.locator('[data-mosaic-tile]').count(),9);
+ const inactiveTitles=await panel.locator('.mosaic-tile__copy').evaluateAll(labels=>labels.map(label=>({color:getComputedStyle(label).color,weight:getComputedStyle(label).fontWeight})));
+ inactiveTitles.forEach(title=>{assert.equal(title.color,'rgb(255, 255, 255)','every inactive tile label stays white');assert.equal(title.weight,'200','every inactive tile label uses the thin weight');});
  const boxes=await panel.locator('[data-mosaic-tile]').evaluateAll(es=>es.map(e=>{const r=e.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}}));
  const size=await panel.boundingBox();
  assert(Math.abs(size.width-3*size.height)<1,'all topic mosaics are 3:1');

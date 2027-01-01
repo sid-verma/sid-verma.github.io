@@ -502,6 +502,18 @@ test('site migration preserves sequence art, profile tabs and mobile navigation'
     await expect(page.locator(`#sequence-ad-tech-measurement a[href="/posts/${slug}/"]`)).toHaveCount(0);
   }
   await page.getByRole('tab', { name: 'Foundations', exact: true }).click();
+  // Browsers conceal :visited colors from getComputedStyle. Apply the theme's
+  // visited-link rule with an attribute selector of the same specificity.
+  const visitedStyle = await page.addStyleTag({ content: 'a[data-visited-probe] { color: var(--link-color-visited, #3b5978); }' });
+  const tileLinks = page.locator('#sequence-foundations a.mosaic-tile');
+  await tileLinks.evaluateAll(tiles => tiles.forEach(tile => tile.setAttribute('data-visited-probe', '')));
+  await page.waitForTimeout(250); // Let the shared link-color transition finish.
+  expect(await tileLinks.evaluateAll(tiles => tiles.map(tile => getComputedStyle(tile).color))).toEqual(Array(await tileLinks.count()).fill('rgb(255, 255, 255)'));
+  await tileLinks.nth(1).hover();
+  const inactiveCopy = page.locator('#sequence-foundations .mosaic-tile:not(.is-active) .mosaic-tile__copy');
+  expect(await inactiveCopy.evaluateAll(labels => labels.map(label => [getComputedStyle(label).color, getComputedStyle(label).fontWeight]))).toEqual(Array(await inactiveCopy.count()).fill(['rgb(255, 255, 255)', '200']));
+  await tileLinks.evaluateAll(tiles => tiles.forEach(tile => tile.removeAttribute('data-visited-probe')));
+  await visitedStyle.evaluate(style => style.remove());
   const art = page.locator('[data-mosaic-art]').first();
   await expect(art).toHaveJSProperty('complete', true);
   expect(await art.evaluate(image => image.naturalWidth)).toBeGreaterThan(0);
