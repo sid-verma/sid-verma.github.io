@@ -1,8 +1,11 @@
 .contact-page .lw-main > .contact-main { margin-block: clamp(12px, 4vh, 42px); }
 .contact-postcard {
-  --postcard: #fcf7ed;
-  --postcard-ink: #23392e;
-  --postcard-rule: #dadccd;
+  // Light theme follows the blue header and footer palette.
+  --postcard: #f7fbfc;
+  --postcard-ink: var(--site-header-text);
+  --postcard-rule: #c3dbe2;
+  --postcard-action: var(--site-header-accent);
+  --postcard-action-text: #ffffff;
   display: grid;
   grid-template: "intro booking" 1fr "socials booking" auto / minmax(0, 1fr) minmax(0, 1fr);
   gap: 24px 0;
@@ -19,6 +22,8 @@
   --postcard: var(--bg-secondary);
   --postcard-ink: var(--text-primary);
   --postcard-rule: var(--border);
+  --postcard-action: var(--postcard-ink);
+  --postcard-action-text: var(--postcard);
 }
 .contact-postcard__intro { grid-area: intro; container-type: inline-size; padding-inline-end: 16px; }
 .contact-postcard__intro h1 {
@@ -76,14 +81,14 @@
   min-height: 44px;
   min-inline-size: 0;
   padding: .65em .95em;
-  border: 1px solid var(--postcard-ink);
+  border: 1px solid var(--postcard-action);
   border-radius: 3px;
-  background: var(--postcard-ink);
-  color: var(--postcard);
+  background: var(--postcard-action);
+  color: var(--postcard-action-text);
   font: 600 .86rem/1.25 var(--editorial-sans);
   text-decoration: none;
 }
-.contact-postcard__book:is(:hover,:focus-visible) { background: var(--postcard); color: var(--postcard-ink); text-decoration: none; }
+.contact-postcard__book:is(:hover,:focus-visible) { background: var(--postcard); color: var(--postcard-action); text-decoration: none; }
 .contact-postcard__socials { grid-area: socials; display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
 .contact-postcard__socials a { display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; color: inherit; text-decoration: none; }
 .contact-postcard__socials a:is(:hover, :focus-visible) { color: var(--accent); text-decoration: none; }
