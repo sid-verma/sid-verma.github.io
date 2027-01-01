@@ -10,17 +10,18 @@ const { post } = Astro.props;
 const topic = topicsFor(post)[0];
 const fallbackIndex = topic?.posts.slice(0, 8).indexOf(post.slug) ?? -1;
 const fallback = fallbackIndex >= 0 ? fallbackIndex : topic?.panel ?? 0;
-const sizes = topic ? content.data.sequence_tile_art[topic.slug]?.[post.slug] : undefined;
+const artTopic = topic?.slug ?? 'standalone';
+const sizes = content.data.sequence_tile_art[artTopic]?.[post.slug];
 ---
 <div id="reading-progress" class="lw-reading-progress" aria-hidden="true"></div>
 <div id="main" role="main">
-  <article class:list={['page h-entry', topic && 'sequence-article']} itemscope itemtype="https://schema.org/CreativeWork">
+  <article class:list={['page h-entry', (topic || sizes) && 'sequence-article']} itemscope itemtype="https://schema.org/CreativeWork">
     <meta itemprop="headline" content={post.title} />
     <meta itemprop="description" content={post.excerpt} />
     <meta itemprop="datePublished" content={post.date} />
     <div class="page__inner-wrap">
-      {topic && <div class="sequence-article__hero" aria-hidden="true">
-        <img class="sequence-article__art" data-sequence-hero src={artFor(topic.slug, post.slug, fallback)} srcset={sizes?.map(size => `${artFor(topic.slug, post.slug, fallback, size)} ${size}w`).join(', ')} sizes={sizes ? '100vw' : undefined} alt="" fetchpriority="high" decoding="async" />
+      {(topic || sizes) && <div class="sequence-article__hero" aria-hidden="true">
+        <img class="sequence-article__art" data-sequence-hero src={artFor(artTopic, post.slug, fallback)} srcset={sizes?.map(size => `${artFor(artTopic, post.slug, fallback, size)} ${size}w`).join(', ')} sizes={sizes ? '100vw' : undefined} alt="" fetchpriority="high" decoding="async" />
       </div>}
       <div class="article-columns">
         <div class="article-columns__rail" data-article-rail-slot></div>
