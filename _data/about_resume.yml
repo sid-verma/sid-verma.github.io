@@ -1,4 +1,4 @@
-intro: "I’m a senior applied scientist at Moloco Ads Research Science, and I’ve previously worked at Amazon, FactSet, and Qualcomm. Most of my work involves machine learning and advertising, but my curiosity tends to wander into tech, finance, and the tangled world of business and geopolitics. This website is partly an attempt to keep those rabbit holes organized."
+intro: "I’m a Senior Applied Scientist at Moloco Ads Research Science, and I’ve previously worked at Amazon, FactSet, and Qualcomm. Most of my work involves machine learning and advertising, but my curiosity tends to wander into tech, finance, and the tangled world of business and geopolitics. This website is partly an attempt to keep those rabbit holes organized."
 intro_hobbies:
   lead: "Outside work, I enjoy picking up different"
   sports: "Soccer, basketball, tennis, pickleball, and other racket sports."
@@ -10,15 +10,11 @@ headings:
   interests: "I'm an Internet Explorer"
 experience:
   - title: Senior Applied Scientist · Moloco Ads
-    art: moloco-refresh.svg
-    art_dark: moloco-refresh-dark.svg
     date: Apr 2026–Present
     subtitle: Ads Quality Research Science
     summary: Lead research on supply-path optimization and bidding to improve how campaigns spend their media budgets.
     tags: [Supply-path optimization, Bid optimization, Ad tech]
   - title: Senior Applied Scientist · Amazon Ads
-    art: amazon-ads.png
-    art_dark: amazon-ads-dark.png
     date: Jul 2025–Mar 2026
     subtitle: Full Funnel Agentic Intelligence & Models · Seattle
     summary: Built keyword optimization models for full-funnel campaigns and led development of an automated continual-learning system.
@@ -27,7 +23,6 @@ experience:
       - Improved full-funnel return on ad spend from 1.1× to 2.4×.
     tags: [Mixture models, Continual learning, Keyword optimization, Advertising measurement]
   - title: Senior Applied Scientist · Amazon.com
-    art: amazon-retail.svg
     date: Apr 2024–Jul 2025
     subtitle: Marketing Incrementality & Decision Support · Seattle
     summary: Developed a framework to explain causal marketing lift and track lift per impression.
@@ -36,8 +31,6 @@ experience:
       - Put post-inference and explainability libraries into AWS SageMaker pipelines across 21+ marketplaces.
     tags: [Causal inference, Incrementality, Explainable ML, AWS SageMaker]
   - title: Applied Scientist II (Tech Lead) · Amazon Payments
-    art: amazon-pay.svg
-    art_dark: amazon-pay-dark.svg
     date: Jan 2022–Apr 2024
     subtitle: Consumer Payments & Fintech · Seattle
     summary: Led the launch of a payment-method recommender in Amazon checkout and designed customer segmentation metrics that improved A/B test power from 25% to 70%.
@@ -48,7 +41,6 @@ experience:
       - Mentored scientists building transformer-based sequence-to-sequence models that represent customer journeys as probabilistic directed acyclic graphs.
     tags: [Learning-to-rank, Gradient boosting, FT-Transformer, A/B testing, Causal inference, Lifetime value, Seq2Seq, Probabilistic DAGs]
   - title: Applied Scientist · Amazon.com
-    art: amazon-retail.svg
     date: Jan 2019–Dec 2021
     subtitle: Consumer Behavior Analytics · Seattle
     summary: Built causal models for business counterfactuals and extended long-term impact estimates from one year to five or more years.
@@ -57,7 +49,6 @@ experience:
       - Presented the work internally at the Amazon Machine Learning Conference (2021) and Amazon Consumer Science Summit (2020).
     tags: [Causal graphs, Counterfactual simulation, Attribution, Neural forecasting]
   - title: Machine Learning Engineering Intern · FactSet Research Systems
-    art: factset.png
     date: May–Aug 2018
     subtitle: ML & Language Technology · New York
     summary: Built NLP pipelines for financial transcripts, including a 12-class entity recognizer that achieved 91% F1.
@@ -67,7 +58,6 @@ experience:
       - Built a sentence-level sentiment engine with time-series dashboards that flagged negative trends two weeks before clients needed them.
     tags: [TensorFlow, CNN–BiLSTM–CRF, NLTK, scikit-learn, Named entity recognition, Sentiment analysis, Topic modeling]
   - title: Software Engineering Intern · Amazon.com
-    art: amazon-retail.svg
     date: May–Aug 2017
     subtitle: Marketplace Fulfillment Tech · Seattle
     summary: Built a multi-tenant reporting service handling more than 1.5M requests per day and scaling to 10,000 requests per second.
@@ -76,7 +66,6 @@ experience:
       - A/B tested the change and deployed it using a shadow-mode pipeline.
     tags: [DynamoDB, Microservices, A/B testing, Shadow deployment]
   - title: Associate Design Engineer · Qualcomm
-    art: qualcomm.png
     date: Jun 2014–Nov 2015
     subtitle: Physical Design · Bengaluru
     summary: Improved chip timing analysis and developed methods to predict timing violations across four flagship Snapdragon mobile designs.
