@@ -33,10 +33,11 @@ export async function buildShareCards(content, publicDir, generated) {
   // remote fonts, browser automation or user-specific data is involved.
   for (const post of content.posts.filter(post => post.layout !== 'deviations')) {
     const topic = content.data.sequences.find(sequence => sequence.posts.includes(post.slug));
-    const sizes = content.data.sequence_tile_art[topic?.slug]?.[post.slug];
+    const artTopic = topic?.slug ?? 'standalone';
+    const sizes = content.data.sequence_tile_art[artTopic]?.[post.slug];
     const index = topic?.posts.slice(0, 8).indexOf(post.slug) ?? -1;
     const art = sizes
-      ? `assets/images/sequences/tiles/${topic.slug}/${post.slug}-${sizes.at(-1)}.webp`
+      ? `assets/images/sequences/tiles/${artTopic}/${post.slug}-${sizes.at(-1)}.webp`
       : `assets/images/sequences/provisional/composition-${index >= 0 ? index : topic?.panel ?? 0}.webp`;
     const hero = await sharp(readFileSync(path.join(publicDir, art)))
       .resize(1200, 190, { fit: 'cover', position: 'centre' }).png().toBuffer();
