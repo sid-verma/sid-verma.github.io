@@ -25,7 +25,7 @@ html:has(.layout--about-resume) {
 .about-resume__nav a:is(:hover, [aria-current]) { color: var(--resume-accent); text-decoration: underline; text-underline-offset: .3em; text-decoration-thickness: 2px; }
 .about-resume [data-about-panel] { min-width: 0; }
 .about-resume [data-about-panel] + [data-about-panel] { margin-block-start: 40px; }
-.about-resume__section-title { padding-block-start: 16px; margin-bottom: 8px; }
+.about-resume__section-title { padding-block: 20px 16px; margin-bottom: 8px; }
 .about-resume__section-title h2 { margin: 0; font: 400 clamp(25px, 2.4vw, 32px)/1.2 var(--editorial-serif); }
 .about-resume [data-about-panel]:target h2 { text-decoration: underline; text-decoration-color: var(--resume-accent); text-underline-offset: .2em; }
 .about-resume .about-resume__intro { margin: 0; font: 400 clamp(18px, 2.1vw, 24px)/1.55 var(--reading-font); text-align: start; }
@@ -121,9 +121,10 @@ html:has(.layout--about-resume) {
   }
   .about-resume[data-about-motion] [data-about-pin] .about-resume__section-title {
     position: sticky;
-    top: calc(var(--about-masthead-height, var(--lw-header-height)) + var(--about-banner-height, 0px));
+    top: calc(var(--about-masthead-height, var(--lw-header-height)) + var(--about-banner-height, 0px) - 1px);
     z-index: 2;
     background: var(--bg-primary);
+    box-shadow: 0 -4px 0 var(--bg-primary);
   }
   .about-resume[data-about-motion] [data-about-panel]:not([data-about-active]) [data-about-body] {
     visibility: hidden;

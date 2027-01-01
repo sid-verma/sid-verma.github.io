@@ -84,6 +84,13 @@ const chapters={intro:"Hi, I’m Siddharth!",experience:"I'm an Applied Scientis
    assert.deepEqual(await visible(),[key]);
    await assertAligned();
   }
+  await move('experience');
+  await page.evaluate(()=>window.scrollBy({top:200,behavior:'instant'}));
+  await page.waitForTimeout(100);
+  const experiencePanel = await page.locator('#experience .about-resume__section-title').boundingBox();
+  const bannerEdge = await banner.boundingBox();
+  assert(experiencePanel.height >= 65, 'the pinned Experience panel has comfortable vertical padding');
+  assert(Math.abs(experiencePanel.y - (bannerEdge.y + bannerEdge.height)) <= 2, 'the Experience panel meets the banner divider without an exposed gap');
   await move('research');
   await page.waitForFunction(()=>document.querySelector('[data-about-nav] [aria-current]')?.hash==='#research');
   const subtitle=page.locator('#research [data-about-section-title]');
