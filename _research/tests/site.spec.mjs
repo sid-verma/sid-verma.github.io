@@ -328,7 +328,7 @@ test('site migration renders slow liquid wallpaper with theme and static fallbac
   page.on('pageerror', error => errors.push(error.message));
   page.on('request', request => { if (request.url().includes('sepia-wallpaper')) wallpaperRequests.push(request.url()); });
   await page.addInitScript(() => {
-    window.wallpaperSamples = { time: [], dark: null, spectrum: null, wake: [], contexts: 0 };
+    window.wallpaperSamples = { time: [], dark: null, spectrum: null, wake: [], contexts: 0, captureFrame: null };
     const context = HTMLCanvasElement.prototype.getContext;
     HTMLCanvasElement.prototype.getContext = function (type, ...args) {
       if (type === 'webgl') window.wallpaperSamples.contexts++;
@@ -353,6 +353,18 @@ test('site migration renders slow liquid wallpaper with theme and static fallbac
       if (names.get(location) === 'wake[0]') window.wallpaperSamples.wake = Array.from(value);
       return uniformVector.call(this, location, value);
     };
+    const draw = WebGLRenderingContext.prototype.drawArrays;
+    const sample = new Uint8Array(32 * 32 * 4);
+    WebGLRenderingContext.prototype.drawArrays = function (...args) {
+      draw.apply(this, args);
+      const capture = window.wallpaperSamples.captureFrame;
+      if (!capture) return;
+      window.wallpaperSamples.captureFrame = null;
+      // Sample immediately after drawing, before the browser clears the drawing buffer.
+      this.readPixels(Math.floor(this.drawingBufferWidth / 2) - 16,
+        Math.floor(this.drawingBufferHeight / 2) - 16, 32, 32, this.RGBA, this.UNSIGNED_BYTE, sample);
+      capture(Array.from(sample));
+    };
   });
   await page.setViewportSize({ width: 1512, height: 1000 });
   await page.emulateMedia({ reducedMotion: 'no-preference' });
@@ -363,8 +375,13 @@ test('site migration renders slow liquid wallpaper with theme and static fallbac
   const initialSpectrum = await page.evaluate(() => window.wallpaperSamples.spectrum);
   expect(initialSpectrum).toBeGreaterThanOrEqual(0);
   const gridBefore = await page.locator('.deviations-grid').boundingBox();
-  const firstPixels = createHash('sha256').update(await canvas.screenshot()).digest('hex');
-  await expect.poll(async () => createHash('sha256').update(await canvas.screenshot()).digest('hex')).not.toBe(firstPixels);
+  const frameDigest = async () => {
+    const pixels = await page.evaluate(() => new Promise(resolve => { window.wallpaperSamples.captureFrame = resolve; }));
+    return createHash('sha256').update(Buffer.from(pixels)).digest('hex');
+  };
+  const firstPixels = await frameDigest();
+  await expect.poll(frameDigest).not.toBe(firstPixels);
+  await page.waitForFunction(start => window.wallpaperSamples.time.at(-1).wall >= start + 500, initial.wall);
   const later = await page.evaluate(() => window.wallpaperSamples.time.at(-1));
   expect(later.value).toBeGreaterThan(initial.value);
   expect((later.value - initial.value) / ((later.wall - initial.wall) / 1000)).toBeLessThanOrEqual(.30);
