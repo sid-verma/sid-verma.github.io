@@ -29,7 +29,15 @@
 Cal('init', '30m', { origin: 'https://app.cal.com' });
 Cal.config = Cal.config || {};
 Cal.config.forwardQueryParams = true;
-Cal.ns['30m']('ui', { hideEventTypeDetails: false, layout: 'month_view' });
+// Brand the booking modal with the site accents (light: header blue, dark: site accent).
+Cal.ns['30m']('ui', {
+  hideEventTypeDetails: false,
+  layout: 'month_view',
+  cssVarsPerTheme: {
+    light: { 'cal-brand': '#265e75', 'cal-brand-emphasis': '#174a63', 'cal-brand-text': '#ffffff' },
+    dark: { 'cal-brand': '#e9b66e', 'cal-brand-emphasis': '#f0c98f', 'cal-brand-text': '#32302f' },
+  },
+});
 document.querySelector('.contact-postcard__book').addEventListener('click', function (event) {
   const booking = Cal.ns['30m'];
   if (!booking.instance || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
