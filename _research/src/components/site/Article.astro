@@ -23,7 +23,7 @@ const ratio = banner ? banner.width / banner.height : 1;
     <div class="page__inner-wrap">
       {variants && <ArticleBanner variants={variants} ratio={ratio} />}
       <div class="article-columns">
-        <div class="article-columns__rail" data-article-rail-slot>
+        <div class="article-columns__rail" data-article-rail-slot data-minimal-rail>
           <p class="article-rail__readtime"><i class="far fa-clock" aria-hidden="true"></i> {post.minutes} minute read</p>
         </div>
         <div class="article-columns__reading">

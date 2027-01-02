@@ -460,11 +460,46 @@ test('site migration renders slow liquid wallpaper with theme and static fallbac
   }
 });
 
+test('site migration keeps the About heading row pinned and gives the typewriter a subtle theme cursor', async ({ page }) => {
+  for (const [width, reducedMotion] of [[1512, 'no-preference'], [390, 'no-preference'], [1512, 'reduce']]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion });
+    await page.goto('/about/', { waitUntil: 'networkidle' });
+    await expect(page.locator('.lw-header')).toHaveAttribute('data-menu-ready', '');
+    await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    const banner = page.locator('[data-about-banner]');
+    const heading = banner.locator('h1');
+    const start = await heading.boundingBox();
+    for (const y of [30, 100, 300]) {
+      await page.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), y);
+      await expect.poll(async () => (await heading.boundingBox()).y).toBeCloseTo(start.y, 0);
+      const masthead = await page.locator('.lw-header').boundingBox();
+      expect((await banner.boundingBox()).y).toBeCloseTo(masthead.y + masthead.height, 0);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  }
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  for (const [theme, color] of [['light', 'rgb(229, 225, 218)'], ['dark', 'rgb(74, 70, 68)']]) {
+    await page.goto('/about/');
+    await page.evaluate(theme => document.documentElement.dataset.theme = theme, theme);
+    await page.locator('#experience').evaluate(section => section.scrollIntoView({ block: 'start', behavior: 'instant' }));
+    const cursor = page.locator('[data-about-headline]:not([hidden]) .about-resume__cursor');
+    await expect(cursor).toHaveCSS('color', color);
+    await expect(cursor).toHaveAttribute('aria-hidden', 'true');
+    await expect(page.locator('[data-about-headline="experience"] [data-about-typed] strong')).toHaveText('Applied Scientist.');
+  }
+  for (const [key, role] of [['research', 'AI/ML enthusiast.'], ['education', 'Lifelong Learner'], ['interests', 'Internet Explorer']]) {
+    await page.getByRole('link', { name: key[0].toUpperCase() + key.slice(1), exact: true }).click();
+    await expect(page.locator(`[data-about-headline="${key}"] [data-about-typed] strong`)).toHaveText(role);
+  }
+});
+
 test('site migration introduces Siddharth with a keyboard and touch accessible sports tooltip', async ({ page, browser }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 1280, height: 1000 });
   await page.goto('/about/');
-  await expect(page.locator('[data-about-headline="intro"]')).toHaveText('Hi, I’m Siddharth!');
+  await expect(page.locator('[data-about-headline="intro"]')).toContainText("Hi! I'm Siddharth");
   await expect(page.locator('#intro .about-resume__intro').first()).toHaveText(content.data.about_resume.intro);
   await expect(page.locator('#intro .about-resume__intro').last()).toContainText('I’m also into puzzles, trivia, and photography.');
   const sports = page.getByRole('button', { name: 'sports', exact: true });
@@ -580,6 +615,59 @@ test('site migration keeps ordinary essays below the JS budget and loads Svelte 
   await expect(page.locator('[data-effect]')).toHaveText('+9 points');
   await expect(page.locator('.katex math')).toHaveCount(2);
   await page.setViewportSize({ width: 320, height: 900 });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+});
+
+test('site migration article rail reveals sections without shifting the essay and tracks the visible reading window', async ({ page }) => {
+  await page.setViewportSize({ width: 1512, height: 900 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/posts/deep-research-agents/');
+  const rail = page.locator('.scroll-rail--minimal');
+  const links = rail.locator('.scroll-rail__checkpoint:visible');
+  const caption = links.nth(2).locator('.scroll-rail__label');
+  const body = page.locator('.article-columns__main');
+  const original = await body.boundingBox();
+  const thumb = rail.locator('.scroll-rail__viewport');
+  const thumbStart = await thumb.boundingBox();
+  for (const theme of ['light', 'dark']) {
+    await page.evaluate(theme => document.documentElement.dataset.theme = theme, theme);
+    await page.mouse.move(900, 500);
+    await expect(caption).toHaveCSS('opacity', '0');
+    await links.nth(2).hover();
+    await expect(caption).toHaveCSS('opacity', '1');
+    expect((await body.boundingBox()).x).toBe(original.x);
+    expect((await body.boundingBox()).width).toBe(original.width);
+    await expect(links.nth(2)).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  }
+  const fragment = await links.nth(2).getAttribute('href');
+  await links.nth(2).click();
+  await expect(page).toHaveURL(new RegExp(fragment.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$'));
+  await expect(rail.locator('[aria-current]')).toHaveAttribute('href', fragment);
+  await expect.poll(async () => (await thumb.boundingBox()).y).toBeGreaterThan(thumbStart.y);
+  await page.mouse.move(900, 500);
+  await links.nth(3).focus();
+  await expect(links.nth(3).locator('.scroll-rail__label')).toHaveCSS('opacity', '1');
+  await page.keyboard.press('Enter');
+  await expect(rail.locator('[aria-current]')).toHaveAttribute('href', await links.nth(3).getAttribute('href'));
+  await page.goBack();
+  await expect(page).toHaveURL(new RegExp(fragment + '$'));
+  await page.setViewportSize({ width: 1100, height: 700 });
+  const railBounds = await rail.boundingBox();
+  expect(railBounds.x + railBounds.width).toBeLessThan((await body.boundingBox()).x);
+  await page.locator('#references').evaluate(heading => heading.closest('details').open = true);
+  await rail.locator('a[href="#references"]').click();
+  await expect(rail.locator('[aria-current]')).toHaveAttribute('href', '#references');
+  const viewportBounds = await thumb.boundingBox();
+  const trackBounds = await rail.locator('.scroll-rail__track').boundingBox();
+  expect(viewportBounds.y + viewportBounds.height).toBeLessThanOrEqual(trackBounds.y + trackBounds.height + 1);
+  await page.setViewportSize({ width: 390, height: 900 });
+  const toggle = rail.getByRole('button', { name: 'Contents', exact: true });
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await expect(caption).toHaveCSS('opacity', '1');
+  await page.keyboard.press('Escape');
+  await expect(toggle).toBeFocused();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
 });
 

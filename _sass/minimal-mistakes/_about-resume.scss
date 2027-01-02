@@ -1,7 +1,9 @@
 html:has(.layout--about-resume) {
   scroll-padding-top: calc(var(--about-masthead-height, var(--lw-header-height)) + var(--about-banner-height, 0px) + 16px);
 }
+.layout--about-resume .lw-shell { padding-block-start: 0; }
 .about-resume {
+  --about-heading-space: calc(24px + clamp(12px, 2vw, 24px));
   --resume-accent: var(--accent);
   --resume-spot: color-mix(in srgb, var(--resume-accent) 11%, transparent);
   --resume-nav-width: 168px;
@@ -9,9 +11,9 @@ html:has(.layout--about-resume) {
   display: grid;
   grid-template: 'heading heading' 'nav content' / var(--resume-nav-width) minmax(0, 1fr);
   gap: var(--resume-column-gap);
-  padding-block: clamp(12px, 2vw, 24px) 40px;
+  padding-block: 0 40px;
 }
-.about-resume__banner { grid-area: heading; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+.about-resume__banner { grid-area: heading; padding-block: var(--about-heading-space) 16px; border-bottom: 1px solid var(--border); }
 .about-resume__banner h1 { margin: 0; text-align: start; font: 400 clamp(34px, 4.25vw, 56px)/1.12 var(--editorial-serif); letter-spacing: -.04em; }
 @media (min-width: 768px) {
   .about-resume__banner h1 { margin-inline-start: calc(var(--resume-nav-width) + var(--resume-column-gap)); }
@@ -91,6 +93,23 @@ html:has(.layout--about-resume) {
   .about-resume__card { grid-template-columns: minmax(0, 1fr); gap: 4px; }
   .about-resume .about-resume__card p { font-size: 16px; }
 }
+@media (max-width: 600px) {
+  .about-resume { --about-heading-space: calc(18px + clamp(12px, 2vw, 24px)); }
+}
+@media (min-height: 380px) {
+  .about-resume__banner {
+    position: sticky;
+    top: var(--about-masthead-height, var(--lw-header-height));
+    z-index: 4;
+    background: var(--bg-primary);
+  }
+}
+@media (min-height: 380px) and (min-width: 768px) {
+  .about-resume__masthead {
+    top: calc(var(--about-masthead-height, var(--lw-header-height)) + var(--about-banner-height, 0px) + 16px);
+    max-height: calc(100dvh - var(--about-masthead-height, var(--lw-header-height)) - var(--about-banner-height, 0px) - 32px);
+  }
+}
 @media (prefers-reduced-motion: reduce) { .about-resume__card { transition: none; } }
 
 // The enhanced stage overlaps scroll windows, not visible content. Disabled
@@ -98,12 +117,6 @@ html:has(.layout--about-resume) {
 .about-resume [data-about-headline][hidden] { display: none; }
 .about-resume [data-about-headline], .about-resume [data-about-headline] * { transition: none; }
 @media (prefers-reduced-motion: no-preference) and (min-height: 380px) {
-  .about-resume[data-about-motion] .about-resume__banner {
-    position: sticky;
-    top: var(--about-masthead-height, var(--lw-header-height));
-    z-index: 4;
-    background: var(--bg-primary);
-  }
   .about-resume[data-about-motion] .about-resume__banner h1 { display: grid; }
   .about-resume[data-about-motion] [data-about-headline] { grid-area: 1 / 1; }
   .about-resume[data-about-motion] [data-about-headline][hidden] { display: block; visibility: hidden; }
@@ -132,12 +145,6 @@ html:has(.layout--about-resume) {
     pointer-events: none;
   }
   .about-resume[data-about-motion] [data-about-active] [data-about-body]:not(:focus-within) { opacity: var(--about-fade, 1); }
-}
-@media (prefers-reduced-motion: no-preference) and (min-height: 380px) and (min-width: 768px) {
-  .about-resume[data-about-motion] .about-resume__masthead {
-    top: calc(var(--about-masthead-height, var(--lw-header-height)) + var(--about-banner-height, 0px) + 16px);
-    max-height: calc(100dvh - var(--about-masthead-height, var(--lw-header-height)) - var(--about-banner-height, 0px) - 32px);
-  }
 }
 // Keep copy and controls above a non-interactive backdrop.
 .about-resume__card-art {
@@ -183,3 +190,14 @@ html:has(.layout--about-resume) {
 
 // Experience entries use the full text column without company artwork.
 #experience .about-resume__card { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+
+// The typewriter uses ordinary heading text, inheriting the original serif.
+// Its hidden ASCII frame source never paints a code-block surface.
+.about-resume__banner [data-about-headline] > [hidden] { display: none; }
+.about-resume__banner [data-about-typed] { font: inherit; color: inherit; background: transparent; }
+.about-resume__cursor { color: #e5e1da; }
+html[data-theme="dark"] .about-resume__cursor { color: #4a4644; }
+.about-resume__name-start { color: #000000; }
+.about-resume__name-end { color: #b4b4b4; }
+html[data-theme="dark"] .about-resume__name-start { color: var(--text-primary); }
+html[data-theme="dark"] .about-resume__name-end { color: #a8a8a8; }

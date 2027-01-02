@@ -60,42 +60,83 @@
   const headline = banner.querySelector('h1');
   const headlines = new Map([...banner.querySelectorAll('[data-about-headline]')].map(node=>[node.dataset.aboutHeadline,node]));
   const motion = matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 380px)');
+  const pinned = matchMedia('(min-height: 380px)');
   let anchor = -1;
   let frame = 0;
   let selectedHeadline = 'intro';
 
-  let typing = [];
+  let typing = 0;
+  let typingSentence;
   let bypassEntry = -1;
 
+  function paintSentence(sentence, text) {
+    const target = sentence.querySelector('[data-about-typed]');
+    if (!target) return;
+    const cursor = text.includes('▌');
+    const words = text.replace('▌', '');
+    const fragment = document.createDocumentFragment();
+    if (sentence.dataset.aboutHeadline === 'intro') {
+      fragment.append(words.slice(0, 8));
+      const name = words.slice(8);
+      if (name) {
+        const link = document.createElement('a');
+        link.className = 'about-resume__sid';
+        link.href = 'https://www.linkedin.com/in/sidv1993/';
+        for (const [className, value] of [['name-start', name.slice(0, 3)], ['name-end', name.slice(3)]]) {
+          const span = document.createElement('span');
+          span.className = `about-resume__${className}`;
+          span.textContent = value;
+          link.append(span);
+        }
+        fragment.append(link);
+      }
+    } else {
+      const parts = words.match(/^(I'm (?:an?(?: |$))?)(.*)$/);
+      fragment.append(parts ? parts[1] : words);
+      const strong = document.createElement('strong');
+      strong.textContent = parts ? parts[2] : '';
+      fragment.append(strong);
+    }
+    if (cursor) {
+      const caret = document.createElement('span');
+      caret.className = 'about-resume__cursor';
+      caret.setAttribute('aria-hidden', 'true');
+      caret.textContent = '▌';
+      fragment.append(caret);
+    }
+    target.replaceChildren(fragment);
+  }
+
   function stopTyping() {
-    typing.forEach(animation => animation.cancel());
-    typing = [];
+    cancelAnimationFrame(typing);
+    typing = 0;
+    if (typingSentence) {
+      paintSentence(typingSentence, typingSentence.dataset.aboutPhrase);
+      typingSentence = null;
+    }
   }
 
   function typeSentence(sentence) {
-    let letters = [...sentence.querySelectorAll('[data-about-letter]')];
-    if (!letters.length) {
-      // Reveal the prefix too, keeping the existing bold text and Intro link.
-      const walker = document.createTreeWalker(sentence, NodeFilter.SHOW_TEXT);
-      const textNodes = [];
-      while (walker.nextNode()) textNodes.push(walker.currentNode);
-      textNodes.forEach(node => {
-        const glyphs = document.createDocumentFragment();
-        for (const char of node.data) {
-          if (/\s/.test(char)) { glyphs.append(char); continue; }
-          const letter = document.createElement('span');
-          letter.dataset.aboutLetter = '';
-          letter.textContent = char;
-          glyphs.append(letter);
-          letters.push(letter);
-        }
-        node.replaceWith(glyphs);
-      });
+    if (!sentence.querySelector('[data-about-typed]')) return;
+    const phrase = sentence.dataset.aboutPhrase;
+    if (!root.aboutTypewriter) return;
+    const draw = root.aboutTypewriter({prefix: '', phrases: [phrase]});
+    const line = time => draw(time).trim();
+    // The library starts with a completed first frame. Find the next typing
+    // pass and play it once per chapter, preserving its pauses and corrections.
+    let start = 0;
+    while (start < 30 && line(start).replace('▌', '').trim()) start += .05;
+    let end = start + .05;
+    while (end < start + 30 && line(end).replace('▌', '').trim() !== phrase) end += .05;
+    typingSentence = sentence;
+    const began = performance.now();
+    function tick(now) {
+      const time = Math.min(end, start + (now - began) / 1000);
+      paintSentence(sentence, line(time));
+      if (time < end) typing = requestAnimationFrame(tick);
+      else { paintSentence(sentence, phrase); typingSentence = null; typing = 0; }
     }
-    const interval = Math.min(24, 432 / Math.max(1, letters.length - 1));
-    typing = letters.map((letter, i) => letter.animate([{opacity:0}, {opacity:1}], {
-      delay:i * interval, duration:68, fill:'backwards', easing:'ease-out'
-    }));
+    typing = requestAnimationFrame(tick);
   }
 
   function showHeadline(key, animate = false) {
@@ -104,8 +145,7 @@
     stopTyping();
     next.hidden = false;
     selectedHeadline = key;
-    if (key === 'intro') headline.removeAttribute('aria-label');
-    else headline.setAttribute('aria-label', next.textContent);
+    headline.setAttribute('aria-label', next.dataset.aboutPhrase || next.textContent);
     if (animate) typeSentence(next);
   }
 
@@ -146,7 +186,7 @@
     frame = 0;
     if (anchor !== -1) return;
     const mastheadBottom = masthead.getBoundingClientRect().bottom;
-    const readingLine = (motion.matches ? mastheadBottom + banner.offsetHeight : mastheadBottom) + 28;
+    const readingLine = (pinned.matches ? mastheadBottom + banner.offsetHeight : mastheadBottom) + 28;
     const rects = chapters.map(chapter => chapter.getBoundingClientRect());
     let index = 0;
     rects.forEach((rect, i) => {
@@ -162,7 +202,7 @@
 
   function measure() {
     const mastheadHeight = masthead.getBoundingClientRect().height;
-    const bannerHeight = motion.matches ? banner.offsetHeight : 0;
+    const bannerHeight = pinned.matches ? banner.offsetHeight : 0;
     document.documentElement.style.setProperty('--about-masthead-height', `${mastheadHeight}px`);
     document.documentElement.style.setProperty('--about-banner-height', `${bannerHeight}px`);
     const readingHeight = Math.max(0, innerHeight - mastheadHeight - bannerHeight);
