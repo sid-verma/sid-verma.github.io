@@ -596,7 +596,8 @@ test('site migration article banner keeps the master aspect ratio and keeps the 
   await expect(stage).toHaveCSS('opacity', '1');
   await expect(title.locator('a')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
   expect(await art.evaluate(image => getComputedStyle(image).maskImage)).toContain('rgb(0, 0, 0) 95%');
-  await expect(page.locator('.article-columns__header .lw-tag-chip').first()).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  await expect(page.locator('.article-rail__readtime')).toContainText('minute read');
+  await expect(page.locator('.article-columns__main .lw-post-tags--footer .lw-tag-chip').first()).toBeAttached();
   expect(await stage.evaluate(element => getComputedStyle(element, '::after').content)).toBe('none');
   await expect(art).toHaveJSProperty('complete', true);
   const original = await art.evaluate(image => ({

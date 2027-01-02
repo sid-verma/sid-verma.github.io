@@ -4,7 +4,7 @@ const artwork = slot?.querySelector('[data-sequence-hero]');
 const motion = window.matchMedia('(min-width: 1100px) and (prefers-reduced-motion: no-preference)');
 
 if (banner && slot && artwork) {
-  const labels = [...banner.parentElement.querySelectorAll('.article-columns__header > *, .article-tools > section')];
+  const labels = [...banner.parentElement.querySelectorAll('.article-columns__header > *')];
   let frameRequest = 0;
   let distance = 500;
   let lastScroll = -1;

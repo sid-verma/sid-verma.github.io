@@ -167,7 +167,71 @@ def bias(title='The same observations can support very different fits'):
 
 
 def compose(kind):
-    if kind == 'research':
+    if kind == 'latency-tiers':
+        d = Drawing('Bottlenecks shift across orders of magnitude in latency', 'Finance, ad tech, and search operate in distinct SLA envelopes with different dominant constraints.', 430)
+        d.line(48, 126, 852, 126, MUTED, 1.5, arrow=True)
+        for x, label in [(60, '100 ns'), (260, '10 µs'), (460, '1 ms'), (660, '10 ms'), (820, '100 ms')]:
+            d.line(x, 118, x, 134, MUTED, 1.2)
+            d.text(x, 108, label, 13, anchor='middle', color=MUTED)
+        lanes = [
+            (48, 160, 290, 'Finance / HFT', 'Kernel bypass · lock-free rings · FPGA\nBottleneck: wire, OS jitter, cache', PALE[1], CORAL),
+            (318, 224, 300, 'Ad Tech (CTR / RTB)', 'FTRL · GBDT+LR · DLRM · hashing\nBottleneck: sparse memory bandwidth', PALE[0], BLUE),
+            (500, 288, 350, 'Search & Recs', 'HNSW / ScaNN · Treelite · TensorRT INT8\nBottleneck: fan-out RPCs & ANN recall', PALE[3], GREEN),
+        ]
+        for x, y, w, title, detail, fill, color in lanes:
+            d.rect(x, y, w, 54, fill, color, 5)
+            d.text(x + 12, y + 22, title, 16, weight=600)
+            d.text(x + 12, y + 42, detail, 12, color=MUTED)
+        d.note('Latency bands are representative hot-path budgets; end-to-end user SLAs include network round trips.')
+    elif kind == 'rt-cascade':
+        d = Drawing('Multi-stage cascades trade expressiveness against candidate volume', 'Each stage discards orders of magnitude more items so expensive scorers run only on top candidates.', 410)
+        stages = [
+            (28, 160, '10M items', 'Full catalog /\nindex pool', PAPER, MUTED),
+            (238, 195, 'Stage 1: Retrieve', 'HNSW / ScaNN / Index\n~1–2 ms → Top 1,000', PALE[0], BLUE),
+            (483, 195, 'Stage 2: Fast filter', 'FTRL / QuickScorer / Treelite\n~0.5–1 ms → Top 100', PALE[2], GOLD),
+            (728, 145, 'Stage 3: Rerank', 'DLRM / TensorRT INT8\n~2–5 ms → Top 10', PALE[3], GREEN),
+        ]
+        for x, w, title, detail, fill, color in stages:
+            d.rect(x, 146, w, 114, fill, color, 5)
+            d.text(x + w/2, 184, title, 16, anchor='middle', weight=600)
+            d.text(x + w/2, 214, detail, 13, anchor='middle', color=MUTED)
+        for x1, x2 in [(188, 238), (433, 483), (678, 728)]:
+            d.line(x1, 203, x2, 203, MUTED, 1.5, arrow=True)
+        d.line(238, 304, 873, 304, BLUE, 1.4, arrow=True)
+        d.text(555, 326, 'Higher model expressiveness & per-item cost  →  smaller candidate set', 14, anchor='middle', color=MUTED)
+        d.note('Stage budgets sum to low single-digit milliseconds by bounding expensive scoring to the final ~10–100 candidates.')
+    elif kind == 'hot-cold-path':
+        d = Drawing('Separating offline training from the online scoring path', 'Precomputation, stateless hashing, and compiled artifacts keep heavy joins and runtime overhead off the hot path.', 460)
+        d.panel(28, 102, 'a', 'Cold / offline path')
+        for x, w, title, detail in [
+            (44, 210, 'Event log', 'Impressions · clicks\ntrades · queries'),
+            (304, 240, 'Batch training', 'Spark / Hive feature\njobs & offline eval'),
+            (594, 260, 'Model compiler', 'Treelite · TensorRT INT8\nhls4ml FPGA firmware'),
+        ]:
+            d.rect(x, 132, w, 72, PALE[0], BLUE, 5)
+            d.text(x + w/2, 160, title, 16, anchor='middle', weight=600)
+            d.text(x + w/2, 184, detail, 12, anchor='middle', color=MUTED)
+        d.line(254, 168, 304, 168, MUTED, 1.4, arrow=True)
+        d.line(544, 168, 594, 168, MUTED, 1.4, arrow=True)
+        d.panel(28, 250, 'b', 'Hot / online path')
+        d.rect(44, 282, 160, 74, PALE[2], GOLD, 5)
+        d.text(124, 312, 'Request', 16, anchor='middle', weight=600)
+        d.text(124, 336, 'Query / bid / tick', 12, anchor='middle', color=MUTED)
+        d.rect(254, 282, 230, 74, PALE[1], CORAL, 5)
+        d.text(369, 310, 'Stateless hashing + KV', 15, anchor='middle', weight=600)
+        d.text(369, 334, 'Sketches · stream counters', 12, anchor='middle', color=MUTED)
+        d.rect(534, 282, 190, 74, PALE[3], GREEN, 5)
+        d.text(629, 310, 'Zero-copy scorer', 16, anchor='middle', weight=600)
+        d.text(629, 334, 'Compiled artifact', 12, anchor='middle', color=MUTED)
+        d.rect(764, 282, 92, 74, PAPER, GREEN, 5)
+        d.text(810, 314, 'Resp.', 15, anchor='middle', weight=600)
+        d.text(810, 336, 'p95 hedge', 11, anchor='middle', color=MUTED)
+        for x1, x2 in [(204, 254), (484, 534), (724, 764)]:
+            d.line(x1, 319, x2, 319, MUTED, 1.4, arrow=True)
+        d.path('M724 204 V240 H629 V282', BLUE, 1.4, dash=True, arrow=True)
+        d.text(740, 234, 'Immutable artifact deploy', 12, color=BLUE)
+        d.note('Dashed arrow deploys compiled, immutable model artifacts into the online scorer with zero training-serving skew.')
+    elif kind == 'research':
         d = Drawing(
             'Inside a deep research agent',
             'A controller coordinates tools, stores the evidence and returns to open questions.',
@@ -801,6 +865,7 @@ DESIGNS = {
     'introduction-to-recommender-systems': ['ratings', 'feedback', 'funnel', 'towers'],
     'gradient-boosting-machines': ['history', 'xgboost', 'growth', 'controls'],
     'ab-testing-designs': ['switchback'],
+    'simplifying-ml-systems': ['latency-tiers', 'rt-cascade', 'hot-cold-path'],
     'deep-dive-into-ad-systems': ['ads'],
     'deep-research-agents': ['research', 'research-provenance', 'research-experiment'],
 }

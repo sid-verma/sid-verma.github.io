@@ -1,6 +1,19 @@
 .layout--article {
   .lw-main .article-columns__header .sequence-article__topic { text-align: center; }
   .article-columns__header > :is(.page__meta, .lw-post-tags) { justify-content: center; text-align: center; }
+  .lw-post-tags--footer {
+    justify-content: flex-start;
+    margin-block: 1.5rem 0;
+    gap: .3rem;
+  }
+  .lw-post-tags--footer .lw-tag-chip {
+    min-height: 22px;
+    padding: 2px 7px;
+    font-size: 11px;
+    line-height: 1.25;
+    border-radius: 2px;
+    font-weight: 400;
+  }
 
   // One quiet line for sequence/archive navigation. Listening is handled by the ResponsiveVoice player.
   .article-utility {

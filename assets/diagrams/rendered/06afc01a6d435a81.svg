@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 410" role="img" aria-labelledby="title desc">
+<title id="title">Multi-stage cascades trade expressiveness against candidate volume</title><desc id="desc">Each stage discards orders of magnitude more items so expensive scorers run only on top candidates.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M1 1 9 5 1 9" fill="none" stroke="#6c716d" stroke-width="1.5"/></marker></defs>
+<style>text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}path,line,polyline,circle,rect,ellipse{vector-effect:non-scaling-stroke}text{fill:#292e2c}</style>
+<rect width="900" height="410" fill="#faf9f5"/>
+<text x="28" y="34" font-size="23" text-anchor="start" font-weight="600" style="fill:#292e2c"><tspan x="28" dy="0">Multi-stage cascades trade expressiveness against candidate volume</tspan></text>
+<text x="28" y="61" font-size="14" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="28" dy="0">Each stage discards orders of magnitude more items so expensive scorers run only on top candidates.</tspan></text>
+<rect x="28" y="146" width="160" height="114" rx="5" fill="#faf9f5" stroke="#6c716d" stroke-width="1"/>
+<text x="108.0" y="184" font-size="16" text-anchor="middle" font-weight="600" style="fill:#292e2c"><tspan x="108.0" dy="0">10M items</tspan></text>
+<text x="108.0" y="214" font-size="13" text-anchor="middle" font-weight="400" style="fill:#6c716d"><tspan x="108.0" dy="0">Full catalog /</tspan><tspan x="108.0" dy="17.55">index pool</tspan></text>
+<rect x="238" y="146" width="195" height="114" rx="5" fill="#e5edf0" stroke="#577c91" stroke-width="1"/>
+<text x="335.5" y="184" font-size="16" text-anchor="middle" font-weight="600" style="fill:#292e2c"><tspan x="335.5" dy="0">Stage 1: Retrieve</tspan></text>
+<text x="335.5" y="214" font-size="13" text-anchor="middle" font-weight="400" style="fill:#6c716d"><tspan x="335.5" dy="0">HNSW / ScaNN / Index</tspan><tspan x="335.5" dy="17.55">~1–2 ms → Top 1,000</tspan></text>
+<rect x="483" y="146" width="195" height="114" rx="5" fill="#f1ecd9" stroke="#c1a153" stroke-width="1"/>
+<text x="580.5" y="184" font-size="16" text-anchor="middle" font-weight="600" style="fill:#292e2c"><tspan x="580.5" dy="0">Stage 2: Fast filter</tspan></text>
+<text x="580.5" y="214" font-size="13" text-anchor="middle" font-weight="400" style="fill:#6c716d"><tspan x="580.5" dy="0">FTRL / QuickScorer / Treelite</tspan><tspan x="580.5" dy="17.55">~0.5–1 ms → Top 100</tspan></text>
+<rect x="728" y="146" width="145" height="114" rx="5" fill="#e8ede3" stroke="#738b72" stroke-width="1"/>
+<text x="800.5" y="184" font-size="16" text-anchor="middle" font-weight="600" style="fill:#292e2c"><tspan x="800.5" dy="0">Stage 3: Rerank</tspan></text>
+<text x="800.5" y="214" font-size="13" text-anchor="middle" font-weight="400" style="fill:#6c716d"><tspan x="800.5" dy="0">DLRM / TensorRT INT8</tspan><tspan x="800.5" dy="17.55">~2–5 ms → Top 10</tspan></text>
+<line x1="188" y1="203" x2="238" y2="203" stroke="#6c716d" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="433" y1="203" x2="483" y2="203" stroke="#6c716d" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="678" y1="203" x2="728" y2="203" stroke="#6c716d" stroke-width="1.5" marker-end="url(#arrow)"/>
+<line x1="238" y1="304" x2="873" y2="304" stroke="#577c91" stroke-width="1.4" marker-end="url(#arrow)"/>
+<text x="555" y="326" font-size="14" text-anchor="middle" font-weight="400" style="fill:#6c716d"><tspan x="555" dy="0">Higher model expressiveness &amp; per-item cost  →  smaller candidate set</tspan></text>
+<line x1="28" y1="370" x2="872" y2="370" stroke="#d9d8ce" stroke-width="1"/>
+<text x="28" y="392" font-size="13" text-anchor="start" font-weight="400" style="fill:#6c716d"><tspan x="28" dy="0">Stage budgets sum to low single-digit milliseconds by bounding expensive scoring to the final ~10–100 candidates.</tspan></text>
+</svg>
