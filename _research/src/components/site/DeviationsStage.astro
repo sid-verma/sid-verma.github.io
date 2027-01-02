@@ -1,53 +1,31 @@
 ---
+import DeviationsSpace from './DeviationsSpace.svelte';
 interface Props { interactive?: boolean }
 const { interactive = false } = Astro.props;
 ---
 
 <main id="main" class="deviations-stage">
-  <canvas class="deviations-liquid" data-liquid-wallpaper data-liquid-interactive={interactive || undefined} aria-hidden="true"></canvas>
+  <DeviationsSpace {interactive} client:load />
   <div class="deviations-frame"><slot /></div>
 </main>
-
-<script>
-  import { mountLiquidWallpaper } from '../../scripts/deviations-liquid';
-  document.querySelectorAll<HTMLCanvasElement>('[data-liquid-wallpaper]').forEach(mountLiquidWallpaper);
-</script>
 
 <style>
   :global(.layout--deviations .lw-shell) {
     inline-size: 100%; max-inline-size: none; margin: 0; padding: 0;
   }
   .deviations-stage {
-    --deviations-paper: #ebd9b9;
-    --deviations-ink: #241b12;
-    --deviations-link: #653a22;
+    --deviations-paper: #040817;
+    --deviations-ink: #f2f5ff;
+    --deviations-link: #80e9fa;
     --deviations-serif: Georgia, serif;
     --deviations-mono: 'JetBrains Mono', monospace;
-    --liquid-highlight: #f6e6c0;
-    --liquid-shadow: #ad9062;
     position: relative;
     isolation: isolate;
     min-block-size: calc(100svh - var(--lw-header-height, 4rem));
     padding: 38px 24px 48px;
     color: var(--deviations-ink);
-    background:
-      radial-gradient(ellipse at 15% 15%, var(--liquid-highlight), transparent 47%),
-      radial-gradient(ellipse at 85% 75%, var(--liquid-highlight), transparent 46%),
-      radial-gradient(ellipse at 40% 80%, var(--liquid-shadow), transparent 65%),
-      var(--deviations-paper);
+    background: radial-gradient(ellipse at 52% 44%, #13365b, #0a1633 55%, var(--deviations-paper));
   }
-  :global(html[data-theme='dark']) .deviations-stage {
-    --deviations-paper: #302319;
-    --deviations-ink: #f5e6cc;
-    --deviations-link: #f0c180;
-    --liquid-highlight: #765733;
-    --liquid-shadow: #1b130d;
-  }
-  .deviations-liquid {
-    position: absolute; inset: 0; inline-size: 100%; block-size: 100%;
-    z-index: -1; pointer-events: none; opacity: 0;
-  }
-  .deviations-liquid[data-wallpaper-state='running'] { opacity: 1; }
   .deviations-frame { position: relative; max-inline-size: 1120px; margin-inline: auto; }
   .deviations-frame :global(.deviations-title) {
     margin: 0 0 28px; color: inherit;
@@ -56,8 +34,5 @@ const { interactive = false } = Astro.props;
   }
   @media (max-width: 720px) {
     .deviations-stage { padding: 28px 16px 40px; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .deviations-liquid { display: none; }
   }
 </style>

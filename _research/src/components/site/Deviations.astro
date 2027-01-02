@@ -2,6 +2,7 @@
 import { content, type Post } from '../../lib/content';
 import { slugify } from '../../lib/presentation';
 import DeviationsStage from './DeviationsStage.astro';
+import DeviationsTitle from './DeviationsTitle.svelte';
 
 interface Props { post: Post }
 const { post } = Astro.props;
@@ -13,7 +14,7 @@ const emptyCells = Array.from({ length: Math.max(0, 15 - tiles.length) });
 
 <DeviationsStage interactive>
   <header class="deviations-heading">
-    <h1 id="page-title" class="deviations-title">{post.title}</h1>
+    <h1 id="page-title" class="deviations-title" aria-label={post.title}><DeviationsTitle title={post.title} client:load /></h1>
   </header>
   <div id="deviations-games" class="deviations-grid">
     {tiles.map(tile => {
@@ -44,29 +45,19 @@ const emptyCells = Array.from({ length: Math.max(0, 15 - tiles.length) });
   }
 
   .deviations-grid {
-    --glass-edge: rgb(70 73 78 / .45);
-    --glass-cell: rgb(246 246 246 / .25);
-    --glass-tile: rgb(248 248 248 / .64);
-    --glass-sheen: rgb(255 255 255 / .48);
-    --glass-ink: #242429;
-    --glass-art: grayscale(1) sepia(.9) saturate(2.1) hue-rotate(-17deg) brightness(.68);
-    --glass-active: rgb(24 24 26 / .88);
-    --glass-active-ink: #f7f7f7;
+    --glass-edge: rgb(119 214 249 / .42);
+    --glass-cell: rgb(8 17 42 / .34);
+    --glass-tile: rgb(8 19 47 / .72);
+    --glass-sheen: rgb(202 246 255 / .2);
+    --glass-ink: #e5f8ff;
+    --glass-art: sepia(1) saturate(4) hue-rotate(145deg) brightness(1.35) drop-shadow(0 0 12px rgb(82 212 245 / .55));
+    --glass-active: rgb(27 76 108 / .9);
+    --glass-active-ink: #ffffff;
 
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     border-block-start: 1px solid var(--glass-edge);
     border-inline-start: 1px solid var(--glass-edge);
-  }
-
-  :global(html[data-theme='dark']) .deviations-grid {
-    --glass-edge: rgb(219 219 224 / .28);
-    --glass-cell: rgb(33 33 35 / .42);
-    --glass-tile: rgb(27 27 29 / .67);
-    --glass-sheen: rgb(255 255 255 / .15);
-    --glass-ink: #f0f0f0;
-    --glass-art: grayscale(1) invert(1) sepia(.16) brightness(.92);
-    --glass-active: rgb(13 13 15 / .88);
   }
 
   .deviations-cell {
@@ -104,6 +95,8 @@ const emptyCells = Array.from({ length: Math.max(0, 15 - tiles.length) });
     object-fit: contain;
     filter: var(--glass-art);
   }
+  .deviations-tile:nth-child(2) img { filter: sepia(1) saturate(4.5) hue-rotate(215deg) brightness(1.45) drop-shadow(0 0 12px rgb(181 116 255 / .6)); }
+  .deviations-tile:nth-child(3) img { filter: brightness(0) saturate(100%) invert(83%) sepia(43%) saturate(670%) hue-rotate(116deg) brightness(106%) drop-shadow(0 0 12px rgb(84 234 210 / .55)); }
 
   .deviations-tile:is(:focus-visible, :active) {
     color: var(--glass-active-ink);
@@ -111,7 +104,7 @@ const emptyCells = Array.from({ length: Math.max(0, 15 - tiles.length) });
   }
 
   .deviations-tile:is(:focus-visible, :active) img {
-    filter: grayscale(1) brightness(.28) invert(1) sepia(.28);
+    filter: var(--glass-art);
   }
 
   .deviations-tile:focus-visible {
@@ -126,7 +119,7 @@ const emptyCells = Array.from({ length: Math.max(0, 15 - tiles.length) });
     }
 
     .deviations-tile:hover img {
-      filter: grayscale(1) brightness(.28) invert(1) sepia(.28);
+      filter: var(--glass-art);
     }
   }
 
