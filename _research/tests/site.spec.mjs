@@ -596,7 +596,11 @@ test('site migration article banner keeps the master aspect ratio and keeps the 
   await expect(stage).toHaveCSS('opacity', '1');
   await expect(art).toHaveCSS('opacity', '0.8');
   await expect(title.locator('a')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
-  expect(await art.evaluate(image => getComputedStyle(image).maskImage)).toContain('rgb(0, 0, 0) 95%');
+  const foundationMask = await art.evaluate(image => getComputedStyle(image).maskImage);
+  expect(foundationMask).toContain('to right');
+  expect(foundationMask).toContain('rgb(0, 0, 0) 17%');
+  expect(foundationMask).toContain('rgb(0, 0, 0) 84%');
+  await expect(art).toHaveCSS('mask-composite', /intersect/);
   await expect(page.locator('.article-rail__readtime')).toContainText('minute read');
   await expect(page.locator('.article-columns__main .lw-post-tags--footer .lw-tag-chip').first()).toBeAttached();
   expect(await stage.evaluate(element => getComputedStyle(element, '::after').content)).toBe('none');
@@ -635,7 +639,7 @@ test('site migration article banner keeps the master aspect ratio and keeps the 
   await expect(stage).toHaveCSS('mask-image', /^radial-gradient/);
   expect(await stage.evaluate(element => getComputedStyle(element).maskImage)).toContain('at 78% 18%');
   expect(await stage.evaluate(element => getComputedStyle(element).maskComposite)).toContain('intersect');
-  expect(await stage.evaluate(element => getComputedStyle(element, '::after').backdropFilter)).toBe('blur(2.5px)');
+  expect(await stage.evaluate(element => getComputedStyle(element, '::after').backdropFilter)).toBe('blur(1.5px)');
   await expect.poll(async () => Number(await stage.evaluate(element => getComputedStyle(element).opacity))).toBeCloseTo(.55, 2);
   expect((await art.boundingBox()).y).toBeCloseTo(artStart.y, 0);
   expect((await tools.boundingBox()).y).toBeGreaterThanOrEqual(stageBounds.y + stageBounds.height);

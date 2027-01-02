@@ -36,7 +36,7 @@ if (banner && slot && artwork) {
     const opacity = (1 - fade) ** 2;
     setOverlayInk(opacity);
     banner.dataset.bannerMotion = progress === 0 ? 'rest' : progress === 1 ? 'gone' : 'active';
-    banner.style.setProperty('--article-banner-blur', `${(3.75 * blur).toFixed(2)}px`);
+    banner.style.setProperty('--article-banner-blur', `${(2.25 * blur).toFixed(2)}px`);
     banner.style.setProperty('--article-blur-core', `${120 - 143 * blur}%`);
     banner.style.setProperty('--article-fade-core', `${120 - 142 * fade}%`);
     banner.style.setProperty('--article-blur-right', `${110 - 34 * blur}%`);
