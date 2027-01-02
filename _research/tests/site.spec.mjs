@@ -589,6 +589,12 @@ test('site migration article banner keeps the master aspect ratio and meets the 
   const art = page.locator('[data-sequence-hero]');
   const title = page.locator('#page-title');
   await expect(art).toHaveJSProperty('complete', true);
+  const fade = await art.evaluate(image => ({
+    imageMask: getComputedStyle(image).maskImage,
+    frameMask: getComputedStyle(image.parentElement).maskImage,
+  }));
+  expect(fade.imageMask).toBe('none');
+  expect(fade.frameMask).toMatch(/^linear-gradient\((?:to bottom, |rgb)/);
   const original = await art.evaluate(image => ({
     src: image.currentSrc, ratio: image.naturalWidth / image.naturalHeight,
   }));
