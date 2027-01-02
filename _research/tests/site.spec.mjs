@@ -583,6 +583,59 @@ test('site migration keeps ordinary essays below the JS budget and loads Svelte 
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
 });
 
+test('site migration article rail reveals sections without shifting the essay and tracks the visible reading window', async ({ page }) => {
+  await page.setViewportSize({ width: 1512, height: 900 });
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/posts/deep-research-agents/');
+  const rail = page.locator('.scroll-rail--minimal');
+  const links = rail.locator('.scroll-rail__checkpoint:visible');
+  const caption = links.nth(2).locator('.scroll-rail__label');
+  const body = page.locator('.article-columns__main');
+  const original = await body.boundingBox();
+  const thumb = rail.locator('.scroll-rail__viewport');
+  const thumbStart = await thumb.boundingBox();
+  for (const theme of ['light', 'dark']) {
+    await page.evaluate(theme => document.documentElement.dataset.theme = theme, theme);
+    await page.mouse.move(900, 500);
+    await expect(caption).toHaveCSS('opacity', '0');
+    await links.nth(2).hover();
+    await expect(caption).toHaveCSS('opacity', '1');
+    expect((await body.boundingBox()).x).toBe(original.x);
+    expect((await body.boundingBox()).width).toBe(original.width);
+    await expect(links.nth(2)).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  }
+  const fragment = await links.nth(2).getAttribute('href');
+  await links.nth(2).click();
+  await expect(page).toHaveURL(new RegExp(fragment.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '$'));
+  await expect(rail.locator('[aria-current]')).toHaveAttribute('href', fragment);
+  await expect.poll(async () => (await thumb.boundingBox()).y).toBeGreaterThan(thumbStart.y);
+  await page.mouse.move(900, 500);
+  await links.nth(3).focus();
+  await expect(links.nth(3).locator('.scroll-rail__label')).toHaveCSS('opacity', '1');
+  await page.keyboard.press('Enter');
+  await expect(rail.locator('[aria-current]')).toHaveAttribute('href', await links.nth(3).getAttribute('href'));
+  await page.goBack();
+  await expect(page).toHaveURL(new RegExp(fragment + '$'));
+  await page.setViewportSize({ width: 1100, height: 700 });
+  const railBounds = await rail.boundingBox();
+  expect(railBounds.x + railBounds.width).toBeLessThan((await body.boundingBox()).x);
+  await page.locator('#references').evaluate(heading => heading.closest('details').open = true);
+  await rail.locator('a[href="#references"]').click();
+  await expect(rail.locator('[aria-current]')).toHaveAttribute('href', '#references');
+  const viewportBounds = await thumb.boundingBox();
+  const trackBounds = await rail.locator('.scroll-rail__track').boundingBox();
+  expect(viewportBounds.y + viewportBounds.height).toBeLessThanOrEqual(trackBounds.y + trackBounds.height + 1);
+  await page.setViewportSize({ width: 390, height: 900 });
+  const toggle = rail.getByRole('button', { name: 'Contents', exact: true });
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  await expect(caption).toHaveCSS('opacity', '1');
+  await page.keyboard.press('Escape');
+  await expect(toggle).toBeFocused();
+  await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+});
+
 test('site migration article banner keeps the master aspect ratio and places the title over the banner and aligns the three columns below the opening', async ({ page }) => {
   await page.setViewportSize({ width: 1512, height: 900 });
   await page.addInitScript(() => localStorage.setItem('theme', 'light'));

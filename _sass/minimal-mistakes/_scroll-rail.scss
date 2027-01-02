@@ -122,6 +122,116 @@ $article-columns-breakpoint: 1100px;
   }
 }
 
+// Astro essays keep the left gutter quiet until a reader explores the rail.
+.scroll-rail__viewport { display: none; }
+.scroll-rail .scroll-rail__readtime {
+  margin: 0 0 .5rem .65rem;
+  color: var(--text-secondary);
+  font: 400 11px/1.4 var(--editorial-heading-sans);
+}
+
+@media (min-width: $article-columns-breakpoint) {
+  .layout--article [data-minimal-rail]:has(.scroll-rail--minimal) {
+    border: 0;
+    padding: 0;
+    > .article-rail__readtime { display: none; }
+  }
+
+  .layout--article .scroll-rail--minimal {
+    position: fixed;
+    inset-block: calc(var(--lw-header-height) + 22px) 28px;
+    inset-inline-start: 17px;
+    inline-size: min(260px, calc((100vw - 716px) / 2 - 60px));
+    .scroll-rail__panel {
+      position: relative;
+      block-size: 100%;
+      max-block-size: none;
+      margin: 0;
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 0 auto auto 0;
+        block-size: 44px;
+        border-inline-start: 1px solid var(--border);
+      }
+    }
+    .scroll-rail__title, .scroll-rail__readtime {
+      position: absolute;
+      inset-inline-start: 12px;
+      margin: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s ease;
+    }
+    .scroll-rail__title { inset-block-start: 0; }
+    .scroll-rail__readtime { inset-block-start: 20px; }
+    &:is(:hover, :focus-within) :is(.scroll-rail__title, .scroll-rail__readtime) { opacity: 1; }
+    .scroll-rail__track {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      margin-block-start: 44px;
+      padding: 0;
+      overflow: visible;
+      border-inline-start: 1px solid var(--border);
+    }
+    .scroll-rail__viewport {
+      display: block;
+      position: absolute;
+      inset-inline-start: -1.5px;
+      inline-size: 2px;
+      background: var(--text-secondary);
+      pointer-events: none;
+    }
+    .scroll-rail__checkpoint {
+      position: relative;
+      flex: var(--rail-section-size, 1) 1 0;
+      min-block-size: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      font-weight: 400;
+      text-decoration: none;
+      // Short headings remain keyboard reachable even when their segment is tiny.
+      &:focus-visible { outline: none; }
+      &::before {
+        content: '';
+        position: absolute;
+        inset: 0 auto 0 -1px;
+        inline-size: 1px;
+      }
+      &:is(:hover, :focus-visible)::before { background: var(--text-primary); }
+      &[hidden] { display: none; }
+    }
+    .scroll-rail__label {
+      position: absolute;
+      inset-inline: 12px 8px;
+      inset-block-start: 50%;
+      transform: translateY(-50%);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s ease;
+      font: 400 13px/1.5 var(--editorial-heading-sans);
+      color: var(--text-primary);
+    }
+    .scroll-rail__checkpoint:is(:hover, :focus) .scroll-rail__label {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .scroll-rail__checkpoint:focus-visible .scroll-rail__label {
+      outline: 1px solid var(--text-primary);
+      outline-offset: 4px;
+    }
+    .scroll-rail__checkpoint[aria-current] .scroll-rail__label { font-weight: 650; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-rail--minimal :is(.scroll-rail__label, .scroll-rail__title, .scroll-rail__readtime) { transition: none; }
+}
+
 @media print {
   .scroll-rail, .lw-reading-progress { display: none; }
 }

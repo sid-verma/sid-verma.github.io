@@ -33,7 +33,7 @@ const ratio = banner ? banner.width / banner.height : 1;
           <h1 id="page-title" class="page__title p-name" itemprop="headline"><a href={post.path} class="u-url" itemprop="url">{post.title}</a></h1>
           <ArticleUtility post={post} />
         </header>
-        <div class="article-columns__rail" data-article-rail-slot>
+        <div class="article-columns__rail" data-article-rail-slot data-minimal-rail>
           <p class="article-rail__readtime"><i class="far fa-clock" aria-hidden="true"></i> {post.minutes} minute read</p>
         </div>
         <section class="page__content e-content" itemprop="text">
