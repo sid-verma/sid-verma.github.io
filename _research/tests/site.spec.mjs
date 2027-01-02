@@ -90,7 +90,7 @@ test('site migration editorial template preserves the measured hierarchy and all
   await page.setViewportSize({ width: 1512, height: 1000 });
   for (const post of essays) {
     await page.goto(post.path, { waitUntil: 'domcontentloaded' });
-    const geometry = await page.locator('.page__content').evaluate(element => ({ width: element.getBoundingClientRect().width, size: getComputedStyle(element).fontSize }));
+    const geometry = await page.locator('.page__content').evaluate(element => ({ width: element.querySelector('.article-columns__main').getBoundingClientRect().width, size: getComputedStyle(element).fontSize }));
     expect(geometry.width).toBeCloseTo(716, 0);
     expect(geometry.size).toBe('16px');
     await expect(page.getByRole('button', { name: 'Cite this essay', exact: true })).toBeVisible();
@@ -581,4 +581,63 @@ test('site migration keeps ordinary essays below the JS budget and loads Svelte 
   await expect(page.locator('.katex math')).toHaveCount(2);
   await page.setViewportSize({ width: 320, height: 900 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+});
+
+test('site migration article banner keeps the master aspect ratio and places the title over the banner and aligns the three columns below the opening', async ({ page }) => {
+  await page.setViewportSize({ width: 1512, height: 900 });
+  await page.addInitScript(() => localStorage.setItem('theme', 'light'));
+  await page.goto('/posts/deep-research-agents/');
+  const art = page.locator('[data-sequence-hero]');
+  const title = page.locator('#page-title');
+  await expect(art).toHaveJSProperty('complete', true);
+  const fade = await art.evaluate(image => ({
+    imageMask: getComputedStyle(image).maskImage,
+    frameMask: getComputedStyle(image.parentElement).maskImage,
+  }));
+  expect(fade.imageMask).toBe('none');
+  expect(fade.frameMask).toMatch(/^linear-gradient\((?:to bottom, |rgb)/);
+  const opacityAt = position => {
+    const stop = fade.frameMask.match(new RegExp(`rgba?\\(0, 0, 0(?:, ([\\d.]+))?\\) ${position}%(?:,|\\))`));
+    return stop ? Number(stop[1] ?? 1) : NaN;
+  };
+  expect(opacityAt(50)).toBe(1);
+  expect(opacityAt(90)).toBeGreaterThan(0.65);
+  expect(opacityAt(95)).toBeLessThan(0.45);
+  expect(opacityAt(100)).toBe(0);
+  const original = await art.evaluate(image => ({
+    src: image.currentSrc, ratio: image.naturalWidth / image.naturalHeight,
+  }));
+  expect(original.src).toContain('/assets/images/sequences/tiles/agentic-ai/deep-research-agents-');
+  expect(original.ratio).toBeCloseTo(1, 2); // The original art for this essay is square.
+  const artStart = await art.boundingBox();
+  const titleStart = await title.boundingBox();
+  expect((titleStart.y - artStart.y) / artStart.height).toBeCloseTo(0.6, 1);
+  expect(titleStart.y).toBeLessThan(artStart.y + artStart.height);
+  expect(artStart.width / artStart.height).toBeCloseTo(original.ratio, 2);
+  expect(artStart.height).toBeLessThanOrEqual(900 * 0.6);
+  const abstract = page.locator('.article-columns__abstract');
+  await expect(abstract).toContainText('A research agent can come back with twenty papers');
+  await expect(abstract).toHaveCSS('border-bottom-width', '1px');
+  const body = page.locator('.article-columns__main');
+  expect((await abstract.boundingBox()).width).toBeCloseTo(titleStart.width, 0);
+  const firstHeading = body.locator('h2, h3, h4, h5, h6').first();
+  expect(titleStart.width).toBeGreaterThan((await body.boundingBox()).width);
+  for (const sidebar of [page.locator('[data-article-rail-slot]'), page.locator('[data-article-tools]')]) {
+    await expect.poll(async () => Math.abs((await sidebar.boundingBox()).y - (await firstHeading.boundingBox()).y)).toBeLessThan(2);
+  }
+
+  await page.evaluate(() => window.scrollTo({ top: 160, behavior: 'instant' }));
+  await expect.poll(async () => artStart.y - (await art.boundingBox()).y).toBeCloseTo(40, 0);
+  expect(titleStart.y - (await title.boundingBox()).y).toBeCloseTo(160, 0);
+
+  for (const [width, reducedMotion] of [[1512, 'reduce'], [390, 'no-preference']]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion });
+    await page.reload();
+    await expect(art).toBeVisible();
+    expect(await art.evaluate(image => getComputedStyle(image).transform)).toBe('none');
+    const start = await art.boundingBox();
+    await page.evaluate(() => window.scrollBy({ top: 100, behavior: 'instant' }));
+    expect(start.y - (await art.boundingBox()).y).toBeCloseTo(100, 0);
+  }
 });

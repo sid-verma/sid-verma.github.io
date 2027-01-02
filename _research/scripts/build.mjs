@@ -2,6 +2,7 @@ import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
+import { buildArticleBannerArt } from './article-banner-art.mjs';
 import { buildShareCards } from './share-cards.mjs';
 import { sequenceTileArt } from './sequence-tile-art.mjs';
 
@@ -19,8 +20,6 @@ if (!fixtures) {
   const contentPath = path.join(project, '.generated/content.json');
   const exported = JSON.parse(readFileSync(contentPath, 'utf8'));
   exported.data.sequence_tile_art = sequenceTileArt(path.join(root, 'assets/images/sequences/tiles'));
-  writeFileSync(contentPath, JSON.stringify(exported, null, 2));
-  run(process.execPath, ['scripts/check-content.mjs'], project);
   const generated = path.join(project, '.generated');
   const publicDir = path.join(generated, 'public');
   rmSync(publicDir, { recursive: true, force: true });
@@ -34,10 +33,12 @@ if (!fixtures) {
   cpSync(path.join(project, 'node_modules/katex/LICENSE'), path.join(publicDir, 'assets/vendor/katex-mdx/LICENSE'));
   cpSync(path.join(generated, 'legacy/random-deviations/trivia'), path.join(publicDir, 'random-deviations/trivia'), { recursive: true });
   cpSync(path.join(root, 'robots.txt'), path.join(publicDir, 'robots.txt'));
-  const content = JSON.parse(readFileSync(path.join(generated, 'content.json'), 'utf8'));
-  await buildShareCards(content, publicDir, generated);
+  exported.data.article_banner_art = await buildArticleBannerArt(root, publicDir, exported);
+  writeFileSync(contentPath, JSON.stringify(exported, null, 2));
+  run(process.execPath, ['scripts/check-content.mjs'], project);
+  await buildShareCards(exported, publicDir, generated);
   writeFileSync(path.join(publicDir, 'assets/search.json'), JSON.stringify(
-    content.posts.filter(post => !post.hidden).map(({ title, path, tags, excerpt }) => ({ title, path, tags, excerpt })),
+    exported.posts.filter(post => !post.hidden).map(({ title, path, tags, excerpt }) => ({ title, path, tags, excerpt })),
   ));
   const customHead = readFileSync(path.join(root, '_includes/head/custom.html'), 'utf8');
   writeFileSync(path.join(generated, 'head.css'), customHead.match(/<style>([\s\S]*?)<\/style>/)[1]);

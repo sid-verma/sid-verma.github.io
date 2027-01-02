@@ -10,7 +10,7 @@ const postSchema = z.object({
   tags: z.array(z.string()), categories: z.array(z.string()),
   excerpt: z.string(), description: z.string(), html: z.string(), minutes: z.number().int().positive(),
   article: z.object({
-    html: z.string(),
+    opening: z.string(), html: z.string(),
     sections: z.array(z.object({
       kind: z.enum(['references', 'evidence', 'questions']), title: z.string(), id: z.string(),
       count: z.number().int().nonnegative(), html: z.string().optional(),
@@ -42,6 +42,9 @@ export const contentSchema = z.object({
     navigation: z.object({ main: z.array(z.object({ title: z.string(), url: publicPath })) }),
     sequences: z.array(sequenceSchema),
     sequence_tile_art: z.record(z.string(), z.record(z.string(), z.array(z.number().positive()))),
+    article_banner_art: z.record(z.string(), z.array(z.object({
+      src: z.string(), width: z.number().int().positive(), height: z.number().int().positive(),
+    })).min(1)),
     about_resume: z.record(z.string(), z.unknown()),
     deviations: z.array(z.object({ name: z.string(), tiles: z.array(z.object({
       name: z.string(), url: tileDestination, icon: z.string(), credit: z.string(), credit_url: z.url(),

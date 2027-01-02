@@ -1,13 +1,13 @@
 .layout--article {
   --code-font: "JetBrains Mono", ui-monospace, monospace;
 
-  .page__content > :is(.article-code, .highlighter-rouge, pre, figure, .article-figure) {
+  :is(.page__content, .article-columns__abstract, .article-columns__main) > :is(.article-code, .highlighter-rouge, pre, figure, .article-figure) {
     inline-size: 100%;
     margin-block: 1rem;
   }
 
   .page__content .article-code,
-  .page__content > :is(pre, .highlighter-rouge, figure.highlight) {
+  :is(.page__content, .article-columns__abstract, .article-columns__main) > :is(pre, .highlighter-rouge, figure.highlight) {
     background: var(--code-bg);
     border: 1px solid var(--code-border);
     border-radius: 8px;
@@ -93,7 +93,7 @@
 
   .article-figure__canvas,
   .page__content figure:not(.highlight) > img,
-  .page__content > p > img {
+  :is(.page__content, .article-columns__abstract, .article-columns__main) > p > img {
     border: 1px solid var(--border);
     border-radius: 8px;
   }
