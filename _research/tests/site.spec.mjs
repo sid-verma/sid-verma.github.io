@@ -594,6 +594,7 @@ test('site migration article banner keeps the master aspect ratio and keeps the 
   await expect(hero).toHaveAttribute('data-banner-motion', 'rest');
   await expect(stage).toHaveCSS('position', 'fixed');
   await expect(stage).toHaveCSS('opacity', '1');
+  await expect(art).toHaveCSS('opacity', '0.8');
   await expect(title.locator('a')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
   expect(await art.evaluate(image => getComputedStyle(image).maskImage)).toContain('rgb(0, 0, 0) 95%');
   await expect(page.locator('.article-rail__readtime')).toContainText('minute read');

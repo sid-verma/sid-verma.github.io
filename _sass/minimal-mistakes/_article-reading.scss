@@ -127,8 +127,9 @@
     block-size: auto;
     margin-inline: auto;
     object-fit: contain;
-    opacity: 1;
-    // Keep the original image clear. Ease only its last five percent into the page.
+    // Let the theme color show through before any scroll-driven effects begin.
+    opacity: .8;
+    // Ease the final five percent of the artwork into the page.
     mask-image: linear-gradient(
       to bottom,
       #000 95%,
