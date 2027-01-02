@@ -10,7 +10,7 @@ const postSchema = z.object({
   tags: z.array(z.string()), categories: z.array(z.string()),
   excerpt: z.string(), description: z.string(), html: z.string(), minutes: z.number().int().positive(),
   article: z.object({
-    html: z.string(),
+    opening: z.string(), html: z.string(),
     sections: z.array(z.object({
       kind: z.enum(['references', 'evidence', 'questions']), title: z.string(), id: z.string(),
       count: z.number().int().nonnegative(), html: z.string().optional(),

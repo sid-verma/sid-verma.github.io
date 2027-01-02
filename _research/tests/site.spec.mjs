@@ -90,7 +90,7 @@ test('site migration editorial template preserves the measured hierarchy and all
   await page.setViewportSize({ width: 1512, height: 1000 });
   for (const post of essays) {
     await page.goto(post.path, { waitUntil: 'domcontentloaded' });
-    const geometry = await page.locator('.page__content').evaluate(element => ({ width: element.getBoundingClientRect().width, size: getComputedStyle(element).fontSize }));
+    const geometry = await page.locator('.page__content').evaluate(element => ({ width: element.querySelector('.article-columns__main').getBoundingClientRect().width, size: getComputedStyle(element).fontSize }));
     expect(geometry.width).toBeCloseTo(716, 0);
     expect(geometry.size).toBe('16px');
     await expect(page.getByRole('button', { name: 'Cite this essay', exact: true })).toBeVisible();
@@ -583,7 +583,7 @@ test('site migration keeps ordinary essays below the JS budget and loads Svelte 
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
 });
 
-test('site migration article banner keeps the master aspect ratio and meets the title near mid-screen and scrolls at quarter speed', async ({ page }) => {
+test('site migration article banner keeps the master aspect ratio and places the title over the banner and aligns the three columns below the opening', async ({ page }) => {
   await page.setViewportSize({ width: 1512, height: 900 });
   await page.goto('/posts/deep-research-agents/');
   const art = page.locator('[data-sequence-hero]');
@@ -602,12 +602,15 @@ test('site migration article banner keeps the master aspect ratio and meets the 
   expect(original.ratio).toBeCloseTo(1, 2); // The original art for this essay is square.
   const artStart = await art.boundingBox();
   const titleStart = await title.boundingBox();
-  expect(titleStart.y).toBeGreaterThan(900 * 0.38);
-  expect(titleStart.y).toBeLessThanOrEqual(900 * 0.45);
+  expect((titleStart.y - artStart.y) / artStart.height).toBeCloseTo(0.6, 1);
   expect(titleStart.y).toBeLessThan(artStart.y + artStart.height);
   expect(artStart.width / artStart.height).toBeCloseTo(original.ratio, 2);
   expect(artStart.height).toBeLessThanOrEqual(900 * 0.6);
-  const body = page.locator('.page__content');
+  const abstract = page.locator('.article-columns__abstract');
+  await expect(abstract).toContainText('A research agent can come back with twenty papers');
+  await expect(abstract).toHaveCSS('border-bottom-width', '1px');
+  const body = page.locator('.article-columns__main');
+  expect((await abstract.boundingBox()).width).toBeCloseTo(titleStart.width, 0);
   const firstHeading = body.locator('h2, h3, h4, h5, h6').first();
   expect(titleStart.width).toBeGreaterThan((await body.boundingBox()).width);
   for (const sidebar of [page.locator('[data-article-rail-slot]'), page.locator('[data-article-tools]')]) {

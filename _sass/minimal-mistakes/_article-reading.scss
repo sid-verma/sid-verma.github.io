@@ -18,6 +18,15 @@
 
   .article-columns__main { min-inline-size: 0; display: flow-root; }
 
+  .article-columns__abstract {
+    min-inline-size: 0;
+    border-block-end: 1px solid var(--border);
+    margin-block-end: clamp(1.25rem, 3vw, 2rem);
+    padding-block-end: .75rem;
+  }
+
+  .article-columns__abstract:empty { padding-block-end: 0; }
+
   &.layout--single .article-columns__header {
     margin-block-end: clamp(1.25rem, 3vw, 1.75rem);
     padding: 0;
@@ -25,10 +34,12 @@
 
   .sequence-article {
     --article-art-height: min(60svh, calc(100vw / var(--article-art-ratio)));
-    --article-title-start: max(4rem, calc(42svh - var(--lw-header-height) - 1.25rem));
-    --article-art-overlap: clamp(1.25rem, calc(var(--article-art-height) - var(--article-title-start)), calc(var(--article-art-height) * .65));
+    --article-topic-height: 0rem;
+    --article-art-overlap: calc(var(--article-art-height) * .4 + var(--article-topic-height));
     --article-reading-edge: calc(100% - var(--article-art-overlap));
   }
+
+  .sequence-article:has(.sequence-article__topic) { --article-topic-height: 1.8rem; }
 
   .sequence-article__hero {
     inline-size: 100%;
@@ -66,11 +77,23 @@
 
     .article-columns__header { grid-column: 1 / -1; }
 
-    .article-columns > :is(.article-columns__rail, .article-tools) {
-      margin-block-start: var(--article-sidebar-start, 0px);
+    // Keep the opening and body in one reading region while sharing columns with the sidebars.
+    .article-columns > .page__content {
+      display: grid;
+      grid-template-columns: subgrid;
+      grid-template-rows: subgrid;
+      grid-column: 1 / -1;
+      grid-row: 2 / 4;
     }
 
+    .article-columns__abstract { grid-column: 1 / -1; grid-row: 1; }
+    .article-columns__main { grid-column: 2; grid-row: 2; }
+    .article-columns > .article-tools { grid-column: 3; grid-row: 3; }
+
     .article-columns__rail {
+      z-index: 1;
+      grid-column: 1;
+      grid-row: 3;
       position: sticky;
       inset-block-start: calc(var(--lw-header-height) + 1.35rem);
       align-self: start;
@@ -144,6 +167,8 @@
 
   .page__content h3 { font-size: 21px; margin-block: 1.4rem .45em; }
   .page__content :is(h4, h5, h6) { font-size: 18px; margin-block: 1.25rem .45em; }
+  .article-columns__main > :is(h1, h2, h3, h4, h5, h6):first-child { margin-block-start: 0; }
+
   .page__content h2 + h3 { margin-block-start: .6em; }
 
   .page__content hr {

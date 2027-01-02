@@ -36,12 +36,15 @@ const ratio = banner ? banner.width / banner.height : 1;
           <ArticleUtility post={post} />
         </header>
         <div class="article-columns__rail" data-article-rail-slot></div>
-        <div class="article-columns__main">
-          <section class="page__content e-content" itemprop="text">
+        <section class="page__content e-content" itemprop="text">
+          <div class="article-columns__abstract">
+            <Fragment set:html={post.article.opening} />
+          </div>
+          <div class="article-columns__main">
             <Fragment set:html={post.article.html} />
             <ArticleSupplements sections={post.article.sections} />
-          </section>
-        </div>
+          </div>
+        </section>
         <ArticleTools post={post} />
       </div>
     </div>
@@ -62,19 +65,6 @@ if (window.responsiveVoice) {
   import '../../scripts/article-tools.js';
   import '../../scripts/article-banner.js';
   import '../../scripts/figure-viewer.js';
-
-  const reading = document.querySelector<HTMLElement>('.article-columns__main');
-  const columns = reading?.parentElement;
-  const firstHeading = reading?.querySelector('.page__content :is(h2, h3, h4, h5, h6)');
-  if (reading && columns && firstHeading) {
-    const alignSidebars = () => {
-      const offset = firstHeading.getBoundingClientRect().top - reading.getBoundingClientRect().top;
-      columns.style.setProperty('--article-sidebar-start', `${Math.max(0, offset)}px`);
-    };
-    alignSidebars();
-    new ResizeObserver(alignSidebars).observe(reading);
-    document.fonts.ready.then(alignSidebars);
-  }
 
   for (const heading of document.querySelectorAll('.page__content :is(h1,h2,h3,h4,h5,h6)[id]')) {
     const link = document.createElement('a');

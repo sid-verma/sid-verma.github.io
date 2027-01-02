@@ -83,6 +83,10 @@ module ArticlePresentation
       section["count"] += supplemental_references["count"]
       extras.delete(supplemental_references)
     end
-    { "html" => document.to_html, "sections" => extras + sections }
+    # Keep the opening blocks intact, stopping at the first section heading.
+    children = document.children.to_a
+    first_heading = children.index { |node| node.name.match?(/\Ah[1-6]\z/) }
+    opening, body = first_heading ? [children.take(first_heading), children.drop(first_heading)] : [[], children]
+    { "opening" => opening.map(&:to_html).join.strip, "html" => body.map(&:to_html).join, "sections" => extras + sections }
   end
 end
