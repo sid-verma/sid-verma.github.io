@@ -13,7 +13,10 @@ const sections = ['Intro', 'Experience', 'Research', 'Education', 'Interests'];
 ---
 <main id="main" class="about-resume" data-about-resume>
   <header class="about-resume__banner" data-about-banner>
-    <h1 aria-label="Hi! I'm Siddharth"><span data-about-headline="intro" data-about-phrase="Hi! I'm Siddharth"><a class="about-resume__sid" href="https://www.linkedin.com/in/sidv1993/"><Ascii piece="typewriter" fps={0} options={{prefix: '', phrases: ["Hi! I'm Siddharth"]}} label="Hi! I'm Siddharth" /></a></span>{Object.entries(resume.headings).map(([key, heading]) => <span data-about-headline={key} data-about-phrase={heading} hidden><Ascii piece="typewriter" fps={0} options={{prefix: '', phrases: [heading]}} label={heading} /></span>)}</h1>
+    <h1 aria-label="Hi! I'm Siddharth">
+      <span data-about-headline="intro" data-about-phrase="Hi! I'm Siddharth"><span data-about-typed>Hi! I'm <a class="about-resume__sid" href="https://www.linkedin.com/in/sidv1993/"><span class="about-resume__name-start">Sid</span><span class="about-resume__name-end">dharth</span></a></span><span hidden aria-hidden="true"><Ascii piece="typewriter" fps={0} options={{prefix: '', phrases: ["Hi! I'm Siddharth"]}} label="Hi! I'm Siddharth" /></span></span>
+      {Object.entries(resume.headings).map(([key, heading]) => <span data-about-headline={key} data-about-phrase={heading} hidden><span data-about-typed>I'm <strong>{heading.replace("I'm ", '')}</strong></span><span hidden aria-hidden="true"><Ascii piece="typewriter" fps={0} options={{prefix: '', phrases: [heading]}} label={heading} /></span></span>)}
+    </h1>
   </header>
   <div class="about-resume__masthead">
     {resume.portrait && <img class="about-resume__portrait" src={resume.portrait} alt="Portrait of Siddharth Verma" width="240" height="240" />}
