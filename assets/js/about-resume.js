@@ -68,19 +68,53 @@
   let typingSentence;
   let bypassEntry = -1;
 
+  function paintSentence(sentence, text) {
+    const target = sentence.querySelector('[data-about-typed]');
+    if (!target) return;
+    const cursor = text.includes('▌');
+    const words = text.replace('▌', '');
+    const fragment = document.createDocumentFragment();
+    if (sentence.dataset.aboutHeadline === 'intro') {
+      fragment.append(words.slice(0, 8));
+      const name = words.slice(8);
+      if (name) {
+        const link = document.createElement('a');
+        link.className = 'about-resume__sid';
+        link.href = 'https://www.linkedin.com/in/sidv1993/';
+        for (const [className, value] of [['name-start', name.slice(0, 3)], ['name-end', name.slice(3)]]) {
+          const span = document.createElement('span');
+          span.className = `about-resume__${className}`;
+          span.textContent = value;
+          link.append(span);
+        }
+        fragment.append(link);
+      }
+    } else {
+      fragment.append(words.slice(0, 4));
+      const strong = document.createElement('strong');
+      strong.textContent = words.slice(4);
+      fragment.append(strong);
+    }
+    if (cursor) {
+      const caret = document.createElement('span');
+      caret.setAttribute('aria-hidden', 'true');
+      caret.textContent = '▌';
+      fragment.append(caret);
+    }
+    target.replaceChildren(fragment);
+  }
+
   function stopTyping() {
     cancelAnimationFrame(typing);
     typing = 0;
     if (typingSentence) {
-      const pre = typingSentence.querySelector('pre');
-      if (pre) pre.textContent = typingSentence.dataset.aboutPhrase;
+      paintSentence(typingSentence, typingSentence.dataset.aboutPhrase);
       typingSentence = null;
     }
   }
 
   function typeSentence(sentence) {
-    const pre = sentence.querySelector('pre');
-    if (!pre) return;
+    if (!sentence.querySelector('[data-about-typed]')) return;
     const phrase = sentence.dataset.aboutPhrase;
     if (!root.aboutTypewriter) return;
     const draw = root.aboutTypewriter({prefix: '', phrases: [phrase]});
@@ -95,9 +129,9 @@
     const began = performance.now();
     function tick(now) {
       const time = Math.min(end, start + (now - began) / 1000);
-      pre.textContent = line(time);
+      paintSentence(sentence, line(time));
       if (time < end) typing = requestAnimationFrame(tick);
-      else { pre.textContent = phrase; typingSentence = null; typing = 0; }
+      else { paintSentence(sentence, phrase); typingSentence = null; typing = 0; }
     }
     typing = requestAnimationFrame(tick);
   }
