@@ -1,6 +1,6 @@
 ---
 import { content, type Post } from '../../lib/content';
-import { artFor, topicsFor } from '../../lib/presentation';
+import { topicsFor } from '../../lib/presentation';
 import Tag from './Tag.astro';
 import ArticleUtility from './ArticleUtility.astro';
 import ArticleTools from './ArticleTools.astro';
@@ -8,20 +8,23 @@ import ArticleSupplements from './ArticleSupplements.astro';
 interface Props { post: Post }
 const { post } = Astro.props;
 const topic = topicsFor(post)[0];
-const fallbackIndex = topic?.posts.slice(0, 8).indexOf(post.slug) ?? -1;
-const fallback = fallbackIndex >= 0 ? fallbackIndex : topic?.panel ?? 0;
-const artTopic = topic?.slug ?? 'standalone';
-const sizes = content.data.sequence_tile_art[artTopic]?.[post.slug];
+const variants = content.data.article_banner_art[post.slug];
+const banner = variants?.at(-1);
+const ratio = banner ? banner.width / banner.height : 1;
 ---
 <div id="reading-progress" class="lw-reading-progress" aria-hidden="true"></div>
 <div id="main" role="main">
-  <article class:list={['page h-entry', (topic || sizes) && 'sequence-article']} itemscope itemtype="https://schema.org/CreativeWork">
+  <article class:list={['page h-entry', banner && 'sequence-article']} itemscope itemtype="https://schema.org/CreativeWork">
     <meta itemprop="headline" content={post.title} />
     <meta itemprop="description" content={post.excerpt} />
     <meta itemprop="datePublished" content={post.date} />
     <div class="page__inner-wrap">
-      {(topic || sizes) && <div class="sequence-article__hero" aria-hidden="true">
-        <img class="sequence-article__art" data-sequence-hero src={artFor(artTopic, post.slug, fallback)} srcset={sizes?.map(size => `${artFor(artTopic, post.slug, fallback, size)} ${size}w`).join(', ')} sizes={sizes ? '100vw' : undefined} alt="" fetchpriority="high" decoding="async" />
+      {banner && <div class="sequence-article__hero" aria-hidden="true">
+        <img class="sequence-article__art" data-sequence-hero src={banner.src}
+          srcset={variants && variants.length > 1 ? variants.map(({ src, width }) => `${src} ${width}w`).join(', ') : undefined}
+          sizes={variants && variants.length > 1 ? `min(100vw, calc(60svh * ${ratio}))` : undefined}
+          width={banner.width} height={banner.height} style={`--article-art-ratio: ${ratio}`}
+          alt="" fetchpriority="high" decoding="async" />
       </div>}
       <div class="article-columns">
         <div class="article-columns__rail" data-article-rail-slot></div>
@@ -56,6 +59,7 @@ if (window.responsiveVoice) {
 <script>
   import '../../../../assets/js/scroll-rail.js';
   import '../../scripts/article-tools.js';
+  import '../../scripts/article-banner.js';
   import '../../scripts/figure-viewer.js';
   for (const heading of document.querySelectorAll('.page__content :is(h1,h2,h3,h4,h5,h6)[id]')) {
     const link = document.createElement('a');

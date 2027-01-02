@@ -42,6 +42,9 @@ export const contentSchema = z.object({
     navigation: z.object({ main: z.array(z.object({ title: z.string(), url: publicPath })) }),
     sequences: z.array(sequenceSchema),
     sequence_tile_art: z.record(z.string(), z.record(z.string(), z.array(z.number().positive()))),
+    article_banner_art: z.record(z.string(), z.array(z.object({
+      src: z.string(), width: z.number().int().positive(), height: z.number().int().positive(),
+    })).min(1)),
     about_resume: z.record(z.string(), z.unknown()),
     deviations: z.array(z.object({ name: z.string(), tiles: z.array(z.object({
       name: z.string(), url: tileDestination, icon: z.string(), credit: z.string(), credit_url: z.url(),

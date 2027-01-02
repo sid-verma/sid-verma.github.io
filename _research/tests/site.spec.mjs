@@ -582,3 +582,34 @@ test('site migration keeps ordinary essays below the JS budget and loads Svelte 
   await page.setViewportSize({ width: 320, height: 900 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
 });
+
+test('site migration article banner keeps the master aspect ratio and scrolls at half speed on desktop', async ({ page }) => {
+  await page.setViewportSize({ width: 1512, height: 900 });
+  await page.goto('/posts/deep-research-agents/');
+  const art = page.locator('[data-sequence-hero]');
+  const title = page.locator('#page-title');
+  await expect(art).toHaveJSProperty('complete', true);
+  const original = await art.evaluate(image => ({
+    src: image.currentSrc, ratio: image.naturalWidth / image.naturalHeight,
+  }));
+  expect(original.src).toContain('/assets/images/sequences/tiles/agentic-ai/deep-research-agents-');
+  expect(original.ratio).toBeCloseTo(1, 2); // The original art for this essay is square.
+  const artStart = await art.boundingBox();
+  const titleStart = await title.boundingBox();
+  expect(artStart.width / artStart.height).toBeCloseTo(original.ratio, 2);
+  expect(artStart.height).toBeLessThanOrEqual(900 * 0.6);
+  await page.evaluate(() => window.scrollTo({ top: 160, behavior: 'instant' }));
+  await expect.poll(async () => artStart.y - (await art.boundingBox()).y).toBeCloseTo(80, 0);
+  expect(titleStart.y - (await title.boundingBox()).y).toBeCloseTo(160, 0);
+
+  for (const [width, reducedMotion] of [[1512, 'reduce'], [390, 'no-preference']]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion });
+    await page.reload();
+    await expect(art).toBeVisible();
+    expect(await art.evaluate(image => getComputedStyle(image).transform)).toBe('none');
+    const start = await art.boundingBox();
+    await page.evaluate(() => window.scrollBy({ top: 100, behavior: 'instant' }));
+    expect(start.y - (await art.boundingBox()).y).toBeCloseTo(100, 0);
+  }
+});

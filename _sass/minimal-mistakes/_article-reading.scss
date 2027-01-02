@@ -1,5 +1,6 @@
 .layout--article {
   --article-gutter: clamp(1rem, 4vw, 2rem);
+  --article-art-overlap: 1.25rem;
   --article-interface: var(--editorial-heading-sans);
   --reading-font: var(--editorial-serif);
 
@@ -25,11 +26,16 @@
 
   .sequence-article__hero {
     inline-size: 100%;
-    block-size: clamp(120px, 18vw, 290px);
+    block-size: auto;
     margin: 0;
-    background: var(--bg-secondary);
-    border: 0;
-    border-radius: 0;
+    // Keep the fade aligned with the title while the artwork moves inside it.
+    mask-image: linear-gradient(#000 72%, rgb(0 0 0 / .12) min(92%, calc(100% - var(--article-art-overlap))), transparent);
+  }
+
+  .sequence-article__hero + .article-columns {
+    position: relative;
+    margin-block-start: calc(-1 * var(--article-art-overlap));
+    padding-block-start: 0;
   }
 
   @media (min-width: $article-columns-breakpoint) {
@@ -53,9 +59,22 @@
   }
 
   .sequence-article__art {
+    position: static;
+    display: block;
+    inline-size: min(100%, calc(60svh * var(--article-art-ratio)));
+    block-size: auto;
+    margin-inline: auto;
+    object-fit: contain;
     opacity: 1;
-    mask-image: none;
-    object-position: center 43%;
+    mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  }
+
+  @media (max-width: 600px) {
+    .sequence-article__art { mask-image: none; }
+  }
+
+  @media (min-width: $article-columns-breakpoint) and (prefers-reduced-motion: no-preference) {
+    .sequence-article__art { transform: translateY(var(--article-art-offset, 0px)); }
   }
 
   &.layout--single .page__title {
@@ -130,5 +149,3 @@
   .page__content blockquote > :last-child { margin-block-end: 0; }
   .page__content :is(p, li, dd) a:not(.btn) { font-weight: 600; }
 }
-
-html[data-theme="dark"] .layout--article .sequence-article__art { opacity: .81; }
