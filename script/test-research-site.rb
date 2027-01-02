@@ -40,6 +40,14 @@ articles.each do |post|
   end
   actual = body.dup
   actual.css(".lw-sequence-nav, .article-question").remove
+  actual.css(".markdown-table").each do |wrapper|
+    table = wrapper.at_css("table")
+    unless table && wrapper["role"] == "region" && wrapper["tabindex"] == "0" && !wrapper["aria-label"].to_s.empty?
+      errors << "#{post['path']} has an invalid table scroll region"
+      next
+    end
+    wrapper.replace(table)
+  end
   expected = Nokogiri::HTML5.fragment(post.fetch("html"))
   normalize = ->(html) { html.gsub(/\s+/, " ").strip }
   # Bibliographies may move into details and figures may be redrawn. Every
