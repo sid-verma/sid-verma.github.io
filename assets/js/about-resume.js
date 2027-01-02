@@ -131,7 +131,7 @@
     typingSentence = sentence;
     const began = performance.now();
     function tick(now) {
-      const time = Math.min(end, start + (now - began) / 1000);
+      const time = Math.min(end, start + 2 * (now - began) / 1000);
       paintSentence(sentence, line(time));
       if (time < end) typing = requestAnimationFrame(tick);
       else { paintSentence(sentence, phrase); typingSentence = null; typing = 0; }
