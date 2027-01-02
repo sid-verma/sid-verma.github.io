@@ -585,6 +585,7 @@ test('site migration keeps ordinary essays below the JS budget and loads Svelte 
 
 test('site migration article banner keeps the master aspect ratio and places the title over the banner and aligns the three columns below the opening', async ({ page }) => {
   await page.setViewportSize({ width: 1512, height: 900 });
+  await page.addInitScript(() => localStorage.setItem('theme', 'light'));
   await page.goto('/posts/deep-research-agents/');
   const art = page.locator('[data-sequence-hero]');
   const title = page.locator('#page-title');
@@ -595,6 +596,14 @@ test('site migration article banner keeps the master aspect ratio and places the
   }));
   expect(fade.imageMask).toBe('none');
   expect(fade.frameMask).toMatch(/^linear-gradient\((?:to bottom, |rgb)/);
+  const opacityAt = position => {
+    const stop = fade.frameMask.match(new RegExp(`rgba?\\(0, 0, 0(?:, ([\\d.]+))?\\) ${position}%(?:,|\\))`));
+    return stop ? Number(stop[1] ?? 1) : NaN;
+  };
+  expect(opacityAt(50)).toBe(1);
+  expect(opacityAt(90)).toBeGreaterThan(0.65);
+  expect(opacityAt(95)).toBeLessThan(0.45);
+  expect(opacityAt(100)).toBe(0);
   const original = await art.evaluate(image => ({
     src: image.currentSrc, ratio: image.naturalWidth / image.naturalHeight,
   }));

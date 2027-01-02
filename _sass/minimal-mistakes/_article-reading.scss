@@ -1,3 +1,6 @@
+@use "sass:list";
+@use "sass:math";
+
 .layout--article {
   --article-gutter: clamp(1rem, 4vw, 2rem);
   --article-interface: var(--editorial-heading-sans);
@@ -191,4 +194,31 @@
 
   .page__content blockquote > :last-child { margin-block-end: 0; }
   .page__content :is(p, li, dd) a:not(.btn) { font-weight: 600; }
+}
+
+html[data-theme="light"] .layout--article {
+  .sequence-article__hero {
+    // Keep the upper half opaque, then interpolate an exponential opacity curve.
+    $stops: (#000 0%, #000 50%);
+    $rate: 5.5;
+    $range: math.pow(math.$e, $rate) - 1;
+    @for $step from 1 through 100 {
+      $progress: math.div($step, 100);
+      $opacity: 1 - math.div(math.pow(math.$e, $rate * $progress) - 1, $range);
+      $stops: list.append($stops, rgba(0, 0, 0, $opacity) (50% + 50% * $progress), comma);
+    }
+    mask-image: linear-gradient(to bottom, $stops);
+  }
+
+  // Protect the text locally so the artwork retains contrast across the rest of the banner.
+  .sequence-article .article-columns__header :is(
+    .page__title a,
+    .sequence-article__topic a,
+    .page__meta-readtime,
+    .article-utility__nav
+  ) {
+    background-color: var(--bg-primary);
+    box-shadow: .2em 0 var(--bg-primary), -.2em 0 var(--bg-primary);
+    box-decoration-break: clone;
+  }
 }
