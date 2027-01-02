@@ -64,38 +64,42 @@
   let frame = 0;
   let selectedHeadline = 'intro';
 
-  let typing = [];
+  let typing = 0;
+  let typingSentence;
   let bypassEntry = -1;
 
   function stopTyping() {
-    typing.forEach(animation => animation.cancel());
-    typing = [];
+    cancelAnimationFrame(typing);
+    typing = 0;
+    if (typingSentence) {
+      const pre = typingSentence.querySelector('pre');
+      if (pre) pre.textContent = typingSentence.dataset.aboutPhrase;
+      typingSentence = null;
+    }
   }
 
   function typeSentence(sentence) {
-    let letters = [...sentence.querySelectorAll('[data-about-letter]')];
-    if (!letters.length) {
-      // Reveal the prefix too, keeping the existing bold text and Intro link.
-      const walker = document.createTreeWalker(sentence, NodeFilter.SHOW_TEXT);
-      const textNodes = [];
-      while (walker.nextNode()) textNodes.push(walker.currentNode);
-      textNodes.forEach(node => {
-        const glyphs = document.createDocumentFragment();
-        for (const char of node.data) {
-          if (/\s/.test(char)) { glyphs.append(char); continue; }
-          const letter = document.createElement('span');
-          letter.dataset.aboutLetter = '';
-          letter.textContent = char;
-          glyphs.append(letter);
-          letters.push(letter);
-        }
-        node.replaceWith(glyphs);
-      });
+    const pre = sentence.querySelector('pre');
+    if (!pre) return;
+    const phrase = sentence.dataset.aboutPhrase;
+    if (!root.aboutTypewriter) return;
+    const draw = root.aboutTypewriter({prefix: '', phrases: [phrase]});
+    const line = time => draw(time).trim();
+    // The library starts with a completed first frame. Find the next typing
+    // pass and play it once per chapter, preserving its pauses and corrections.
+    let start = 0;
+    while (start < 30 && line(start).replace('▌', '').trim()) start += .05;
+    let end = start + .05;
+    while (end < start + 30 && line(end).replace('▌', '').trim() !== phrase) end += .05;
+    typingSentence = sentence;
+    const began = performance.now();
+    function tick(now) {
+      const time = Math.min(end, start + (now - began) / 1000);
+      pre.textContent = line(time);
+      if (time < end) typing = requestAnimationFrame(tick);
+      else { pre.textContent = phrase; typingSentence = null; typing = 0; }
     }
-    const interval = Math.min(24, 432 / Math.max(1, letters.length - 1));
-    typing = letters.map((letter, i) => letter.animate([{opacity:0}, {opacity:1}], {
-      delay:i * interval, duration:68, fill:'backwards', easing:'ease-out'
-    }));
+    typing = requestAnimationFrame(tick);
   }
 
   function showHeadline(key, animate = false) {
@@ -104,8 +108,7 @@
     stopTyping();
     next.hidden = false;
     selectedHeadline = key;
-    if (key === 'intro') headline.removeAttribute('aria-label');
-    else headline.setAttribute('aria-label', next.textContent);
+    headline.setAttribute('aria-label', next.dataset.aboutPhrase || next.textContent);
     if (animate) typeSentence(next);
   }
 
