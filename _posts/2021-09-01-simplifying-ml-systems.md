@@ -1,5 +1,5 @@
 ---
-title: "Simplicity at Sub-Millisecond Scale: How Real-Time ML Systems Actually Work"
+title: "Warp Speed Inference: Demystifying Real-Time ML Systems"
 date: 2021-09-01
 categories:
   - Artificial Intelligence
@@ -16,9 +16,9 @@ tags:
 
 Most advice about "production ML" treats serving as a Python web service wrapping a pickled model. That works when a prediction can take 200 ms and you serve a few dozen requests per second.
 
-In high-frequency finance, real-time ad bidding, and web search, those assumptions collapse completely. When a model has to score candidates in **microseconds to a few milliseconds** across **millions of predictions per second**, simplicity stops being a neat engineering preference—it becomes the only reason the system meets its SLA.
+**Warp speed inference** plays by a completely different set of rules. In high-frequency finance, real-time ad bidding, and web search, a model has to score candidates in **microseconds to a few milliseconds** across **millions of predictions per second**. Under those budgets, stripping away abstraction isn't just clean engineering—it is the only reason the system meets its SLA.
 
-This post digs into the architectural patterns, feature-engineering tricks, and runtime choices behind ultra-low-latency ML systems, drawing on public engineering papers and case studies from **finance**, **ad tech**, and **search**.
+This post demystifies how real-time ML systems actually work under the hood: the architectural secret sauces, feature-engineering tricks, math, and runtime choices behind ultra-low-latency inference, grounded in public engineering papers and case studies from **finance**, **ad tech**, and **search**.
 
 ---
 
