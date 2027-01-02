@@ -460,6 +460,41 @@ test('site migration renders slow liquid wallpaper with theme and static fallbac
   }
 });
 
+test('site migration keeps the About heading row pinned and gives the typewriter a subtle theme cursor', async ({ page }) => {
+  for (const [width, reducedMotion] of [[1512, 'no-preference'], [390, 'no-preference'], [1512, 'reduce']]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.emulateMedia({ reducedMotion });
+    await page.goto('/about/', { waitUntil: 'networkidle' });
+    await expect(page.locator('.lw-header')).toHaveAttribute('data-menu-ready', '');
+    await page.evaluate(() => document.fonts.ready);
+    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    const banner = page.locator('[data-about-banner]');
+    const heading = banner.locator('h1');
+    const start = await heading.boundingBox();
+    for (const y of [30, 100, 300]) {
+      await page.evaluate(y => scrollTo({ top: y, behavior: 'instant' }), y);
+      await expect.poll(async () => (await heading.boundingBox()).y).toBeCloseTo(start.y, 0);
+      const masthead = await page.locator('.lw-header').boundingBox();
+      expect((await banner.boundingBox()).y).toBeCloseTo(masthead.y + masthead.height, 0);
+    }
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
+  }
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  for (const [theme, color] of [['light', 'rgb(229, 225, 218)'], ['dark', 'rgb(74, 70, 68)']]) {
+    await page.goto('/about/');
+    await page.evaluate(theme => document.documentElement.dataset.theme = theme, theme);
+    await page.locator('#experience').evaluate(section => section.scrollIntoView({ block: 'start', behavior: 'instant' }));
+    const cursor = page.locator('[data-about-headline]:not([hidden]) .about-resume__cursor');
+    await expect(cursor).toHaveCSS('color', color);
+    await expect(cursor).toHaveAttribute('aria-hidden', 'true');
+    await expect(page.locator('[data-about-headline="experience"] [data-about-typed] strong')).toHaveText('Applied Scientist.');
+  }
+  for (const [key, role] of [['research', 'AI/ML enthusiast.'], ['education', 'Lifelong Learner'], ['interests', 'Internet Explorer']]) {
+    await page.getByRole('link', { name: key[0].toUpperCase() + key.slice(1), exact: true }).click();
+    await expect(page.locator(`[data-about-headline="${key}"] [data-about-typed] strong`)).toHaveText(role);
+  }
+});
+
 test('site migration introduces Siddharth with a keyboard and touch accessible sports tooltip', async ({ page, browser }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 1280, height: 1000 });

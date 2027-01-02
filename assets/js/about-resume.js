@@ -60,6 +60,7 @@
   const headline = banner.querySelector('h1');
   const headlines = new Map([...banner.querySelectorAll('[data-about-headline]')].map(node=>[node.dataset.aboutHeadline,node]));
   const motion = matchMedia('(prefers-reduced-motion: no-preference) and (min-height: 380px)');
+  const pinned = matchMedia('(min-height: 380px)');
   let anchor = -1;
   let frame = 0;
   let selectedHeadline = 'intro';
@@ -90,13 +91,15 @@
         fragment.append(link);
       }
     } else {
-      fragment.append(words.slice(0, 4));
+      const parts = words.match(/^(I'm (?:an?(?: |$))?)(.*)$/);
+      fragment.append(parts ? parts[1] : words);
       const strong = document.createElement('strong');
-      strong.textContent = words.slice(4);
+      strong.textContent = parts ? parts[2] : '';
       fragment.append(strong);
     }
     if (cursor) {
       const caret = document.createElement('span');
+      caret.className = 'about-resume__cursor';
       caret.setAttribute('aria-hidden', 'true');
       caret.textContent = '▌';
       fragment.append(caret);
@@ -183,7 +186,7 @@
     frame = 0;
     if (anchor !== -1) return;
     const mastheadBottom = masthead.getBoundingClientRect().bottom;
-    const readingLine = (motion.matches ? mastheadBottom + banner.offsetHeight : mastheadBottom) + 28;
+    const readingLine = (pinned.matches ? mastheadBottom + banner.offsetHeight : mastheadBottom) + 28;
     const rects = chapters.map(chapter => chapter.getBoundingClientRect());
     let index = 0;
     rects.forEach((rect, i) => {
@@ -199,7 +202,7 @@
 
   function measure() {
     const mastheadHeight = masthead.getBoundingClientRect().height;
-    const bannerHeight = motion.matches ? banner.offsetHeight : 0;
+    const bannerHeight = pinned.matches ? banner.offsetHeight : 0;
     document.documentElement.style.setProperty('--about-masthead-height', `${mastheadHeight}px`);
     document.documentElement.style.setProperty('--about-banner-height', `${bannerHeight}px`);
     const readingHeight = Math.max(0, innerHeight - mastheadHeight - bannerHeight);
