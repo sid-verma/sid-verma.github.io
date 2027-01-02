@@ -464,7 +464,7 @@ test('site migration introduces Siddharth with a keyboard and touch accessible s
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.setViewportSize({ width: 1280, height: 1000 });
   await page.goto('/about/');
-  await expect(page.locator('[data-about-headline="intro"]')).toHaveText('Hi, I’m Siddharth!');
+  await expect(page.locator('[data-about-headline="intro"]')).toContainText("Hi! I'm Siddharth");
   await expect(page.locator('#intro .about-resume__intro').first()).toHaveText(content.data.about_resume.intro);
   await expect(page.locator('#intro .about-resume__intro').last()).toContainText('I’m also into puzzles, trivia, and photography.');
   const sports = page.getByRole('button', { name: 'sports', exact: true });

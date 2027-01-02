@@ -1,4 +1,5 @@
 ---
+import Ascii from "ascii.rest/astro";
 import { content } from '../../lib/content';
 interface Card { title: string; art?: string; art_dark?: string; date: string; subtitle: string; summary: string; details?: string[]; tags: string[] }
 interface Resume {
@@ -12,7 +13,7 @@ const sections = ['Intro', 'Experience', 'Research', 'Education', 'Interests'];
 ---
 <main id="main" class="about-resume" data-about-resume>
   <header class="about-resume__banner" data-about-banner>
-    <h1><span data-about-headline="intro">Hi, I’m <a class="about-resume__sid" href="https://www.linkedin.com/in/sidv1993/">Siddharth</a>!</span>{Object.entries(resume.headings).map(([key, heading]) => <span data-about-headline={key} hidden>I'm <strong>{heading.replace("I'm ", '')}</strong></span>)}</h1>
+    <h1 aria-label="Hi! I'm Siddharth"><span data-about-headline="intro" data-about-phrase="Hi! I'm Siddharth"><a class="about-resume__sid" href="https://www.linkedin.com/in/sidv1993/"><Ascii piece="typewriter" fps={0} options={{prefix: '', phrases: ["Hi! I'm Siddharth"]}} label="Hi! I'm Siddharth" /></a></span>{Object.entries(resume.headings).map(([key, heading]) => <span data-about-headline={key} data-about-phrase={heading} hidden><Ascii piece="typewriter" fps={0} options={{prefix: '', phrases: [heading]}} label={heading} /></span>)}</h1>
   </header>
   <div class="about-resume__masthead">
     {resume.portrait && <img class="about-resume__portrait" src={resume.portrait} alt="Portrait of Siddharth Verma" width="240" height="240" />}
@@ -51,4 +52,9 @@ const sections = ['Intro', 'Experience', 'Research', 'Education', 'Interests'];
     </div></section>;
   })}</div>
 </main>
-<script>import '../../../../assets/js/about-resume.js';</script>
+<script>
+  import { typewriter } from 'ascii.rest/pieces';
+  import '../../../../assets/js/about-resume.js';
+  const root = document.querySelector('[data-about-resume]');
+  if (root) Object.assign(root, { aboutTypewriter: typewriter.default });
+</script>

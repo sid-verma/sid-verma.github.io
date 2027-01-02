@@ -183,3 +183,23 @@ html:has(.layout--about-resume) {
 
 // Experience entries use the full text column without company artwork.
 #experience .about-resume__card { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+
+// ASCII's server-rendered first frame and scroll-driven playback share one line.
+.about-resume__banner ascii-art { display: block; }
+.about-resume__banner ascii-art > pre {
+  margin: 0; padding: 0; border: 0; background: transparent;
+  font: inherit; font-family: "Source Sans 3", system-ui, sans-serif;
+  line-height: 1.12; letter-spacing: -.04em;
+  white-space: normal; overflow: visible; overflow-wrap: anywhere;
+  color: var(--text-primary); box-shadow: none;
+}
+.about-resume__sid, .about-resume__sid:visited { font-weight: 400; }
+.about-resume__sid ascii-art > pre {
+  font-family: ui-monospace, monospace;
+  font-size: .82em; letter-spacing: 0;
+  background: linear-gradient(to right, #000000 11ch, #b4b4b4 11ch);
+  background-clip: text; -webkit-background-clip: text; color: transparent;
+}
+html[data-theme="dark"] .about-resume__sid ascii-art > pre {
+  background-image: linear-gradient(to right, #f1eadb 11ch, #a8a8a8 11ch);
+}
