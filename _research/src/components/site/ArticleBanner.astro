@@ -1,0 +1,22 @@
+---
+interface Props {
+  variants: { src: string; width: number; height: number }[];
+  ratio: number;
+}
+const { variants, ratio } = Astro.props;
+const banner = variants[variants.length - 1];
+---
+<div class="sequence-article__hero" data-article-banner aria-hidden="true">
+  <div class="article-banner__slot">
+    <div class="article-banner__stage">
+      <img class="sequence-article__art" data-sequence-hero src={banner.src}
+        srcset={variants.length > 1 ? variants.map(({ src, width }) => `${src} ${width}w`).join(', ') : undefined}
+        sizes={variants.length > 1 ? `min(100vw, calc(60svh * ${ratio}))` : undefined}
+        width={banner.width} height={banner.height}
+        alt="" fetchpriority="high" decoding="async" />
+    </div>
+  </div>
+</div>
+<script>
+  import '../../scripts/article-banner.js';
+</script>

@@ -583,30 +583,22 @@ test('site migration keeps ordinary essays below the JS budget and loads Svelte 
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
 });
 
-test('site migration article banner keeps the master aspect ratio and places the title over the banner and aligns the three columns below the opening', async ({ page }) => {
+test('site migration article banner keeps the master aspect ratio and keeps the sidebars clear of fixed artwork and the opening in the reading column', async ({ page }) => {
   await page.setViewportSize({ width: 1512, height: 900 });
   await page.addInitScript(() => localStorage.setItem('theme', 'light'));
   await page.goto('/posts/deep-research-agents/');
   const art = page.locator('[data-sequence-hero]');
   const title = page.locator('#page-title');
-  const hero = page.locator('.sequence-article__hero');
+  const hero = page.locator('[data-article-banner]');
+  const stage = hero.locator('.article-banner__stage');
+  await expect(hero).toHaveAttribute('data-banner-motion', 'rest');
+  await expect(stage).toHaveCSS('position', 'fixed');
+  await expect(stage).toHaveCSS('opacity', '1');
   await expect(title.locator('a')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
-  expect(await hero.evaluate(frame => getComputedStyle(frame, '::after').backgroundImage)).toContain('linear-gradient');
+  expect(await art.evaluate(image => getComputedStyle(image).maskImage)).toContain('rgb(0, 0, 0) 95%');
+  await expect(page.locator('.article-columns__header .lw-tag-chip').first()).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  expect(await stage.evaluate(element => getComputedStyle(element, '::after').content)).toBe('none');
   await expect(art).toHaveJSProperty('complete', true);
-  const fade = await art.evaluate(image => ({
-    imageMask: getComputedStyle(image).maskImage,
-    frameMask: getComputedStyle(image.parentElement).maskImage,
-  }));
-  expect(fade.imageMask).toBe('none');
-  expect(fade.frameMask).toMatch(/^linear-gradient\((?:to bottom, |rgb)/);
-  const opacityAt = position => {
-    const stop = fade.frameMask.match(new RegExp(`rgba?\\(0, 0, 0(?:, ([\\d.]+))?\\) ${position}%(?:,|\\))`));
-    return stop ? Number(stop[1] ?? 1) : NaN;
-  };
-  expect(opacityAt(50)).toBe(1);
-  expect(opacityAt(90)).toBeGreaterThan(0.65);
-  expect(opacityAt(95)).toBeLessThan(0.45);
-  expect(opacityAt(100)).toBe(0);
   const original = await art.evaluate(image => ({
     src: image.currentSrc, ratio: image.naturalWidth / image.naturalHeight,
   }));
@@ -623,20 +615,36 @@ test('site migration article banner keeps the master aspect ratio and places the
   await expect(abstract).toHaveCSS('border-bottom-width', '1px');
   const body = page.locator('.article-columns__main');
   expect((await abstract.boundingBox()).width).toBeCloseTo(titleStart.width, 0);
-  const firstHeading = body.locator('h2, h3, h4, h5, h6').first();
-  expect(titleStart.width).toBeGreaterThan((await body.boundingBox()).width);
-  for (const sidebar of [page.locator('[data-article-rail-slot]'), page.locator('[data-article-tools]')]) {
-    await expect.poll(async () => Math.abs((await sidebar.boundingBox()).y - (await firstHeading.boundingBox()).y)).toBeLessThan(2);
-  }
+  expect(titleStart.width).toBeCloseTo((await body.boundingBox()).width, 0);
+  const rail = await page.locator('[data-article-rail-slot]').boundingBox();
+  const tools = page.locator('[data-article-tools]');
+  const toolsAtRest = await tools.boundingBox();
+  const stageBounds = await stage.boundingBox();
+  const masthead = await page.locator('.lw-header').boundingBox();
+  expect(rail.y).toBeCloseTo(masthead.y + masthead.height, 0);
+  expect(rail.y).toBeLessThan(titleStart.y);
+  expect(toolsAtRest.y).toBeGreaterThanOrEqual(stageBounds.y + stageBounds.height);
+  expect(artStart.x).toBeCloseTo(rail.x + rail.width, 0);
+  expect(stageBounds.x).toBeCloseTo(artStart.x, 0);
+  expect(stageBounds.x + stageBounds.width).toBeLessThanOrEqual(toolsAtRest.x + toolsAtRest.width);
 
   await page.evaluate(() => window.scrollTo({ top: 160, behavior: 'instant' }));
-  await expect.poll(async () => artStart.y - (await art.boundingBox()).y).toBeCloseTo(40, 0);
+  await expect(hero).toHaveAttribute('data-banner-motion', 'active');
+  await expect(stage).toHaveCSS('mask-image', /^radial-gradient/);
+  expect(await stage.evaluate(element => getComputedStyle(element).maskImage)).toContain('at 78% 18%');
+  expect(await stage.evaluate(element => getComputedStyle(element).maskComposite)).toContain('intersect');
+  expect(await stage.evaluate(element => getComputedStyle(element, '::after').backdropFilter)).toBe('blur(2.5px)');
+  await expect.poll(async () => Number(await stage.evaluate(element => getComputedStyle(element).opacity))).toBeCloseTo(.55, 2);
+  expect((await art.boundingBox()).y).toBeCloseTo(artStart.y, 0);
+  expect((await tools.boundingBox()).y).toBeGreaterThanOrEqual(stageBounds.y + stageBounds.height);
   expect(titleStart.y - (await title.boundingBox()).y).toBeCloseTo(160, 0);
-  await expect(hero).toHaveCSS('opacity', '0.85');
   await page.evaluate(() => window.scrollTo({ top: 520, behavior: 'instant' }));
-  await expect(hero).toHaveCSS('opacity', '0');
+  await expect(hero).toHaveAttribute('data-banner-motion', 'gone');
+  await expect(title).toHaveAttribute('data-banner-overlap', 'off');
+  await expect(stage).toHaveCSS('visibility', 'hidden');
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
-  await expect(hero).toHaveCSS('opacity', '1');
+  await expect(hero).toHaveAttribute('data-banner-motion', 'rest');
+  await expect(stage).toHaveCSS('opacity', '1');
 
   for (const [width, reducedMotion] of [[1512, 'reduce'], [390, 'no-preference']]) {
     await page.setViewportSize({ width, height: 900 });
@@ -644,7 +652,8 @@ test('site migration article banner keeps the master aspect ratio and places the
     await page.reload();
     await expect(art).toBeVisible();
     expect(await art.evaluate(image => getComputedStyle(image).transform)).toBe('none');
-    await expect(hero).toHaveCSS('opacity', '1');
+    await expect(stage).toHaveCSS('position', 'relative');
+    await expect(stage).toHaveCSS('opacity', '1');
     const start = await art.boundingBox();
     await page.evaluate(() => window.scrollBy({ top: 100, behavior: 'instant' }));
     expect(start.y - (await art.boundingBox()).y).toBeCloseTo(100, 0);
