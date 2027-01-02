@@ -464,7 +464,7 @@ Alternative (decision D3): import `main.scss` from `Site.astro` through Vite so 
 | `assets/math/*.svg` | `/assets/math/*.svg` | unchanged |
 | R11 output | `/assets/css/main.css` | compiled, not copied |
 | `_research/node_modules/katex/dist/{katex.min.css,fonts}`, `LICENSE` | `/assets/vendor/katex-mdx/**` | as build.mjs:30-33 |
-| `random-deviations/trivia/**` except `README.md` | `/random-deviations/trivia/**` | Jekyll copied all 11 files verbatim (none has front matter). `Fringe-license.txt` is the font's usage agreement ("personal use only"), so it keeps shipping with the font (D5) |
+| `random-deviations/trivia/**` except `README.md` | `/random-deviations/trivia/**` | Jekyll copies 10 of the 11 files verbatim (none has front matter); `README.md` is already kept out by the `README` entry in `_config.yml` `exclude`. `Fringe-license.txt` is the font's usage agreement ("personal use only"), so it keeps shipping with the font (D5) |
 | `robots.txt` | `/robots.txt` | unchanged |
 
 No longer copied:
@@ -619,6 +619,6 @@ Accepted differences (user-visible): none if D2=(a). If D2=(b), code block colou
 - D2: code highlighting, either (a) keep Rouge-compatible markup or (b) move to Shiki and restyle. Recommended: (a) now, (b) later if wanted.
 - D3: keep `main.css` as a standalone compiled file, or bundle it through Vite. Recommended: standalone for the cutover.
 - D4: should supplement bodies get math and diagram processing? Recommended: yes, once any supplement needs it; until then keep parity.
-- D5: trivia `README.md` and the font licence in dist. Recommended: drop the README and keep the licence.
+- D5: keep shipping the trivia font licence (`Fringe-license.txt`) next to the font, and keep `README.md` out of dist as today. Recommended: yes.
 - D6: after cutover, keep a Nokogiri-only Ruby for two tests, or port them to Node. Recommended: port (phase 6).
 - D7: leave posts in `_posts/`, or move them to `_research/src/content/posts/`. Recommended: leave them, since nothing requires the move.
