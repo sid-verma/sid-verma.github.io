@@ -5,8 +5,6 @@
   onMount(() => {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
     const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@#%&';
-    span.style.display = 'inline-block';
-    span.style.minWidth = `${span.getBoundingClientRect().width}px`;
     let generation = 0;
     function scramble() {
       if (reduced.matches) { span.textContent = title; return; }

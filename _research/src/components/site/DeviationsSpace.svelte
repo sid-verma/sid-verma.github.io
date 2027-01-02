@@ -6,14 +6,14 @@
 
   onMount(() => {
     const context = canvas.getContext('2d');
-    if (!context) return;
+    if (!context) { canvas.style.display = 'none'; return; }
     const source = document.createElement('canvas');
     source.width = 200;
     source.height = 100;
     const sourceContext = source.getContext('2d', { willReadFrequently: true });
     const layer = document.createElement('canvas');
     const layerContext = layer.getContext('2d');
-    if (!sourceContext || !layerContext) return;
+    if (!sourceContext || !layerContext) { canvas.style.display = 'none'; return; }
 
     // Six strips hold 180 frames from a twelve-second excerpt of the supplied recording.
     const sheets = Array.from({ length: 6 }, (_, index) => {
@@ -70,6 +70,7 @@
         layerContext!.fillText(glyph, x * cellWidth, y * cellHeight + cellHeight / 2);
       }
       cachedFrame = index;
+      canvas.dataset.asciiReady = 'true';
     }
     function draw(now: number) {
       animation = requestAnimationFrame(draw);
@@ -126,4 +127,5 @@
 
 <style>
   .deviations-space { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .deviations-space[hidden] { display: none !important; }
 </style>
