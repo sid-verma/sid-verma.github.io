@@ -441,7 +441,7 @@ test('site migration renders slow liquid wallpaper with theme and static fallbac
   await fallbackPage.goto('/random-deviations/');
   await expect(fallbackPage.locator('[data-liquid-wallpaper]')).toHaveAttribute('data-wallpaper-state', 'unavailable');
   await expect(fallbackPage.locator('[data-liquid-wallpaper]')).toHaveCSS('opacity', '0');
-  expect(await fallbackPage.locator('.deviations-stage').evaluate(element => getComputedStyle(element).backgroundImage)).toContain('linear-gradient');
+  expect(await fallbackPage.locator('.deviations-stage').evaluate(element => getComputedStyle(element).backgroundImage)).toContain('radial-gradient');
   await fallbackPage.getByRole('link', { name: 'Pixels', exact: true }).click();
   await expect(fallbackPage.locator('main#main h1#pixels-title')).toHaveText('Pixels');
   await expect(fallbackPage.locator('[data-pixels-views]')).toBeVisible();
