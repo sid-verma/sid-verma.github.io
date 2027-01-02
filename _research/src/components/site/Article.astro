@@ -14,7 +14,8 @@ const ratio = banner ? banner.width / banner.height : 1;
 ---
 <div id="reading-progress" class="lw-reading-progress" aria-hidden="true"></div>
 <div id="main" role="main">
-  <article class:list={['page h-entry', banner && 'sequence-article']} itemscope itemtype="https://schema.org/CreativeWork">
+  <article class:list={['page h-entry', banner && 'sequence-article']}
+    style={banner ? `--article-art-ratio: ${ratio}` : undefined} itemscope itemtype="https://schema.org/CreativeWork">
     <meta itemprop="headline" content={post.title} />
     <meta itemprop="description" content={post.excerpt} />
     <meta itemprop="datePublished" content={post.date} />
@@ -23,7 +24,7 @@ const ratio = banner ? banner.width / banner.height : 1;
         <img class="sequence-article__art" data-sequence-hero src={banner.src}
           srcset={variants && variants.length > 1 ? variants.map(({ src, width }) => `${src} ${width}w`).join(', ') : undefined}
           sizes={variants && variants.length > 1 ? `min(100vw, calc(60svh * ${ratio}))` : undefined}
-          width={banner.width} height={banner.height} style={`--article-art-ratio: ${ratio}`}
+          width={banner.width} height={banner.height}
           alt="" fetchpriority="high" decoding="async" />
       </div>}
       <div class="article-columns">

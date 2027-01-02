@@ -583,7 +583,7 @@ test('site migration keeps ordinary essays below the JS budget and loads Svelte 
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBe(true);
 });
 
-test('site migration article banner keeps the master aspect ratio and scrolls at half speed on desktop', async ({ page }) => {
+test('site migration article banner keeps the master aspect ratio and meets the title near mid-screen and scrolls at quarter speed', async ({ page }) => {
   await page.setViewportSize({ width: 1512, height: 900 });
   await page.goto('/posts/deep-research-agents/');
   const art = page.locator('[data-sequence-hero]');
@@ -596,10 +596,13 @@ test('site migration article banner keeps the master aspect ratio and scrolls at
   expect(original.ratio).toBeCloseTo(1, 2); // The original art for this essay is square.
   const artStart = await art.boundingBox();
   const titleStart = await title.boundingBox();
+  expect(titleStart.y).toBeGreaterThan(900 * 0.38);
+  expect(titleStart.y).toBeLessThanOrEqual(900 * 0.5);
+  expect(titleStart.y).toBeLessThan(artStart.y + artStart.height);
   expect(artStart.width / artStart.height).toBeCloseTo(original.ratio, 2);
   expect(artStart.height).toBeLessThanOrEqual(900 * 0.6);
   await page.evaluate(() => window.scrollTo({ top: 160, behavior: 'instant' }));
-  await expect.poll(async () => artStart.y - (await art.boundingBox()).y).toBeCloseTo(80, 0);
+  await expect.poll(async () => artStart.y - (await art.boundingBox()).y).toBeCloseTo(40, 0);
   expect(titleStart.y - (await title.boundingBox()).y).toBeCloseTo(160, 0);
 
   for (const [width, reducedMotion] of [[1512, 'reduce'], [390, 'no-preference']]) {

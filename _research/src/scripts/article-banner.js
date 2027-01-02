@@ -15,8 +15,8 @@ if (banner) {
     if (animation || window.scrollY >= frameEnd) return;
     animation = requestAnimationFrame(() => {
       animation = 0;
-      // The document moves up at 1×. This offset cancels half of that motion.
-      banner.style.setProperty('--article-art-offset', `${Math.max(0, window.scrollY) * 0.5}px`);
+      // The document moves up at 1×. Cancel three quarters of that motion so the artwork moves at 0.25×.
+      banner.style.setProperty('--article-art-offset', `${Math.max(0, window.scrollY) * 0.75}px`);
     });
   }
 
