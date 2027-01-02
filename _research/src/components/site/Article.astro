@@ -2,6 +2,7 @@
 import { content, type Post } from '../../lib/content';
 import { topicsFor } from '../../lib/presentation';
 import Tag from './Tag.astro';
+import ArticleBanner from './ArticleBanner.astro';
 import ArticleUtility from './ArticleUtility.astro';
 import ArticleTools from './ArticleTools.astro';
 import ArticleSupplements from './ArticleSupplements.astro';
@@ -20,32 +21,28 @@ const ratio = banner ? banner.width / banner.height : 1;
     <meta itemprop="description" content={post.excerpt} />
     <meta itemprop="datePublished" content={post.date} />
     <div class="page__inner-wrap">
-      {banner && <div class="sequence-article__hero" aria-hidden="true">
-        <img class="sequence-article__art" data-sequence-hero src={banner.src}
-          srcset={variants && variants.length > 1 ? variants.map(({ src, width }) => `${src} ${width}w`).join(', ') : undefined}
-          sizes={variants && variants.length > 1 ? `min(100vw, calc(60svh * ${ratio}))` : undefined}
-          width={banner.width} height={banner.height}
-          alt="" fetchpriority="high" decoding="async" />
-      </div>}
+      {variants && <ArticleBanner variants={variants} ratio={ratio} />}
       <div class="article-columns">
-        <header class:list={['article-columns__header', topic && 'sequence-article__header']}>
-          {topic && <p class="sequence-article__topic"><a href={`/sequences/#sequence-${topic.slug}`}>{topic.title} sequence</a></p>}
-          <h1 id="page-title" class="page__title p-name" itemprop="headline"><a href={post.path} class="u-url" itemprop="url">{post.title}</a></h1>
-          <ArticleUtility post={post} />
-        </header>
         <div class="article-columns__rail" data-article-rail-slot data-minimal-rail>
           <p class="article-rail__readtime"><i class="far fa-clock" aria-hidden="true"></i> {post.minutes} minute read</p>
         </div>
-        <section class="page__content e-content" itemprop="text">
-          <div class="article-columns__abstract">
-            <Fragment set:html={post.article.opening} />
-          </div>
-          <div class="article-columns__main">
-            <Fragment set:html={post.article.html} />
-            <ArticleSupplements sections={post.article.sections} />
-            <div class="lw-post-tags lw-post-tags--footer">{post.tags.map(tag => <Tag tag={tag} />)}</div>
-          </div>
-        </section>
+        <div class="article-columns__reading">
+          <header class:list={['article-columns__header', topic && 'sequence-article__header']}>
+            {topic && <p class="sequence-article__topic"><a href={`/sequences/#sequence-${topic.slug}`}>{topic.title} sequence</a></p>}
+            <h1 id="page-title" class="page__title p-name" itemprop="headline"><a href={post.path} class="u-url" itemprop="url">{post.title}</a></h1>
+            <ArticleUtility post={post} />
+          </header>
+          <section class="page__content e-content" itemprop="text">
+            <div class="article-columns__abstract">
+              <Fragment set:html={post.article.opening} />
+            </div>
+            <div class="article-columns__main">
+              <Fragment set:html={post.article.html} />
+              <ArticleSupplements sections={post.article.sections} />
+              <div class="lw-post-tags lw-post-tags--footer">{post.tags.map(tag => <Tag tag={tag} />)}</div>
+            </div>
+          </section>
+        </div>
         <ArticleTools post={post} />
       </div>
     </div>
@@ -64,7 +61,6 @@ if (window.responsiveVoice) {
 <script>
   import '../../../../assets/js/scroll-rail.js';
   import '../../scripts/article-tools.js';
-  import '../../scripts/article-banner.js';
   import '../../scripts/figure-viewer.js';
 
   for (const heading of document.querySelectorAll('.page__content :is(h1,h2,h3,h4,h5,h6)[id]')) {

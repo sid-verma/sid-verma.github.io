@@ -1,6 +1,3 @@
-@use "sass:list";
-@use "sass:math";
-
 .layout--article {
   --article-gutter: clamp(1rem, 4vw, 2rem);
   --article-interface: var(--editorial-heading-sans);
@@ -36,10 +33,9 @@
   }
 
   .sequence-article {
-    --article-art-height: min(60svh, calc(100vw / var(--article-art-ratio)));
+    --article-art-height: min(60svh, calc(var(--article-banner-width, 100vw) / var(--article-art-ratio)));
     --article-topic-height: 0rem;
     --article-art-overlap: calc(var(--article-art-height) * .4 + var(--article-topic-height));
-    --article-reading-edge: calc(100% - var(--article-art-overlap));
   }
 
   .sequence-article:has(.sequence-article__topic) { --article-topic-height: 1.8rem; }
@@ -48,55 +44,73 @@
     inline-size: 100%;
     block-size: auto;
     margin: 0;
-    // Ease the opacity down toward the title while the artwork moves inside the frame.
-    mask-image: linear-gradient(
-      to bottom,
-      #000,
-      rgb(0 0 0 / .98) calc(var(--article-reading-edge) * .45),
-      rgb(0 0 0 / .9) calc(var(--article-reading-edge) * .65),
-      rgb(0 0 0 / .73) calc(var(--article-reading-edge) * .8),
-      rgb(0 0 0 / .43) calc(var(--article-reading-edge) * .92),
-      rgb(0 0 0 / .14) var(--article-reading-edge),
-      rgb(0 0 0 / .04) calc((100% + var(--article-reading-edge)) / 2),
-      transparent
-    );
+    pointer-events: none;
   }
 
-  .sequence-article__hero + .article-columns {
+  .article-banner__stage {
     position: relative;
+    isolation: isolate;
+  }
+
+  .sequence-article > .page__inner-wrap > .article-columns {
+    position: relative;
+    z-index: 1;
     margin-block-start: calc(-1 * var(--article-art-overlap));
     padding-block-start: 0;
   }
 
   @media (min-width: $article-columns-breakpoint) {
-    .article-columns {
+    & {
+      --article-grid-padding: clamp(24px, 2.2vw, 40px);
+      --article-grid-gap: clamp(24px, 3.2vw, 48px);
+      --article-grid-available: calc(min(100vw, 1680px) - 2 * (var(--article-grid-padding) + var(--article-grid-gap)));
+      --article-reading-width: min(716px, calc(var(--article-grid-available) - 360px));
+      --article-banner-width: calc((var(--article-grid-available) + var(--article-reading-width)) / 2 + 2 * var(--article-grid-gap));
+    }
+
+    :is(.article-columns, .sequence-article__hero) {
       display: grid;
       grid-template-columns: minmax(180px, 1fr) minmax(0, 716px) minmax(180px, 1fr);
-      column-gap: clamp(24px, 3.2vw, 48px);
-      padding-inline: clamp(24px, 2.2vw, 40px);
+      column-gap: var(--article-grid-gap);
+      padding-inline: var(--article-grid-padding);
       max-inline-size: 1680px;
       margin-inline: auto;
     }
 
-    .article-columns__header { grid-column: 1 / -1; }
-
-    // Keep the opening and body in one reading region while sharing columns with the sidebars.
-    .article-columns > .page__content {
-      display: grid;
-      grid-template-columns: subgrid;
-      grid-template-rows: subgrid;
-      grid-column: 1 / -1;
-      grid-row: 2 / 4;
+    .article-banner__slot {
+      grid-column: 2 / 4;
+      margin-inline-start: calc(-1 * var(--article-grid-gap));
     }
 
-    .article-columns__abstract { grid-column: 1 / -1; grid-row: 1; }
-    .article-columns__main { grid-column: 2; grid-row: 2; }
-    .article-columns > .article-tools { grid-column: 3; grid-row: 3; }
+    .article-banner__stage {
+      inline-size: min(100%, calc(60svh * var(--article-art-ratio)));
+    }
+    .article-columns__rail { grid-column: 1; }
+    .article-columns__reading { grid-column: 2; min-inline-size: 0; }
+    .article-columns > .article-tools { grid-column: 3; }
+    .sequence-article .article-columns__rail {
+      margin-block-start: calc(var(--article-art-overlap) - var(--article-art-height));
+      inset-block-start: var(--lw-header-height);
+      padding-block-start: .7rem;
+    }
+
+    .sequence-article .article-columns > .article-tools {
+      margin-block-start: calc(var(--article-art-overlap) + .75rem);
+    }
+
+    .sequence-article__hero:is([data-banner-motion="rest"], [data-banner-motion="active"]) ~ .article-columns > .article-tools {
+      --article-tools-clearance: calc(var(--lw-header-height) + var(--article-art-height) + .75rem);
+      top: var(--article-tools-clearance);
+      max-block-size: max(7rem, calc(100dvh - var(--article-tools-clearance) - 1rem));
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .sequence-article__hero[data-banner-motion="gone"] ~ .article-columns > .article-tools {
+        transition: top 180ms ease-out;
+      }
+    }
 
     .article-columns__rail {
-      z-index: 1;
-      grid-column: 1;
-      grid-row: 3;
       position: sticky;
       inset-block-start: calc(var(--lw-header-height) + 1.35rem);
       align-self: start;
@@ -113,12 +127,54 @@
     block-size: auto;
     margin-inline: auto;
     object-fit: contain;
-    opacity: 1;
-    mask-image: none;
+    // Let the theme color show through before any scroll-driven effects begin.
+    opacity: .8;
+    // Feather the artwork into the contents rail and page without changing its geometry.
+    mask-image:
+      linear-gradient(to right, transparent, rgb(0 0 0 / .24) 4%, rgb(0 0 0 / .75) 11%, #000 17%),
+      linear-gradient(to bottom, #000 84%, rgb(0 0 0 / .87) 89%, rgb(0 0 0 / .55) 93%, rgb(0 0 0 / .16) 97%, transparent);
+    mask-composite: intersect;
   }
 
   @media (min-width: $article-columns-breakpoint) and (prefers-reduced-motion: no-preference) {
-    .sequence-article__art { transform: translateY(var(--article-art-offset, 0px)); }
+    [data-banner-motion] .article-banner__slot { block-size: var(--article-art-height); }
+
+    [data-banner-motion] .article-banner__stage {
+      position: fixed;
+      inset-inline-start: var(--article-banner-left);
+      inline-size: min(var(--article-banner-stage-width), calc(60svh * var(--article-art-ratio)));
+      inset-block-start: var(--article-banner-top);
+      opacity: var(--article-banner-opacity, 1);
+      // Keep the upper right visible longest, while also feathering the outside right edge.
+      mask-image:
+        radial-gradient(
+          ellipse 100% 110% at 78% 18%,
+          #000 var(--article-fade-core, 120%),
+          transparent calc(var(--article-fade-core, 120%) + 37%)
+        ),
+        linear-gradient(to right, #000 var(--article-fade-right, 110%), transparent calc(var(--article-fade-right, 110%) + 18%));
+      mask-composite: intersect;
+    }
+
+    [data-banner-motion] .article-banner__stage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      backdrop-filter: blur(var(--article-banner-blur, 0px));
+      mask-image:
+        radial-gradient(
+          ellipse 100% 110% at 78% 18%,
+          transparent var(--article-blur-core, 120%),
+          #000 calc(var(--article-blur-core, 120%) + 31%)
+        ),
+        linear-gradient(to right, transparent var(--article-blur-right, 110%), #000 calc(var(--article-blur-right, 110%) + 18%));
+    }
+
+    [data-banner-motion="rest"] .article-banner__stage,
+    [data-banner-motion="gone"] .article-banner__stage { mask-image: none; }
+    [data-banner-motion="rest"] .article-banner__stage::after,
+    [data-banner-motion="gone"] .article-banner__stage::after { content: none; }
+    [data-banner-motion="gone"] .article-banner__stage { visibility: hidden; }
   }
 
   &.layout--single .page__title {
@@ -131,6 +187,25 @@
 
   .page__title a { color: inherit; }
   .page__title a:hover { color: var(--accent); }
+
+  .sequence-article .article-columns__header > :not([data-banner-overlap="off"]) {
+    .sequence-article__topic a,
+    &:is(.article-utility) {
+      color: #fff8eb;
+      paint-order: stroke fill;
+      -webkit-text-stroke: 1.3px #26221e;
+      text-shadow: 0 1px 3px rgb(24 21 18 / .8);
+    }
+
+    &:is(.page__title) a {
+      color: #fff8eb !important;
+      paint-order: stroke fill;
+      -webkit-text-stroke: 2px #26221e;
+      text-shadow: 0 1px 3px rgb(24 21 18 / .8);
+    }
+
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+  }
 
   .sequence-article__header .sequence-article__topic {
     font: 650 .75rem/1.4 var(--article-interface);
@@ -210,30 +285,4 @@
 
   .page__content blockquote > :last-child { margin-block-end: 0; }
   .page__content :is(p, li, dd) a:not(.btn) { font-weight: 600; }
-}
-
-html[data-theme="light"] .layout--article {
-  .sequence-article__hero {
-    // Keep the upper half opaque, then interpolate an exponential opacity curve.
-    $stops: (#000 0%, #000 50%);
-    $rate: 5.5;
-    $range: math.pow(math.$e, $rate) - 1;
-    @for $step from 1 through 100 {
-      $progress: math.div($step, 100);
-      $opacity: 1 - math.div(math.pow(math.$e, $rate * $progress) - 1, $range);
-      $stops: list.append($stops, rgba(0, 0, 0, $opacity) (50% + 50% * $progress), comma);
-    }
-    mask-image: linear-gradient(to bottom, $stops);
-  }
-
-  // Protect the text locally so the artwork retains contrast across the rest of the banner.
-  .sequence-article .article-columns__header :is(
-    .page__title a,
-    .sequence-article__topic a,
-    .article-utility__nav
-  ) {
-    background-color: var(--bg-primary);
-    box-shadow: .2em 0 var(--bg-primary), -.2em 0 var(--bg-primary);
-    box-decoration-break: clone;
-  }
 }

@@ -119,7 +119,7 @@
     .scroll-rail__panel { max-inline-size: 260px; margin-inline-start: auto; }
   }
   @media (max-width: ($article-columns-breakpoint - 1px)) {
-    :is(.article-columns__header, .article-columns__abstract, .article-columns__main) { max-inline-size: 716px; margin-inline: auto; }
+    .article-columns__reading { max-inline-size: 716px; margin-inline: auto; }
     .article-tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; border-block-start: 1px solid var(--border); padding-block-start: 24px; margin: 40px auto; max-inline-size: 716px; }
   }
   @media (max-width: 600px) {
