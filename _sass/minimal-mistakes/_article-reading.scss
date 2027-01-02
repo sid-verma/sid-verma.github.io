@@ -118,6 +118,7 @@
   }
 
   @media (min-width: $article-columns-breakpoint) and (prefers-reduced-motion: no-preference) {
+    .sequence-article__hero { opacity: var(--article-scroll-opacity, 1); }
     .sequence-article__art { transform: translateY(var(--article-art-offset, 0px)); }
   }
 
@@ -210,15 +211,20 @@ html[data-theme="light"] .layout--article {
     mask-image: linear-gradient(to bottom, $stops);
   }
 
-  // Protect the text locally so the artwork retains contrast across the rest of the banner.
-  .sequence-article .article-columns__header :is(
-    .page__title a,
-    .sequence-article__topic a,
-    .page__meta-readtime,
-    .article-utility__nav
-  ) {
-    background-color: var(--bg-primary);
-    box-shadow: .2em 0 var(--bg-primary), -.2em 0 var(--bg-primary);
-    box-decoration-break: clone;
+  // Feather the page color into the title area while leaving the upper artwork clear.
+  .sequence-article__hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(
+      to bottom,
+      transparent 42%,
+      color-mix(in srgb, var(--bg-primary) 8%, transparent) 50%,
+      color-mix(in srgb, var(--bg-primary) 70%, transparent) 60%,
+      color-mix(in srgb, var(--bg-primary) 92%, transparent) 75%,
+      var(--bg-primary)
+    );
+    mask-image: linear-gradient(to right, transparent, #000 11%, #000 89%, transparent);
   }
 }

@@ -441,7 +441,7 @@ test('site migration renders slow liquid wallpaper with theme and static fallbac
   await fallbackPage.goto('/random-deviations/');
   await expect(fallbackPage.locator('[data-liquid-wallpaper]')).toHaveAttribute('data-wallpaper-state', 'unavailable');
   await expect(fallbackPage.locator('[data-liquid-wallpaper]')).toHaveCSS('opacity', '0');
-  expect(await fallbackPage.locator('.deviations-stage').evaluate(element => getComputedStyle(element).backgroundImage)).toContain('radial-gradient');
+  expect(await fallbackPage.locator('.deviations-stage').evaluate(element => getComputedStyle(element).backgroundImage)).toContain('linear-gradient');
   await fallbackPage.getByRole('link', { name: 'Pixels', exact: true }).click();
   await expect(fallbackPage.locator('main#main h1#pixels-title')).toHaveText('Pixels');
   await expect(fallbackPage.locator('[data-pixels-views]')).toBeVisible();
@@ -589,6 +589,9 @@ test('site migration article banner keeps the master aspect ratio and places the
   await page.goto('/posts/deep-research-agents/');
   const art = page.locator('[data-sequence-hero]');
   const title = page.locator('#page-title');
+  const hero = page.locator('.sequence-article__hero');
+  await expect(title.locator('a')).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  expect(await hero.evaluate(frame => getComputedStyle(frame, '::after').backgroundImage)).toContain('linear-gradient');
   await expect(art).toHaveJSProperty('complete', true);
   const fade = await art.evaluate(image => ({
     imageMask: getComputedStyle(image).maskImage,
@@ -629,6 +632,11 @@ test('site migration article banner keeps the master aspect ratio and places the
   await page.evaluate(() => window.scrollTo({ top: 160, behavior: 'instant' }));
   await expect.poll(async () => artStart.y - (await art.boundingBox()).y).toBeCloseTo(40, 0);
   expect(titleStart.y - (await title.boundingBox()).y).toBeCloseTo(160, 0);
+  await expect(hero).toHaveCSS('opacity', '0.85');
+  await page.evaluate(() => window.scrollTo({ top: 520, behavior: 'instant' }));
+  await expect(hero).toHaveCSS('opacity', '0');
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await expect(hero).toHaveCSS('opacity', '1');
 
   for (const [width, reducedMotion] of [[1512, 'reduce'], [390, 'no-preference']]) {
     await page.setViewportSize({ width, height: 900 });
@@ -636,6 +644,7 @@ test('site migration article banner keeps the master aspect ratio and places the
     await page.reload();
     await expect(art).toBeVisible();
     expect(await art.evaluate(image => getComputedStyle(image).transform)).toBe('none');
+    await expect(hero).toHaveCSS('opacity', '1');
     const start = await art.boundingBox();
     await page.evaluate(() => window.scrollBy({ top: 100, behavior: 'instant' }));
     expect(start.y - (await art.boundingBox()).y).toBeCloseTo(100, 0);
