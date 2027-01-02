@@ -215,6 +215,33 @@
     "caption": "Capacity, regularization and sampling influence the fit–generalization tradeoff.",
     "height": 470
   },
+  "mermaid:f6397cb8d58c7bbe": {
+    "kind": "mermaid",
+    "post": "simplifying-ml-systems",
+    "path": "/assets/diagrams/editorial/simplifying-ml-systems-1.svg",
+    "title": "Bottlenecks shift across orders of magnitude in latency",
+    "alt": "Bottlenecks shift across orders of magnitude in latency. Finance, ad tech, and search operate in distinct SLA envelopes with different dominant constraints.",
+    "caption": "Finance, ad tech, and search operate in distinct SLA envelopes with different dominant constraints.",
+    "height": 430
+  },
+  "mermaid:06afc01a6d435a81": {
+    "kind": "mermaid",
+    "post": "simplifying-ml-systems",
+    "path": "/assets/diagrams/editorial/simplifying-ml-systems-2.svg",
+    "title": "Multi-stage cascades trade expressiveness against candidate volume",
+    "alt": "Multi-stage cascades trade expressiveness against candidate volume. Each stage discards orders of magnitude more items so expensive scorers run only on top candidates.",
+    "caption": "Each stage discards orders of magnitude more items so expensive scorers run only on top candidates.",
+    "height": 410
+  },
+  "mermaid:ca6c98c231dc4943": {
+    "kind": "mermaid",
+    "post": "simplifying-ml-systems",
+    "path": "/assets/diagrams/editorial/simplifying-ml-systems-3.svg",
+    "title": "Separating offline training from the online scoring path",
+    "alt": "Separating offline training from the online scoring path. Precomputation, stateless hashing, and compiled artifacts keep heavy joins and runtime overhead off the hot path.",
+    "caption": "Precomputation, stateless hashing, and compiled artifacts keep heavy joins and runtime overhead off the hot path.",
+    "height": 460
+  },
   "mermaid:fc172a53f37a4aa6": {
     "kind": "mermaid",
     "post": "ab-testing-designs",
