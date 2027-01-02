@@ -139,6 +139,22 @@
 
   .page__meta { font-family: var(--article-interface); }
 
+  .article-rail__readtime {
+    margin: 0 0 .75rem;
+    color: var(--text-secondary);
+    font: 500 12px/1.4 var(--article-interface);
+    display: flex;
+    align-items: center;
+    gap: .35rem;
+  }
+
+  @media (min-width: $article-columns-breakpoint) {
+    .article-rail__readtime {
+      justify-content: flex-end;
+      text-align: end;
+    }
+  }
+
   .page__content {
     font: 400 16px/1.6 var(--reading-font);
     text-align: start;
@@ -214,7 +230,6 @@ html[data-theme="light"] .layout--article {
   .sequence-article .article-columns__header :is(
     .page__title a,
     .sequence-article__topic a,
-    .page__meta-readtime,
     .article-utility__nav
   ) {
     background-color: var(--bg-primary);
