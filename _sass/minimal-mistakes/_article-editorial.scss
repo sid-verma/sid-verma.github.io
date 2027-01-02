@@ -1,6 +1,6 @@
 .layout--article {
-  .sequence-article__topic { text-align: center; }
-  .article-columns__main > header > :is(.page__meta, .lw-post-tags) { justify-content: center; text-align: center; }
+  .lw-main .article-columns__header .sequence-article__topic { text-align: center; }
+  .article-columns__header > :is(.page__meta, .lw-post-tags) { justify-content: center; text-align: center; }
 
   // One quiet line for sequence/archive navigation. Listening is handled by the ResponsiveVoice player.
   .article-utility {
@@ -106,7 +106,7 @@
     .scroll-rail__panel { max-inline-size: 260px; margin-inline-start: auto; }
   }
   @media (max-width: ($article-columns-breakpoint - 1px)) {
-    .article-columns__main { max-inline-size: 716px; margin-inline: auto; }
+    :is(.article-columns__header, .article-columns__main) { max-inline-size: 716px; margin-inline: auto; }
     .article-tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; border-block-start: 1px solid var(--border); padding-block-start: 24px; margin: 40px auto; max-inline-size: 716px; }
   }
   @media (max-width: 600px) {

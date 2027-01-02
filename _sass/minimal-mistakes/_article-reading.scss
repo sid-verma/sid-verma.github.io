@@ -18,15 +18,16 @@
 
   .article-columns__main { min-inline-size: 0; display: flow-root; }
 
-  &.layout--single .article-columns__main > header {
+  &.layout--single .article-columns__header {
     margin-block-end: clamp(1.25rem, 3vw, 1.75rem);
     padding: 0;
   }
 
   .sequence-article {
     --article-art-height: min(60svh, calc(100vw / var(--article-art-ratio)));
-    --article-title-start: max(4rem, calc(46svh - var(--lw-header-height) - 1.25rem));
+    --article-title-start: max(4rem, calc(42svh - var(--lw-header-height) - 1.25rem));
     --article-art-overlap: clamp(1.25rem, calc(var(--article-art-height) - var(--article-title-start)), calc(var(--article-art-height) * .65));
+    --article-reading-edge: calc(100% - var(--article-art-overlap));
   }
 
   .sequence-article__hero {
@@ -35,8 +36,9 @@
     margin: 0;
     // Keep the fade aligned with the title while the artwork moves inside it.
     mask-image: linear-gradient(
-      #000 22%,
-      rgb(0 0 0 / .08) calc(100% - var(--article-art-overlap)),
+      #000 min(50%, calc(var(--article-reading-edge) - 15%)),
+      rgb(0 0 0 / .14) var(--article-reading-edge),
+      rgb(0 0 0 / .04) calc((100% + var(--article-reading-edge)) / 2),
       transparent
     );
 
@@ -45,8 +47,8 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
-      backdrop-filter: blur(14px);
-      mask-image: linear-gradient(transparent 22%, #000 76%);
+      backdrop-filter: blur(5px);
+      mask-image: linear-gradient(transparent max(52%, calc(var(--article-reading-edge) - 6%)), #000 84%);
     }
   }
 
@@ -64,6 +66,12 @@
       padding-inline: clamp(24px, 2.2vw, 40px);
       max-inline-size: 1680px;
       margin-inline: auto;
+    }
+
+    .article-columns__header { grid-column: 1 / -1; }
+
+    .article-columns > :is(.article-columns__rail, .article-tools) {
+      margin-block-start: var(--article-sidebar-start, 0px);
     }
 
     .article-columns__rail {

@@ -28,15 +28,15 @@ const ratio = banner ? banner.width / banner.height : 1;
           alt="" fetchpriority="high" decoding="async" />
       </div>}
       <div class="article-columns">
+        <header class:list={['article-columns__header', topic && 'sequence-article__header']}>
+          {topic && <p class="sequence-article__topic"><a href={`/sequences/#sequence-${topic.slug}`}>{topic.title} sequence</a></p>}
+          <h1 id="page-title" class="page__title p-name" itemprop="headline"><a href={post.path} class="u-url" itemprop="url">{post.title}</a></h1>
+          <p class="page__meta"><span class="page__meta-readtime"><i class="far fa-clock" aria-hidden="true"></i> {post.minutes} minute read</span></p>
+          <div class="lw-post-tags">{post.tags.map(tag => <Tag tag={tag} />)}</div>
+          <ArticleUtility post={post} />
+        </header>
         <div class="article-columns__rail" data-article-rail-slot></div>
         <div class="article-columns__main">
-          <header class:list={[topic && 'sequence-article__header']}>
-            {topic && <p class="sequence-article__topic"><a href={`/sequences/#sequence-${topic.slug}`}>{topic.title} sequence</a></p>}
-            <h1 id="page-title" class="page__title p-name" itemprop="headline"><a href={post.path} class="u-url" itemprop="url">{post.title}</a></h1>
-            <p class="page__meta"><span class="page__meta-readtime"><i class="far fa-clock" aria-hidden="true"></i> {post.minutes} minute read</span></p>
-            <div class="lw-post-tags">{post.tags.map(tag => <Tag tag={tag} />)}</div>
-            <ArticleUtility post={post} />
-          </header>
           <section class="page__content e-content" itemprop="text">
             <Fragment set:html={post.article.html} />
             <ArticleSupplements sections={post.article.sections} />
@@ -62,6 +62,20 @@ if (window.responsiveVoice) {
   import '../../scripts/article-tools.js';
   import '../../scripts/article-banner.js';
   import '../../scripts/figure-viewer.js';
+
+  const reading = document.querySelector<HTMLElement>('.article-columns__main');
+  const columns = reading?.parentElement;
+  const firstHeading = reading?.querySelector('.page__content :is(h2, h3, h4, h5, h6)');
+  if (reading && columns && firstHeading) {
+    const alignSidebars = () => {
+      const offset = firstHeading.getBoundingClientRect().top - reading.getBoundingClientRect().top;
+      columns.style.setProperty('--article-sidebar-start', `${Math.max(0, offset)}px`);
+    };
+    alignSidebars();
+    new ResizeObserver(alignSidebars).observe(reading);
+    document.fonts.ready.then(alignSidebars);
+  }
+
   for (const heading of document.querySelectorAll('.page__content :is(h1,h2,h3,h4,h5,h6)[id]')) {
     const link = document.createElement('a');
     link.className = 'header-link';

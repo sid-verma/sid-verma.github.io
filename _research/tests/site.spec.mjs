@@ -597,10 +597,17 @@ test('site migration article banner keeps the master aspect ratio and meets the 
   const artStart = await art.boundingBox();
   const titleStart = await title.boundingBox();
   expect(titleStart.y).toBeGreaterThan(900 * 0.38);
-  expect(titleStart.y).toBeLessThanOrEqual(900 * 0.5);
+  expect(titleStart.y).toBeLessThanOrEqual(900 * 0.45);
   expect(titleStart.y).toBeLessThan(artStart.y + artStart.height);
   expect(artStart.width / artStart.height).toBeCloseTo(original.ratio, 2);
   expect(artStart.height).toBeLessThanOrEqual(900 * 0.6);
+  const body = page.locator('.page__content');
+  const firstHeading = body.locator('h2, h3, h4, h5, h6').first();
+  expect(titleStart.width).toBeGreaterThan((await body.boundingBox()).width);
+  for (const sidebar of [page.locator('[data-article-rail-slot]'), page.locator('[data-article-tools]')]) {
+    await expect.poll(async () => Math.abs((await sidebar.boundingBox()).y - (await firstHeading.boundingBox()).y)).toBeLessThan(2);
+  }
+
   await page.evaluate(() => window.scrollTo({ top: 160, behavior: 'instant' }));
   await expect.poll(async () => artStart.y - (await art.boundingBox()).y).toBeCloseTo(40, 0);
   expect(titleStart.y - (await title.boundingBox()).y).toBeCloseTo(160, 0);
