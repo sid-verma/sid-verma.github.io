@@ -3,6 +3,7 @@ import svelte from '@astrojs/svelte';
 import mdx from '@astrojs/mdx';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
+import markdownTables from './scripts/rehype-markdown-tables.mjs';
 import { unified } from '@astrojs/markdown-remark';
 
 export default defineConfig({
@@ -13,6 +14,6 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'always',
   integrations: [svelte(), mdx()],
-  markdown: { processor: unified({ remarkPlugins: [remarkMath], rehypePlugins: [rehypeKatex] }) },
+  markdown: { processor: unified({ remarkPlugins: [remarkMath], rehypePlugins: [rehypeKatex, markdownTables] }) },
   build: { assets: '_research-assets' },
 });

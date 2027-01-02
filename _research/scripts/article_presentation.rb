@@ -3,8 +3,26 @@
 # Presentation changes live outside the source essays. The original rendered
 # body remains in the content snapshot for lossless-content checks.
 module ArticlePresentation
+  def self.wrap_tables(document)
+    document.css("table:has(> thead)").each do |table|
+      next if table.ancestors.any? { |node| node.name == "table" || node.name == "pre" || node.name == "code" }
+      next if table["role"] || table["class"].to_s.split.include?("rouge-table")
+
+      wrapper = Nokogiri::XML::Node.new("div", document)
+      wrapper["class"] = "markdown-table"
+      wrapper["role"] = "region"
+      wrapper["tabindex"] = "0"
+      caption = table.element_children.find { |child| child.name == "caption" }
+      label = caption&.text.to_s.strip
+      wrapper["aria-label"] = label.empty? ? "Data table" : label
+      table.add_previous_sibling(wrapper)
+      wrapper.add_child(table)
+    end
+    document
+  end
+
   def self.prepare(html, slug, site)
-    document = Nokogiri::HTML5.fragment(html)
+    document = wrap_tables(Nokogiri::HTML5.fragment(html))
     figures = site.data.fetch("article_figures", {})
     document.css("figure.article-figure").each_with_index do |figure, index|
       image = figure.at_css("img")
@@ -72,7 +90,7 @@ module ArticlePresentation
         "kind" => kind, "title" => { "evidence" => "Supporting evidence", "questions" => "Interesting questions", "references" => "References & further reading" }.fetch(kind),
         "id" => "article-#{kind}", "count" => items.length,
         "items" => items.map do |item|
-          { "title" => item.fetch("title"), "html" => converter.convert(item.fetch("body")) }
+          { "title" => item.fetch("title"), "html" => wrap_tables(Nokogiri::HTML5.fragment(converter.convert(item.fetch("body")))).to_html }
         end
       }
     end
